@@ -16,3 +16,4 @@ build/
 evaluation/results/*.raw.json
 test-results/
 playwright-report/
+*.egg-info/
