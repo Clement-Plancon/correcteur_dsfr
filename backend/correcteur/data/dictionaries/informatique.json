@@ -1,0 +1,231 @@
+{
+ "id": "informatique",
+ "label": "Terminologie informatique",
+ "description": "Termes et sigles techniques de l’informatique.",
+ "profiles": [
+  "scientifique",
+  "professionnel",
+  "personnalise",
+  "standard"
+ ],
+ "source": "Liste rédigée pour le projet (contributeurs du correcteur)",
+ "license": "EUPL-1.2",
+ "entries": [
+  {
+   "term": "API",
+   "status": "autorise"
+  },
+  {
+   "term": "URL",
+   "status": "autorise"
+  },
+  {
+   "term": "URI",
+   "status": "autorise"
+  },
+  {
+   "term": "HTTP",
+   "status": "autorise"
+  },
+  {
+   "term": "HTTPS",
+   "status": "autorise"
+  },
+  {
+   "term": "JSON",
+   "status": "autorise"
+  },
+  {
+   "term": "XML",
+   "status": "autorise"
+  },
+  {
+   "term": "YAML",
+   "status": "autorise"
+  },
+  {
+   "term": "CSV",
+   "status": "autorise"
+  },
+  {
+   "term": "PDF",
+   "status": "autorise"
+  },
+  {
+   "term": "OCR",
+   "status": "autorise"
+  },
+  {
+   "term": "HTML",
+   "status": "autorise"
+  },
+  {
+   "term": "CSS",
+   "status": "autorise"
+  },
+  {
+   "term": "SQL",
+   "status": "autorise"
+  },
+  {
+   "term": "SQLite",
+   "status": "autorise"
+  },
+  {
+   "term": "PostgreSQL",
+   "status": "autorise"
+  },
+  {
+   "term": "MySQL",
+   "status": "autorise"
+  },
+  {
+   "term": "Docker",
+   "status": "autorise"
+  },
+  {
+   "term": "Linux",
+   "status": "autorise"
+  },
+  {
+   "term": "Debian",
+   "status": "autorise"
+  },
+  {
+   "term": "Ubuntu",
+   "status": "autorise"
+  },
+  {
+   "term": "Python",
+   "status": "autorise"
+  },
+  {
+   "term": "JavaScript",
+   "status": "autorise"
+  },
+  {
+   "term": "TypeScript",
+   "status": "autorise"
+  },
+  {
+   "term": "Java",
+   "status": "autorise"
+  },
+  {
+   "term": "GitLab",
+   "status": "autorise"
+  },
+  {
+   "term": "GitHub",
+   "status": "autorise"
+  },
+  {
+   "term": "OIDC",
+   "status": "autorise"
+  },
+  {
+   "term": "LDAP",
+   "status": "autorise"
+  },
+  {
+   "term": "SSO",
+   "status": "autorise"
+  },
+  {
+   "term": "VPN",
+   "status": "autorise"
+  },
+  {
+   "term": "DNS",
+   "status": "autorise"
+  },
+  {
+   "term": "IPv4",
+   "status": "autorise"
+  },
+  {
+   "term": "IPv6",
+   "status": "autorise"
+  },
+  {
+   "term": "TCP",
+   "status": "autorise"
+  },
+  {
+   "term": "UDP",
+   "status": "autorise"
+  },
+  {
+   "term": "TLS",
+   "status": "autorise"
+  },
+  {
+   "term": "SSH",
+   "status": "autorise"
+  },
+  {
+   "term": "LAN",
+   "status": "autorise"
+  },
+  {
+   "term": "WAN",
+   "status": "autorise"
+  },
+  {
+   "term": "SaaS",
+   "status": "autorise"
+  },
+  {
+   "term": "IaaS",
+   "status": "autorise"
+  },
+  {
+   "term": "PaaS",
+   "status": "autorise"
+  },
+  {
+   "term": "CI/CD",
+   "status": "autorise"
+  },
+  {
+   "term": "DevOps",
+   "status": "autorise"
+  },
+  {
+   "term": "frontend",
+   "status": "autorise"
+  },
+  {
+   "term": "backend",
+   "status": "autorise"
+  },
+  {
+   "term": "middleware",
+   "status": "autorise"
+  },
+  {
+   "term": "workflow",
+   "status": "autorise"
+  },
+  {
+   "term": "plugin",
+   "status": "autorise"
+  },
+  {
+   "term": "plugins",
+   "status": "autorise"
+  },
+  {
+   "term": "proxy",
+   "status": "autorise"
+  },
+  {
+   "term": "firewall",
+   "status": "autorise"
+  },
+  {
+   "term": "chatbot",
+   "status": "autorise"
+  }
+ ]
+}

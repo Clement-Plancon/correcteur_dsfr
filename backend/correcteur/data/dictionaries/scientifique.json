@@ -1,0 +1,110 @@
+{
+ "id": "scientifique",
+ "label": "Terminologie scientifique",
+ "description": "Sigles et notations scientifiques usuels.",
+ "profiles": [
+  "scientifique",
+  "academique",
+  "personnalise"
+ ],
+ "source": "Liste rédigée pour le projet (contributeurs du correcteur)",
+ "license": "EUPL-1.2",
+ "entries": [
+  {
+   "term": "ADN",
+   "status": "autorise"
+  },
+  {
+   "term": "ARN",
+   "status": "autorise"
+  },
+  {
+   "term": "ARNm",
+   "status": "autorise"
+  },
+  {
+   "term": "ATP",
+   "status": "autorise"
+  },
+  {
+   "term": "CRISPR",
+   "status": "autorise"
+  },
+  {
+   "term": "PCR",
+   "status": "autorise"
+  },
+  {
+   "term": "IRM",
+   "status": "autorise"
+  },
+  {
+   "term": "ECG",
+   "status": "autorise"
+  },
+  {
+   "term": "UV",
+   "status": "autorise"
+  },
+  {
+   "term": "IR",
+   "status": "autorise"
+  },
+  {
+   "term": "pH",
+   "status": "autorise"
+  },
+  {
+   "term": "in",
+   "status": "autorise"
+  },
+  {
+   "term": "vitro",
+   "status": "autorise"
+  },
+  {
+   "term": "in",
+   "status": "autorise"
+  },
+  {
+   "term": "vivo",
+   "status": "autorise"
+  },
+  {
+   "term": "in",
+   "status": "autorise"
+  },
+  {
+   "term": "silico",
+   "status": "autorise"
+  },
+  {
+   "term": "et",
+   "status": "autorise"
+  },
+  {
+   "term": "al.",
+   "status": "autorise"
+  },
+  {
+   "term": "CNRS",
+   "status": "autorise"
+  },
+  {
+   "term": "INSERM",
+   "status": "autorise"
+  },
+  {
+   "term": "INRAE",
+   "status": "autorise"
+  },
+  {
+   "term": "CEA",
+   "status": "autorise"
+  },
+  {
+   "term": "ANR",
+   "status": "autorise"
+  }
+ ]
+}

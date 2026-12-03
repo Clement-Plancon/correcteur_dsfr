@@ -1,0 +1,98 @@
+{
+ "id": "juridique",
+ "label": "Terminologie juridique",
+ "description": "Locutions et termes juridiques usuels.",
+ "profiles": [
+  "administratif",
+  "academique",
+  "personnalise"
+ ],
+ "source": "Liste rédigée pour le projet (contributeurs du correcteur)",
+ "license": "EUPL-1.2",
+ "entries": [
+  {
+   "term": "nonobstant",
+   "status": "autorise"
+  },
+  {
+   "term": "susnommé",
+   "status": "autorise"
+  },
+  {
+   "term": "susnommée",
+   "status": "autorise"
+  },
+  {
+   "term": "a contrario",
+   "status": "autorise"
+  },
+  {
+   "term": "in fine",
+   "status": "autorise"
+  },
+  {
+   "term": "de facto",
+   "status": "autorise"
+  },
+  {
+   "term": "de jure",
+   "status": "autorise"
+  },
+  {
+   "term": "erga omnes",
+   "status": "autorise"
+  },
+  {
+   "term": "ultra petita",
+   "status": "autorise"
+  },
+  {
+   "term": "infra petita",
+   "status": "autorise"
+  },
+  {
+   "term": "sui generis",
+   "status": "autorise"
+  },
+  {
+   "term": "ab initio",
+   "status": "autorise"
+  },
+  {
+   "term": "ad hoc",
+   "status": "autorise"
+  },
+  {
+   "term": "ès qualités",
+   "status": "autorise"
+  },
+  {
+   "term": "cocontractant",
+   "status": "autorise"
+  },
+  {
+   "term": "cocontractants",
+   "status": "autorise"
+  },
+  {
+   "term": "attributaire",
+   "status": "autorise"
+  },
+  {
+   "term": "attributaires",
+   "status": "autorise"
+  },
+  {
+   "term": "concédant",
+   "status": "autorise"
+  },
+  {
+   "term": "délégataire",
+   "status": "autorise"
+  },
+  {
+   "term": "délégataires",
+   "status": "autorise"
+  }
+ ]
+}

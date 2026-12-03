@@ -1,0 +1,43 @@
+"""Registre des adaptateurs documentaires.
+
+Seuls les formats dont l'adaptateur est réellement implémenté et testé figurent
+ici (voir docs/FORMAT_SUPPORT.md).
+"""
+
+from __future__ import annotations
+
+from .base import Adapter
+
+ADAPTERS: dict[str, Adapter] = {}
+
+
+def register(adapter: Adapter) -> None:
+    ADAPTERS[adapter.format_id] = adapter
+
+
+def get_adapter(format_id: str) -> Adapter | None:
+    _load()
+    return ADAPTERS.get(format_id)
+
+
+def supported_formats() -> list[dict]:
+    _load()
+    return [a.describe() for a in ADAPTERS.values()]
+
+
+_loaded = False
+
+
+def _load() -> None:
+    global _loaded
+    if _loaded:
+        return
+    from .text_adapters import CsvAdapter, MarkdownAdapter, TxtAdapter
+    for a in (TxtAdapter(), MarkdownAdapter(), CsvAdapter()):
+        register(a)
+    try:
+        from .docx_adapter import DocxAdapter
+        register(DocxAdapter())
+    except ImportError:  # pragma: no cover
+        pass
+    _loaded = True

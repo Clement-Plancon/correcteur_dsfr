@@ -1,0 +1,314 @@
+{
+ "id": "termes-recommandes",
+ "label": "Anglicismes et équivalents recommandés",
+ "description": "Anglicismes courants et leurs équivalents français, inspirés des recommandations publiques d’enrichissement de la langue française.",
+ "profiles": [
+  "administratif",
+  "professionnel",
+  "personnalise"
+ ],
+ "source": "Liste rédigée pour le projet (contributeurs du correcteur)",
+ "license": "EUPL-1.2",
+ "entries": [
+  {
+   "term": "e-mail",
+   "status": "deconseille",
+   "replacement": "courriel",
+   "note": ""
+  },
+  {
+   "term": "email",
+   "status": "deconseille",
+   "replacement": "courriel",
+   "note": ""
+  },
+  {
+   "term": "mail",
+   "status": "deconseille",
+   "replacement": "courriel",
+   "note": ""
+  },
+  {
+   "term": "newsletter",
+   "status": "deconseille",
+   "replacement": "lettre d’information",
+   "note": ""
+  },
+  {
+   "term": "deadline",
+   "status": "deconseille",
+   "replacement": "date limite",
+   "note": ""
+  },
+  {
+   "term": "feedback",
+   "status": "deconseille",
+   "replacement": "retour",
+   "note": ""
+  },
+  {
+   "term": "meeting",
+   "status": "deconseille",
+   "replacement": "réunion",
+   "note": ""
+  },
+  {
+   "term": "brainstorming",
+   "status": "deconseille",
+   "replacement": "remue-méninges",
+   "note": ""
+  },
+  {
+   "term": "benchmark",
+   "status": "deconseille",
+   "replacement": "étude comparative",
+   "note": ""
+  },
+  {
+   "term": "best practice",
+   "status": "deconseille",
+   "replacement": "bonne pratique",
+   "note": ""
+  },
+  {
+   "term": "best practices",
+   "status": "deconseille",
+   "replacement": "bonnes pratiques",
+   "note": ""
+  },
+  {
+   "term": "business model",
+   "status": "deconseille",
+   "replacement": "modèle économique",
+   "note": ""
+  },
+  {
+   "term": "checklist",
+   "status": "deconseille",
+   "replacement": "liste de contrôle",
+   "note": ""
+  },
+  {
+   "term": "cloud computing",
+   "status": "deconseille",
+   "replacement": "informatique en nuage",
+   "note": ""
+  },
+  {
+   "term": "big data",
+   "status": "deconseille",
+   "replacement": "mégadonnées",
+   "note": ""
+  },
+  {
+   "term": "open data",
+   "status": "deconseille",
+   "replacement": "données ouvertes",
+   "note": ""
+  },
+  {
+   "term": "hashtag",
+   "status": "deconseille",
+   "replacement": "mot-dièse",
+   "note": ""
+  },
+  {
+   "term": "start-up",
+   "status": "deconseille",
+   "replacement": "jeune pousse",
+   "note": ""
+  },
+  {
+   "term": "startup",
+   "status": "deconseille",
+   "replacement": "jeune pousse",
+   "note": ""
+  },
+  {
+   "term": "chatbot",
+   "status": "deconseille",
+   "replacement": "dialogueur",
+   "note": ""
+  },
+  {
+   "term": "fake news",
+   "status": "deconseille",
+   "replacement": "infox",
+   "note": ""
+  },
+  {
+   "term": "coworking",
+   "status": "deconseille",
+   "replacement": "cotravail",
+   "note": ""
+  },
+  {
+   "term": "crowdfunding",
+   "status": "deconseille",
+   "replacement": "financement participatif",
+   "note": ""
+  },
+  {
+   "term": "mailing",
+   "status": "deconseille",
+   "replacement": "publipostage",
+   "note": ""
+  },
+  {
+   "term": "roadmap",
+   "status": "deconseille",
+   "replacement": "feuille de route",
+   "note": ""
+  },
+  {
+   "term": "webinar",
+   "status": "deconseille",
+   "replacement": "webinaire",
+   "note": ""
+  },
+  {
+   "term": "workshop",
+   "status": "deconseille",
+   "replacement": "atelier",
+   "note": ""
+  },
+  {
+   "term": "ASAP",
+   "status": "deconseille",
+   "replacement": "dès que possible",
+   "note": ""
+  },
+  {
+   "term": "reporting",
+   "status": "deconseille",
+   "replacement": "compte rendu",
+   "note": ""
+  },
+  {
+   "term": "back-office",
+   "status": "deconseille",
+   "replacement": "arrière-guichet",
+   "note": ""
+  },
+  {
+   "term": "timing",
+   "status": "deconseille",
+   "replacement": "calendrier",
+   "note": ""
+  },
+  {
+   "term": "team",
+   "status": "deconseille",
+   "replacement": "équipe",
+   "note": ""
+  },
+  {
+   "term": "staff",
+   "status": "deconseille",
+   "replacement": "personnel",
+   "note": ""
+  },
+  {
+   "term": "spam",
+   "status": "deconseille",
+   "replacement": "pourriel",
+   "note": ""
+  },
+  {
+   "term": "podcast",
+   "status": "deconseille",
+   "replacement": "audio à la demande",
+   "note": ""
+  },
+  {
+   "term": "smartphone",
+   "status": "deconseille",
+   "replacement": "mobile multifonction",
+   "note": ""
+  },
+  {
+   "term": "digital",
+   "status": "deconseille",
+   "replacement": "numérique",
+   "note": "« digital » se rapporte aux doigts ; « numérique » est l’équivalent recommandé."
+  },
+  {
+   "term": "process",
+   "status": "deconseille",
+   "replacement": "processus",
+   "note": ""
+  },
+  {
+   "term": "challenge",
+   "status": "deconseille",
+   "replacement": "défi",
+   "note": ""
+  },
+  {
+   "term": "open source",
+   "status": "deconseille",
+   "replacement": "logiciel libre",
+   "note": ""
+  },
+  {
+   "term": "dashboard",
+   "status": "deconseille",
+   "replacement": "tableau de bord",
+   "note": ""
+  },
+  {
+   "term": "leadership",
+   "status": "deconseille",
+   "replacement": "direction",
+   "note": ""
+  },
+  {
+   "term": "save the date",
+   "status": "deconseille",
+   "replacement": "réservez la date",
+   "note": ""
+  },
+  {
+   "term": "follow-up",
+   "status": "deconseille",
+   "replacement": "suivi",
+   "note": ""
+  },
+  {
+   "term": "kick-off",
+   "status": "deconseille",
+   "replacement": "réunion de lancement",
+   "note": ""
+  },
+  {
+   "term": "call",
+   "status": "deconseille",
+   "replacement": "appel",
+   "note": ""
+  },
+  {
+   "term": "live",
+   "status": "deconseille",
+   "replacement": "en direct",
+   "note": ""
+  },
+  {
+   "term": "replay",
+   "status": "deconseille",
+   "replacement": "rediffusion",
+   "note": ""
+  },
+  {
+   "term": "tips",
+   "status": "deconseille",
+   "replacement": "astuces",
+   "note": ""
+  },
+  {
+   "term": "updater",
+   "status": "deconseille",
+   "replacement": "mettre à jour",
+   "note": ""
+  }
+ ]
+}

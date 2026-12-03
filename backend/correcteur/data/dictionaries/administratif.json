@@ -1,0 +1,374 @@
+{
+ "id": "administratif",
+ "label": "Terminologie administrative",
+ "description": "Sigles et termes usuels des administrations françaises.",
+ "profiles": [
+  "administratif",
+  "standard",
+  "personnalise"
+ ],
+ "source": "Liste rédigée pour le projet (contributeurs du correcteur)",
+ "license": "EUPL-1.2",
+ "entries": [
+  {
+   "term": "ANSSI",
+   "status": "autorise"
+  },
+  {
+   "term": "DINUM",
+   "status": "autorise"
+  },
+  {
+   "term": "DSFR",
+   "status": "autorise"
+  },
+  {
+   "term": "RGAA",
+   "status": "autorise"
+  },
+  {
+   "term": "RGPD",
+   "status": "autorise"
+  },
+  {
+   "term": "CNIL",
+   "status": "autorise"
+  },
+  {
+   "term": "URSSAF",
+   "status": "autorise"
+  },
+  {
+   "term": "CAF",
+   "status": "autorise"
+  },
+  {
+   "term": "CPAM",
+   "status": "autorise"
+  },
+  {
+   "term": "INSEE",
+   "status": "autorise"
+  },
+  {
+   "term": "DGFiP",
+   "status": "autorise"
+  },
+  {
+   "term": "DGCL",
+   "status": "autorise"
+  },
+  {
+   "term": "DGAFP",
+   "status": "autorise"
+  },
+  {
+   "term": "DREAL",
+   "status": "autorise"
+  },
+  {
+   "term": "DDT",
+   "status": "autorise"
+  },
+  {
+   "term": "DDTM",
+   "status": "autorise"
+  },
+  {
+   "term": "DREETS",
+   "status": "autorise"
+  },
+  {
+   "term": "DRAAF",
+   "status": "autorise"
+  },
+  {
+   "term": "ARS",
+   "status": "autorise"
+  },
+  {
+   "term": "ADEME",
+   "status": "autorise"
+  },
+  {
+   "term": "ANAH",
+   "status": "autorise"
+  },
+  {
+   "term": "ANCT",
+   "status": "autorise"
+  },
+  {
+   "term": "BOAMP",
+   "status": "autorise"
+  },
+  {
+   "term": "CADA",
+   "status": "autorise"
+  },
+  {
+   "term": "DILA",
+   "status": "autorise"
+  },
+  {
+   "term": "JORF",
+   "status": "autorise"
+  },
+  {
+   "term": "LOLF",
+   "status": "autorise"
+  },
+  {
+   "term": "PLF",
+   "status": "autorise"
+  },
+  {
+   "term": "PLFSS",
+   "status": "autorise"
+  },
+  {
+   "term": "SGAE",
+   "status": "autorise"
+  },
+  {
+   "term": "SGG",
+   "status": "autorise"
+  },
+  {
+   "term": "SGMAP",
+   "status": "autorise"
+  },
+  {
+   "term": "UGAP",
+   "status": "autorise"
+  },
+  {
+   "term": "CHSCT",
+   "status": "autorise"
+  },
+  {
+   "term": "CSE",
+   "status": "autorise"
+  },
+  {
+   "term": "CST",
+   "status": "autorise"
+  },
+  {
+   "term": "RIFSEEP",
+   "status": "autorise"
+  },
+  {
+   "term": "NBI",
+   "status": "autorise"
+  },
+  {
+   "term": "IFSE",
+   "status": "autorise"
+  },
+  {
+   "term": "CIA",
+   "status": "autorise"
+  },
+  {
+   "term": "ETP",
+   "status": "autorise"
+  },
+  {
+   "term": "ETPT",
+   "status": "autorise"
+  },
+  {
+   "term": "PSSI",
+   "status": "autorise"
+  },
+  {
+   "term": "RSSI",
+   "status": "autorise"
+  },
+  {
+   "term": "DPO",
+   "status": "autorise"
+  },
+  {
+   "term": "AIPD",
+   "status": "autorise"
+  },
+  {
+   "term": "EPIC",
+   "status": "autorise"
+  },
+  {
+   "term": "EPA",
+   "status": "autorise"
+  },
+  {
+   "term": "GIP",
+   "status": "autorise"
+  },
+  {
+   "term": "SPL",
+   "status": "autorise"
+  },
+  {
+   "term": "SEM",
+   "status": "autorise"
+  },
+  {
+   "term": "SDIS",
+   "status": "autorise"
+  },
+  {
+   "term": "EHPAD",
+   "status": "autorise"
+  },
+  {
+   "term": "MDPH",
+   "status": "autorise"
+  },
+  {
+   "term": "RSA",
+   "status": "autorise"
+  },
+  {
+   "term": "AAH",
+   "status": "autorise"
+  },
+  {
+   "term": "APL",
+   "status": "autorise"
+  },
+  {
+   "term": "CMU",
+   "status": "autorise"
+  },
+  {
+   "term": "PUMa",
+   "status": "autorise"
+  },
+  {
+   "term": "CSS",
+   "status": "autorise"
+  },
+  {
+   "term": "IRPP",
+   "status": "autorise"
+  },
+  {
+   "term": "TVA",
+   "status": "autorise"
+  },
+  {
+   "term": "CFE",
+   "status": "autorise"
+  },
+  {
+   "term": "CVAE",
+   "status": "autorise"
+  },
+  {
+   "term": "DMTO",
+   "status": "autorise"
+  },
+  {
+   "term": "SIRET",
+   "status": "autorise"
+  },
+  {
+   "term": "SIREN",
+   "status": "autorise"
+  },
+  {
+   "term": "NAF",
+   "status": "autorise"
+  },
+  {
+   "term": "APE",
+   "status": "autorise"
+  },
+  {
+   "term": "RNA",
+   "status": "autorise"
+  },
+  {
+   "term": "URSSAF",
+   "status": "autorise"
+  },
+  {
+   "term": "France",
+   "status": "autorise"
+  },
+  {
+   "term": "Travail",
+   "status": "autorise"
+  },
+  {
+   "term": "Légifrance",
+   "status": "autorise"
+  },
+  {
+   "term": "Chorus",
+   "status": "autorise"
+  },
+  {
+   "term": "Pro",
+   "status": "autorise"
+  },
+  {
+   "term": "ProConnect",
+   "status": "autorise"
+  },
+  {
+   "term": "FranceConnect",
+   "status": "autorise"
+  },
+  {
+   "term": "téléservice",
+   "status": "autorise"
+  },
+  {
+   "term": "téléservices",
+   "status": "autorise"
+  },
+  {
+   "term": "téléprocédure",
+   "status": "autorise"
+  },
+  {
+   "term": "téléprocédures",
+   "status": "autorise"
+  },
+  {
+   "term": "subdélégation",
+   "status": "autorise"
+  },
+  {
+   "term": "subdélégations",
+   "status": "autorise"
+  },
+  {
+   "term": "susvisé",
+   "status": "autorise"
+  },
+  {
+   "term": "susvisée",
+   "status": "autorise"
+  },
+  {
+   "term": "susvisés",
+   "status": "autorise"
+  },
+  {
+   "term": "susvisées",
+   "status": "autorise"
+  },
+  {
+   "term": "susmentionné",
+   "status": "autorise"
+  },
+  {
+   "term": "susmentionnée",
+   "status": "autorise"
+  }
+ ]
+}

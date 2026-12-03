@@ -1,0 +1,122 @@
+"""Point d'entrée de l'API (FastAPI)."""
+
+from __future__ import annotations
+
+import logging
+import time
+from contextlib import asynccontextmanager
+
+import httpx
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+
+from . import __version__
+from .api import admin as admin_api
+from .api import routes
+from .api.deps import AppState
+from .config import Settings, get_settings
+from .engines.grammalecte import GrammalecteEngine
+from .engines.languagetool import LanguageToolEngine
+from .orchestrator.orchestrator import Orchestrator
+from .storage.db import Database
+
+LOG = logging.getLogger("correcteur")
+
+SECURITY_HEADERS = {
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "DENY",
+    "Referrer-Policy": "no-referrer",
+    "Cross-Origin-Opener-Policy": "same-origin",
+    "Cross-Origin-Resource-Policy": "same-origin",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+    "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+    "Cache-Control": "no-store",
+}
+
+
+def build_state(settings: Settings, client: httpx.AsyncClient) -> AppState:
+    engines = []
+    if settings.languagetool_enabled:
+        engines.append(LanguageToolEngine(settings.languagetool_url, client, settings.engine_timeout_s))
+    if settings.grammalecte_enabled:
+        engines.append(GrammalecteEngine(settings.grammalecte_url, client, settings.engine_timeout_s))
+    db = Database(settings.data_dir / "correcteur.sqlite3")
+    db.seed_builtin()
+    orch = Orchestrator(engines, chunk_chars=settings.chunk_chars)
+    orch.disabled = set(db.get_setting("disabled_engines", [])) & set(orch.engines)
+    return AppState(settings=settings, db=db, orchestrator=orch)
+
+
+def create_app(settings: Settings | None = None) -> FastAPI:
+    settings = settings or get_settings()
+
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        # trust_env=False : aucun proxy système n'est utilisé, les moteurs sont internes.
+        async with httpx.AsyncClient(trust_env=False, limits=httpx.Limits(max_connections=50)) as client:
+            state = build_state(settings, client)
+            app.state.app = state
+            from .jobs.manager import JobManager
+            state.jobs = JobManager(state)
+            await state.jobs.start()
+            try:
+                await state.orchestrator.health()  # récupère les versions des moteurs
+            except Exception:  # noqa: BLE001
+                LOG.warning("moteurs non joignables au démarrage : mode dégradé possible")
+            LOG.info("API prête (version %s)", __version__)
+            try:
+                yield
+            finally:
+                await state.jobs.stop()
+
+    app = FastAPI(
+        title="Correcteur — API",
+        version=__version__,
+        description="API du correcteur linguistique français souverain. Aucun texte n'est conservé.",
+        lifespan=lifespan,
+        docs_url="/api/docs",
+        redoc_url=None,
+        openapi_url="/api/openapi.json",
+        swagger_ui_parameters={"syntaxHighlight": False},
+    )
+
+    @app.middleware("http")
+    async def secure(request: Request, call_next):
+        t0 = time.monotonic()
+        response = await call_next(request)
+        for k, v in SECURITY_HEADERS.items():
+            if k == "Content-Security-Policy" and request.url.path.startswith("/api/docs"):
+                continue
+            response.headers.setdefault(k, v)
+        # Journal technique : méthode, chemin sans paramètres, statut, durée. Jamais de contenu.
+        LOG.info("%s %s %s %dms", request.method, request.url.path, response.status_code,
+                 int((time.monotonic() - t0) * 1000))
+        return response
+
+    @app.exception_handler(RequestValidationError)
+    async def validation_handler(request: Request, exc: RequestValidationError):
+        # Ne renvoie pas les valeurs reçues (qui peuvent contenir du texte utilisateur).
+        errors = [{"loc": e.get("loc"), "msg": e.get("msg"), "type": e.get("type")} for e in exc.errors()]
+        return JSONResponse({"detail": "Requête invalide.", "errors": errors}, status_code=422)
+
+    app.include_router(routes.router)
+    app.include_router(routes.admin)
+    app.include_router(routes.tools)
+    app.include_router(admin_api.router)
+    from .api import documents as documents_api
+    app.include_router(documents_api.router)
+    return app
+
+
+def run() -> None:
+    import os
+
+    import uvicorn
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+    uvicorn.run(create_app(), host=os.environ.get("API_HOST", "0.0.0.0"), port=int(os.environ.get("API_PORT", "8000")),
+                access_log=False, proxy_headers=True, forwarded_allow_ips="*", log_config=None)
+
+
+if __name__ == "__main__":
+    run()

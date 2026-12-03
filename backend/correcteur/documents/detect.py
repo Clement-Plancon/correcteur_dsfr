@@ -1,0 +1,142 @@
+"""Identification du format réel d'un fichier et contrôles de sécurité préalables.
+
+L'extension et le type MIME déclarés par le navigateur ne sont jamais utilisés
+pour décider du traitement : seule la structure du fichier compte. L'extension
+sert uniquement à départager des formats texte (TXT, Markdown, CSV).
+"""
+
+from __future__ import annotations
+
+import zipfile
+from pathlib import Path, PurePosixPath
+
+from .base import DocumentError
+
+# Limites anti « bombes de décompression ».
+MAX_ZIP_ENTRIES = 10_000
+MAX_ZIP_UNCOMPRESSED = 500 * 1024 * 1024
+MAX_ZIP_RATIO = 150
+MAX_ENTRY_UNCOMPRESSED = 200 * 1024 * 1024
+
+OOXML_MAIN = {
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml": "docx",
+    "application/vnd.ms-word.document.macroEnabled.main+xml": "docm",
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml": "pptx",
+    "application/vnd.ms-powerpoint.presentation.macroEnabled.main+xml": "pptm",
+    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml": "xlsx",
+    "application/vnd.ms-excel.sheet.macroEnabled.main+xml": "xlsm",
+}
+ODF_MIME = {
+    "application/vnd.oasis.opendocument.text": "odt",
+    "application/vnd.oasis.opendocument.presentation": "odp",
+    "application/vnd.oasis.opendocument.spreadsheet": "ods",
+    "application/epub+zip": "epub",
+}
+
+
+def check_zip(path: Path) -> zipfile.ZipFile:
+    """Ouvre une archive ZIP après contrôle des tailles, du ratio et des chemins."""
+    try:
+        zf = zipfile.ZipFile(path)
+    except (zipfile.BadZipFile, OSError) as exc:
+        raise DocumentError("Archive corrompue ou illisible.") from exc
+    infos = zf.infolist()
+    if len(infos) > MAX_ZIP_ENTRIES:
+        raise DocumentError("Le document contient un nombre anormal d’éléments.")
+    total = 0
+    compressed = max(1, path.stat().st_size)
+    for i in infos:
+        name = PurePosixPath(i.filename.replace("\\", "/"))
+        if name.is_absolute() or ".." in name.parts:
+            raise DocumentError("Le document contient des chemins internes invalides.")
+        if i.file_size > MAX_ENTRY_UNCOMPRESSED:
+            raise DocumentError("Un élément du document est anormalement volumineux une fois décompressé.")
+        if i.flag_bits & 0x1:
+            raise DocumentError("Les documents chiffrés ou protégés par mot de passe ne sont pas pris en charge.")
+        total += i.file_size
+    if total > MAX_ZIP_UNCOMPRESSED or total / compressed > MAX_ZIP_RATIO:
+        raise DocumentError("Taux de compression anormal : le document est refusé par précaution "
+                            "(protection contre les bombes de décompression).")
+    return zf
+
+
+def _zip_kind(path: Path) -> str:
+    zf = check_zip(path)
+    names = set(zf.namelist())
+    if "[Content_Types].xml" in names:
+        ct = zf.read("[Content_Types].xml").decode("utf-8", "replace")
+        for mime, kind in OOXML_MAIN.items():
+            if mime in ct:
+                return kind
+        return "ooxml-inconnu"
+    if "mimetype" in names:
+        mt = zf.read("mimetype")[:100].decode("ascii", "replace").strip()
+        return ODF_MIME.get(mt, "zip")
+    return "zip"
+
+
+def sniff(path: Path, filename: str) -> str:
+    """Renvoie un identifiant de format : docx, pptx, xlsx, odt, pdf, txt, md, csv, html, rtf, png…"""
+    with path.open("rb") as f:
+        head = f.read(8192)
+    if not head:
+        raise DocumentError("Le fichier est vide.")
+    if head.startswith(b"PK\x03\x04"):
+        return _zip_kind(path)
+    if head.startswith(b"%PDF-"):
+        return "pdf"
+    if head.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"):
+        return "ole2"
+    if head.startswith(b"{\\rtf"):
+        return "rtf"
+    if head.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "png"
+    if head.startswith(b"\xff\xd8\xff"):
+        return "jpeg"
+    if head[:4] in (b"II*\x00", b"MM\x00*"):
+        return "tiff"
+    if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        return "webp"
+    # Formats texte : le contenu doit être de l'UTF-8 (ou UTF-16 avec BOM) sans octets de contrôle binaires.
+    if head.startswith((b"\xff\xfe", b"\xfe\xff")):
+        sample = head.decode("utf-16", "replace")
+    else:
+        try:
+            sample = head.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            # Coupure possible au milieu d'un caractère multioctet en fin d'échantillon.
+            if exc.start < len(head) - 4:
+                try:
+                    sample = head.decode("cp1252")
+                except UnicodeDecodeError:
+                    return "binaire"
+            else:
+                sample = head[:exc.start].decode("utf-8")
+    if any(ord(c) < 9 or 13 < ord(c) < 32 for c in sample if c not in "\x0c\x1b"):
+        return "binaire"
+    ext = Path(filename).suffix.lower()
+    low = sample.lstrip().lower()
+    if low.startswith(("<!doctype html", "<html")) or ext in {".html", ".htm", ".xhtml"}:
+        return "html"
+    if ext in {".md", ".markdown"}:
+        return "md"
+    if ext in {".csv", ".tsv"}:
+        return "csv"
+    if ext == ".eml" or (low.startswith(("from:", "received:", "return-path:", "mime-version:"))
+                         and "\nsubject:" in low):
+        return "eml"
+    return "txt"
+
+
+def read_text_file(path: Path) -> tuple[str, str]:
+    """Lit un fichier texte et renvoie (texte, encodage). Les fins de ligne sont normalisées."""
+    raw = path.read_bytes()
+    for enc in ("utf-8-sig", "utf-16") if raw.startswith((b"\xff\xfe", b"\xfe\xff", b"\xef\xbb\xbf")) else ("utf-8",):
+        try:
+            return raw.decode(enc), enc
+        except UnicodeDecodeError:
+            continue
+    try:
+        return raw.decode("utf-8"), "utf-8"
+    except UnicodeDecodeError:
+        return raw.decode("cp1252", errors="replace"), "cp1252"

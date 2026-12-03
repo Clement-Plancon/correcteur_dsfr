@@ -1,0 +1,7 @@
+pyproject.toml
+correcteur/__init__.py
+correcteur.egg-info/PKG-INFO
+correcteur.egg-info/SOURCES.txt
+correcteur.egg-info/dependency_links.txt
+correcteur.egg-info/requires.txt
+correcteur.egg-info/top_level.txt
