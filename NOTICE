@@ -1,0 +1,19 @@
+Correcteur — correction linguistique du français, libre et hors ligne
+Copyright (c) 2026 les contributeurs du projet correcteur_dsfr
+
+Ce produit est distribué sous la Licence publique de l'Union européenne
+(EUPL) v. 1.2 (fichier LICENSE).
+
+Il intègre ou utilise, dans des conteneurs distincts, les logiciels suivants :
+
+- LanguageTool (https://languagetool.org), LGPL-2.1-or-later,
+  copyright Daniel Naber et les contributeurs de LanguageTool.
+- Grammalecte (https://grammalecte.net), GPL-3.0-or-later,
+  copyright Olivier R. et les contributeurs de Grammalecte ;
+  le service services/grammalecte/server.py est également sous GPL-3.0-or-later.
+- Système de design de l'État (DSFR) et @codegouvfr/react-dsfr, MIT ;
+  la police Marianne et le bloc-marque sont réservés aux services de l'État.
+- Swagger UI, Apache-2.0, copyright SmartBear Software.
+
+La liste complète des composants tiers et de leurs licences figure dans
+THIRD_PARTY_LICENSES.md.

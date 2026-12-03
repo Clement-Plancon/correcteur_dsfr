@@ -49,3 +49,12 @@
   (numéro de page des notes ODP) apparaissait comme segment → paragraphes sans texte
   modifiable ignorés. Aller-retour API + diff LibreOffice : seules les corrections
   diffèrent.
+- Documentation d'exploitation et de publication. Inventaire des licences produit à
+  partir des métadonnées installées : découverte de `@scarf/scarf` (statistiques
+  d'installation, via `swagger-ui-dist`) → désactivé (`scarfSettings`) ; l'image
+  utilisait déjà `--ignore-scripts`. `opentelemetry-api` (via FastAPI) : API seule,
+  aucun envoi.
+- `verify-airgap.sh` : ajout du contrôle « texte témoin absent des journaux ». Lors de
+  l'essai, le conteneur `api` était arrêté : un `pkill -f correcteur.main` lancé sur
+  l'hôte pour l'API de développement avait aussi atteint le processus du conteneur
+  (visible depuis l'hôte). Reconstruction : 18/18 contrôles réussis.

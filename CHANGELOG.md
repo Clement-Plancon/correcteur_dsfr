@@ -19,9 +19,12 @@ selon le [versionnage sémantique](https://semver.org/lang/fr/).
 - Déploiement Docker Compose durci (réseau interne, conteneurs non root en lecture
   seule, CSP stricte) et scripts hors ligne : construction, export, installation,
   mise à jour, vérification, sauvegarde, restauration.
-- Documentation : architecture, ADR, benchmarks, formats pris en charge, limites.
+- Documentation : architecture, ADR, benchmarks, formats pris en charge, limites,
+  sécurité, installation hors ligne, administration ; fichiers de publication.
+- `verify-airgap.sh` vérifie que le texte analysé n'apparaît dans aucun journal.
 
 ### Corrigé
+- Statistiques d'installation de `@scarf/scarf` (dépendance de Swagger UI) désactivées.
 - CSV : les cellules d'un seul mot (« Bonjour ») étaient exclues de l'analyse par erreur.
 - LanguageTool : les pseudo-suggestions entre parenthèses (« (été) ») ne sont plus proposées.
 - Documents : les segments sont séparés par un paragraphe vide afin que LanguageTool

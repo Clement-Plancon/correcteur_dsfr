@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Vérifie une installation : santé des services, analyse de bout en bout, isolement réseau,
-# utilisateurs non privilégiés, absence de ressource distante dans l'interface.
+# absence du texte analysé dans les journaux, utilisateurs non privilégiés, absence de ressource
+# distante dans l'interface.
 source "$(dirname "$0")/lib.sh"
 need docker; need curl
 PORT="$(grep -E '^WEB_PORT=' "$ENV_FILE" 2>/dev/null | cut -d= -f2 || true)"; PORT="${PORT:-8080}"
@@ -16,10 +17,14 @@ done
 check "Tous les conteneurs sont « healthy »" '[ "$(compose ps --format "{{.Health}}" | grep -vc "^healthy$")" = 0 ]'
 check "Interface servie ($BASE)" 'curl -fsS -o /dev/null "$BASE/"'
 check "En-tête CSP présent" 'curl -fsSI "$BASE/" | grep -qi "content-security-policy"'
+# Texte témoin unique : il ne doit apparaître dans aucun journal.
+TEMOIN="Temoin$(date +%s)$RANDOM"
 resp=$(curl -fsS -X POST "$BASE/api/v1/check" -H 'Content-Type: application/json' \
-  -d '{"text":"Les enfant jouent dans le jardin.","options":{}}' || true)
+  -d '{"text":"Les enfant jouent dans le jardin '"$TEMOIN"'.","options":{}}' || true)
 check "Analyse de bout en bout (accord détecté)" 'echo "$resp" | grep -q "enfants"'
 check "Aucun moteur en mode dégradé" 'echo "$resp" | grep -q "\"degraded\":false"'
+sleep 1
+check "Texte analysé absent des journaux de tous les conteneurs" '! compose logs --no-color 2>&1 | grep -q "$TEMOIN"'
 PROJECT="$(compose config --format json | python3 -c 'import json,sys; print(json.load(sys.stdin)["name"])')"
 check "Réseau « interne » sans sortie (internal: true)" \
   '[ "$(docker network inspect "${PROJECT}_interne" -f "{{.Internal}}")" = true ]'

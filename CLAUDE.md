@@ -21,7 +21,11 @@ décision structurante.
 - Lint : `cd backend && uv run ruff check correcteur`
 - Benchmark : moteurs démarrés, puis `cd backend && uv run python ../evaluation/benchmark.py --split dev`
 - Frontend : `cd frontend && npm ci && npm run build` ; tests : `npm test`, `npx playwright test`
-- Déploiement : `docker compose -f deploy/docker-compose.yml up -d`
+  (`PW_CHROMIUM_PATH=/opt/pw-browsers/chromium` si le navigateur de Playwright est absent ;
+  `E2E_BASE_URL=http://127.0.0.1:8080` pour tester la pile Docker)
+- Déploiement : `docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d`
+- Vérification d'une installation : `scripts/verify-airgap.sh` ; paquet hors ligne :
+  `scripts/build.sh && scripts/export-airgap.sh` (voir `docs/AIRGAP.md`)
 
 ## Organisation
 - `backend/correcteur/` : API (FastAPI), `orchestrator/`, `engines/`, `documents/`, `jobs/`, `storage/`

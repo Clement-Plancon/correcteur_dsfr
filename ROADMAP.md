@@ -6,7 +6,7 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ Étude des moteurs, des bibliothèques documentaires et des licences (`docs/ARCHITECTURE.md`)
 - ✅ ADR 0001 à 0008
 - ✅ Corpus de référence (développement / test séparés)
-- 🔶 Stratégie de sécurité (`docs/SECURITY.md`)
+- ✅ Stratégie de sécurité (`docs/SECURITY.md`)
 
 ## Phase 2 — Moteur linguistique
 - ✅ Intégration LanguageTool 6.6 (serveur officiel, `pipelineCaching`)
@@ -50,7 +50,9 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 ## Phase 7 — Distribution
 - ✅ Docker Compose durci, compatible Portainer
 - ✅ Bundle airgap et scripts (construction, export, installation, mise à jour, vérification, sauvegarde, restauration)
-- ⬜ SBOM, fichiers de publication
+- ✅ Fichiers de publication (README fr/en, CONTRIBUTING, code de conduite, NOTICE,
+  licences tierces, publiccode.yml, modèles de tickets)
+- ⬜ SBOM (CycloneDX) des images
 
 ## Phase 8 — IA locale optionnelle
 - ⬜ Étude des modèles, benchmark, intégration facultative

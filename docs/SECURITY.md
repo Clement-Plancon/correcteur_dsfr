@@ -1,0 +1,93 @@
+# Sécurité et confidentialité
+
+Ce document décrit les mesures **effectivement implémentées** et la manière de les
+vérifier. Pour signaler une vulnérabilité : [SECURITY.md](../SECURITY.md).
+
+## 1. Modèle de menace
+
+| Menace | Mesure |
+|---|---|
+| Fuite de textes vers l'extérieur | Aucun appel sortant : réseau Docker `interne` en `internal: true` ; aucune ressource distante dans l'interface (CSP `default-src 'none'`, vérifié par `scripts/verify-airgap.sh`) ; aucune télémétrie |
+| Fuite de textes dans les journaux ou la base | Journaux limités à méthode, chemin sans paramètres, statut, durée ; base SQLite réduite aux dictionnaires d'instance et réglages ; messages d'erreur génériques |
+| Document piégé (XXE, bombe de décompression, chemins) | Contrôles avant lecture, analyse XML sans DTD ni entités, traitement en sous-processus limité |
+| Exécution de code via un document | Macros jamais exécutées ; DOCM/PPTM/XLSM refusés ; aucun moteur de rendu exécuté dans l'API |
+| Accès aux documents d'un autre utilisateur | Identifiant aléatoire (128 bits) et jeton secret par document (192 bits), comparé sous forme d'empreinte ; jeton jamais placé dans une URL |
+| Abus de l'administration | Jeton d'administration (secret Docker), comparaison à temps constant ; administration désactivée sans jeton |
+| Déni de service | Limitation de débit nginx, tailles maximales (texte, fichier), file de tâches bornée, limites de mémoire, de CPU et de processus par conteneur |
+| Compromission d'un conteneur | Utilisateurs non privilégiés (uid 10001), système de fichiers en lecture seule, `cap_drop: ALL`, `no-new-privileges`, aucun port publié hors `web` |
+
+## 2. Confidentialité des textes
+
+- `POST /api/v1/check` : le texte est transmis aux moteurs par le réseau interne,
+  analysé en mémoire, puis oublié. Il n'est écrit ni sur disque ni dans un journal.
+- Le service Grammalecte ne journalise que méthode, chemin, statut et durée ;
+  l'absence du texte dans les journaux de LanguageTool et des autres conteneurs
+  est vérifiée par test (voir ci-dessous).
+- Documents : le fichier et ses dérivés (extraction, résultats, exports) sont
+  stockés dans le volume `travail`, dans un répertoire propre à la tâche, et
+  supprimés :
+  - à la demande de l'utilisateur (bouton « Supprimer » ou fermeture de la page) ;
+  - automatiquement après `JOB_RETENTION_MINUTES` (60 min par défaut) ;
+  - au redémarrage de l'API.
+- Préférences et dictionnaire personnel : stockage local du navigateur uniquement.
+- Le jeton d'un document est transmis dans l'en-tête `X-Document-Token`, jamais
+  dans l'adresse (qui pourrait être journalisée par un mandataire).
+
+Vérification : `scripts/verify-airgap.sh` analyse un texte contenant un témoin
+unique puis vérifie qu'il n'apparaît dans les journaux d'aucun conteneur.
+
+## 3. Traitement des documents
+
+1. **Identification par le contenu** (signatures binaires, `[Content_Types].xml`,
+   `mimetype`), jamais par l'extension ni le type MIME déclaré.
+2. **Archives** : nombre d'entrées (≤ 10 000), taille décompressée totale
+   (≤ 500 Mo) et par entrée (≤ 200 Mo), taux de compression (≤ 150), chemins
+   absolus ou contenant `..`, entrées chiffrées : refus avant toute lecture.
+3. **XML** : lxml avec `resolve_entities=False`, `no_network=True`, `load_dtd=False`,
+   `huge_tree=False` ; tout document contenant `<!DOCTYPE` ou `<!ENTITY` est refusé.
+4. **Isolement** : extraction et réinjection s'exécutent dans un sous-processus
+   Python lancé avec `-I`, un environnement vide, le répertoire de la tâche comme
+   répertoire courant, et des limites `RLIMIT_AS` (1,5 Go par défaut,
+   `SANDBOX_MEMORY_MB`), `RLIMIT_CPU`, `RLIMIT_FSIZE`, `RLIMIT_NOFILE`, sans
+   fichier `core`. Le processus est tué à l'expiration de `JOB_TIMEOUT_S`.
+5. **Sortie** : le fichier corrigé est relu par l'adaptateur avant d'être proposé.
+6. Les noms de fichiers sont normalisés (caractères de contrôle et séparateurs
+   retirés, 150 caractères au plus).
+
+## 4. Interface web
+
+- CSP : `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline';
+  img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none';
+  form-action 'self'; frame-ancestors 'none'; object-src 'none'`.
+  `'unsafe-inline'` pour les styles est requis par le DSFR et CodeMirror (styles
+  calculés) ; aucun script en ligne n'est autorisé.
+- En-têtes : `X-Content-Type-Options`, `X-Frame-Options: DENY`,
+  `Referrer-Policy: no-referrer`, `Permissions-Policy` restrictive,
+  `Cross-Origin-Opener-Policy` et `Cross-Origin-Resource-Policy` `same-origin`.
+- La documentation de l'API (Swagger UI) est servie localement sous `/api-docs/`.
+- Le jeton d'administration saisi est conservé dans le stockage de session du
+  navigateur (effacé à la fermeture de l'onglet).
+
+## 5. HTTPS et authentification
+
+L'application est prévue derrière le mandataire inverse HTTPS de l'organisation,
+qui porte le certificat et, le cas échéant, l'authentification (SSO). Le service
+`web` n'écoute par défaut que sur `127.0.0.1`. L'intégration OIDC/LDAP native est
+prévue en phase 6.
+
+## 6. Chaîne d'approvisionnement
+
+- Moteurs (LanguageTool, Grammalecte) téléchargés à la construction, vérifiés par
+  empreinte SHA-256, puis intégrés aux images : **aucun téléchargement à
+  l'exécution**.
+- Dépendances Python figées (`uv.lock`), npm figées (`package-lock.json`).
+- Paquet hors ligne accompagné de `SHA256SUMS`, vérifié par `install-airgap.sh`.
+- Un certificat d'autorité de mandataire d'entreprise peut être fourni à la
+  construction (secret BuildKit `build_ca`) : il n'est jamais copié dans les images.
+
+## 7. Limites
+
+- Pas d'audit de sécurité externe à ce jour.
+- Les dictionnaires d'instance sont visibles de tous les utilisateurs de l'instance.
+- Le jeton d'administration est unique et partagé : changer le fichier secret puis
+  redémarrer le service `api` pour le renouveler.
