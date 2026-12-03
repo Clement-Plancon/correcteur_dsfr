@@ -1,0 +1,39 @@
+import { ApiError, api } from "../api";
+import type { Job, JobResult } from "../types";
+import { downloadBlob } from "./download";
+
+const h = (token: string) => ({ "X-Document-Token": token });
+
+export function uploadDocuments(files: File[], options: object) {
+  const body = new FormData();
+  for (const f of files) body.append("files", f, f.name);
+  body.append("options", JSON.stringify(options));
+  return api<Job[]>("/documents", { method: "POST", body });
+}
+
+export const jobStatus = (j: Job) => api<Job>(`/documents/${j.id}`, { headers: h(j.token!) });
+export const jobResult = (j: Job) => api<JobResult>(`/documents/${j.id}/result`, { headers: h(j.token!) });
+export const cancelJob = (j: Job) => api<Job>(`/documents/${j.id}/cancel`, { method: "POST", headers: h(j.token!) });
+export const deleteJob = (j: Job) => api<void>(`/documents/${j.id}`, { method: "DELETE", headers: h(j.token!) });
+export const reanalyzeJob = (j: Job, options: object) =>
+  api<Job>(`/documents/${j.id}/analyze`, { method: "POST", headers: h(j.token!), body: JSON.stringify({ options }) });
+
+export interface DecisionPayload {
+  segment_id: string;
+  suggestion_id: string;
+  start: number;
+  end: number;
+  replacement: string;
+}
+
+export async function exportJob(j: Job, kind: string, decisions: DecisionPayload[]) {
+  const info = await api<{ name: string; applied: number; skipped: unknown[]; warnings: unknown[] }>(
+    `/documents/${j.id}/export`,
+    { method: "POST", headers: h(j.token!), body: JSON.stringify({ kind, decisions }) },
+  );
+  // Téléchargement par requête authentifiée : le jeton n'apparaît jamais dans une adresse.
+  const r = await fetch(`/api/v1/documents/${j.id}/download/${kind}`, { headers: h(j.token!), cache: "no-store" });
+  if (!r.ok) throw new ApiError(r.status, "Le téléchargement a échoué.");
+  downloadBlob(await r.blob(), info.name);
+  return info;
+}

@@ -1,0 +1,22 @@
+/** Traduction française des libellés internes de CodeMirror (recherche, navigation). */
+export const FRENCH_PHRASES: Record<string, string> = {
+  Find: "Rechercher",
+  Replace: "Remplacer",
+  next: "suivant",
+  previous: "précédent",
+  all: "tout",
+  "match case": "respecter la casse",
+  "by word": "mot entier",
+  regexp: "expression régulière",
+  replace: "remplacer",
+  "replace all": "tout remplacer",
+  close: "fermer",
+  "current match": "occurrence en cours",
+  "replaced $ matches": "$ occurrences remplacées",
+  "replaced match on line $": "occurrence remplacée à la ligne $",
+  "on line": "à la ligne",
+  "Go to line": "Aller à la ligne",
+  go: "aller",
+  "Selection deleted": "Sélection supprimée",
+  "Control character": "Caractère de contrôle",
+};

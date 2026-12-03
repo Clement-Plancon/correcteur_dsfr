@@ -1,0 +1,661 @@
+import { fr } from "@codegouvfr/react-dsfr";
+import { Alert } from "@codegouvfr/react-dsfr/Alert";
+import { Badge } from "@codegouvfr/react-dsfr/Badge";
+import { Button } from "@codegouvfr/react-dsfr/Button";
+import { Input } from "@codegouvfr/react-dsfr/Input";
+import { Select } from "@codegouvfr/react-dsfr/Select";
+import { type DragEvent, Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { CategoryFilters } from "../components/CategoryFilters";
+import { EngineStatusAlert } from "../components/EngineStatusAlert";
+import { SuggestionDetail } from "../components/SuggestionDetail";
+import { CATEGORIES, CATEGORY_ORDER, plural } from "../lib/categories";
+import { useConfig } from "../lib/config";
+import {
+  type DecisionPayload,
+  cancelJob,
+  deleteJob,
+  exportJob,
+  jobResult,
+  jobStatus,
+  reanalyzeJob,
+  uploadDocuments,
+} from "../lib/documents";
+import { checkOptionsFromPrefs, getPrefs, setPrefs, usePrefs } from "../lib/prefs";
+import type { Category, Job, JobResult, Segment, Suggestion } from "../types";
+
+const ACTIVE = new Set(["en_attente", "extraction", "analyse"]);
+const STATUS_LABEL: Record<string, string> = {
+  en_attente: "En attente",
+  extraction: "Extraction",
+  analyse: "Analyse",
+  pret: "Prêt",
+  erreur: "Échec",
+  annule: "Annulé",
+};
+
+function overlaps(a: Suggestion, b: Suggestion) {
+  if (a.start === a.end || b.start === b.end) return a.start === b.start && a.end === b.end;
+  return a.start < b.end && b.start < a.end;
+}
+
+/* ---------------------------------------------------------------- dépôt */
+
+function Dropzone({ onFiles, maxMb, accept }: { onFiles(f: File[]): void; maxMb: number; accept: string }) {
+  const [over, setOver] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  const drop = (e: DragEvent) => {
+    e.preventDefault();
+    setOver(false);
+    const files = [...e.dataTransfer.files];
+    if (files.length) onFiles(files);
+  };
+  return (
+    <div
+      className={`dropzone ${over ? "is-over" : ""}`}
+      onDragOver={(e) => {
+        e.preventDefault();
+        setOver(true);
+      }}
+      onDragLeave={() => setOver(false)}
+      onDrop={drop}
+    >
+      <span className="fr-icon-upload-2-line fr-icon--lg" aria-hidden="true" />
+      <p className={fr.cx("fr-mb-1w")}>Glissez-déposez vos documents ici, ou</p>
+      <Button onClick={() => input.current?.click()}>Choisir des fichiers</Button>
+      <input
+        ref={input}
+        type="file"
+        multiple
+        hidden
+        accept={accept}
+        onChange={(e) => {
+          const files = [...(e.target.files ?? [])];
+          e.target.value = "";
+          if (files.length) onFiles(files);
+        }}
+      />
+      <p className={fr.cx("fr-text--xs", "fr-mt-1w", "fr-mb-0")}>
+        {maxMb} Mo au maximum par fichier, 20 fichiers par envoi. Les fichiers sont supprimés automatiquement après
+        traitement.
+      </p>
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------- aperçu d'un segment */
+
+function SegmentView({
+  seg,
+  sugg,
+  decisions,
+  selected,
+  showCorrected,
+  onSelect,
+}: {
+  seg: Segment;
+  sugg: Suggestion[];
+  decisions: Map<string, DecisionPayload>;
+  selected: string | null;
+  showCorrected: boolean;
+  onSelect(id: string): void;
+}) {
+  const text = seg.text;
+  // Découpage du texte en morceaux : texte simple / passage signalé (positions UTF-16).
+  const parts: React.ReactNode[] = [];
+  let pos = 0;
+  const sorted = [...sugg].sort((a, b) => a.start_utf16 - b.start_utf16 || a.end_utf16 - b.end_utf16);
+  for (const s of sorted) {
+    if (s.start_utf16 < pos) continue; // chevauchement : affiché dans la liste seulement
+    parts.push(text.slice(pos, s.start_utf16));
+    const d = decisions.get(s.id);
+    const label = `${CATEGORIES[s.category].label} : ${s.message}`;
+    if (showCorrected && d) {
+      parts.push(
+        <ins key={s.id} className="doc-applied" title={`Remplace « ${s.original} »`}>
+          {d.replacement || "∅"}
+        </ins>,
+      );
+    } else {
+      parts.push(
+        <button
+          key={s.id}
+          type="button"
+          className={`doc-mark cm-sugg cm-sugg-${s.category} ${s.kind === "suggestion" ? "cm-sugg-optional" : ""} ${
+            s.id === selected ? "cm-sugg-selected" : ""
+          } ${d ? "is-decided" : ""}`}
+          aria-label={`${text.slice(s.start_utf16, s.end_utf16) || "insertion"} — ${label}${d ? " (correction retenue)" : ""}`}
+          onClick={() => onSelect(s.id)}
+        >
+          {text.slice(s.start_utf16, s.end_utf16) || "⁁"}
+        </button>,
+      );
+    }
+    pos = s.end_utf16;
+  }
+  parts.push(text.slice(pos));
+  return (
+    <div className={`doc-segment ${seg.editable ? "" : "is-readonly"}`} data-kind={seg.kind}>
+      <p className="doc-segment__label">
+        {seg.label}
+        {!seg.editable && " — lecture seule"}
+      </p>
+      <p className="doc-segment__text" lang="fr">
+        {parts.map((p, i) => (
+          <Fragment key={i}>{p}</Fragment>
+        ))}
+      </p>
+    </div>
+  );
+}
+
+/* ---------------------------------------------------------------- espace de travail */
+
+function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
+  const [data, setData] = useState<JobResult | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [group, setGroup] = useState<string | null>(null);
+  const [selected, setSelected] = useState<string | null>(null);
+  const [decisions, setDecisions] = useState<Map<string, DecisionPayload>>(new Map());
+  const [hidden, setHidden] = useState<Set<Category>>(new Set());
+  const [showCorrected, setShowCorrected] = useState(false);
+  const [search, setSearch] = useState("");
+  const [zoom, setZoom] = useState(100);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [exportMsg, setExportMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  useEffect(() => {
+    jobResult(job)
+      .then((d) => {
+        setData(d);
+        setGroup(d.segments[0]?.group ?? null);
+      })
+      .catch((e: Error) => setErr(e.message));
+  }, [job]);
+
+  const segById = useMemo(() => new Map((data?.segments ?? []).map((s) => [s.id, s])), [data]);
+  const all = useMemo(() => {
+    const out: Suggestion[] = [];
+    if (!data) return out;
+    for (const seg of data.segments) for (const s of data.suggestions[seg.id] ?? []) out.push(s);
+    return out;
+  }, [data]);
+  const visible = all.filter((s) => !hidden.has(s.category));
+  const counts = useMemo(() => {
+    const c: Partial<Record<Category, number>> = {};
+    for (const s of all) c[s.category] = (c[s.category] ?? 0) + 1;
+    return c;
+  }, [all]);
+  const groups = useMemo(() => {
+    const g: { id: string; label: string; count: number }[] = [];
+    for (const seg of data?.segments ?? []) {
+      let e = g.find((x) => x.id === seg.group);
+      if (!e) g.push((e = { id: seg.group, label: seg.group_label, count: 0 }));
+      e.count += (data?.suggestions[seg.id] ?? []).filter((s) => !hidden.has(s.category)).length;
+    }
+    return g;
+  }, [data, hidden]);
+
+  if (err) return <Alert severity="error" description={err} small />;
+  if (!data) return <p>Chargement des résultats…</p>;
+
+  const segOf = (s: Suggestion) => segById.get(s.location?.segment_id ?? "");
+  const current = selected ? all.find((s) => s.id === selected) : undefined;
+  const q = search.trim().toLowerCase();
+  const groupSegments = data.segments.filter(
+    (s) => (q ? s.text.toLowerCase().includes(q) : s.group === group),
+  );
+
+  const decide = (s: Suggestion, replacement: string | null) => {
+    const seg = segOf(s);
+    if (!seg || !seg.editable) return;
+    setDecisions((prev) => {
+      const next = new Map(prev);
+      if (replacement === null) next.delete(s.id);
+      else {
+        // Une seule correction par passage : les décisions en chevauchement sont annulées.
+        for (const other of data.suggestions[seg.id] ?? []) if (other.id !== s.id && overlaps(other, s)) next.delete(other.id);
+        next.set(s.id, { segment_id: seg.id, suggestion_id: s.id, start: s.start, end: s.end, replacement });
+      }
+      return next;
+    });
+  };
+
+  const acceptAll = (cat: Category) => {
+    setDecisions((prev) => {
+      const next = new Map(prev);
+      for (const seg of data.segments) {
+        if (!seg.editable) continue;
+        const taken: Suggestion[] = (data.suggestions[seg.id] ?? []).filter((s) => next.has(s.id));
+        for (const s of data.suggestions[seg.id] ?? []) {
+          if (s.category !== cat || !s.unambiguous || !s.replacements.length || next.has(s.id)) continue;
+          if (taken.some((t) => overlaps(t, s))) continue;
+          next.set(s.id, { segment_id: seg.id, suggestion_id: s.id, start: s.start, end: s.end, replacement: s.replacements[0] });
+          taken.push(s);
+        }
+      }
+      return next;
+    });
+  };
+
+  const select = (id: string) => {
+    setSelected(id);
+    const s = all.find((x) => x.id === id);
+    const seg = s && segOf(s);
+    if (seg && !q) setGroup(seg.group);
+  };
+
+  const step = (dir: 1 | -1) => {
+    if (!visible.length) return;
+    const i = visible.findIndex((s) => s.id === selected);
+    const n = i < 0 ? (dir === 1 ? 0 : visible.length - 1) : (i + dir + visible.length) % visible.length;
+    select(visible[n].id);
+  };
+
+  const doExport = async (kind: string) => {
+    setBusy(kind);
+    setExportMsg(null);
+    try {
+      const info = await exportJob(job, kind, [...decisions.values()]);
+      const skipped = Array.isArray(info.skipped) ? info.skipped.length : 0;
+      const warnings = Array.isArray(info.warnings) ? info.warnings.length : 0;
+      setExportMsg({
+        ok: true,
+        text:
+          `« ${info.name} » téléchargé.` +
+          (kind === "document" || kind === "texte" ? ` ${plural(info.applied, "correction appliquée", "corrections appliquées")}.` : "") +
+          (skipped ? ` ${plural(skipped, "correction n’a pas pu être appliquée", "corrections n’ont pas pu être appliquées")} (détail dans le rapport).` : "") +
+          (warnings ? ` ${plural(warnings, "avertissement", "avertissements")} de fidélité.` : ""),
+      });
+    } catch (e) {
+      setExportMsg({ ok: false, text: (e as Error).message });
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const unamb: Partial<Record<Category, number>> = {};
+  for (const s of visible) if (s.unambiguous && s.replacements.length && !decisions.has(s.id)) unamb[s.category] = (unamb[s.category] ?? 0) + 1;
+  const editableCurrent = current ? segOf(current)?.editable !== false : false;
+
+  return (
+    <section aria-labelledby="titre-espace" className="workspace">
+      <div className="workspace__head">
+        <h2 className={fr.cx("fr-h4", "fr-mb-1w")} id="titre-espace">
+          {job.filename}
+        </h2>
+        <Button size="small" priority="tertiary" iconId="fr-icon-arrow-left-line" onClick={onClose}>
+          Retour à la liste
+        </Button>
+      </div>
+      <p className={fr.cx("fr-text--sm")}>
+        {data.job.format_label} · {plural(data.segments.length, "segment", "segments")} ·{" "}
+        {plural(all.length, "signalement", "signalements")} · {plural(decisions.size, "correction retenue", "corrections retenues")}
+      </p>
+      <EngineStatusAlert engines={data.job.engines} degraded={data.job.degraded} />
+      {(data.job.warnings.length > 0 || data.job.not_analyzed.length > 0 || data.job.limitations.length > 0) && (
+        <details className="fidelity fr-mb-2w" open={data.job.warnings.some((w) => w.level !== "information")}>
+          <summary>
+            Rapport de fidélité et limites ({data.job.warnings.length + data.job.not_analyzed.length + data.job.limitations.length})
+          </summary>
+          <ul className={fr.cx("fr-text--sm")}>
+            {data.job.warnings.map((w, i) => (
+              <li key={`w${i}`}>
+                <Badge small severity={w.level === "information" ? "info" : w.level === "bloquant" ? "error" : "warning"}>
+                  {w.level}
+                </Badge>{" "}
+                {w.message}
+              </li>
+            ))}
+            {data.job.not_analyzed.map((n, i) => (
+              <li key={`n${i}`}>Non analysé : {n}</li>
+            ))}
+            {data.job.limitations.map((n, i) => (
+              <li key={`l${i}`}>Limite du format : {n}</li>
+            ))}
+          </ul>
+        </details>
+      )}
+
+      <div className="workspace__grid">
+        {/* Navigation */}
+        <nav className="workspace__nav" aria-label="Parties du document">
+          <Input
+            label="Rechercher dans le document"
+            nativeInputProps={{ type: "search", value: search, onChange: (e) => setSearch(e.target.value) }}
+          />
+          {!q && (
+            <ul className="group-list">
+              {groups.map((g) => (
+                <li key={g.id}>
+                  <button
+                    type="button"
+                    className={`group-item ${g.id === group ? "is-current" : ""}`}
+                    aria-current={g.id === group ? "page" : undefined}
+                    onClick={() => setGroup(g.id)}
+                  >
+                    <span>{g.label}</span>
+                    {g.count > 0 && <span className="group-count">{g.count}<span className="sr-only"> signalements</span></span>}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </nav>
+
+        {/* Aperçu */}
+        <div className="workspace__preview">
+          <div className="preview-toolbar">
+            <Button size="small" priority={showCorrected ? "secondary" : "primary"} aria-pressed={!showCorrected} onClick={() => setShowCorrected(false)}>
+              Original
+            </Button>
+            <Button size="small" priority={showCorrected ? "primary" : "secondary"} aria-pressed={showCorrected} onClick={() => setShowCorrected(true)}>
+              Après corrections
+            </Button>
+            <Button size="small" priority="tertiary" iconId="fr-icon-zoom-out-line" title="Réduire" onClick={() => setZoom((z) => Math.max(70, z - 10))}>
+              <span className="sr-only">Réduire</span>
+            </Button>
+            <span className={fr.cx("fr-text--sm", "fr-mb-0")} aria-live="polite">
+              {zoom} %
+            </span>
+            <Button size="small" priority="tertiary" iconId="fr-icon-zoom-in-line" title="Agrandir" onClick={() => setZoom((z) => Math.min(200, z + 10))}>
+              <span className="sr-only">Agrandir</span>
+            </Button>
+          </div>
+          <p className={fr.cx("fr-text--xs", "fr-mb-1w")}>
+            Aperçu du texte extrait : la mise en page n’est pas représentée. Le fichier exporté conserve la mise en
+            forme de l’original.
+          </p>
+          <div className="preview-body" style={{ fontSize: `${zoom}%` }}>
+            {groupSegments.length === 0 && <p>Aucun segment {q ? "ne contient ce texte" : "dans cette partie"}.</p>}
+            {groupSegments.map((seg) => (
+              <SegmentView
+                key={seg.id}
+                seg={seg}
+                sugg={(data.suggestions[seg.id] ?? []).filter((s) => !hidden.has(s.category))}
+                decisions={decisions}
+                selected={selected}
+                showCorrected={showCorrected}
+                onSelect={select}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Corrections */}
+        <aside className="workspace__side" aria-label="Corrections">
+          <CategoryFilters
+            counts={counts}
+            hidden={hidden}
+            onToggle={(c) =>
+              setHidden((h) => {
+                const n = new Set(h);
+                if (n.has(c)) n.delete(c);
+                else n.add(c);
+                return n;
+              })
+            }
+          />
+          <div className="side-nav fr-mt-1w">
+            <Button size="small" priority="secondary" iconId="fr-icon-arrow-up-line" onClick={() => step(-1)} disabled={!visible.length}>
+              Précédent
+            </Button>
+            <Button size="small" priority="secondary" iconId="fr-icon-arrow-down-line" iconPosition="right" onClick={() => step(1)} disabled={!visible.length}>
+              Suivant
+            </Button>
+          </div>
+          {CATEGORY_ORDER.filter((c) => (unamb[c] ?? 0) > 0).map((c) => (
+            <Button key={c} size="small" priority="tertiary" className="fr-mt-1w fr-mr-1w" onClick={() => acceptAll(c)}>
+              {unamb[c] === 1 ? "Retenir la correction sûre en" : `Retenir les ${unamb[c]} corrections sûres en`} {CATEGORIES[c].label.toLowerCase()}
+            </Button>
+          ))}
+          {current ? (
+            <div className="detail-card fr-mt-2w">
+              <p className={fr.cx("fr-text--xs", "fr-mb-1w")}>{current.location?.label}</p>
+              <SuggestionDetail
+                s={current}
+                headingId="doc-detail"
+                decided={decisions.get(current.id)?.replacement ?? null}
+                actions={
+                  editableCurrent
+                    ? {
+                        apply: (r) => {
+                          decide(current, r);
+                          step(1);
+                        },
+                      }
+                    : {}
+                }
+              />
+              {!editableCurrent && (
+                <p className={fr.cx("fr-text--sm")}>Ce passage est en lecture seule : la correction n’est pas réinjectable.</p>
+              )}
+              {decisions.has(current.id) && (
+                <Button size="small" priority="tertiary" iconId="fr-icon-arrow-go-back-line" onClick={() => decide(current, null)}>
+                  Annuler la décision
+                </Button>
+              )}
+            </div>
+          ) : (
+            <p className={fr.cx("fr-text--sm", "fr-mt-2w")}>Sélectionnez un passage souligné ou utilisez « Suivant ».</p>
+          )}
+          {decisions.size > 0 && (
+            <Button size="small" priority="tertiary no outline" className="fr-mt-1w" onClick={() => setDecisions(new Map())}>
+              Annuler toutes les décisions
+            </Button>
+          )}
+          <h3 className={fr.cx("fr-h6", "fr-mt-3w")}>Exporter</h3>
+          <ul className="export-list">
+            <li>
+              <Button
+                size="small"
+                iconId="fr-icon-file-download-line"
+                disabled={!job.reinjection || busy !== null}
+                onClick={() => void doExport("document")}
+                title={job.reinjection ? "Copie de l’original avec les corrections retenues" : "Réinjection non disponible pour ce format"}
+              >
+                Document corrigé ({data.job.format.toUpperCase()})
+              </Button>
+              {!job.reinjection && <p className={fr.cx("fr-text--xs")}>Réinjection non disponible pour ce format.</p>}
+            </li>
+            <li>
+              <Button size="small" priority="secondary" disabled={busy !== null} onClick={() => void doExport("texte")}>
+                Texte corrigé (TXT)
+              </Button>
+            </li>
+            <li>
+              <Button size="small" priority="secondary" disabled={busy !== null} onClick={() => void doExport("rapport-csv")}>
+                Rapport (CSV)
+              </Button>
+            </li>
+            <li>
+              <Button size="small" priority="secondary" disabled={busy !== null} onClick={() => void doExport("rapport-json")}>
+                Rapport (JSON)
+              </Button>
+            </li>
+          </ul>
+          {busy && <p className={fr.cx("fr-text--sm")} aria-live="polite">Préparation de l’export…</p>}
+          {exportMsg && (
+            <Alert small severity={exportMsg.ok ? "success" : "error"} description={exportMsg.text} className="fr-mt-1w" />
+          )}
+        </aside>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- page */
+
+export function DocumentsPage() {
+  const { config } = useConfig();
+  const prefs = usePrefs();
+  const [jobs, setJobs] = useState<Job[]>([]);
+  const [open, setOpen] = useState<string | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const jobsRef = useRef(jobs);
+  jobsRef.current = jobs;
+
+  const update = (j: Job) => setJobs((all) => all.map((x) => (x.id === j.id ? { ...j, token: x.token } : x)));
+
+  // Suivi de l'avancement des traitements en cours.
+  useEffect(() => {
+    const t = window.setInterval(() => {
+      for (const j of jobsRef.current) {
+        if (j.id && ACTIVE.has(j.status)) jobStatus(j).then(update).catch(() => {});
+      }
+    }, 1000);
+    return () => window.clearInterval(t);
+  }, []);
+
+  // Suppression des documents côté serveur à la fermeture de la page (au mieux).
+  useEffect(() => {
+    const h = () => {
+      for (const j of jobsRef.current) {
+        if (j.id && j.token) void fetch(`/api/v1/documents/${j.id}`, { method: "DELETE", headers: { "X-Document-Token": j.token }, keepalive: true });
+      }
+    };
+    window.addEventListener("pagehide", h);
+    return () => window.removeEventListener("pagehide", h);
+  }, []);
+
+  const onFiles = useCallback(async (files: File[]) => {
+    setErr(null);
+    setUploading(true);
+    try {
+      const res = await uploadDocuments(files, checkOptionsFromPrefs(getPrefs()));
+      setJobs((all) => [...res.map((j, i) => (j.id ? j : { ...j, id: null, filename: j.filename ?? files[i]?.name })), ...all]);
+    } catch (e) {
+      setErr((e as Error).message);
+    } finally {
+      setUploading(false);
+    }
+  }, []);
+
+  const remove = async (j: Job) => {
+    if (j.id) await deleteJob(j).catch(() => {});
+    setJobs((all) => all.filter((x) => x !== j));
+    if (open === j.id) setOpen(null);
+  };
+
+  const formats = config?.formats ?? [];
+  const accept = formats.flatMap((f) => f.extensions).join(",");
+  const openJob = jobs.find((j) => j.id === open && j.status === "pret");
+
+  return (
+    <div className={fr.cx("fr-container", "fr-container--fluid", "fr-px-2w", "fr-px-md-4w", "fr-pt-3w")}>
+      <h1 className={fr.cx("fr-h3")}>Correction de documents</h1>
+      {openJob ? (
+        <Workspace key={openJob.id} job={openJob} onClose={() => setOpen(null)} />
+      ) : (
+        <>
+          <div className={fr.cx("fr-grid-row", "fr-grid-row--gutters")}>
+            <div className={fr.cx("fr-col-12", "fr-col-md-8")}>
+              <Dropzone onFiles={onFiles} maxMb={config?.limits.max_upload_mb ?? 50} accept={accept} />
+              {uploading && <p aria-live="polite">Envoi en cours…</p>}
+              {err && <Alert severity="error" small description={err} className="fr-mt-2w" />}
+            </div>
+            <div className={fr.cx("fr-col-12", "fr-col-md-4")}>
+              <Select
+                label="Profil de correction"
+                hint="Appliqué aux prochains dépôts."
+                nativeSelectProps={{ value: prefs.profile, onChange: (e) => setPrefs({ profile: e.target.value }) }}
+              >
+                {config?.profiles.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.label}
+                  </option>
+                ))}
+              </Select>
+              <details>
+                <summary className={fr.cx("fr-text--sm")}>Formats pris en charge sur cette instance</summary>
+                <ul className={fr.cx("fr-text--sm")}>
+                  {formats.map((f) => (
+                    <li key={f.id}>
+                      <strong>{f.label}</strong> ({f.extensions.join(", ")}) —{" "}
+                      {f.reinjection ? "correction réinjectée dans le fichier" : "rapport et texte corrigé seulement"}
+                      {f.limitations.length > 0 && (
+                        <ul>
+                          {f.limitations.map((l) => (
+                            <li key={l}>{l}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            </div>
+          </div>
+
+          {jobs.length > 0 && (
+            <section aria-labelledby="titre-liste" className="fr-mt-4w">
+              <h2 className={fr.cx("fr-h5")} id="titre-liste">
+                Documents déposés
+              </h2>
+              <ul className="job-list">
+                {jobs.map((j, i) => (
+                  <li key={j.id ?? `err${i}`} className="job-card">
+                    <div className="job-card__main">
+                      <p className={fr.cx("fr-text--bold", "fr-mb-1v")}>{j.filename}</p>
+                      <p className={fr.cx("fr-text--sm", "fr-mb-1v")}>
+                        {j.format_label ? `${j.format_label} · ` : ""}
+                        <Badge
+                          small
+                          severity={j.status === "pret" ? "success" : j.status === "erreur" ? "error" : j.status === "annule" ? "warning" : "info"}
+                        >
+                          {STATUS_LABEL[j.status] ?? j.status}
+                        </Badge>{" "}
+                        {ACTIVE.has(j.status) && j.step}
+                      </p>
+                      {ACTIVE.has(j.status) && (
+                        <progress max={1} value={j.progress} aria-label={`Avancement du traitement de ${j.filename}`}>
+                          {Math.round(j.progress * 100)} %
+                        </progress>
+                      )}
+                      {j.error && <p className={fr.cx("fr-error-text", "fr-mt-0")}>{j.error}</p>}
+                      {j.status === "pret" && (
+                        <p className={fr.cx("fr-text--sm", "fr-mb-0")}>
+                          {Object.values(j.counts).reduce((a, b) => a + b, 0) === 0
+                            ? "Aucun signalement."
+                            : CATEGORY_ORDER.filter((c) => j.counts[c])
+                                .map((c) => `${CATEGORIES[c].label} : ${j.counts[c]}`)
+                                .join(" · ")}
+                          {j.warnings.length > 0 && ` · ${plural(j.warnings.length, "avertissement", "avertissements")}`}
+                        </p>
+                      )}
+                    </div>
+                    <div className="job-card__actions">
+                      {j.status === "pret" && (
+                        <Button size="small" onClick={() => setOpen(j.id)}>
+                          Ouvrir<span className="sr-only"> {j.filename}</span>
+                        </Button>
+                      )}
+                      {j.status === "pret" && (
+                        <Button
+                          size="small"
+                          priority="secondary"
+                          onClick={() => reanalyzeJob(j, checkOptionsFromPrefs(getPrefs())).then(update).catch((e: Error) => setErr(e.message))}
+                          title="Relancer l’analyse avec le profil et les paramètres actuels"
+                        >
+                          Réanalyser
+                        </Button>
+                      )}
+                      {ACTIVE.has(j.status) && (
+                        <Button size="small" priority="secondary" onClick={() => cancelJob(j).then(update).catch(() => {})}>
+                          Annuler<span className="sr-only"> le traitement de {j.filename}</span>
+                        </Button>
+                      )}
+                      <Button size="small" priority="tertiary" iconId="fr-icon-delete-line" onClick={() => void remove(j)}>
+                        Supprimer<span className="sr-only"> {j.filename}</span>
+                      </Button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
