@@ -14,6 +14,7 @@ from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field, ValidationError
 
 from ..documents.base import DocumentError, Edit, apply_edits_to_string
+from ..documents.convert import LEGACY
 from ..documents.detect import sniff
 from ..documents.registry import get_adapter
 from ..jobs.manager import Job
@@ -23,7 +24,8 @@ from .deps import AppState, get_state
 router = APIRouter(prefix="/api/v1/documents", tags=["documents"])
 
 _UNSUPPORTED = {
-    "ole2": "Les anciens formats Microsoft Office (DOC, XLS, PPT) ne sont pas encore pris en charge.",
+    "ole-chiffre": "Les documents chiffrés ou protégés par mot de passe ne sont pas pris en charge.",
+    "ole-inconnu": "Ce document Office ancien n’est pas d’un type reconnu (Word, Excel ou PowerPoint).",
     "docm": "Les documents Word contenant des macros (DOCM) sont refusés par sécurité.",
     "pptm": "Les présentations contenant des macros (PPTM) sont refusées par sécurité.",
     "xlsm": "Les classeurs contenant des macros (XLSM) sont refusés par sécurité.",
@@ -71,6 +73,12 @@ async def upload(files: list[UploadFile] = File(...), options: str = Form("{}"),
             fmt = sniff(dest, name)
             if fmt in _UNSUPPORTED:
                 raise DocumentError(_UNSUPPORTED[fmt])
+            if fmt in LEGACY:
+                if not state.settings.converter_enabled:
+                    raise DocumentError(f"Les documents {LEGACY[fmt][1]} nécessitent le service de conversion, "
+                                        "qui n’est pas activé sur cette instance.")
+                dest.rename(job.dir / "source")
+                job.source_format, fmt = fmt, LEGACY[fmt][0]
             if get_adapter(fmt) is None:
                 raise DocumentError(f"Le format « {fmt.upper()} » n’est pas encore pris en charge "
                                     "(voir la page d’aide sur les formats).")
@@ -173,7 +181,7 @@ async def export(jid: str, body: ExportRequest, x_document_token: str | None = H
         if adapter is None or not adapter.reinjection:
             raise HTTPException(400, "Ce format ne permet pas encore la réinjection des corrections ; "
                                      "téléchargez le texte corrigé ou le rapport.")
-        suffix = Path(job.filename).suffix or f".{job.format}"
+        suffix = f".{job.format}" if job.source_format else (Path(job.filename).suffix or f".{job.format}")
         out_name = f"{stem} (corrigé){suffix}"
         (job.dir / "edits.json").write_text(json.dumps(
             {k: [e.__dict__ for e in v] for k, v in edits.items()}, ensure_ascii=False), encoding="utf-8")

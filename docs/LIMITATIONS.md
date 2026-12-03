@@ -26,8 +26,9 @@ partiellement. Il est mis à jour à chaque lot de travail.
 
 Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
 
-- Formats pris en charge : TXT, Markdown, CSV, DOCX, PPTX, XLSX, ODT, ODP, ODS. Tous
-  les autres sont **refusés** (anciens formats Office, RTF, HTML, PDF, images).
+- Formats pris en charge : TXT, Markdown, CSV, DOCX, PPTX, XLSX, ODT, ODP, ODS ; DOC,
+  XLS, PPT et RTF par conversion (service facultatif), le fichier corrigé étant alors
+  fourni au format moderne. Tous les autres sont **refusés** (HTML, PDF, images).
 - Pas d'OCR : le texte présent dans les images n'est jamais analysé.
 - Word et PowerPoint : graphiques, SmartArt et objets incorporés non analysés ;
   champs (sommaire, numéros, dates) jamais modifiés ; une correction couvrant

@@ -12,6 +12,7 @@ du fichier de verrouillage au moment de la rédaction).
 | LanguageTool | 6.6 | LGPL-2.1-or-later | `languagetool` | Distribution officielle, empreinte SHA-256 vérifiée ; contient des dictionnaires et données sous leurs propres licences libres (voir les fichiers de licence de l'archive) |
 | Grammalecte | 2.3.0 | GPL-3.0-or-later (dictionnaire : MPL-2.0) | `grammalecte` | Exécuté dans un conteneur séparé et appelé uniquement par HTTP ; sources jointes au paquet hors ligne (`sources/`) |
 | `services/grammalecte/server.py` | — | GPL-3.0-or-later | `grammalecte` | Service HTTP sans état écrit pour ce projet |
+| LibreOffice (paquets Debian `*-nogui`) | 26.8 (Debian 13) | MPL-2.0 (composants tiers sous leurs licences, voir `/usr/share/doc` dans l'image) | `convertisseur` (facultatif) | Conversion des anciens formats ; sources publiées par Debian |
 
 L'API (EUPL-1.2) n'importe aucun code de Grammalecte : les deux programmes
 communiquent par le réseau, comme deux œuvres distinctes.
@@ -42,6 +43,7 @@ communiquent par le réseau, comme deux œuvres distinctes.
 | httpcore | 1.0.9 | BSD-3-Clause |
 | httpx | 0.29.0 | BSD-3-Clause |
 | idna | 3.20 | BSD-3-Clause |
+| olefile | 0.47 | BSD-2-Clause |
 | lxml | 6.2.1 | BSD-3-Clause |
 | opentelemetry-api | 1.45.3 | Apache-2.0 |
 | packaging | 26.4 | Apache-2.0 OR BSD-2-Clause |

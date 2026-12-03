@@ -75,6 +75,26 @@ def _zip_kind(path: Path) -> str:
     return "zip"
 
 
+def ole_kind(path: Path) -> str:
+    """Type d'un document « OLE2 » (anciens formats Office) d'après ses flux racine."""
+    import olefile
+
+    try:
+        with olefile.OleFileIO(str(path)) as ole:
+            roots = {e[0] for e in ole.listdir(streams=True, storages=True) if len(e) == 1}
+    except Exception as exc:  # toute anomalie de structure
+        raise DocumentError("Document Office ancien endommagé ou illisible.") from exc
+    if "EncryptedPackage" in roots or "EncryptionInfo" in roots:
+        return "ole-chiffre"
+    if "WordDocument" in roots:
+        return "doc"
+    if "PowerPoint Document" in roots:
+        return "ppt"
+    if "Workbook" in roots or "Book" in roots:
+        return "xls"
+    return "ole-inconnu"
+
+
 def sniff(path: Path, filename: str) -> str:
     """Renvoie un identifiant de format : docx, pptx, xlsx, odt, pdf, txt, md, csv, html, rtf, png…"""
     with path.open("rb") as f:
@@ -86,7 +106,7 @@ def sniff(path: Path, filename: str) -> str:
     if head.startswith(b"%PDF-"):
         return "pdf"
     if head.startswith(b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"):
-        return "ole2"
+        return ole_kind(path)
     if head.startswith(b"{\\rtf"):
         return "rtf"
     if head.startswith(b"\x89PNG\r\n\x1a\n"):

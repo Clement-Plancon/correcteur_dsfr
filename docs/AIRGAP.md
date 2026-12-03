@@ -36,7 +36,7 @@ Construction multi-architecture (amd64 et arm64) vers un registre :
 ## 2. Installer (serveur isolé)
 
 Prérequis : Debian 13 (ou toute distribution avec Docker Engine 24+ et Compose v2),
-2 cœurs, 6 Go de mémoire, 6 Go de disque.
+2 cœurs, 6 Go de mémoire (8 Go avec le service de conversion), 6 Go de disque.
 
 Transférer le `.tar` et son `.sha256`, puis :
 
@@ -113,6 +113,8 @@ les conserver avec des droits restreints (créées en mode 600).
 ## 6. Licences et sources
 
 Le paquet contient les sources du service Grammalecte (GPL-3.0-or-later).
+LibreOffice (MPL-2.0, service facultatif `convertisseur`) provient des paquets
+Debian 13, dont les sources sont publiées par Debian.
 LanguageTool (LGPL-2.1-or-later) est distribué sous forme binaire officielle ; ses
 sources correspondantes sont celles de la version 6.6 publiée par le projet
 LanguageTool et doivent être fournies sur demande aux destinataires du paquet.

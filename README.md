@@ -28,7 +28,8 @@ peuvent pas envoyer leurs textes à un service en ligne.
 - Correction de documents **sans altérer leur mise en forme** : seul le texte
   corrigé est réécrit dans le fichier, l'original n'est jamais modifié.
   Formats : TXT, Markdown, CSV, Word (DOCX), PowerPoint (PPTX), Excel (XLSX),
-  OpenDocument (ODT, ODP, ODS). Détail et limites :
+  OpenDocument (ODT, ODP, ODS) ; DOC, XLS, PPT et RTF par conversion (service
+  facultatif, fichier corrigé au format moderne). Détail et limites :
   [docs/FORMAT_SUPPORT.md](docs/FORMAT_SUPPORT.md).
 - Dictionnaire personnel (dans le navigateur) et dictionnaires d'instance.
 - Outils : conjugaison, synonymes, analyse d'un mot, lisibilité.
@@ -75,7 +76,8 @@ sauvegarde : [docs/AIRGAP.md](docs/AIRGAP.md). Exploitation :
 navigateur ──► web (nginx, CSP stricte, seul port exposé)
                  └─► api (FastAPI : orchestrateur, documents, dictionnaires)
                        ├─► languagetool (LanguageTool 6.6)
-                       └─► grammalecte (Grammalecte 2.3.0, GPL, isolé)
+                       ├─► grammalecte (Grammalecte 2.3.0, GPL, isolé)
+                       └─► convertisseur (LibreOffice, facultatif : DOC, XLS, PPT, RTF)
             réseau interne sans accès à Internet
 ```
 

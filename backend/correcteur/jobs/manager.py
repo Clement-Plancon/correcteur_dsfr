@@ -25,6 +25,8 @@ from functools import partial
 from pathlib import Path
 
 from ..documents.base import DocumentError
+from ..documents.convert import LEGACY, conversion_warning, convert
+from ..documents.detect import sniff
 from ..documents.registry import get_adapter
 from ..documents.sandbox import limit_resources
 from ..models import CheckOptions, DocLocation
@@ -58,6 +60,7 @@ class Job:
     task: asyncio.Task | None = None
     proc: asyncio.subprocess.Process | None = None
     cancelled: bool = False
+    source_format: str = ""  # format historique converti avant analyse (doc, xls, ppt, rtf)
 
     def touch(self, **kw) -> None:
         for k, v in kw.items():
@@ -68,13 +71,14 @@ class Job:
         adapter = get_adapter(self.format)
         return {
             "id": self.id, "filename": self.filename, "format": self.format,
-            "format_label": adapter.label if adapter else self.format,
+            "format_label": (f"{LEGACY[self.source_format][1]}, converti en {self.format.upper()}"
+                             if self.source_format else adapter.label if adapter else self.format),
             "reinjection": bool(adapter and adapter.reinjection),
             "limitations": list(adapter.limitations) if adapter else [],
             "status": self.status, "step": self.step, "progress": round(self.progress, 3),
             "error": self.error, "warnings": self.warnings, "not_analyzed": self.not_analyzed,
             "meta": self.meta, "engines": self.engines, "degraded": self.degraded, "counts": self.counts,
-            "exports": list(self.exports.values()),
+            "exports": list(self.exports.values()), "source_format": self.source_format,
             "created": self.created, "updated": self.updated,
         }
 
@@ -213,10 +217,20 @@ class JobManager:
         shutil.rmtree(job.dir, ignore_errors=True)
 
     async def _process(self, job: Job) -> None:
+        pre: list[dict] = []
+        if job.source_format:
+            job.touch(status="extraction", step="Conversion du format ancien", progress=0.02)
+            src = job.dir / "source"
+            await convert(self.settings.converter_url, src, job.dir / "original", job.format,
+                          self.settings.converter_timeout_s)
+            src.unlink(missing_ok=True)
+            if sniff(job.dir / "original", f"original.{job.format}") != job.format:
+                raise DocumentError("La conversion du document a produit un résultat inattendu.")
+            pre.append(conversion_warning(job.source_format))
         job.touch(status="extraction", step="Extraction du texte", progress=0.05)
         await self.run_sandbox(job, ["extract", job.format, "original", "extraction.json"])
         data = json.loads((job.dir / "extraction.json").read_text(encoding="utf-8"))
-        job.warnings = data.get("warnings", [])
+        job.warnings = pre + data.get("warnings", [])
         job.not_analyzed = data.get("not_analyzed", [])
         job.meta = data.get("meta", {})
         await self.analyze(job, data)

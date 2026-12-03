@@ -28,6 +28,7 @@ async def health() -> dict:
 async def public_config(state: AppState = Depends(get_state)) -> dict:  # noqa: B008
     s = state.settings
     eng = await state.orchestrator.health()
+    from ..documents.convert import describe_legacy
     from ..documents.registry import supported_formats
     return {
         "instance_name": s.instance_name,
@@ -38,7 +39,7 @@ async def public_config(state: AppState = Depends(get_state)) -> dict:  # noqa: 
         "engines": {k: {"ok": v["ok"], "enabled": v["enabled"]} for k, v in eng.items()},
         "categories": [c.value for c in Category],
         "profiles": [p.as_dict() for p in PROFILES.values()],
-        "formats": supported_formats(),
+        "formats": supported_formats() + (describe_legacy() if s.converter_enabled else []),
     }
 
 

@@ -23,9 +23,15 @@ correcteur/data/dictionaries/termes-recommandes.json
 correcteur/documents/__init__.py
 correcteur/documents/base.py
 correcteur/documents/detect.py
+correcteur/documents/docx_adapter.py
+correcteur/documents/odf_adapter.py
+correcteur/documents/package.py
+correcteur/documents/pptx_adapter.py
 correcteur/documents/registry.py
+correcteur/documents/runs.py
 correcteur/documents/sandbox.py
 correcteur/documents/text_adapters.py
+correcteur/documents/xlsx_adapter.py
 correcteur/engines/__init__.py
 correcteur/engines/base.py
 correcteur/engines/grammalecte.py
@@ -42,5 +48,9 @@ correcteur/orchestrator/profiles.py
 correcteur/storage/__init__.py
 correcteur/storage/db.py
 tests/test_documents.py
+tests/test_docx.py
 tests/test_merge.py
+tests/test_odf.py
+tests/test_pptx.py
 tests/test_textutil.py
+tests/test_xlsx.py

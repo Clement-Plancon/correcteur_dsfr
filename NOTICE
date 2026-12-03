@@ -13,6 +13,8 @@ Il intègre ou utilise, dans des conteneurs distincts, les logiciels suivants :
   le service services/grammalecte/server.py est également sous GPL-3.0-or-later.
 - Système de design de l'État (DSFR) et @codegouvfr/react-dsfr, MIT ;
   la police Marianne et le bloc-marque sont réservés aux services de l'État.
+- LibreOffice (https://www.libreoffice.org), MPL-2.0, service facultatif de
+  conversion des anciens formats, copyright The Document Foundation et contributeurs.
 - Swagger UI, Apache-2.0, copyright SmartBear Software.
 
 La liste complète des composants tiers et de leurs licences figure dans

@@ -16,6 +16,8 @@ selon le [versionnage sémantique](https://semver.org/lang/fr/).
 - Documents : file de tâches isolée en sous-processus ; TXT, Markdown, CSV ;
   Word (DOCX), PowerPoint (PPTX) et Excel (XLSX, cellules de texte), OpenDocument (ODT, ODP, ODS) avec correction ciblée des nœuds de texte,
   protection des champs, rapport de fidélité, vérification après export.
+- Anciens formats DOC, XLS, PPT et RTF : conversion par un service LibreOffice isolé
+  et facultatif (profil Compose `conversion`), fichier corrigé au format moderne.
 - Déploiement Docker Compose durci (réseau interne, conteneurs non root en lecture
   seule, CSP stricte) et scripts hors ligne : construction, export, installation,
   mise à jour, vérification, sauvegarde, restauration.
@@ -24,6 +26,8 @@ selon le [versionnage sémantique](https://semver.org/lang/fr/).
 - `verify-airgap.sh` vérifie que le texte analysé n'apparaît dans aucun journal.
 
 ### Corrigé
+- nginx : résolution dynamique de l'API ; un conteneur `api` recréé provoquait des
+  erreurs 502 jusqu'au redémarrage de `web`.
 - Statistiques d'installation de `@scarf/scarf` (dépendance de Swagger UI) désactivées.
 - CSV : les cellules d'un seul mot (« Bonjour ») étaient exclues de l'analyse par erreur.
 - LanguageTool : les pseudo-suggestions entre parenthèses (« (été) ») ne sont plus proposées.

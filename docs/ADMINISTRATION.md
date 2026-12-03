@@ -55,6 +55,9 @@ Formats d'import (UTF-8) :
 | `JOB_TIMEOUT_S` | `900` | Durée maximale de traitement d'un document |
 | `ENGINE_TIMEOUT_S` | `60` | Délai maximal de réponse d'un moteur |
 | `RATE_LIMIT_CHECK`, `RATE_LIMIT_UPLOAD` | `10r/s`, `2r/s` | Limitation de débit par adresse IP (nginx) |
+| `COMPOSE_PROFILES` | `conversion` | Active le service facultatif de conversion des anciens formats (vide pour le désactiver) |
+| `CONVERTER_ENABLED` | `true` (exemple) / `false` (sans variable) | Autorise l'API à accepter DOC, XLS, PPT et RTF ; à garder cohérent avec `COMPOSE_PROFILES` |
+| `CONV_WORKERS` | `1` | Conversions simultanées (chacune peut utiliser plusieurs centaines de Mo) |
 | `LT_HEAP` | `1g` | Mémoire Java de LanguageTool |
 | `GL_WORKERS` | `2` | Processus Grammalecte |
 | `ADMIN_TOKEN_PATH` | `./secrets/admin_token` | Fichier du jeton d'administration |
@@ -69,7 +72,8 @@ Après modification : `docker compose -f deploy/docker-compose.yml --env-file de
 ## Dimensionnement
 
 Limites par défaut des conteneurs : `web` 256 Mo, `api` 2 Go, `languagetool` 2 Go,
-`grammalecte` 1 Go. Prévoir 6 Go de mémoire et 2 cœurs pour un service de
+`grammalecte` 1 Go, `convertisseur` 1,5 Go (facultatif). Prévoir 6 Go (8 Go avec la
+conversion) de mémoire et 2 cœurs pour un service de
 quelques dizaines d'utilisateurs simultanés. Les mesures de latence figurent dans
 [BENCHMARKS.md](BENCHMARKS.md) ; aucun test de charge multi-utilisateurs n'a encore
 été réalisé.

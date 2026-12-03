@@ -41,8 +41,9 @@ La liste exacte des formats acceptés par une instance est fournie par l'API
 | OpenDocument texte (`.odt`) | Corps, titres, tableaux, notes, en-têtes et pieds de page, zones de texte | Oui | **Pris en charge, avec limites** |
 | OpenDocument présentation (`.odp`) | Diapositives, tableaux, notes de l'orateur | Oui | **Pris en charge, avec limites** |
 | OpenDocument classeur (`.ods`) | Cellules de texte (jamais formules, nombres, dates, codes) | Oui | **Pris en charge, avec limites** |
-| Anciens formats Office (`.doc`, `.ppt`, `.xls`) | — | — | Non pris en charge (prévu via conversion LibreOffice, phase 4) |
-| RTF, HTML | — | — | Non pris en charge (prévu, phase 4) |
+| Anciens formats Office (`.doc`, `.xls`, `.ppt`) | Après conversion en DOCX, XLSX, PPTX | Oui, **au format moderne** | **Pris en charge par conversion** (service facultatif) |
+| RTF (`.rtf`) | Après conversion en DOCX | Oui, **au format DOCX** | **Pris en charge par conversion** (service facultatif) |
+| HTML | — | — | Non pris en charge (prévu) |
 | PDF | — | — | Non pris en charge (prévu : texte natif, puis OCR local, phase 5) |
 | Images (PNG, JPEG, TIFF, WebP) | — | — | Non pris en charge (prévu : OCR local, phase 5) |
 
@@ -145,6 +146,22 @@ Limites :
 - documents chiffrés : refusés ; documents signés : signature invalidée (signalé) ;
 - mêmes règles de mise en forme que pour Word.
 
+## Détail : anciens formats et RTF (conversion)
+
+Si le service `convertisseur` est activé (voir `docs/ADMINISTRATION.md`, ADR 0009),
+les fichiers DOC, XLS, PPT et RTF sont convertis par LibreOffice en DOCX, XLSX ou
+PPTX, puis traités comme ces formats (mêmes règles et limites que ci-dessus).
+
+- Le type réel est identifié par la structure du fichier ; les documents chiffrés
+  sont refusés ; les macros ne sont jamais exécutées.
+- **Le fichier corrigé est fourni au format moderne** (par exemple `rapport.doc` →
+  `rapport (corrigé).docx`) : il n'est pas reconverti dans l'ancien format.
+- La conversion elle-même peut modifier la mise en page, certains objets ou
+  champs ; un avertissement l'indique pour chaque document. Comparer avec
+  l'original reste recommandé pour les documents à mise en page complexe.
+- Si le service n'est pas activé, ces formats sont refusés avec un message
+  explicite.
+
 ## Tests de fidélité
 
 - `backend/tests/test_docx.py`, `test_pptx.py`, `test_xlsx.py`, `test_odf.py` : documents construits
@@ -153,6 +170,8 @@ Limites :
   partagées, texte enrichi, formules, champs, espaces codés, index générés, suivi
   des modifications, cellules répétées), comparaison octet
   par octet des parties non modifiées, ouverture du fichier corrigé par LibreOffice.
+- `backend/tests/test_legacy.py` : identification des anciens formats, refus des
+  fichiers endommagés, parcours API complet avec un convertisseur simulé.
 - Contrôle manuel réalisé sur des documents produits par pandoc et LibreOffice :
   le texte extrait par LibreOffice du fichier corrigé ne diffère de l'original que
   par les corrections appliquées.

@@ -58,3 +58,12 @@
   l'essai, le conteneur `api` était arrêté : un `pkill -f correcteur.main` lancé sur
   l'hôte pour l'API de développement avait aussi atteint le processus du conteneur
   (visible depuis l'hôte). Reconstruction : 18/18 contrôles réussis.
+- Anciens formats : service `convertisseur` (LibreOffice nogui, image de 811 Mo, profil
+  Compose facultatif). Conversions réelles DOC/XLS/PPT/RTF en 0,3 à 0,4 s. Constat : un
+  fichier quelconque (même aléatoire) est « converti » par LibreOffice comme du texte →
+  l'API identifie d'abord le type par `olefile`, refuse les paquets chiffrés et vérifie
+  le type du résultat. Parcours complet sur la pile Docker : 4 formats, corrections
+  exportées au format moderne.
+- nginx gardait l'adresse IP de l'ancien conteneur `api` après sa recréation (502) :
+  résolution dynamique par le DNS de Docker (`resolver 127.0.0.11`, variable dans
+  `proxy_pass`). Vérifié : 200 immédiatement après `--force-recreate api`.
