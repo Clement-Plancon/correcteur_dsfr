@@ -45,6 +45,8 @@ def _load() -> None:
         from .odf_adapter import OdpAdapter, OdsAdapter, OdtAdapter
         for a in (OdtAdapter(), OdpAdapter(), OdsAdapter()):
             register(a)
+        from .html_adapter import HtmlAdapter
+        register(HtmlAdapter())
     except ImportError:  # pragma: no cover
         pass
     _loaded = True

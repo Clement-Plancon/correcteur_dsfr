@@ -16,6 +16,8 @@ selon le [versionnage sémantique](https://semver.org/lang/fr/).
 - Documents : file de tâches isolée en sous-processus ; TXT, Markdown, CSV ;
   Word (DOCX), PowerPoint (PPTX) et Excel (XLSX, cellules de texte), OpenDocument (ODT, ODP, ODS) avec correction ciblée des nœuds de texte,
   protection des champs, rapport de fidélité, vérification après export.
+- HTML : correction du texte visible sans re-sérialiser la page (source identique hors
+  corrections, encodage conservé).
 - Anciens formats DOC, XLS, PPT et RTF : conversion par un service LibreOffice isolé
   et facultatif (profil Compose `conversion`), fichier corrigé au format moderne.
 - Déploiement Docker Compose durci (réseau interne, conteneurs non root en lecture

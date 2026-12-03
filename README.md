@@ -28,7 +28,7 @@ peuvent pas envoyer leurs textes à un service en ligne.
 - Correction de documents **sans altérer leur mise en forme** : seul le texte
   corrigé est réécrit dans le fichier, l'original n'est jamais modifié.
   Formats : TXT, Markdown, CSV, Word (DOCX), PowerPoint (PPTX), Excel (XLSX),
-  OpenDocument (ODT, ODP, ODS) ; DOC, XLS, PPT et RTF par conversion (service
+  OpenDocument (ODT, ODP, ODS), HTML ; DOC, XLS, PPT et RTF par conversion (service
   facultatif, fichier corrigé au format moderne). Détail et limites :
   [docs/FORMAT_SUPPORT.md](docs/FORMAT_SUPPORT.md).
 - Dictionnaire personnel (dans le navigateur) et dictionnaires d'instance.

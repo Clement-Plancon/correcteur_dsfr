@@ -67,3 +67,7 @@
 - nginx gardait l'adresse IP de l'ancien conteneur `api` après sa recréation (502) :
   résolution dynamique par le DNS de Docker (`resolver 127.0.0.11`, variable dans
   `proxy_pass`). Vérifié : 200 immédiatement après `--force-recreate api`.
+- HTML : pas de re-sérialisation (lxml aurait reformaté la page). Relevé des balises par
+  `HTMLParser` (positions source), texte = intervalles entre balises, chaque caractère
+  affiché relié à son étendue source (entités, espaces normalisés). Test d'égalité
+  complète du source après corrections.

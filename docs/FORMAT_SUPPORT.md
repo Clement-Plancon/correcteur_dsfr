@@ -43,7 +43,7 @@ La liste exacte des formats acceptés par une instance est fournie par l'API
 | OpenDocument classeur (`.ods`) | Cellules de texte (jamais formules, nombres, dates, codes) | Oui | **Pris en charge, avec limites** |
 | Anciens formats Office (`.doc`, `.xls`, `.ppt`) | Après conversion en DOCX, XLSX, PPTX | Oui, **au format moderne** | **Pris en charge par conversion** (service facultatif) |
 | RTF (`.rtf`) | Après conversion en DOCX | Oui, **au format DOCX** | **Pris en charge par conversion** (service facultatif) |
-| HTML | — | — | Non pris en charge (prévu) |
+| HTML (`.html`, `.htm`, `.xhtml`) | Texte visible (hors code, scripts, attributs) | Oui, source inchangé hors corrections | **Pris en charge, avec limites** |
 | PDF | — | — | Non pris en charge (prévu : texte natif, puis OCR local, phase 5) |
 | Images (PNG, JPEG, TIFF, WebP) | — | — | Non pris en charge (prévu : OCR local, phase 5) |
 
@@ -162,9 +162,31 @@ PPTX, puis traités comme ces formats (mêmes règles et limites que ci-dessus).
 - Si le service n'est pas activé, ces formats sont refusés avec un message
   explicite.
 
+## Détail : HTML
+
+Le fichier n'est **jamais re-sérialisé** : balises, attributs, commentaires,
+indentation et entités non corrigées restent identiques ; seuls les caractères
+corrigés sont réécrits (vérifié par un test d'égalité complète du source).
+
+- Paragraphes : éléments de type bloc (p, titres, éléments de liste, cellules,
+  légendes, citations…) et titre de la page ; les éléments en ligne (liens,
+  emphase…) ne coupent pas les phrases.
+- Les espaces sont normalisés comme à l'affichage pour l'analyse ; les entités
+  (`&eacute;`, `&nbsp;`…) sont décodées puis conservées telles quelles hors des
+  passages corrigés.
+- Jamais analysés : `script`, `style`, `code`, `pre`, `kbd`, `samp`, `var`,
+  `textarea`, `template`, `svg`, `math`, texte supprimé (`del`), attributs
+  (`alt`, `title`) et commentaires.
+- Une correction traversant une balise en ligne est écrite dans le premier
+  morceau de texte (signalé) ; une correction touchant un `<br>` n'est pas
+  appliquée.
+- L'encodage d'origine est conservé (UTF-8 ou Windows-1252) ; un caractère non
+  représentable est écrit sous forme de référence numérique.
+- Le texte produit dynamiquement par des scripts n'est pas analysé.
+
 ## Tests de fidélité
 
-- `backend/tests/test_docx.py`, `test_pptx.py`, `test_xlsx.py`, `test_odf.py` : documents construits
+- `backend/tests/test_docx.py`, `test_pptx.py`, `test_xlsx.py`, `test_odf.py`, `test_html.py` : documents construits
   à la main couvrant les cas difficiles (runs fragmentés, champs, notes, zones de
   texte, tableaux, diapositives et feuilles masquées, ordre de présentation, chaînes
   partagées, texte enrichi, formules, champs, espaces codés, index générés, suivi

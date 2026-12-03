@@ -33,6 +33,7 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ PPTX (limites : `docs/FORMAT_SUPPORT.md`)
 - ✅ XLSX (cellules de texte uniquement ; limites : `docs/FORMAT_SUPPORT.md`)
 - ✅ ODT, ODP, ODS (limites : `docs/FORMAT_SUPPORT.md`)
+- ✅ HTML (réécriture des seuls caractères corrigés)
 - ✅ Formats historiques via LibreOffice (DOC, XLS, PPT, RTF), conteneur dédié facultatif (ADR 0009)
 - 🔶 Tests de fidélité : parties inchangées identiques octet pour octet, ouverture par LibreOffice
 - ⬜ Tests de fidélité avec rendu visuel avant/après
