@@ -47,6 +47,8 @@ def _load() -> None:
             register(a)
         from .html_adapter import HtmlAdapter
         register(HtmlAdapter())
+        from .pdf_adapter import PdfAdapter
+        register(PdfAdapter())
     except ImportError:  # pragma: no cover
         pass
     _loaded = True

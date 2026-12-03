@@ -182,7 +182,7 @@ async def export(jid: str, body: ExportRequest, x_document_token: str | None = H
             raise HTTPException(400, "Ce format ne permet pas encore la réinjection des corrections ; "
                                      "téléchargez le texte corrigé ou le rapport.")
         suffix = f".{job.format}" if job.source_format else (Path(job.filename).suffix or f".{job.format}")
-        out_name = f"{stem} (corrigé){suffix}"
+        out_name = f"{stem} (annoté){suffix}" if getattr(adapter, "annotations", False) else f"{stem} (corrigé){suffix}"
         (job.dir / "edits.json").write_text(json.dumps(
             {k: [e.__dict__ for e in v] for k, v in edits.items()}, ensure_ascii=False), encoding="utf-8")
         try:

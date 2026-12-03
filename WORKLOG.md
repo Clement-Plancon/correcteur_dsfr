@@ -71,3 +71,10 @@
   `HTMLParser` (positions source), texte = intervalles entre balises, chaque caractère
   affiché relié à son étendue source (entités, espaces normalisés). Test d'égalité
   complète du source après corrections.
+- PDF : pdfium pour le texte et les boîtes (pypdfium2), pikepdf pour les annotations.
+  Enregistrement incrémental pdfium essayé puis écarté (réécrit polices et contenus).
+  Paragraphes : interligne comparé à la médiane de la page, puces, lignes courtes,
+  retrait de fin de liste ; en-têtes/pieds répétés au même endroit (±3 pt) écartés ;
+  césures U+00AD/U+2010 recollées, tiret ordinaire conservé. Indice global de
+  caractère = (page << 24) | indice pdfium, pour les paragraphes sur deux pages.
+  Fixtures : LibreOffice (1 page) et Chromium (3 pages, césure, en-tête/pied).

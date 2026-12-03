@@ -28,8 +28,12 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
 
 - Formats pris en charge : TXT, Markdown, CSV, DOCX, PPTX, XLSX, ODT, ODP, ODS ; DOC,
   XLS, PPT et RTF par conversion (service facultatif), le fichier corrigé étant alors
-  fourni au format moderne ; HTML (texte visible). Tous les autres sont **refusés**
-  (PDF, images).
+  fourni au format moderne ; HTML (texte visible) ; PDF à texte natif (copie
+  annotée, le texte du PDF n'étant jamais modifié). Tous les autres sont **refusés**
+  (images, PDF numérisés sans texte).
+- PDF : paragraphes reconstitués d'après la mise en page (tableaux et colonnes
+  imparfaits) ; en-têtes et pieds de page répétés écartés ; pas de correction
+  directe du texte.
 - Pas d'OCR : le texte présent dans les images n'est jamais analysé.
 - Word et PowerPoint : graphiques, SmartArt et objets incorporés non analysés ;
   champs (sommaire, numéros, dates) jamais modifiés ; une correction couvrant

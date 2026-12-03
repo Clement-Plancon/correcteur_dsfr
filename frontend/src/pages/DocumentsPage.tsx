@@ -451,10 +451,21 @@ function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
                 iconId="fr-icon-file-download-line"
                 disabled={!job.reinjection || busy !== null}
                 onClick={() => void doExport("document")}
-                title={job.reinjection ? "Copie de l’original avec les corrections retenues" : "Réinjection non disponible pour ce format"}
+                title={
+                  !job.reinjection
+                    ? "Réinjection non disponible pour ce format"
+                    : job.annotations
+                      ? "Copie de l’original où les corrections retenues sont surlignées et commentées ; le texte n’est pas modifié"
+                      : "Copie de l’original avec les corrections retenues"
+                }
               >
-                Document corrigé ({data.job.format.toUpperCase()})
+                {job.annotations ? "Copie annotée" : "Document corrigé"} ({data.job.format.toUpperCase()})
               </Button>
+              {job.annotations && (
+                <p className={fr.cx("fr-text--xs")}>
+                  Le texte d’un PDF n’est pas modifiable : les corrections retenues y sont surlignées et commentées.
+                </p>
+              )}
               {!job.reinjection && <p className={fr.cx("fr-text--xs")}>Réinjection non disponible pour ce format.</p>}
             </li>
             <li>
@@ -572,7 +583,11 @@ export function DocumentsPage() {
                   {formats.map((f) => (
                     <li key={f.id}>
                       <strong>{f.label}</strong> ({f.extensions.join(", ")}) —{" "}
-                      {f.reinjection ? "correction réinjectée dans le fichier" : "rapport et texte corrigé seulement"}
+                      {f.annotations
+                        ? "copie annotée (corrections surlignées et commentées)"
+                        : f.reinjection
+                          ? "correction réinjectée dans le fichier"
+                          : "rapport et texte corrigé seulement"}
                       {f.limitations.length > 0 && (
                         <ul>
                           {f.limitations.map((l) => (

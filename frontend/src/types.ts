@@ -70,6 +70,8 @@ export interface FormatInfo {
   label: string;
   extensions: string[];
   reinjection: boolean;
+  /** La copie produite surligne et commente les corrections (PDF) au lieu de modifier le texte. */
+  annotations?: boolean;
   limitations: string[];
 }
 
@@ -127,6 +129,7 @@ export interface Job {
   format: string;
   format_label: string;
   reinjection: boolean;
+  annotations?: boolean;
   limitations: string[];
   status: JobStatus;
   step: string;

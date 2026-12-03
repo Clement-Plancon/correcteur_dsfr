@@ -78,12 +78,16 @@ export function HelpPage() {
           <ul>
             {config?.formats.map((f) => (
               <li key={f.id}>
-                <strong>{f.label}</strong> — {f.reinjection ? "document corrigé, texte et rapport" : "texte corrigé et rapport"}
+                <strong>{f.label}</strong> — {f.annotations
+                  ? "copie annotée, texte corrigé et rapport"
+                  : f.reinjection
+                    ? "document corrigé, texte et rapport"
+                    : "texte corrigé et rapport"}
               </li>
             ))}
           </ul>
           <p>
-            Les formats absents de cette liste (par exemple PDF, images)
+            Les formats absents de cette liste (par exemple images, PDF numérisés)
             sont refusés tant que leur adaptateur n’est pas disponible sur cette instance ; consultez{" "}
             <code>docs/FORMAT_SUPPORT.md</code> pour le détail de ce qui est pris en charge et des limites.
           </p>

@@ -44,7 +44,7 @@ La liste exacte des formats acceptés par une instance est fournie par l'API
 | Anciens formats Office (`.doc`, `.xls`, `.ppt`) | Après conversion en DOCX, XLSX, PPTX | Oui, **au format moderne** | **Pris en charge par conversion** (service facultatif) |
 | RTF (`.rtf`) | Après conversion en DOCX | Oui, **au format DOCX** | **Pris en charge par conversion** (service facultatif) |
 | HTML (`.html`, `.htm`, `.xhtml`) | Texte visible (hors code, scripts, attributs) | Oui, source inchangé hors corrections | **Pris en charge, avec limites** |
-| PDF | — | — | Non pris en charge (prévu : texte natif, puis OCR local, phase 5) |
+| PDF (texte natif) | Texte des pages, hors en-têtes et pieds de page répétés | Non : **copie annotée** (corrections surlignées et commentées), texte corrigé, rapport | **Pris en charge, avec limites** (PDF numérisés : non, OCR prévu) |
 | Images (PNG, JPEG, TIFF, WebP) | — | — | Non pris en charge (prévu : OCR local, phase 5) |
 
 ## Détail : Word (DOCX)
@@ -184,9 +184,32 @@ corrigés sont réécrits (vérifié par un test d'égalité complète du source
   représentable est écrit sous forme de référence numérique.
 - Le texte produit dynamiquement par des scripts n'est pas analysé.
 
+## Détail : PDF
+
+Le texte d'un PDF n'est **jamais modifié** (voir ADR 0010). L'export « Copie
+annotée » produit une copie de l'original dans laquelle chaque correction retenue
+est surlignée, avec un commentaire « Remplacer « x » par « y » » (annotation
+standard, affichée par tous les lecteurs PDF). Le contenu des pages est recopié
+sans modification (vérifié par les tests).
+
+- Analysé : le texte natif des pages, regroupé en paragraphes d'après la mise en
+  page ; césures recollées ; paragraphes coupés par un saut de page réunis.
+- Écartés : en-têtes et pieds de page répétés au même endroit sur plusieurs pages,
+  numéros de page.
+- Non analysés : texte des images et pages numérisées (pas encore d'OCR), champs
+  de formulaire, annotations existantes, pièces jointes.
+- Tableaux et mises en page en colonnes : les cellules d'une même ligne peuvent être
+  réunies en un paragraphe ; un trait d'union réel en fin de ligne est conservé
+  (« porte-monnaie »), une césure marquée par un tiret ordinaire peut donc rester
+  (« exem-ple ») et être signalée.
+- Polices sans table Unicode : avertissement, fausses alertes possibles.
+- PDF protégé par mot de passe : refusé. PDF avec restrictions d'usage : analysé,
+  sans copie annotée. PDF signé : la copie annotée n'a plus de signature valide
+  (l'original n'est pas modifié).
+
 ## Tests de fidélité
 
-- `backend/tests/test_docx.py`, `test_pptx.py`, `test_xlsx.py`, `test_odf.py`, `test_html.py` : documents construits
+- `backend/tests/test_docx.py`, `test_pptx.py`, `test_xlsx.py`, `test_odf.py`, `test_html.py`, `test_pdf.py` : documents construits
   à la main couvrant les cas difficiles (runs fragmentés, champs, notes, zones de
   texte, tableaux, diapositives et feuilles masquées, ordre de présentation, chaînes
   partagées, texte enrichi, formules, champs, espaces codés, index générés, suivi

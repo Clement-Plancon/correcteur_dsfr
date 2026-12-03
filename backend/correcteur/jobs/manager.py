@@ -74,6 +74,7 @@ class Job:
             "format_label": (f"{LEGACY[self.source_format][1]}, converti en {self.format.upper()}"
                              if self.source_format else adapter.label if adapter else self.format),
             "reinjection": bool(adapter and adapter.reinjection),
+            "annotations": bool(getattr(adapter, "annotations", False)),
             "limitations": list(adapter.limitations) if adapter else [],
             "status": self.status, "step": self.step, "progress": round(self.progress, 3),
             "error": self.error, "warnings": self.warnings, "not_analyzed": self.not_analyzed,
