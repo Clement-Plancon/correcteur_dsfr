@@ -226,3 +226,99 @@ def make_xlsx(path: Path, parts: dict[str, str] | None = None) -> Path:
         for name, data in {**XLSX_PARTS, **(parts or {})}.items():
             zf.writestr(name, data)
     return path
+
+
+# --- OpenDocument -----------------------------------------------------------------------------
+
+O_NS = ('xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" '
+        'xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" '
+        'xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" '
+        'xmlns:draw="urn:oasis:names:tc:opendocument:xmlns:drawing:1.0" '
+        'xmlns:style="urn:oasis:names:tc:opendocument:xmlns:style:1.0" '
+        'xmlns:presentation="urn:oasis:names:tc:opendocument:xmlns:presentation:1.0" '
+        'xmlns:svg="urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0" '
+        'xmlns:xlink="http://www.w3.org/1999/xlink" office:version="1.3"')
+ODF_MIME = {"odt": "application/vnd.oasis.opendocument.text",
+            "odp": "application/vnd.oasis.opendocument.presentation",
+            "ods": "application/vnd.oasis.opendocument.spreadsheet"}
+
+
+def _odf_doc(body: str) -> str:
+    return (f'<?xml version="1.0" encoding="UTF-8"?>\n<office:document-content {O_NS}>'
+            f'<office:body>{body}</office:body></office:document-content>')
+
+
+ODT_CONTENT = _odf_doc(
+    '<office:text>'
+    '<text:h text:outline-level="1">Rapport anuel</text:h>'
+    # « enfant » coupé entre le texte direct et un span ; une note au milieu.
+    '<text:p text:style-name="P1">Il voit les enf<text:span text:style-name="T1">ant</text:span> jouer'
+    '<text:note text:id="n1" text:note-class="footnote"><text:note-citation>1</text:note-citation>'
+    '<text:note-body><text:p>Une note avec un eror.</text:p></text:note-body></text:note>.</text:p>'
+    '<text:p>Page <text:page-number>3</text:page-number> sur<text:s text:c="2"/>dix<text:tab/>fin.</text:p>'
+    '<text:p>Lien <text:a xlink:href="https://exemple.fr">vers le sitte</text:a> officiel.</text:p>'
+    '<text:p>Texte\n   mal   normalisé avec une eror.</text:p>'
+    '<table:table table:name="Tableau1"><table:table-row><table:table-cell><text:p>Case A</text:p>'
+    '</table:table-cell><table:table-cell><text:p>Les agent ont travailler.</text:p></table:table-cell>'
+    '</table:table-row></table:table>'
+    '<text:table-of-content><text:index-body><text:p>Rapport anuel 1</text:p></text:index-body>'
+    '</text:table-of-content>'
+    '<text:tracked-changes><text:changed-region text:id="c1"><text:deletion><text:p>Texte suprimé</text:p>'
+    '</text:deletion></text:changed-region></text:tracked-changes>'
+    '<text:p><office:annotation><text:p>Commentaire avec faute</text:p></office:annotation>Fin du documment.</text:p>'
+    '</office:text>')
+ODT_STYLES = (f'<?xml version="1.0" encoding="UTF-8"?>\n<office:document-styles {O_NS}><office:styles/>'
+              '<office:automatic-styles><style:page-layout style:name="pm1"/></office:automatic-styles>'
+              '<office:master-styles><style:master-page style:name="Standard" style:page-layout-name="pm1">'
+              '<style:header><text:p>Ministère des financces</text:p></style:header></style:master-page>'
+              '</office:master-styles></office:document-styles>')
+
+ODS_CONTENT = _odf_doc(
+    '<office:spreadsheet><table:table table:name="Synthèse">'
+    '<table:table-row><table:table-cell office:value-type="string"><text:p>Libellé</text:p></table:table-cell>'
+    '<table:table-cell office:value-type="float" office:value="12.5"><text:p>12,5</text:p></table:table-cell>'
+    '<table:table-cell office:value-type="string"><text:p>SNCF</text:p></table:table-cell></table:table-row>'
+    '<table:table-row table:number-rows-repeated="2"><table:table-cell table:number-columns-repeated="2" '
+    'office:value-type="string"><text:p>Les agent sont satisfait</text:p></table:table-cell></table:table-row>'
+    '<table:table-row><table:table-cell table:formula="of:=A1&amp;&quot;x&quot;" office:value-type="string">'
+    '<text:p>Libellé erreurr</text:p></table:table-cell><table:covered-table-cell/>'
+    '<table:table-cell office:value-type="string"><text:p>Ligne une</text:p><text:p>Ligne deuxx</text:p>'
+    '</table:table-cell></table:table-row>'
+    '</table:table></office:spreadsheet>')
+
+ODP_CONTENT = _odf_doc(
+    '<office:presentation>'
+    '<draw:page draw:name="page1">'
+    '<draw:frame presentation:class="title" draw:name="Titre"><draw:text-box><text:p>Bilan anuel</text:p>'
+    '</draw:text-box></draw:frame>'
+    '<draw:frame presentation:class="outline"><draw:text-box><text:list><text:list-item>'
+    '<text:p>Les agent ont travailler.</text:p></text:list-item></text:list></draw:text-box></draw:frame>'
+    '<draw:frame presentation:class="page-number"><draw:text-box><text:p><text:page-number>1</text:page-number>'
+    '</text:p></draw:text-box></draw:frame>'
+    '<presentation:notes><draw:page-thumbnail/><draw:frame presentation:class="notes"><draw:text-box>'
+    '<text:p>Penser a remercier.</text:p></draw:text-box></draw:frame></presentation:notes>'
+    '</draw:page>'
+    '<draw:page draw:name="page2"><draw:custom-shape draw:name="Forme"><text:p>Seconde diapo</text:p>'
+    '</draw:custom-shape></draw:page>'
+    '</office:presentation>')
+
+
+def make_odf(path: Path, kind: str, content: str, styles: str | None = None,
+             extra: dict[str, str] | None = None) -> Path:
+    manifest = ('<?xml version="1.0" encoding="UTF-8"?>\n<manifest:manifest '
+                'xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.3">'
+                f'<manifest:file-entry manifest:full-path="/" manifest:media-type="{ODF_MIME[kind]}"/>'
+                '<manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/>'
+                + ('<manifest:file-entry manifest:full-path="styles.xml" manifest:media-type="text/xml"/>'
+                   if styles else '')
+                + '</manifest:manifest>')
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as zf:
+        zf.writestr(zipfile.ZipInfo("mimetype"), ODF_MIME[kind], compress_type=zipfile.ZIP_STORED)
+        zf.writestr("content.xml", content)
+        if styles:
+            zf.writestr("styles.xml", styles)
+        extra = extra or {}
+        zf.writestr("META-INF/manifest.xml", extra.pop("META-INF/manifest.xml", manifest))
+        for k, v in extra.items():
+            zf.writestr(k, v)
+    return path

@@ -14,7 +14,7 @@ selon le [versionnage sémantique](https://semver.org/lang/fr/).
   vérification partielle des paragraphes modifiés, comparaison, statistiques,
   outils linguistiques, dictionnaires, paramètres, administration.
 - Documents : file de tâches isolée en sous-processus ; TXT, Markdown, CSV ;
-  Word (DOCX), PowerPoint (PPTX) et Excel (XLSX, cellules de texte) avec correction ciblée des nœuds de texte,
+  Word (DOCX), PowerPoint (PPTX) et Excel (XLSX, cellules de texte), OpenDocument (ODT, ODP, ODS) avec correction ciblée des nœuds de texte,
   protection des champs, rapport de fidélité, vérification après export.
 - Déploiement Docker Compose durci (réseau interne, conteneurs non root en lecture
   seule, CSP stricte) et scripts hors ligne : construction, export, installation,

@@ -26,8 +26,8 @@ partiellement. Il est mis à jour à chaque lot de travail.
 
 Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
 
-- Formats pris en charge : TXT, Markdown, CSV, DOCX, PPTX, XLSX. Tous les autres sont
-  **refusés** (OpenDocument, anciens formats Office, RTF, HTML, PDF, images).
+- Formats pris en charge : TXT, Markdown, CSV, DOCX, PPTX, XLSX, ODT, ODP, ODS. Tous
+  les autres sont **refusés** (anciens formats Office, RTF, HTML, PDF, images).
 - Pas d'OCR : le texte présent dans les images n'est jamais analysé.
 - Word et PowerPoint : graphiques, SmartArt et objets incorporés non analysés ;
   champs (sommaire, numéros, dates) jamais modifiés ; une correction couvrant
@@ -37,6 +37,9 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
 - Excel : seules les cellules de texte sont analysées ; une correction s'applique à
   toutes les cellules contenant exactement le même texte ; commentaires, formes et
   graphiques non analysés.
+- OpenDocument : un paragraphe contenant des espaces non normalisés dans le fichier
+  est analysé mais non modifiable ; les espaces multiples codés ne sont jamais
+  modifiés ; index générés et commentaires non analysés.
 - Les corrections exportées ne sont pas enregistrées comme modifications suivies.
 - Un document signé numériquement perd la validité de sa signature après
   correction (avertissement affiché).

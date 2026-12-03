@@ -38,7 +38,9 @@ La liste exacte des formats acceptés par une instance est fournie par l'API
 | Word/PowerPoint avec macros (`.docm`, `.pptm`) | — | — | Refusé par sécurité |
 | Excel (`.xlsx`) | Cellules de texte (jamais formules, nombres, dates, codes) | Oui | **Pris en charge, avec limites** |
 | Excel avec macros (`.xlsm`) | — | — | Refusé par sécurité |
-| OpenDocument (`.odt`, `.odp`, `.ods`) | — | — | Non pris en charge (prévu, phase 4) |
+| OpenDocument texte (`.odt`) | Corps, titres, tableaux, notes, en-têtes et pieds de page, zones de texte | Oui | **Pris en charge, avec limites** |
+| OpenDocument présentation (`.odp`) | Diapositives, tableaux, notes de l'orateur | Oui | **Pris en charge, avec limites** |
+| OpenDocument classeur (`.ods`) | Cellules de texte (jamais formules, nombres, dates, codes) | Oui | **Pris en charge, avec limites** |
 | Anciens formats Office (`.doc`, `.ppt`, `.xls`) | — | — | Non pris en charge (prévu via conversion LibreOffice, phase 4) |
 | RTF, HTML | — | — | Non pris en charge (prévu, phase 4) |
 | PDF | — | — | Non pris en charge (prévu : texte natif, puis OCR local, phase 5) |
@@ -114,12 +116,42 @@ Limites :
 - le texte d'une cellule est limité à 32 767 caractères : une correction qui
   dépasserait cette limite n'est pas appliquée.
 
+## Détail : OpenDocument (ODT, ODP, ODS)
+
+Analysé :
+- ODT : corps, titres (niveau), tableaux (« Tableau « nom », ligne l, cellule c »),
+  notes de bas de page et de fin, en-têtes et pieds de page, zones de texte, liens ;
+- ODP : diapositives dans l'ordre, titres, zones de texte et formes, tableaux,
+  notes de l'orateur ;
+- ODS : cellules de texte de chaque feuille, avec la même exclusion que pour Excel
+  (formules, nombres, dates, sigles et codes jamais analysés).
+
+Jamais modifié (protégé) : champs (numéros de page, dates, renvois…), espaces
+multiples codés, tabulations, sauts de ligne, appels de notes.
+
+Non analysé (signalé) : tables des matières et index (texte généré), texte supprimé
+en suivi des modifications, commentaires, objets incorporés, texte des images,
+pages maîtresses des présentations.
+
+Limites :
+- un paragraphe dont le fichier contient des espaces « bruts » (retours à la ligne,
+  tabulations ou espaces multiples non codés, cas des fichiers produits par
+  certains outils) est analysé mais **non modifiable**, car l'affichage normalise
+  ces espaces ; il est signalé ;
+- une correction qui introduirait des espaces multiples ou une tabulation n'est pas
+  appliquée ; une correction qui toucherait des espaces multiples codés non plus ;
+- ODS : une cellule répétée (même contenu sur plusieurs cellules contiguës) est
+  corrigée partout (signalé) ;
+- documents chiffrés : refusés ; documents signés : signature invalidée (signalé) ;
+- mêmes règles de mise en forme que pour Word.
+
 ## Tests de fidélité
 
-- `backend/tests/test_docx.py`, `test_pptx.py`, `test_xlsx.py` : documents construits
+- `backend/tests/test_docx.py`, `test_pptx.py`, `test_xlsx.py`, `test_odf.py` : documents construits
   à la main couvrant les cas difficiles (runs fragmentés, champs, notes, zones de
   texte, tableaux, diapositives et feuilles masquées, ordre de présentation, chaînes
-  partagées, texte enrichi, formules), comparaison octet
+  partagées, texte enrichi, formules, champs, espaces codés, index générés, suivi
+  des modifications, cellules répétées), comparaison octet
   par octet des parties non modifiées, ouverture du fichier corrigé par LibreOffice.
 - Contrôle manuel réalisé sur des documents produits par pandoc et LibreOffice :
   le texte extrait par LibreOffice du fichier corrigé ne diffère de l'original que

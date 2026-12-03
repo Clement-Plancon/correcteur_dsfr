@@ -42,6 +42,9 @@ def _load() -> None:
         register(DocxAdapter())
         register(PptxAdapter())
         register(XlsxAdapter())
+        from .odf_adapter import OdpAdapter, OdsAdapter, OdtAdapter
+        for a in (OdtAdapter(), OdpAdapter(), OdsAdapter()):
+            register(a)
     except ImportError:  # pragma: no cover
         pass
     _loaded = True

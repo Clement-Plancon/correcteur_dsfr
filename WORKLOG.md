@@ -41,3 +41,11 @@
   appliquée à toutes les cellules qui la partagent, signalé) ; formules et leurs
   résultats jamais lus ; `rPh` ignoré. Essai LibreOffice → API → LibreOffice : 4
   corrections, montants et codes intacts.
+- OpenDocument : un seul moteur pour ODT/ODP/ODS (texte direct et « queues » des
+  enfants comme morceaux modifiables ; champs et `text:s` protégés ; notes,
+  annotations, cadres exclus du paragraphe). LibreOffice refusait les fichiers de
+  test (« source file could not be loaded ») : `styles.xml` absent du manifeste →
+  corrigé dans les fixtures. Fichiers réels produits par LibreOffice : un champ seul
+  (numéro de page des notes ODP) apparaissait comme segment → paragraphes sans texte
+  modifiable ignorés. Aller-retour API + diff LibreOffice : seules les corrections
+  diffèrent.
