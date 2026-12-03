@@ -33,10 +33,10 @@ cd backend && uv run python ../evaluation/benchmark.py --split test --perf --out
 
 | Configuration | Précision | Rappel | F1 | F0.5 | Faux positifs | Manqués | FP / 1000 mots | 1ʳᵉ suggestion exacte | Une suggestion exacte | Latence médiane |
 |---|---|---|---|---|---|---|---|---|---|---|
-| LanguageTool seul | 0,972 | 0,842 | 0,902 | **0,943** | 2 | 13 | 2,15 | 0,855 | 0,942 | 52,1 ms |
-| Grammalecte seul | 0,903 | 0,793 | 0,844 | **0,878** | 7 | 17 | 7,51 | 0,892 | 0,939 | 47,7 ms |
+| LanguageTool seul | 0,972 | 0,842 | 0,902 | **0,943** | 2 | 13 | 2,15 | 0,855 | 0,942 | 52,0 ms |
+| Grammalecte seul | 0,903 | 0,793 | 0,844 | **0,878** | 7 | 17 | 7,51 | 0,892 | 0,939 | 44,1 ms |
 | Juxtaposition (sans fusion) | 0,897 | 0,951 | 0,923 | **0,907** | 9 | 4 | 9,66 | 0,846 | 0,923 | 52,0 ms |
-| Fusion orchestrée | 0,907 | 0,951 | 0,929 | **0,915** | 8 | 4 | 8,58 | 0,885 | 0,949 | 52,0 ms |
+| Fusion orchestrée | 0,907 | 0,951 | 0,929 | **0,915** | 8 | 4 | 8,58 | 0,885 | 0,949 | 52,2 ms |
 | Fusion + politique P1/P2 | 0,963 | 0,951 | 0,957 | **0,961** | 3 | 4 | 3,22 | 0,885 | 0,949 | 52,2 ms |
 
 Répartition pour la configuration retenue (fusion + politique) :
@@ -55,11 +55,11 @@ couverts par la configuration retenue, 6 suggestions facultatives au total.
 
 | Configuration | Précision | Rappel | F1 | F0.5 | Faux positifs | Manqués | FP / 1000 mots | 1ʳᵉ suggestion exacte | Une suggestion exacte | Latence médiane |
 |---|---|---|---|---|---|---|---|---|---|---|
-| LanguageTool seul | 0,919 | 0,790 | 0,850 | **0,890** | 10 | 30 | 6,5 | 0,779 | 0,903 | 52,1 ms |
-| Grammalecte seul | 0,915 | 0,832 | 0,872 | **0,897** | 11 | 24 | 7,15 | 0,765 | 0,891 | 47,5 ms |
-| Juxtaposition (sans fusion) | 0,865 | 0,937 | 0,899 | **0,878** | 21 | 9 | 13,65 | 0,754 | 0,866 | 52,1 ms |
-| Fusion orchestrée | 0,905 | 0,937 | 0,921 | **0,912** | 14 | 9 | 9,1 | 0,761 | 0,881 | 53,8 ms |
-| Fusion + politique P1/P2 | 0,957 | 0,937 | 0,947 | **0,953** | 6 | 9 | 3,9 | 0,761 | 0,881 | 52,2 ms |
+| LanguageTool seul | 0,919 | 0,790 | 0,850 | **0,890** | 10 | 30 | 6,5 | 0,779 | 0,903 | 52,0 ms |
+| Grammalecte seul | 0,915 | 0,832 | 0,872 | **0,897** | 11 | 24 | 7,15 | 0,765 | 0,891 | 44,1 ms |
+| Juxtaposition (sans fusion) | 0,865 | 0,937 | 0,899 | **0,878** | 21 | 9 | 13,65 | 0,754 | 0,866 | 52,0 ms |
+| Fusion orchestrée | 0,905 | 0,937 | 0,921 | **0,912** | 14 | 9 | 9,1 | 0,761 | 0,881 | 52,1 ms |
+| Fusion + politique P1/P2 | 0,957 | 0,937 | 0,947 | **0,953** | 6 | 9 | 3,9 | 0,761 | 0,881 | 52,0 ms |
 
 ## Décisions tirées des mesures
 
@@ -87,10 +87,10 @@ ci-dessus :
 
 | Caractères | Durée |
 |---|---|
-| 1000 | 0,191 s |
-| 10000 | 1,174 s |
-| 50000 | 3,157 s |
-| 200000 | 8,33 s |
+| 1000 | 0,183 s |
+| 10000 | 1,138 s |
+| 50000 | 2,407 s |
+| 200000 | 7,938 s |
 
 Latence médiane par phrase : environ 50 ms (voir tableaux). Les mesures de mémoire
 par conteneur et de charge multi-utilisateur sont réalisées dans l'environnement

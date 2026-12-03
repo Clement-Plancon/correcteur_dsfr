@@ -36,15 +36,15 @@
      "detected": 45,
      "top1": 36
     },
-    "conjugaison": {
-     "gold": 35,
-     "detected": 27,
-     "top1": 23
-    },
     "typographie": {
      "gold": 14,
      "detected": 4,
      "top1": 4
+    },
+    "conjugaison": {
+     "gold": 35,
+     "detected": 27,
+     "top1": 23
     }
    },
    "style": {
@@ -91,9 +91,191 @@
      "fp": 1
     }
    },
+   "false_negatives": [
+    {
+     "id": "dc-006",
+     "original": "envoyer",
+     "attendu": "envoyé",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "dc-011",
+     "original": "peut",
+     "attendu": "puisse",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "dc-014",
+     "original": "faisez",
+     "attendu": "faites",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "dc-015",
+     "original": "disez",
+     "attendu": "dites",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "dc-025",
+     "original": "Vas",
+     "attendu": "Va",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "dc-026",
+     "original": "Manges",
+     "attendu": "Mange",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "dc-029",
+     "original": "serai",
+     "attendu": "serais",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "dc-032",
+     "original": "traiter",
+     "attendu": "traités",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "dg-003",
+     "original": "nouvelle",
+     "attendu": "nouvelles",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-022",
+     "original": "présenté",
+     "attendu": "présentées",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-026",
+     "original": "que",
+     "attendu": "dont",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-027",
+     "original": "dont",
+     "attendu": "que",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-030",
+     "original": "pallier à",
+     "attendu": "pallier",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-036",
+     "original": "quelque",
+     "attendu": "quelques",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-044",
+     "original": "permise",
+     "attendu": "permis",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "do-016",
+     "original": "ces",
+     "attendu": "ses",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "do-018",
+     "original": "et",
+     "attendu": "est",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "do-027",
+     "original": "voir",
+     "attendu": "voire",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "do-029",
+     "original": "leurs",
+     "attendu": "leur",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "do-032",
+     "original": "français",
+     "attendu": "Français",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "dt-003",
+     "original": "!!",
+     "attendu": " !",
+     "categorie": "typographie"
+    },
+    {
+     "id": "dt-004",
+     "original": "??",
+     "attendu": " ?",
+     "categorie": "typographie"
+    },
+    {
+     "id": "dt-005",
+     "original": " :",
+     "attendu": " :",
+     "categorie": "typographie"
+    },
+    {
+     "id": "dt-007",
+     "original": "...",
+     "attendu": "…",
+     "categorie": "typographie"
+    },
+    {
+     "id": "dt-008",
+     "original": "\"oui\"",
+     "attendu": "« oui »",
+     "categorie": "typographie"
+    },
+    {
+     "id": "dt-009",
+     "original": " ",
+     "attendu": " ",
+     "categorie": "typographie"
+    },
+    {
+     "id": "dt-010",
+     "original": " ",
+     "attendu": " ",
+     "categorie": "typographie"
+    },
+    {
+     "id": "dt-011",
+     "original": " ;",
+     "attendu": " ;",
+     "categorie": "typographie"
+    },
+    {
+     "id": "dt-013",
+     "original": "1500000",
+     "attendu": "1 500 000",
+     "categorie": "typographie"
+    },
+    {
+     "id": "dt-014",
+     "original": "1er",
+     "attendu": "1ᵉʳ",
+     "categorie": "typographie"
+    }
+   ],
    "latency_ms": {
-    "median": 52.1,
-    "p95": 71.9
+    "median": 52.0,
+    "p95": 68.1
    }
   },
   "gl": {
@@ -124,15 +306,15 @@
      "detected": 42,
      "top1": 33
     },
-    "conjugaison": {
-     "gold": 35,
-     "detected": 32,
-     "top1": 23
-    },
     "typographie": {
      "gold": 14,
      "detected": 13,
      "top1": 8
+    },
+    "conjugaison": {
+     "gold": 35,
+     "detected": 32,
+     "top1": 23
     }
    },
    "style": {
@@ -189,9 +371,155 @@
      "fp": 1
     }
    },
+   "false_negatives": [
+    {
+     "id": "dc-011",
+     "original": "peut",
+     "attendu": "puisse",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "dc-017",
+     "original": "prendront",
+     "attendu": "prendrons",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "dc-029",
+     "original": "serai",
+     "attendu": "serais",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "dg-008",
+     "original": "encourageant",
+     "attendu": "encourageants",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-012",
+     "original": "viendra",
+     "attendu": "viendront",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-018",
+     "original": "avait",
+     "attendu": "avez",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-026",
+     "original": "que",
+     "attendu": "dont",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-027",
+     "original": "dont",
+     "attendu": "que",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-030",
+     "original": "pallier à",
+     "attendu": "pallier",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-032",
+     "original": "On a pas",
+     "attendu": "On n’a pas",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-033",
+     "original": "On est pas",
+     "attendu": "On n’est pas",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-038",
+     "original": "travails",
+     "attendu": "travaux",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-040",
+     "original": "a",
+     "attendu": "ont",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-042",
+     "original": "avait",
+     "attendu": "avez",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-044",
+     "original": "permise",
+     "attendu": "permis",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "do-015",
+     "original": "son",
+     "attendu": "sont",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "do-016",
+     "original": "ces",
+     "attendu": "ses",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "do-018",
+     "original": "et",
+     "attendu": "est",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "do-020",
+     "original": "ou",
+     "attendu": "où",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "do-029",
+     "original": "leurs",
+     "attendu": "leur",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "do-031",
+     "original": "les",
+     "attendu": "Les",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "do-033",
+     "original": "Français",
+     "attendu": "français",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "do-050",
+     "original": "fais",
+     "attendu": "fait",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "dt-012",
+     "original": "14h30",
+     "attendu": "14 h 30",
+     "categorie": "typographie"
+    }
+   ],
    "latency_ms": {
-    "median": 47.5,
-    "p95": 68.0
+    "median": 44.1,
+    "p95": 64.1
    }
   },
   "union": {
@@ -222,15 +550,15 @@
      "detected": 47,
      "top1": 38
     },
-    "conjugaison": {
-     "gold": 35,
-     "detected": 33,
-     "top1": 26
-    },
     "typographie": {
      "gold": 14,
      "detected": 14,
      "top1": 9
+    },
+    "conjugaison": {
+     "gold": 35,
+     "detected": 33,
+     "top1": 26
     }
    },
    "style": {
@@ -322,9 +650,65 @@
      "fp": 1
     }
    },
+   "false_negatives": [
+    {
+     "id": "dc-011",
+     "original": "peut",
+     "attendu": "puisse",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "dc-029",
+     "original": "serai",
+     "attendu": "serais",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "dg-026",
+     "original": "que",
+     "attendu": "dont",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-027",
+     "original": "dont",
+     "attendu": "que",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-030",
+     "original": "pallier à",
+     "attendu": "pallier",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-044",
+     "original": "permise",
+     "attendu": "permis",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "do-016",
+     "original": "ces",
+     "attendu": "ses",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "do-018",
+     "original": "et",
+     "attendu": "est",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "do-029",
+     "original": "leurs",
+     "attendu": "leur",
+     "categorie": "orthographe"
+    }
+   ],
    "latency_ms": {
-    "median": 52.1,
-    "p95": 76.6
+    "median": 52.0,
+    "p95": 72.1
    }
   },
   "fusion": {
@@ -355,15 +739,15 @@
      "detected": 47,
      "top1": 37
     },
-    "conjugaison": {
-     "gold": 35,
-     "detected": 33,
-     "top1": 25
-    },
     "typographie": {
      "gold": 14,
      "detected": 14,
      "top1": 9
+    },
+    "conjugaison": {
+     "gold": 35,
+     "detected": 33,
+     "top1": 25
     }
    },
    "style": {
@@ -445,8 +829,64 @@
      "fp": 1
     }
    },
+   "false_negatives": [
+    {
+     "id": "dc-011",
+     "original": "peut",
+     "attendu": "puisse",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "dc-029",
+     "original": "serai",
+     "attendu": "serais",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "dg-026",
+     "original": "que",
+     "attendu": "dont",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-027",
+     "original": "dont",
+     "attendu": "que",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-030",
+     "original": "pallier à",
+     "attendu": "pallier",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-044",
+     "original": "permise",
+     "attendu": "permis",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "do-016",
+     "original": "ces",
+     "attendu": "ses",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "do-018",
+     "original": "et",
+     "attendu": "est",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "do-029",
+     "original": "leurs",
+     "attendu": "leur",
+     "categorie": "orthographe"
+    }
+   ],
    "latency_ms": {
-    "median": 53.8,
+    "median": 52.1,
     "p95": 72.4
    }
   },
@@ -478,15 +918,15 @@
      "detected": 47,
      "top1": 37
     },
-    "conjugaison": {
-     "gold": 35,
-     "detected": 33,
-     "top1": 25
-    },
     "typographie": {
      "gold": 14,
      "detected": 14,
      "top1": 9
+    },
+    "conjugaison": {
+     "gold": 35,
+     "detected": 33,
+     "top1": 25
     }
    },
    "style": {
@@ -543,9 +983,65 @@
      "fp": 1
     }
    },
+   "false_negatives": [
+    {
+     "id": "dc-011",
+     "original": "peut",
+     "attendu": "puisse",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "dc-029",
+     "original": "serai",
+     "attendu": "serais",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "dg-026",
+     "original": "que",
+     "attendu": "dont",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-027",
+     "original": "dont",
+     "attendu": "que",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-030",
+     "original": "pallier à",
+     "attendu": "pallier",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "dg-044",
+     "original": "permise",
+     "attendu": "permis",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "do-016",
+     "original": "ces",
+     "attendu": "ses",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "do-018",
+     "original": "et",
+     "attendu": "est",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "do-029",
+     "original": "leurs",
+     "attendu": "leur",
+     "categorie": "orthographe"
+    }
+   ],
    "latency_ms": {
-    "median": 52.2,
-    "p95": 72.2
+    "median": 52.0,
+    "p95": 71.9
    }
   }
  },

@@ -36,15 +36,15 @@
      "detected": 28,
      "top1": 24
     },
-    "grammaire": {
-     "gold": 27,
-     "detected": 24,
-     "top1": 20
-    },
     "typographie": {
      "gold": 8,
      "detected": 3,
      "top1": 3
+    },
+    "grammaire": {
+     "gold": 27,
+     "detected": 24,
+     "top1": 20
     }
    },
    "style": {
@@ -66,9 +66,89 @@
      "fp": 1
     }
    },
+   "false_negatives": [
+    {
+     "id": "tg-017",
+     "original": "Quelque soit",
+     "attendu": "Quel que soit",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tg-018",
+     "original": "On a jamais",
+     "attendu": "On n’a jamais",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tg-019",
+     "original": "que",
+     "attendu": "dont",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tc-004",
+     "original": "valider",
+     "attendu": "validé",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tc-010",
+     "original": "contredites",
+     "attendu": "contredisez",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tc-015",
+     "original": "Envoies",
+     "attendu": "Envoie",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tc-017",
+     "original": "renvoyé",
+     "attendu": "renvoyer",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tc-018",
+     "original": "distribuer",
+     "attendu": "distribué",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tt-002",
+     "original": "!!",
+     "attendu": " !",
+     "categorie": "typographie"
+    },
+    {
+     "id": "tt-003",
+     "original": "...",
+     "attendu": "…",
+     "categorie": "typographie"
+    },
+    {
+     "id": "tt-004",
+     "original": " :",
+     "attendu": " :",
+     "categorie": "typographie"
+    },
+    {
+     "id": "tt-005",
+     "original": " ",
+     "attendu": " ",
+     "categorie": "typographie"
+    },
+    {
+     "id": "tt-008",
+     "original": "\"non\"",
+     "attendu": "« non »",
+     "categorie": "typographie"
+    }
+   ],
    "latency_ms": {
-    "median": 52.1,
-    "p95": 75.8
+    "median": 52.0,
+    "p95": 72.4
    }
   },
   "gl": {
@@ -99,15 +179,15 @@
      "detected": 22,
      "top1": 20
     },
-    "grammaire": {
-     "gold": 27,
-     "detected": 20,
-     "top1": 18
-    },
     "typographie": {
      "gold": 8,
      "detected": 7,
      "top1": 5
+    },
+    "grammaire": {
+     "gold": 27,
+     "detected": 20,
+     "top1": 18
     }
    },
    "style": {
@@ -149,9 +229,113 @@
      "fp": 1
     }
    },
+   "false_negatives": [
+    {
+     "id": "to-013",
+     "original": "son",
+     "attendu": "sont",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "to-015",
+     "original": "ou",
+     "attendu": "où",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "to-020",
+     "original": "sensé",
+     "attendu": "censé",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "to-021",
+     "original": "la",
+     "attendu": "La",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "to-022",
+     "original": "peut être",
+     "attendu": "peut-être",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "to-023",
+     "original": "rendez vous",
+     "attendu": "rendez-vous",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tg-009",
+     "original": "somme",
+     "attendu": "sommes",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tg-010",
+     "original": "délibère",
+     "attendu": "délibèrent",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tg-012",
+     "original": "recevra",
+     "attendu": "recevront",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tg-018",
+     "original": "On a jamais",
+     "attendu": "On n’a jamais",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tg-019",
+     "original": "que",
+     "attendu": "dont",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tc-008",
+     "original": "aurions",
+     "attendu": "avions",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tc-017",
+     "original": "renvoyé",
+     "attendu": "renvoyer",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tc-018",
+     "original": "distribuer",
+     "attendu": "distribué",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tt-006",
+     "original": "9h15",
+     "attendu": "9 h 15",
+     "categorie": "typographie"
+    },
+    {
+     "id": "tx-005",
+     "original": "somme",
+     "attendu": "sommes",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tx-005",
+     "original": "vu",
+     "attendu": "vus",
+     "categorie": "grammaire"
+    }
+   ],
    "latency_ms": {
-    "median": 47.7,
-    "p95": 64.1
+    "median": 44.1,
+    "p95": 60.0
    }
   },
   "union": {
@@ -182,15 +366,15 @@
      "detected": 28,
      "top1": 24
     },
-    "grammaire": {
-     "gold": 27,
-     "detected": 25,
-     "top1": 21
-    },
     "typographie": {
      "gold": 8,
      "detected": 8,
      "top1": 6
+    },
+    "grammaire": {
+     "gold": 27,
+     "detected": 25,
+     "top1": 21
     }
    },
    "style": {
@@ -242,9 +426,35 @@
      "fp": 1
     }
    },
+   "false_negatives": [
+    {
+     "id": "tg-018",
+     "original": "On a jamais",
+     "attendu": "On n’a jamais",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tg-019",
+     "original": "que",
+     "attendu": "dont",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tc-017",
+     "original": "renvoyé",
+     "attendu": "renvoyer",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tc-018",
+     "original": "distribuer",
+     "attendu": "distribué",
+     "categorie": "conjugaison"
+    }
+   ],
    "latency_ms": {
     "median": 52.0,
-    "p95": 72.4
+    "p95": 75.9
    }
   },
   "fusion": {
@@ -275,15 +485,15 @@
      "detected": 28,
      "top1": 25
     },
-    "grammaire": {
-     "gold": 27,
-     "detected": 25,
-     "top1": 23
-    },
     "typographie": {
      "gold": 8,
      "detected": 8,
      "top1": 6
+    },
+    "grammaire": {
+     "gold": 27,
+     "detected": 25,
+     "top1": 23
     }
    },
    "style": {
@@ -330,9 +540,35 @@
      "fp": 1
     }
    },
+   "false_negatives": [
+    {
+     "id": "tg-018",
+     "original": "On a jamais",
+     "attendu": "On n’a jamais",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tg-019",
+     "original": "que",
+     "attendu": "dont",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tc-017",
+     "original": "renvoyé",
+     "attendu": "renvoyer",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tc-018",
+     "original": "distribuer",
+     "attendu": "distribué",
+     "categorie": "conjugaison"
+    }
+   ],
    "latency_ms": {
-    "median": 52.0,
-    "p95": 76.0
+    "median": 52.2,
+    "p95": 80.1
    }
   },
   "optimisee": {
@@ -363,15 +599,15 @@
      "detected": 28,
      "top1": 25
     },
-    "grammaire": {
-     "gold": 27,
-     "detected": 25,
-     "top1": 23
-    },
     "typographie": {
      "gold": 8,
      "detected": 8,
      "top1": 6
+    },
+    "grammaire": {
+     "gold": 27,
+     "detected": 25,
+     "top1": 23
     }
    },
    "style": {
@@ -398,9 +634,35 @@
      "fp": 1
     }
    },
+   "false_negatives": [
+    {
+     "id": "tg-018",
+     "original": "On a jamais",
+     "attendu": "On n’a jamais",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tg-019",
+     "original": "que",
+     "attendu": "dont",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tc-017",
+     "original": "renvoyé",
+     "attendu": "renvoyer",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tc-018",
+     "original": "distribuer",
+     "attendu": "distribué",
+     "categorie": "conjugaison"
+    }
+   ],
    "latency_ms": {
     "median": 52.2,
-    "p95": 75.6
+    "p95": 76.1
    }
   }
  },
@@ -411,19 +673,19 @@
  "performance": [
   {
    "characters": 1000,
-   "seconds": 0.191
+   "seconds": 0.183
   },
   {
    "characters": 10000,
-   "seconds": 1.174
+   "seconds": 1.138
   },
   {
    "characters": 50000,
-   "seconds": 3.157
+   "seconds": 2.407
   },
   {
    "characters": 200000,
-   "seconds": 8.33
+   "seconds": 7.938
   }
  ]
 }
