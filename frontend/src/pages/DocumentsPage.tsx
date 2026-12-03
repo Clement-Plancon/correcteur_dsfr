@@ -362,8 +362,12 @@ function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
             </Button>
           </div>
           <p className={fr.cx("fr-text--xs", "fr-mb-1w")}>
-            Aperçu du texte extrait : la mise en page n’est pas représentée. Le fichier exporté conserve la mise en
-            forme de l’original.
+            Aperçu du texte extrait : la mise en page n’est pas représentée.
+            {job.annotations
+              ? " La copie annotée conserve le contenu de l’original et y ajoute les corrections en commentaires."
+              : job.reinjection
+                ? " Le fichier exporté conserve la mise en forme de l’original."
+                : " Ce format ne permet que l’export du texte corrigé et du rapport."}
           </p>
           <div className="preview-body" style={{ fontSize: `${zoom}%` }}>
             {groupSegments.length === 0 && <p>Aucun segment {q ? "ne contient ce texte" : "dans cette partie"}.</p>}

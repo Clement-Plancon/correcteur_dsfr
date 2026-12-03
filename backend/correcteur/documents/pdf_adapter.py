@@ -24,7 +24,9 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from . import ocr
 from .base import Adapter, ApplyReport, DocumentError, Edit, Extraction, Segment, Warning_
+from .ocr import OCR_FLAG
 
 MAX_PAGES = 2000
 MAX_CHARS = 5_000_000
@@ -48,6 +50,7 @@ class Line:
     bottom: float
     top: float
     size: float
+    group: tuple | None = None  # bloc et paragraphe détectés par l'OCR
 
     @property
     def text(self) -> str:
@@ -76,6 +79,10 @@ class Layout:
     total_chars: int
     furniture: int  # lignes d'en-tête ou de pied de page écartées
     body_size: float
+    ocr_pages: list[int] = field(default_factory=list)
+    ocr_skipped: list[int] = field(default_factory=list)
+    ocr_confidence: float = 0.0
+    ocr_boxes: dict[int, tuple] = field(default_factory=dict)
 
 
 def _open(path: Path):
@@ -173,10 +180,13 @@ def _furniture(pages: list[tuple[float, list[Line]]]) -> set[tuple[int, int]]:
 
 def _breaks(prev: Line, ln: Line, right_edge: float, gap_ref: float, para: Para) -> bool:
     size = max(prev.size, ln.size, 1.0)
+    if prev.group is not None and ln.group is not None and prev.group != ln.group:
+        return True  # OCR : paragraphes distincts pour Tesseract
     if abs(prev.size - ln.size) > 0.15 * size:
         return True
     if ln.top > prev.top + 0.3 * size:  # remontée : nouvelle colonne ou bloc positionné
-        return True
+        # sauf phrase visiblement poursuivie en haut de la colonne suivante
+        return not (ln.text.lstrip()[:1].islower() and not prev.text.rstrip().endswith(STRONG_END))
     if prev.bottom - ln.top > gap_ref + 0.25 * size:  # interligne plus grand que la normale de la page
         return True
     if BULLET.match(ln.text.lstrip()):
@@ -194,14 +204,20 @@ def _breaks(prev: Line, ln: Line, right_edge: float, gap_ref: float, para: Para)
     return ln.left > prev.right  # ligne placée à droite de la précédente : autre bloc
 
 
-def _join(para: Para, chars: list[tuple[str, int]]) -> None:
-    """Ajoute une ligne au paragraphe : espace de liaison, ou recollage d'une césure."""
+def _join(para: Para, chars: list[tuple[str, int]], ocr: bool = False) -> None:
+    """Ajoute une ligne au paragraphe : espace de liaison, ou recollage d'une césure.
+
+    Un tiret ordinaire en fin de ligne est conservé dans le texte natif (trait d'union d'un mot
+    composé, les césures automatiques utilisant d'autres caractères) ; dans le texte lu par OCR,
+    où cette distinction est perdue, il est traité comme une césure (cas de loin le plus fréquent
+    dans un document justifié numérisé)."""
     if para.chars:
         while para.chars and para.chars[-1][0] == " ":
             para.chars.pop()
         last = para.chars[-1][0] if para.chars else ""
         first = next((c for c, _ in chars if not c.isspace()), "")
-        if last in SOFT_HYPHENS and first.islower():
+        hyphen = last == "-" and len(para.chars) > 1 and para.chars[-2][0].isalpha() and first.islower()
+        if (last in SOFT_HYPHENS and first.islower()) or (ocr and hyphen):
             para.chars.pop()  # césure typographique : le tiret disparaît
         elif last == "-" and len(para.chars) > 1 and para.chars[-2][0].isalpha() and first.islower():
             pass  # trait d'union en fin de ligne : conservé, mots recollés
@@ -212,22 +228,68 @@ def _join(para: Para, chars: list[tuple[str, int]]) -> None:
     para.chars.extend(chars)
 
 
-def layout(doc) -> Layout:
+def _ocr_page(doc, p: int, cfg, cache: dict | None):
+    """OCR d'une page sans texte : rendu par pdfium puis Tesseract (résultat mis en cache par page)."""
+    from . import ocr
+
+    key = str(p)
+    if cache is not None and key in cache:
+        return ocr.OcrPage(words=[ocr.Word(**{**w, "key": tuple(w["key"])}) for w in cache[key]["words"]],
+                           width=cache[key]["width"], height=cache[key]["height"])
+    page = doc[p]
+    try:
+        bitmap = page.render(scale=cfg.dpi / 72, grayscale=True)
+        result = ocr.recognize(bitmap.to_pil(), cfg)
+    finally:
+        page.close()
+    if cache is not None:
+        cache[key] = {"words": [w.__dict__ for w in result.words], "width": result.width, "height": result.height}
+    return result
+
+
+def layout(doc, ocr_cfg=None, cache: dict | None = None) -> Layout:
+    """Lignes de toutes les pages puis paragraphes. Les pages sans texte passent par l'OCR si ``ocr_cfg``
+    est fourni (et activé)."""
+    from . import ocr
+
     n = len(doc)
     if n > MAX_PAGES:
         raise DocumentError(f"Le PDF dépasse la limite de {MAX_PAGES} pages.")
     pages: list[tuple[float, list[Line]]] = []
     total = 0
+    ocr_pages, ocr_skipped, confs = [], [], []
+    ocr_done = 0
+    boxes: dict[int, tuple] = {}
     for p in range(n):
         page = doc[p]
         try:
             lines = _page_lines(page, p << PAGE_SHIFT)
-            pages.append((page.get_height(), lines))
+            height = page.get_height()
         finally:
             page.close()
+        if not lines and ocr_cfg is not None and ocr_cfg.enabled:
+            if ocr_done >= ocr_cfg.max_pages:
+                ocr_skipped.append(p + 1)
+            else:
+                result = _ocr_page(doc, p, ocr_cfg, cache)
+                ocr_done += 1
+                lines = ocr.to_lines(result, 72 / ocr_cfg.dpi, height, p << PAGE_SHIFT, boxes)
+                if result.words:
+                    ocr_pages.append(p + 1)
+                    confs.append((result.confidence, sum(len(w.text) for w in result.words)))
+        pages.append((height, lines))
         total += sum(len(ln.chars) for ln in lines)
         if total > MAX_CHARS:
             raise DocumentError("Le PDF contient trop de texte pour être analysé en une fois.")
+    lay = build(pages, n, total)
+    lay.ocr_pages, lay.ocr_skipped, lay.ocr_boxes = ocr_pages, ocr_skipped, boxes
+    weight = sum(w for _, w in confs)
+    lay.ocr_confidence = sum(c * w for c, w in confs) / weight if weight else 0.0
+    return lay
+
+
+def build(pages: list[tuple[float, list[Line]]], n: int, total: int) -> Layout:
+    """Paragraphes à partir des lignes de chaque page (texte natif ou OCR)."""
     drop = _furniture(pages)
     sizes = Counter(round(ln.size) for _, lines in pages for ln in lines for _ in ln.chars)
     body = float(sizes.most_common(1)[0][0]) if sizes else 0.0
@@ -251,7 +313,7 @@ def layout(doc) -> Layout:
                 paras.append(cur)
                 first_of.setdefault(p + 1, cur)
                 last_of[p + 1] = cur
-            _join(cur, ln.chars)
+            _join(cur, ln.chars, ocr=ln.group is not None)
             prev = ln
     # Paragraphe coupé par un saut de page : recollé (et rattaché à sa première page).
     merged: list[Para] = []
@@ -262,7 +324,7 @@ def layout(doc) -> Layout:
             tail = prev.text.rstrip()
             head = para.text.lstrip()[:1]
             if head.islower() and not tail.endswith(STRONG_END) and abs(prev.size - para.size) < 0.15 * prev.size:
-                _join(prev, para.chars)
+                _join(prev, para.chars, ocr=any(i >= 0 and i & OCR_FLAG for _, i in para.chars))
                 continue
         merged.append(para)
     paras = merged
@@ -280,6 +342,32 @@ def layout(doc) -> Layout:
     paras = [p for p in paras if p.text.strip()]
     return Layout(paras=paras, pages=n, empty_pages=empty, unmapped=unmapped, total_chars=total,
                   furniture=len(drop), body_size=body)
+
+
+def _ocr_context():
+    """Réglages OCR et cache des résultats par page (fichier de la tâche, réutilisé lors de l'export)."""
+    import json
+    import os
+
+    from . import ocr
+
+    cfg = ocr.OcrConfig.from_env()
+    if cfg.enabled and not ocr.available(cfg.lang):
+        cfg.enabled = False
+    cache_path = os.environ.get("OCR_CACHE")
+    cache: dict = {}
+    if cache_path and Path(cache_path).is_file():
+        try:
+            cache = json.loads(Path(cache_path).read_text(encoding="utf-8"))
+        except ValueError:
+            cache = {}
+    before = len(cache)
+
+    def save() -> None:
+        if cache_path and len(cache) != before:
+            Path(cache_path).write_text(json.dumps(cache), encoding="utf-8")
+
+    return cfg, cache, save
 
 
 def _ids(paras: list[Para]) -> list[tuple[str, int]]:
@@ -310,14 +398,14 @@ def _signed_or_protected(path: Path) -> tuple[bool, bool, bool]:
 
 class PdfAdapter(Adapter):
     format_id = "pdf"
-    label = "PDF (texte natif)"
+    label = "PDF"
     extensions = (".pdf",)
     mime = "application/pdf"
     reinjection = True
     annotations = True  # la « copie corrigée » est une copie annotée, le texte n'est pas modifié
     limitations = (
         "Le texte du PDF n’est jamais modifié : la copie produite surligne et commente les corrections retenues.",
-        "Pages numérisées (images) non analysées : la reconnaissance de caractères n’est pas disponible.",
+        "Pages numérisées lues par reconnaissance de caractères (si disponible) : erreurs de lecture possibles.",
         "Paragraphes reconstitués d’après la mise en page : tableaux et colonnes peuvent être découpés.",
         "Les en-têtes et pieds de page répétés, les formulaires et les annotations existantes ne sont pas analysés.",
     )
@@ -333,8 +421,10 @@ class PdfAdapter(Adapter):
     def extract(self, path: Path) -> Extraction:
         signed, encrypted, form = _signed_or_protected(path)
         doc = _open(path)
+        cfg, cache, save = _ocr_context()
         try:
-            lay = layout(doc)
+            lay = layout(doc, cfg, cache)
+            save()
         finally:
             doc.close()
         warnings: list[Warning_] = []
@@ -346,10 +436,24 @@ class PdfAdapter(Adapter):
                 group=f"page-{para.page}", group_label=f"Page {para.page}", page=para.page,
                 kind="titre" if title else "paragraphe",
             ))
+        ocr_ok = cfg.enabled and ocr.available(cfg.lang)
+        if lay.ocr_pages:
+            warnings.append(Warning_("ocr", f"{len(lay.ocr_pages)} page(s) numérisée(s) lue(s) par reconnaissance "
+                                     f"de caractères (confiance moyenne {lay.ocr_confidence:.0f} %) : des erreurs "
+                                     "de lecture peuvent produire de faux signalements."))
+            if lay.ocr_confidence and lay.ocr_confidence < 75:
+                warnings.append(Warning_("ocr-qualite", "La qualité de la numérisation est faible : de nombreux "
+                                         "signalements peuvent provenir d’erreurs de lecture."))
+        if lay.ocr_skipped:
+            warnings.append(Warning_("ocr-limite", f"{len(lay.ocr_skipped)} page(s) numérisée(s) au-delà de la "
+                                     f"limite de {cfg.max_pages} pages lues par reconnaissance de caractères : "
+                                     "non analysée(s)."))
         if not segs:
-            warnings.append(Warning_("pdf-sans-texte", "Aucun texte n’a été trouvé : le PDF semble numérisé "
-                                     "(pages en images). La reconnaissance de caractères n’est pas disponible.",
-                                     "bloquant"))
+            msg = ("Aucun texte n’a été trouvé, y compris par reconnaissance de caractères."
+                   if cfg.enabled else
+                   "Aucun texte n’a été trouvé : le PDF semble numérisé (pages en images) et la reconnaissance "
+                   "de caractères n’est pas disponible sur cette instance.")
+            warnings.append(Warning_("pdf-sans-texte", msg, "bloquant"))
         elif lay.empty_pages:
             pages = ", ".join(map(str, lay.empty_pages[:20])) + ("…" if len(lay.empty_pages) > 20 else "")
             warnings.append(Warning_("pdf-pages-images", f"{len(lay.empty_pages)} page(s) sans texte (images ou "
@@ -368,12 +472,14 @@ class PdfAdapter(Adapter):
             warnings.append(Warning_("pdf-protege", "Ce PDF comporte des restrictions d’utilisation : la copie "
                                      "annotée n’est pas produite. Le texte corrigé et le rapport restent "
                                      "disponibles."))
-        not_analyzed = ["Texte des images (pas de reconnaissance de caractères)", "Annotations et commentaires existants"]
+        not_analyzed = ["Images insérées dans des pages contenant du texte" if ocr_ok
+                        else "Texte des images (reconnaissance de caractères non disponible)",
+                        "Annotations et commentaires existants"]
         if lay.furniture:
             not_analyzed.append("En-têtes, pieds de page répétés et numéros de page")
         if form:
             not_analyzed.append("Champs de formulaire")
-        meta = {"pages": lay.pages, "chiffre": encrypted, "signe": signed}
+        meta = {"pages": lay.pages, "chiffre": encrypted, "signe": signed, "pages_ocr": len(lay.ocr_pages)}
         return Extraction(segments=segs, warnings=warnings, meta=meta, not_analyzed=not_analyzed)
 
     # ------------------------------------------------------------------ annotation
@@ -387,8 +493,10 @@ class PdfAdapter(Adapter):
                                 "produite. Téléchargez le texte corrigé ou le rapport.")
         doc = _open(path)
         report = ApplyReport(output_name=out.name, output_mime=self.mime)
+        cfg, cache, save = _ocr_context()
         try:
-            lay = layout(doc)
+            lay = layout(doc, cfg, cache)
+            save()
             by_id = dict(zip((sid for sid, _ in _ids(lay.paras)), lay.paras, strict=True))
             # Annotations à créer : (indice de page, rectangles (un par ligne), commentaire, suggestion)
             notes: list[tuple[int, list[tuple[float, float, float, float]], str, str]] = []
@@ -415,15 +523,22 @@ class PdfAdapter(Adapter):
                     comment = _comment(para.text[e.start:e.end], e.replacement)
                     by_page: dict[int, list[int]] = {}
                     for i in sorted(set(idxs)):
-                        by_page.setdefault(i >> PAGE_SHIFT, []).append(i & ((1 << PAGE_SHIFT) - 1))
-                    for pno, local in by_page.items():  # paragraphe à cheval sur deux pages
+                        by_page.setdefault(i >> PAGE_SHIFT, []).append(i)
+                    for pno, glob in by_page.items():  # paragraphe à cheval sur deux pages
                         if pno not in textpages:
                             textpages[pno] = doc[pno].get_textpage()
-                        rects = _rects(textpages[pno], local)
+                        tp = textpages[pno]
+
+                        def box(i: int, tp=tp) -> tuple:
+                            if i & OCR_FLAG:
+                                return lay.ocr_boxes.get(i, (0, 0, 0, 0))
+                            return tp.get_charbox(i & ((1 << PAGE_SHIFT) - 1), loose=True)
+
+                        rects = _rects(box, glob)
                         if rects:
                             notes.append((pno, rects, comment, e.suggestion_id))
-            for tp in textpages.values():
-                tp.close()
+            for textpage in textpages.values():
+                textpage.close()
         finally:
             doc.close()
 
@@ -462,11 +577,11 @@ def _comment(original: str, replacement: str) -> str:
     return f"Remplacer « {original} » par « {replacement} »"
 
 
-def _rects(tp, idxs: list[int]) -> list[tuple[float, float, float, float]]:
-    """Rectangles (un par ligne) couvrant les caractères donnés."""
+def _rects(box, idxs: list[int]) -> list[tuple[float, float, float, float]]:
+    """Rectangles (un par ligne) couvrant les caractères donnés ; ``box(i)`` donne la boîte d'un caractère."""
     rects: list[list[float]] = []
     for i in idxs:
-        left, bottom, right, top = tp.get_charbox(i, loose=True)
+        left, bottom, right, top = box(i)
         if right <= left or top <= bottom:
             continue
         if rects:

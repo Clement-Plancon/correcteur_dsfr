@@ -9,6 +9,7 @@ from __future__ import annotations
 from .base import Adapter
 
 ADAPTERS: dict[str, Adapter] = {}
+IMAGE_IDS = frozenset({"png", "jpeg", "tiff", "webp"})  # formats lus uniquement par OCR
 
 
 def register(adapter: Adapter) -> None:
@@ -49,6 +50,9 @@ def _load() -> None:
         register(HtmlAdapter())
         from .pdf_adapter import PdfAdapter
         register(PdfAdapter())
+        from .image_adapter import IMAGE_FORMATS
+        for a in IMAGE_FORMATS:
+            register(a)
     except ImportError:  # pragma: no cover
         pass
     _loaded = True

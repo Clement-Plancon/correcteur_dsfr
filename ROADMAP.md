@@ -42,7 +42,8 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ Extraction avec coordonnées (pypdfium2), paragraphes, en-têtes et pieds de page écartés
 - ✅ PDF annoté (surlignage et commentaires), rapport, texte corrigé (ADR 0010)
 - ⬜ Visualisation PDF.js avec repérage des suggestions
-- ⬜ OCR Tesseract/OCRmyPDF
+- ✅ OCR local Tesseract : images (PNG, JPEG, TIFF, WebP) et pages de PDF numérisées
+- ⬜ Redressement et détection d'orientation des numérisations
 - ⬜ Correction directe lorsque fiable
 
 ## Phase 6 — Consolidation

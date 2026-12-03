@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field, ValidationError
 from ..documents.base import DocumentError, Edit, apply_edits_to_string
 from ..documents.convert import LEGACY
 from ..documents.detect import sniff
-from ..documents.registry import get_adapter
+from ..documents.registry import IMAGE_IDS, get_adapter
 from ..jobs.manager import Job
 from ..models import CheckOptions
 from .deps import AppState, get_state
@@ -79,6 +79,9 @@ async def upload(files: list[UploadFile] = File(...), options: str = Form("{}"),
                                         "qui n’est pas activé sur cette instance.")
                 dest.rename(job.dir / "source")
                 job.source_format, fmt = fmt, LEGACY[fmt][0]
+            if fmt in IMAGE_IDS and not state.settings.ocr_active:
+                raise DocumentError("Les images nécessitent la reconnaissance de caractères, qui n’est pas "
+                                    "activée sur cette instance.")
             if get_adapter(fmt) is None:
                 raise DocumentError(f"Le format « {fmt.upper()} » n’est pas encore pris en charge "
                                     "(voir la page d’aide sur les formats).")

@@ -57,7 +57,8 @@ services:
       ENGINE_TIMEOUT_S: ${ENGINE_TIMEOUT_S:-60}
       CONVERTER_ENABLED: ${CONVERTER_ENABLED:-false}
       CONVERTER_URL: http://convertisseur:8090
-      OCR_ENABLED: "false"
+      OCR_ENABLED: ${OCR_ENABLED:-true}
+      OCR_MAX_PAGES: ${OCR_MAX_PAGES:-50}
       LLM_ENABLED: "false"
       ADMIN_TOKEN_FILE: /run/secrets/admin_token
     secrets: [admin_token]

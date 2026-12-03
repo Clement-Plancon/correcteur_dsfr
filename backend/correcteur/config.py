@@ -49,7 +49,17 @@ class Settings:
     converter_enabled: bool = field(default_factory=lambda: _bool("CONVERTER_ENABLED", False))
     converter_url: str = field(default_factory=lambda: os.environ.get("CONVERTER_URL", "http://convertisseur:8090"))
     converter_timeout_s: float = field(default_factory=lambda: float(os.environ.get("CONVERTER_TIMEOUT_S", "240")))
-    ocr_enabled: bool = field(default_factory=lambda: _bool("OCR_ENABLED", False))
+    ocr_enabled: bool = field(default_factory=lambda: _bool("OCR_ENABLED", True))
+    ocr_lang: str = field(default_factory=lambda: os.environ.get("OCR_LANG", "fra"))
+    ocr_max_pages: int = field(default_factory=lambda: _int("OCR_MAX_PAGES", 50))
+    ocr_dpi: int = field(default_factory=lambda: _int("OCR_DPI", 300))
+
+    @property
+    def ocr_active(self) -> bool:
+        """OCR activé et réellement utilisable (Tesseract et données de langue présents)."""
+        from .documents.ocr import available
+
+        return self.ocr_enabled and available(self.ocr_lang)
     llm_enabled: bool = field(default_factory=lambda: _bool("LLM_ENABLED", False))
     llm_url: str = field(default_factory=lambda: os.environ.get("LLM_URL", "http://llm:8080"))
     instance_name: str = field(default_factory=lambda: os.environ.get("INSTANCE_NAME", "Correcteur"))

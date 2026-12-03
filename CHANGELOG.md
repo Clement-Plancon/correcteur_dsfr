@@ -21,6 +21,8 @@ selon le [versionnage sémantique](https://semver.org/lang/fr/).
 - PDF à texte natif : paragraphes reconstitués (césures, sauts de page, en-têtes et
   pieds de page écartés) ; copie annotée où les corrections retenues sont surlignées
   et commentées, sans modification du texte du PDF.
+- Reconnaissance de caractères locale (Tesseract) : images PNG, JPEG, TIFF et WebP,
+  pages de PDF numérisées (copie annotée comprise) ; désactivable (`OCR_ENABLED`).
 - Anciens formats DOC, XLS, PPT et RTF : conversion par un service LibreOffice isolé
   et facultatif (profil Compose `conversion`), fichier corrigé au format moderne.
 - Déploiement Docker Compose durci (réseau interne, conteneurs non root en lecture

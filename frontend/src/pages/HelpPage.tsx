@@ -87,7 +87,7 @@ export function HelpPage() {
             ))}
           </ul>
           <p>
-            Les formats absents de cette liste (par exemple images, PDF numérisés)
+            Les formats absents de cette liste (par exemple EPUB, courriels, archives)
             sont refusés tant que leur adaptateur n’est pas disponible sur cette instance ; consultez{" "}
             <code>docs/FORMAT_SUPPORT.md</code> pour le détail de ce qui est pris en charge et des limites.
           </p>

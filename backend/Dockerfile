@@ -32,9 +32,11 @@ LABEL org.opencontainers.image.title="correcteur-api" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.licenses="EUPL-1.2" \
       org.opencontainers.image.description="API et orchestrateur du correcteur linguistique"
+# Tesseract (Apache-2.0) et données du français : reconnaissance de caractères locale (images,
+# PDF numérisés), désactivable par OCR_ENABLED=false.
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
- && apt-get install -y --no-install-recommends python3 tini \
+ && apt-get install -y --no-install-recommends python3 tini tesseract-ocr tesseract-ocr-fra \
  && rm -rf /var/lib/apt/lists/* \
  && groupadd --system --gid 10001 correcteur \
  && useradd --system --uid 10001 --gid correcteur --home-dir /nonexistent --shell /usr/sbin/nologin correcteur \

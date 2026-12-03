@@ -163,7 +163,11 @@ class JobManager:
     # -------------------------------------------------------------- traitement
     async def run_sandbox(self, job: Job, args: list[str], timeout: int | None = None) -> None:
         env = {"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8", "PYTHONPATH": os.pathsep.join(sys.path),
-               "HOME": str(job.dir), "TMPDIR": str(job.dir), "PYTHONDONTWRITEBYTECODE": "1"}
+               "HOME": str(job.dir), "TMPDIR": str(job.dir), "PYTHONDONTWRITEBYTECODE": "1",
+               # Reconnaissance de caractères : réglages et cache des pages lues (réutilisé à l'export).
+               "OCR_ENABLED": "true" if self.settings.ocr_active else "false", "OCR_LANG": self.settings.ocr_lang,
+               "OCR_MAX_PAGES": str(self.settings.ocr_max_pages), "OCR_DPI": str(self.settings.ocr_dpi),
+               "OCR_CACHE": str(job.dir / "ocr-cache.json")}
         mem = int(os.environ.get("SANDBOX_MEMORY_MB", "1536"))
         cpu = int(os.environ.get("SANDBOX_CPU_S", str(self.settings.job_timeout_s)))
         job.proc = await asyncio.create_subprocess_exec(

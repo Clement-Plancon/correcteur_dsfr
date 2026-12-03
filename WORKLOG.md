@@ -78,3 +78,10 @@
   césures U+00AD/U+2010 recollées, tiret ordinaire conservé. Indice global de
   caractère = (page << 24) | indice pdfium, pour les paragraphes sur deux pages.
   Fixtures : LibreOffice (1 page) et Chromium (3 pages, césure, en-tête/pied).
+- OCR : Tesseract en sous-processus (TSV, `--psm 3`, `OMP_THREAD_LIMIT=1`), image contrôlée
+  et normalisée par Pillow (60 Mpx max, avertissement « bombe » traité comme erreur).
+  Lignes OCR converties dans le repère PDF pour réutiliser la reconstitution des
+  paragraphes ; indices OCR marqués d'un bit (1 << 23) et boîtes par caractère
+  (largeur du mot répartie). Cache par page dans le répertoire de la tâche
+  (`OCR_CACHE`) pour éviter une seconde lecture à l'export. Écart mesuré de la boîte
+  OCR par rapport au texte natif : < 3 pt (test).

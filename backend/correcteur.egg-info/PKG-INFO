@@ -15,3 +15,4 @@ Requires-Dist: pypdfium2>=4.30
 Requires-Dist: pikepdf>=9.4
 Requires-Dist: filetype>=1.2
 Requires-Dist: olefile>=0.47
+Requires-Dist: pillow>=11

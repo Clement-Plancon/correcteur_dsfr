@@ -58,12 +58,16 @@ Formats d'import (UTF-8) :
 | `COMPOSE_PROFILES` | `conversion` | Active le service facultatif de conversion des anciens formats (vide pour le désactiver) |
 | `CONVERTER_ENABLED` | `true` (exemple) / `false` (sans variable) | Autorise l'API à accepter DOC, XLS, PPT et RTF ; à garder cohérent avec `COMPOSE_PROFILES` |
 | `CONV_WORKERS` | `1` | Conversions simultanées (chacune peut utiliser plusieurs centaines de Mo) |
+| `OCR_ENABLED` | `true` | Reconnaissance de caractères locale (images, PDF numérisés) |
+| `OCR_MAX_PAGES` | `50` | Pages lues par OCR au plus par document (2 à 5 s par page) |
 | `LT_HEAP` | `1g` | Mémoire Java de LanguageTool |
 | `GL_WORKERS` | `2` | Processus Grammalecte |
 | `ADMIN_TOKEN_PATH` | `./secrets/admin_token` | Fichier du jeton d'administration |
 | `BUILD_CA_FILE` | (vide) | Certificat d'un mandataire TLS, construction uniquement |
 
 Variables avancées du service `api` (à ajouter dans le fichier Compose) :
+`OCR_LANG` (`fra` ; plusieurs langues : `fra+eng`, données Tesseract à installer),
+`OCR_DPI` (300) ;
 `SANDBOX_MEMORY_MB` (1536) et `SANDBOX_CPU_S` (= `JOB_TIMEOUT_S`) pour le
 sous-processus de traitement des documents.
 

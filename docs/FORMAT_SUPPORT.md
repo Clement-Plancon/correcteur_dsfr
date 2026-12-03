@@ -44,8 +44,8 @@ La liste exacte des formats acceptés par une instance est fournie par l'API
 | Anciens formats Office (`.doc`, `.xls`, `.ppt`) | Après conversion en DOCX, XLSX, PPTX | Oui, **au format moderne** | **Pris en charge par conversion** (service facultatif) |
 | RTF (`.rtf`) | Après conversion en DOCX | Oui, **au format DOCX** | **Pris en charge par conversion** (service facultatif) |
 | HTML (`.html`, `.htm`, `.xhtml`) | Texte visible (hors code, scripts, attributs) | Oui, source inchangé hors corrections | **Pris en charge, avec limites** |
-| PDF (texte natif) | Texte des pages, hors en-têtes et pieds de page répétés | Non : **copie annotée** (corrections surlignées et commentées), texte corrigé, rapport | **Pris en charge, avec limites** (PDF numérisés : non, OCR prévu) |
-| Images (PNG, JPEG, TIFF, WebP) | — | — | Non pris en charge (prévu : OCR local, phase 5) |
+| PDF | Texte des pages (natif, ou lu par OCR pour les pages numérisées), hors en-têtes et pieds de page répétés | Non : **copie annotée** (corrections surlignées et commentées), texte corrigé, rapport | **Pris en charge, avec limites** |
+| Images (PNG, JPEG, TIFF, WebP) | Texte lu par OCR local (Tesseract) | Non : texte corrigé et rapport | **Pris en charge, avec limites** (si l'OCR est activé) |
 
 ## Détail : Word (DOCX)
 
@@ -196,8 +196,11 @@ sans modification (vérifié par les tests).
   page ; césures recollées ; paragraphes coupés par un saut de page réunis.
 - Écartés : en-têtes et pieds de page répétés au même endroit sur plusieurs pages,
   numéros de page.
-- Non analysés : texte des images et pages numérisées (pas encore d'OCR), champs
-  de formulaire, annotations existantes, pièces jointes.
+- Pages numérisées (sans texte) : lues par OCR si celui-ci est activé (voir
+  ci-dessous), dans la limite de `OCR_MAX_PAGES` pages ; la copie annotée surligne
+  alors la zone de l'image correspondant au mot.
+- Non analysés : images insérées dans des pages qui contiennent déjà du texte,
+  champs de formulaire, annotations existantes, pièces jointes.
 - Tableaux et mises en page en colonnes : les cellules d'une même ligne peuvent être
   réunies en un paragraphe ; un trait d'union réel en fin de ligne est conservé
   (« porte-monnaie »), une césure marquée par un tiret ordinaire peut donc rester
@@ -207,9 +210,36 @@ sans modification (vérifié par les tests).
   sans copie annotée. PDF signé : la copie annotée n'a plus de signature valide
   (l'original n'est pas modifié).
 
+## Détail : reconnaissance de caractères (images, PDF numérisés)
+
+OCR local avec **Tesseract** (Apache-2.0, données `fra`), inclus dans l'image de
+l'API et exécuté dans le sous-processus isolé, sans réseau. Désactivable
+(`OCR_ENABLED=false`) : les images sont alors refusées et les pages numérisées
+signalées comme non analysées.
+
+- Images : PNG, JPEG (orientation EXIF respectée), TIFF multipage, WebP ; 60
+  millions de pixels au plus par image ; pages TIFF au-delà de `OCR_MAX_PAGES`
+  non lues (signalé). Résultat : texte corrigé et rapport, l'image n'est jamais
+  modifiée.
+- Pages de PDF sans texte : rendues à 300 points par pouce puis lues ; le
+  résultat est conservé pendant la vie du document pour l'export.
+- Paragraphes : ceux détectés par Tesseract, affinés par les mêmes règles que le
+  texte natif ; les puces lues comme « + », « * » ou « _ » sont normalisées en
+  « • ».
+- Tiret en fin de ligne suivi d'une minuscule : traité comme une césure et retiré
+  (la distinction avec un trait d'union est perdue à la numérisation) ; un mot
+  composé coupé à son trait d'union peut donc être signalé.
+- Mots de confiance très faible (taches, bords de page) écartés. La confiance
+  moyenne est indiquée ; en dessous de 75 %, un avertissement prévient que de
+  nombreux signalements peuvent venir d'erreurs de lecture.
+- Non pris en charge : écriture manuscrite, texte fortement incliné (pas de
+  redressement), langues autres que le français (configurable avec `OCR_LANG` si
+  les données sont installées). Mises en page en colonnes numérisées : ordre de
+  lecture parfois imparfait.
+
 ## Tests de fidélité
 
-- `backend/tests/test_docx.py`, `test_pptx.py`, `test_xlsx.py`, `test_odf.py`, `test_html.py`, `test_pdf.py` : documents construits
+- `backend/tests/test_docx.py`, `test_pptx.py`, `test_xlsx.py`, `test_odf.py`, `test_html.py`, `test_pdf.py`, `test_ocr.py` : documents construits
   à la main couvrant les cas difficiles (runs fragmentés, champs, notes, zones de
   texte, tableaux, diapositives et feuilles masquées, ordre de présentation, chaînes
   partagées, texte enrichi, formules, champs, espaces codés, index générés, suivi

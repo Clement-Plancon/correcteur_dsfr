@@ -52,6 +52,10 @@ cd frontend && npm ci && npm run dev
 cd backend && uv run pytest -q && uv run ruff check correcteur tests
 ```
 
+Les tests de reconnaissance de caractères (`tests/test_ocr.py`) sont ignorés si
+Tesseract et les données françaises ne sont pas installés (`apt install
+tesseract-ocr tesseract-ocr-fra`).
+
 ```bash
 cd frontend && npm run build && npm test
 ```

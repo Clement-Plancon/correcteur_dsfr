@@ -114,13 +114,15 @@ def test_pdf_protege(tmp_path):
         A.extract(secret)
 
 
-def test_pdf_sans_texte(tmp_path):
+def test_pdf_sans_texte(tmp_path, monkeypatch):
     pdf = pikepdf.new()
     pdf.add_blank_page()
-    pdf.save(tmp_path / "scan.pdf")
-    ex = A.extract(tmp_path / "scan.pdf")
+    pdf.save(tmp_path / "vide.pdf")
+    monkeypatch.setenv("OCR_ENABLED", "false")
+    ex = A.extract(tmp_path / "vide.pdf")
     assert not ex.segments
     assert ex.warnings[0].code == "pdf-sans-texte" and ex.warnings[0].level == "bloquant"
+    assert "n’est pas disponible" in ex.warnings[0].message
 
 
 def test_parcours_api_pdf(tmp_path):
