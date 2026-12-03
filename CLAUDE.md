@@ -1,0 +1,33 @@
+# Consignes pour les agents de développement
+
+Projet : correcteur linguistique français, open source (EUPL-1.2), souverain, airgap,
+conforme DSFR. Lire `docs/ARCHITECTURE.md`, `ROADMAP.md` et `docs/adr/` avant toute
+décision structurante.
+
+## Règles impératives
+- Aucune ressource distante à l'exécution (CDN, polices, API, télémétrie). Aucun
+  téléchargement automatique en production.
+- Aucun texte ou document utilisateur dans les journaux, la base SQLite ou les messages
+  d'erreur. Journaliser méthode, chemin sans paramètres, statut, durée.
+- Ne jamais présenter un format comme pris en charge s'il ne l'est que partiellement :
+  mettre à jour `docs/FORMAT_SUPPORT.md` et `docs/LIMITATIONS.md`.
+- Ne jamais inventer de résultat de benchmark : tout chiffre provient de
+  `evaluation/results/*.json`. Le corpus `test` ne sert jamais à ajuster les règles.
+- `services/grammalecte/` est sous GPL-3.0-or-later et ne doit pas être importé par l'API.
+- Positions : points de code en interne, UTF-16 aux frontières (navigateur, LanguageTool).
+
+## Commandes
+- Tests API : `cd backend && uv run pytest -q`
+- Lint : `cd backend && uv run ruff check correcteur`
+- Benchmark : moteurs démarrés, puis `cd backend && uv run python ../evaluation/benchmark.py --split dev`
+- Frontend : `cd frontend && npm ci && npm run build` ; tests : `npm test`, `npx playwright test`
+- Déploiement : `docker compose -f deploy/docker-compose.yml up -d`
+
+## Organisation
+- `backend/correcteur/` : API (FastAPI), `orchestrator/`, `engines/`, `documents/`, `jobs/`, `storage/`
+- `services/` : images LanguageTool et Grammalecte
+- `frontend/` : React + Vite + react-dsfr + CodeMirror
+- `evaluation/` : corpus, banc d'évaluation, résultats
+- `deploy/`, `scripts/` : Docker Compose, bundle airgap
+
+Mettre à jour `WORKLOG.md`, `CHANGELOG.md` et `ROADMAP.md` à chaque lot de travail.

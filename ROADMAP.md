@@ -1,0 +1,52 @@
+# Feuille de route
+
+Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
+
+## Phase 1 — Recherche et architecture
+- ✅ Étude des moteurs, des bibliothèques documentaires et des licences (`docs/ARCHITECTURE.md`)
+- ✅ ADR 0001 à 0008
+- ✅ Corpus de référence (développement / test séparés)
+- ✅ Stratégie de sécurité (`docs/SECURITY.md`)
+
+## Phase 2 — Moteur linguistique
+- ✅ Intégration LanguageTool 6.6 (serveur officiel, `pipelineCaching`)
+- ✅ Service Grammalecte 2.3.0 sans état (GPL, conteneur dédié)
+- ✅ Normalisation, catégories unifiées, positions Unicode/UTF-16
+- ✅ Orchestration : fusion, divergences, chevauchements, mode dégradé
+- ✅ Benchmarks reproductibles (`docs/BENCHMARKS.md`)
+- ✅ Politique P1/P2 de réduction des faux positifs
+- ⬜ Mesure des données n-grammes (ADR 0006)
+- ⬜ Corpus d'évaluation élargi (≥ 1 000 erreurs), y compris textes réels sous licence libre
+- ⬜ Variantes orthographiques : mesure classique / rectifiée
+
+## Phase 3 — Application web
+- 🔶 Interface DSFR, éditeur CodeMirror, navigation, filtres, statistiques
+- 🔶 Dictionnaire personnel (navigateur) et dictionnaires d'instance
+- 🔶 Profils de correction
+- 🔶 Outils linguistiques (conjugaison, synonymes, analyse)
+- ⬜ Thème neutre complet
+
+## Phase 4 — Documents Office
+- ✅ Architecture des adaptateurs, isolation par sous-processus, file de tâches
+- ✅ TXT, Markdown, CSV (réinjection exacte)
+- 🔶 DOCX
+- ⬜ PPTX, XLSX, ODT, ODP, ODS
+- ⬜ Formats historiques via LibreOffice (DOC, XLS, PPT)
+- ⬜ Tests de fidélité avec rendu avant/après
+
+## Phase 5 — PDF et OCR
+- ⬜ Extraction avec coordonnées (pypdfium2), visualisation PDF.js
+- ⬜ PDF annoté, rapport, texte corrigé
+- ⬜ OCR Tesseract/OCRmyPDF
+- ⬜ Correction directe lorsque fiable
+
+## Phase 6 — Consolidation
+- ⬜ Tests de charge, accessibilité (axe), sécurité
+- ⬜ Authentification OIDC / LDAP facultative
+
+## Phase 7 — Distribution
+- 🔶 Docker Compose, Portainer
+- ⬜ Bundle airgap et scripts, SBOM, publication
+
+## Phase 8 — IA locale optionnelle
+- ⬜ Étude des modèles, benchmark, intégration facultative
