@@ -6,7 +6,7 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ Étude des moteurs, des bibliothèques documentaires et des licences (`docs/ARCHITECTURE.md`)
 - ✅ ADR 0001 à 0008
 - ✅ Corpus de référence (développement / test séparés)
-- ✅ Stratégie de sécurité (`docs/SECURITY.md`)
+- 🔶 Stratégie de sécurité (`docs/SECURITY.md`)
 
 ## Phase 2 — Moteur linguistique
 - ✅ Intégration LanguageTool 6.6 (serveur officiel, `pipelineCaching`)
@@ -29,10 +29,12 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 ## Phase 4 — Documents Office
 - ✅ Architecture des adaptateurs, isolation par sous-processus, file de tâches
 - ✅ TXT, Markdown, CSV (réinjection exacte)
-- 🔶 DOCX
-- ⬜ PPTX, XLSX, ODT, ODP, ODS
+- ✅ DOCX (limites : `docs/FORMAT_SUPPORT.md`)
+- ✅ PPTX (limites : `docs/FORMAT_SUPPORT.md`)
+- ⬜ XLSX, ODT, ODP, ODS
 - ⬜ Formats historiques via LibreOffice (DOC, XLS, PPT)
-- ⬜ Tests de fidélité avec rendu avant/après
+- 🔶 Tests de fidélité : parties inchangées identiques octet pour octet, ouverture par LibreOffice
+- ⬜ Tests de fidélité avec rendu visuel avant/après
 
 ## Phase 5 — PDF et OCR
 - ⬜ Extraction avec coordonnées (pypdfium2), visualisation PDF.js
@@ -45,8 +47,9 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ⬜ Authentification OIDC / LDAP facultative
 
 ## Phase 7 — Distribution
-- 🔶 Docker Compose, Portainer
-- ⬜ Bundle airgap et scripts, SBOM, publication
+- ✅ Docker Compose durci, compatible Portainer
+- ✅ Bundle airgap et scripts (construction, export, installation, mise à jour, vérification, sauvegarde, restauration)
+- ⬜ SBOM, fichiers de publication
 
 ## Phase 8 — IA locale optionnelle
 - ⬜ Étude des modèles, benchmark, intégration facultative

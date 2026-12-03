@@ -16,3 +16,21 @@
   avant toute mesure.
 - Benchmark dev : défaut de fusion identifié (« Ces projet ») et corrigé ; politiques
   P1 et P2 retenues après mesure. Évaluation test : F0.5 0,961 (LT seul 0,943).
+- Interface DSFR (React 19, react-dsfr, CodeMirror 6) : suggestions en positions UTF-16
+  remappées à chaque frappe, vérification partielle des paragraphes modifiés, axe exécuté
+  par `page.evaluate` pour garder la CSP stricte. 13 tests Playwright.
+- Docker : proxy TLS du bac à sable → secret BuildKit `build_ca` facultatif, jamais copié
+  dans les images. Swagger UI de FastAPI chargé depuis un CDN → désactivé, auto-hébergé
+  sous `/api-docs/`. Restauration via `docker cp` → base possédée par root, API en
+  « readonly database » → écriture par stdin en uid 10001.
+- Essai airgap : images supprimées, réinstallation depuis le bundle, `verify-airgap` OK.
+- DOCX : `id()` des proxys lxml instable → clé par élément ; `xml:space` ajouté seulement
+  si nécessaire ; déclaration XML d'origine conservée. Essai pandoc + LibreOffice : seul
+  le texte corrigé diffère.
+- LanguageTool fusionnait deux segments consécutifs en une phrase → séparation par
+  paragraphe vide. Pseudo-suggestions « (été) » filtrées. Benchmark relancé : scores de
+  qualité identiques (dev et test), latences mises à jour.
+- PPTX : ordre de présentation (`sldIdLst`) et non ordre des fichiers ; champs et sauts
+  de ligne protégés ; notes de l'orateur ; diapositives masquées signalées ; pas de
+  `xml:space` (DrawingML). Essai réel pandoc → API → LibreOffice : 6 corrections, seuls
+  les `a:t` concernés modifiés.

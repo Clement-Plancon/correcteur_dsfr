@@ -1,0 +1,27 @@
+# Journal des modifications
+
+Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; versions
+selon le [versionnage sémantique](https://semver.org/lang/fr/).
+
+## [Non publié]
+
+### Ajouté
+- Service Grammalecte 2.3.0 sans état (conteneur dédié, GPL) et service LanguageTool 6.6.
+- API FastAPI et orchestrateur multi-moteurs : fusion, divergences, provenance,
+  positions Unicode/UTF-16, mode dégradé, politique P1/P2 de réduction des faux positifs.
+- Corpus d'évaluation (développement / test séparés) et banc d'évaluation reproductible.
+- Interface DSFR : éditeur CodeMirror avec soulignements et navigation au clavier,
+  vérification partielle des paragraphes modifiés, comparaison, statistiques,
+  outils linguistiques, dictionnaires, paramètres, administration.
+- Documents : file de tâches isolée en sous-processus ; TXT, Markdown, CSV ;
+  Word (DOCX) et PowerPoint (PPTX) avec correction ciblée des nœuds de texte,
+  protection des champs, rapport de fidélité, vérification après export.
+- Déploiement Docker Compose durci (réseau interne, conteneurs non root en lecture
+  seule, CSP stricte) et scripts hors ligne : construction, export, installation,
+  mise à jour, vérification, sauvegarde, restauration.
+- Documentation : architecture, ADR, benchmarks, formats pris en charge, limites.
+
+### Corrigé
+- LanguageTool : les pseudo-suggestions entre parenthèses (« (été) ») ne sont plus proposées.
+- Documents : les segments sont séparés par un paragraphe vide afin que LanguageTool
+  ne fusionne pas deux paragraphes en une phrase.

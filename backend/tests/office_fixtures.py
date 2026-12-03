@@ -71,3 +71,95 @@ def make_docx(path: Path, body: str = BODY, extra: dict[str, str] | None = None)
         for name, data in files.items():
             z.writestr(name, data)
     return path
+
+
+# --- PowerPoint -------------------------------------------------------------------------------
+
+P_NS = ('xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+        'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"')
+R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
+
+
+def _sp(name: str, paras: str, ph: str | None = None, sid: int = 2) -> str:
+    phx = f'<p:nvPr><p:ph type="{ph}"/></p:nvPr>' if ph else "<p:nvPr/>"
+    return (f'<p:sp><p:nvSpPr><p:cNvPr id="{sid}" name="{name}"/><p:cNvSpPr/>{phx}</p:nvSpPr><p:spPr/>'
+            f'<p:txBody><a:bodyPr/><a:lstStyle/>{paras}</p:txBody></p:sp>')
+
+
+def _slide(body: str, hidden: bool = False) -> str:
+    show = ' show="0"' if hidden else ""
+    return (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<p:sld {P_NS}{show}><p:cSld><p:spTree>'
+            '<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>'
+            f'{body}</p:spTree></p:cSld></p:sld>')
+
+
+SLIDE1 = _slide(
+    _sp("Titre 1", '<a:p><a:r><a:rPr lang="fr-FR"/><a:t>Rapport anuel</a:t></a:r></a:p>', "title")
+    + _sp("Contenu 2",
+          # « les enfant » à cheval sur deux runs dont la langue diffère seulement (même mise en forme visuelle).
+          '<a:p><a:r><a:rPr lang="fr-FR" dirty="0"/><a:t>Il voit les enf</a:t></a:r>'
+          '<a:r><a:rPr lang="fr-FR"/><a:t>ant jouer.</a:t></a:r></a:p>'
+          '<a:p><a:r><a:rPr lang="fr-FR"/><a:t>Premiere ligne</a:t></a:r><a:br><a:rPr lang="fr-FR"/></a:br>'
+          '<a:r><a:rPr lang="fr-FR"/><a:t>seconde ligne.</a:t></a:r></a:p>'
+          '<a:p><a:r><a:rPr lang="fr-FR"/><a:t>Page </a:t></a:r>'
+          '<a:fld id="{B6F15528-21DE-4FAA-801E-634DDDAF4B2B}" type="slidenum"><a:rPr lang="fr-FR"/><a:t>1</a:t></a:fld>'
+          '<a:r><a:rPr lang="fr-FR"/><a:t> sur dix</a:t></a:r></a:p>'
+          '<a:p><a:endParaRPr lang="fr-FR"/></a:p>', None, 3)
+    + '<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="4" name="Tableau 3"/><p:cNvGraphicFramePr/><p:nvPr/>'
+      '</p:nvGraphicFramePr><p:xfrm/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table">'
+      '<a:tbl><a:tr h="0"><a:tc><a:txBody><a:bodyPr/><a:p><a:r><a:rPr lang="fr-FR"/><a:t>Cellule correcte.</a:t></a:r></a:p>'
+      '</a:txBody></a:tc></a:tr></a:tbl></a:graphicData></a:graphic></p:graphicFrame>'
+)
+SLIDE2 = _slide(_sp("Titre 1", '<a:p><a:r><a:rPr lang="fr-FR" b="1"/><a:t>Diapo cachée</a:t></a:r></a:p>', "title"),
+                hidden=True)
+NOTES1 = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<p:notes {P_NS}><p:cSld><p:spTree>'
+          '<p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/>'
+          + _sp("Notes 2", '<a:p><a:r><a:rPr lang="fr-FR"/><a:t>Penser a remercier.</a:t></a:r></a:p>', "body")
+          + _sp("Numéro 3", '<a:p><a:fld id="{X}" type="slidenum"><a:t>1</a:t></a:fld></a:p>', "sldNum", 4)
+          + '</p:spTree></p:cSld></p:notes>')
+
+PPTX_PARTS = {
+    "[Content_Types].xml": (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+        '<Default Extension="xml" ContentType="application/xml"/>'
+        '<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.'
+        'presentationml.presentation.main+xml"/>'
+        '<Override PartName="/ppt/slides/slide1.xml" ContentType="application/vnd.openxmlformats-officedocument.'
+        'presentationml.slide+xml"/>'
+        '<Override PartName="/ppt/slides/slide2.xml" ContentType="application/vnd.openxmlformats-officedocument.'
+        'presentationml.slide+xml"/>'
+        '<Override PartName="/ppt/notesSlides/notesSlide1.xml" ContentType="application/vnd.openxmlformats-'
+        'officedocument.presentationml.notesSlide+xml"/></Types>'),
+    "_rels/.rels": (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        f'<Relationship Id="rId1" Type="{R}officeDocument" Target="ppt/presentation.xml"/></Relationships>'),
+    # Ordre de présentation volontairement inverse de l'ordre des fichiers.
+    "ppt/presentation.xml": (
+        f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<p:presentation {P_NS}>'
+        '<p:sldIdLst><p:sldId id="256" r:id="rId3"/><p:sldId id="257" r:id="rId2"/></p:sldIdLst>'
+        '<p:sldSz cx="9144000" cy="6858000"/><p:notesSz cx="6858000" cy="9144000"/></p:presentation>'),
+    "ppt/_rels/presentation.xml.rels": (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        f'<Relationship Id="rId2" Type="{R}slide" Target="slides/slide2.xml"/>'
+        f'<Relationship Id="rId3" Type="{R}slide" Target="slides/slide1.xml"/></Relationships>'),
+    "ppt/slides/slide1.xml": SLIDE1,
+    "ppt/slides/slide2.xml": SLIDE2,
+    "ppt/slides/_rels/slide1.xml.rels": (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        f'<Relationship Id="rId1" Type="{R}notesSlide" Target="../notesSlides/notesSlide1.xml"/></Relationships>'),
+    "ppt/notesSlides/notesSlide1.xml": NOTES1,
+    "ppt/charts/chart1.xml": '<?xml version="1.0"?><c:chartSpace xmlns:c="urn:x"/>',
+}
+
+
+def make_pptx(path: Path, parts: dict[str, str] | None = None) -> Path:
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as zf:
+        for name, data in {**PPTX_PARTS, **(parts or {})}.items():
+            zf.writestr(name, data)
+    return path

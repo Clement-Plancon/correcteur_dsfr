@@ -1,0 +1,56 @@
+# Limites connues
+
+Ce document recense honnêtement ce que l'application ne fait pas, ou fait
+partiellement. Il est mis à jour à chaque lot de travail.
+
+## Qualité linguistique
+
+- Les scores publiés (`docs/BENCHMARKS.md`) proviennent d'un corpus **petit et
+  synthétique** (82 erreurs en test) : ils indiquent une tendance, pas une garantie.
+- Aucun score de confiance n'est affiché : les moteurs n'en fournissent pas de
+  calibré, et un chiffre non calibré tromperait l'utilisateur.
+- Les données n-grammes de LanguageTool (confusions de mots) ne sont pas installées ;
+  leur apport n'a pas encore été mesuré (ADR 0006).
+- Le style (répétitions, phrases longues, tournures) reste limité aux règles des
+  deux moteurs ; aucune reformulation n'est proposée sans IA locale (phase 8, non
+  disponible).
+- Variantes orthographiques (rectifiée / traditionnelle) : non mesurées.
+
+## Outils linguistiques
+
+- Définitions et antonymes : **non disponibles** (aucune ressource libre intégrée à
+  ce jour). L'interface ne propose pas ces fonctions.
+- Synonymes : thésaurus de Grammalecte uniquement.
+
+## Documents
+
+Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
+
+- Formats pris en charge : TXT, Markdown, CSV, DOCX, PPTX. Tous les autres sont
+  **refusés** (Excel, OpenDocument, anciens formats Office, RTF, HTML, PDF, images).
+- Pas d'OCR : le texte présent dans les images n'est jamais analysé.
+- Word et PowerPoint : graphiques, SmartArt et objets incorporés non analysés ;
+  champs (sommaire, numéros, dates) jamais modifiés ; une correction couvrant
+  plusieurs mises en forme prend celle du début du passage (avertissement).
+- PowerPoint : masques et dispositions non analysés ; débordement d'une zone de
+  texte après correction non vérifié.
+- Les corrections exportées ne sont pas enregistrées comme modifications suivies.
+- Un document signé numériquement perd la validité de sa signature après
+  correction (avertissement affiché).
+- Aucun aperçu fidèle (rendu page par page) du document : l'interface présente le
+  texte extrait, organisé par emplacement.
+
+## Accessibilité
+
+- Aucun audit RGAA n'a été réalisé : l'application est déclarée **non conforme**.
+  Des contrôles automatiques (axe) sont exécutés dans les tests de bout en bout,
+  ce qui ne remplace pas un audit.
+
+## Exploitation
+
+- Pas d'authentification des utilisateurs : l'application est prévue pour un
+  réseau interne ; l'administration est protégée par un jeton. OIDC/LDAP est prévu
+  en phase 6.
+- Les préférences et le dictionnaire personnel sont conservés dans le navigateur
+  (stockage local) : ils ne suivent pas l'utilisateur d'un poste à l'autre.
+- Tests de charge multi-utilisateurs : non réalisés à ce jour.
