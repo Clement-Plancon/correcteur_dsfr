@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Construit les images de la version courante.
+#   scripts/build.sh                     construction locale
+#   PLATFORMS=linux/amd64,linux/arm64 PUSH=1 scripts/build.sh   multi-architecture vers un registre
+source "$(dirname "$0")/lib.sh"
+need docker
+[ -f "$ENV_FILE" ] || warn "Pas de $ENV_FILE : valeurs par défaut (copier deploy/.env.example)."
+for z in "$ROOT/services/languagetool/vendor/LanguageTool-"*.zip "$ROOT/services/grammalecte/vendor/Grammalecte-fr-"*.zip; do
+  [ -e "$z" ] || warn "Archive absente de vendor/ : elle sera téléchargée puis vérifiée (SHA-256) pendant la construction."
+done
+if [ -n "${PLATFORMS:-}" ]; then
+  info "Construction multi-architecture ($PLATFORMS) avec docker buildx bake"
+  compose config > /tmp/correcteur-compose.json
+  docker buildx bake -f /tmp/correcteur-compose.json --set "*.platform=$PLATFORMS" ${PUSH:+--push}
+else
+  compose build "$@"
+fi
+ok "Images construites :"; images

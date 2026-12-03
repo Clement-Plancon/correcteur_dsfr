@@ -112,7 +112,7 @@ class Database:
             "id": r["id"], "label": r["label"], "description": r["description"],
             "builtin": bool(r["builtin"]), "enabled": bool(r["enabled"]),
             "profiles": json.loads(r["profiles"]), "source": r["source"], "license": r["license"],
-            "count": r["count"] if "count" in r.keys() else None,
+            "count": r["count"] if "count" in r.keys() else None,  # noqa: SIM118 (sqlite3.Row)
         }
 
     def get_dictionary(self, did: str) -> dict | None:
@@ -135,7 +135,7 @@ class Database:
         if not sets:
             return
         with self.tx() as c:
-            c.execute(f"UPDATE dictionaries SET {', '.join(sets)} WHERE id=?", (*args, did))  # noqa: S608
+            c.execute(f"UPDATE dictionaries SET {', '.join(sets)} WHERE id=?", (*args, did))
 
     def delete_dictionary(self, did: str) -> None:
         with self.tx() as c:

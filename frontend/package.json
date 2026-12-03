@@ -12,7 +12,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "lint": "tsc -b --noEmit",
-    "postinstall": "react-dsfr copy-static-assets"
+    "postinstall": "react-dsfr copy-static-assets && node scripts/copy-swagger.mjs"
   },
   "dependencies": {
     "@codegouvfr/react-dsfr": "1.36.1",
@@ -30,6 +30,7 @@
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.4.1",
     "axe-core": "^4.10.3",
+    "swagger-ui-dist": "^5.36.0",
     "typescript": "~5.8.3",
     "vite": "^6.3.5",
     "vitest": "^3.1.3"

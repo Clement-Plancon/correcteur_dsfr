@@ -15,6 +15,11 @@ correcteur/api/deps.py
 correcteur/api/documents.py
 correcteur/api/routes.py
 correcteur/data/__init__.py
+correcteur/data/dictionaries/administratif.json
+correcteur/data/dictionaries/informatique.json
+correcteur/data/dictionaries/juridique.json
+correcteur/data/dictionaries/scientifique.json
+correcteur/data/dictionaries/termes-recommandes.json
 correcteur/documents/__init__.py
 correcteur/documents/base.py
 correcteur/documents/detect.py

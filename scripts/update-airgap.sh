@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Met à jour une installation existante depuis un nouveau paquet (décompressé à côté de l'ancien).
+#   scripts/update-airgap.sh /chemin/installation/actuelle
+# Les données (volume « donnees ») et deploy/.env de l'installation actuelle sont conservés ;
+# une sauvegarde est faite avant la mise à jour.
+source "$(dirname "$0")/lib.sh"
+need docker
+CUR="${1:?Indiquez le répertoire de l’installation actuelle}"
+[ -f "$CUR/deploy/.env" ] || die "Installation introuvable : $CUR/deploy/.env"
+cd "$ROOT"
+sha256sum --quiet -c SHA256SUMS || die "Paquet altéré ou incomplet."
+info "Sauvegarde préalable"
+ENV_FILE="$CUR/deploy/.env" COMPOSE_FILE="$CUR/deploy/docker-compose.yml" "$CUR/scripts/backup.sh"
+for f in images/*.tar; do docker load -i "$f" >/dev/null; done
+NEWVER="$(sed -n 's/.*correcteur\/api:\(.*\)/\1/p' images/liste.txt)"
+cp deploy/docker-compose.yml "$CUR/deploy/docker-compose.yml"
+sed -i "s/^VERSION=.*/VERSION=$NEWVER/" "$CUR/deploy/.env"
+cp -r scripts docs "$CUR/"
+ENV_FILE="$CUR/deploy/.env" COMPOSE_FILE="$CUR/deploy/docker-compose.yml" compose up -d --no-build --remove-orphans
+ENV_FILE="$CUR/deploy/.env" COMPOSE_FILE="$CUR/deploy/docker-compose.yml" "$CUR/scripts/verify-airgap.sh"
+ok "Mise à jour vers $NEWVER terminée. Retour arrière : VERSION précédente dans deploy/.env puis « docker compose up -d »."

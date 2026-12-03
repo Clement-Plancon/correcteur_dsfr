@@ -46,7 +46,7 @@ class Settings:
     max_concurrent_jobs: int = field(default_factory=lambda: _int("MAX_CONCURRENT_JOBS", 2))
     job_retention_minutes: int = field(default_factory=lambda: _int("JOB_RETENTION_MINUTES", 60))
     job_timeout_s: int = field(default_factory=lambda: _int("JOB_TIMEOUT_S", 900))
-    ocr_enabled: bool = field(default_factory=lambda: _bool("OCR_ENABLED", True))
+    ocr_enabled: bool = field(default_factory=lambda: _bool("OCR_ENABLED", False))
     llm_enabled: bool = field(default_factory=lambda: _bool("LLM_ENABLED", False))
     llm_url: str = field(default_factory=lambda: os.environ.get("LLM_URL", "http://llm:8080"))
     instance_name: str = field(default_factory=lambda: os.environ.get("INSTANCE_NAME", "Correcteur"))

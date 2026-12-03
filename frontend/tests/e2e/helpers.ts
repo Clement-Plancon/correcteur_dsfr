@@ -17,7 +17,8 @@ export function trackExternal(page: Page, baseURL: string) {
 }
 
 export async function axeViolations(page: Page) {
-  await page.addScriptTag({ content: AXE });
+  // Évaluation directe : n'exige pas d'assouplir la politique CSP de la page.
+  await page.evaluate(AXE);
   const res = await page.evaluate(async () => {
     // @ts-expect-error axe injecté dans la page
     const r = await window.axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } });

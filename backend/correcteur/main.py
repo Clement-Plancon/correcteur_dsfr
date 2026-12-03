@@ -75,10 +75,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         version=__version__,
         description="API du correcteur linguistique français souverain. Aucun texte n'est conservé.",
         lifespan=lifespan,
-        docs_url="/api/docs",
+        # La documentation interactive est servie localement par le frontend (/api-docs/) :
+        # l'interface intégrée de FastAPI chargerait Swagger UI depuis un CDN.
+        docs_url=None,
         redoc_url=None,
         openapi_url="/api/openapi.json",
-        swagger_ui_parameters={"syntaxHighlight": False},
     )
 
     @app.middleware("http")
@@ -86,8 +87,6 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         t0 = time.monotonic()
         response = await call_next(request)
         for k, v in SECURITY_HEADERS.items():
-            if k == "Content-Security-Policy" and request.url.path.startswith("/api/docs"):
-                continue
             response.headers.setdefault(k, v)
         # Journal technique : méthode, chemin sans paramètres, statut, durée. Jamais de contenu.
         LOG.info("%s %s %s %dms", request.method, request.url.path, response.status_code,
@@ -114,6 +113,7 @@ def run() -> None:
 
     import uvicorn
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
+    logging.getLogger("httpx").setLevel(logging.WARNING)
     uvicorn.run(create_app(), host=os.environ.get("API_HOST", "0.0.0.0"), port=int(os.environ.get("API_PORT", "8000")),
                 access_log=False, proxy_headers=True, forwarded_allow_ips="*", log_config=None)
 

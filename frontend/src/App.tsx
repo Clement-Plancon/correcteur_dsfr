@@ -123,7 +123,7 @@ function Layout() {
         bottomItems={[
           { text: "À propos et licences", linkProps: { to: "/a-propos" } },
           { text: "Aide", linkProps: { to: "/aide" } },
-          { text: "Documentation de l’API", linkProps: { href: "/api/docs" } },
+          { text: "Documentation de l’API", linkProps: { href: "/api-docs/" } },
           headerFooterDisplayItem,
         ]}
       />

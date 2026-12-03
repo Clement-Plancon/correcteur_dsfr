@@ -13,10 +13,12 @@ test.describe("Correction de texte", () => {
     await expect(items.first()).toBeVisible({ timeout: 30_000 });
     expect(await items.count()).toBeGreaterThanOrEqual(2);
 
-    // Navigation clavier vers le premier signalement et application de la première proposition.
-    await page.locator(".cm-content").press("Control+Home");
+    // Navigation clavier entre signalements : la bulle de propositions s'affiche.
+    await page.locator(".cm-content").press("Control+End");
     await page.keyboard.press("F8");
     await expect(page.locator(".cm-sugg-tooltip")).toBeVisible();
+    // Sélection depuis la liste puis application de la première proposition au clavier.
+    await page.locator(".sugg-item", { hasText: "enfant" }).click();
     await page.keyboard.press("Alt+1");
     await expect(page.locator(".cm-content")).toContainText("Les enfants jouent");
 

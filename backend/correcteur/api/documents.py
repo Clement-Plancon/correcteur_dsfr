@@ -84,13 +84,13 @@ async def upload(files: list[UploadFile] = File(...), options: str = Form("{}"),
 
 
 @router.get("/{jid}", summary="État d’un document")
-async def status(jid: str, x_document_token: str | None = Header(None),  # noqa: B008
+async def status(jid: str, x_document_token: str | None = Header(None),
                  state: AppState = Depends(get_state)) -> dict:  # noqa: B008
     return job_or_404(state, jid, x_document_token).public()
 
 
 @router.get("/{jid}/result", summary="Segments et suggestions")
-async def result(jid: str, x_document_token: str | None = Header(None),  # noqa: B008
+async def result(jid: str, x_document_token: str | None = Header(None),
                  state: AppState = Depends(get_state)) -> Response:  # noqa: B008
     job = job_or_404(state, jid, x_document_token)
     if job.status != "pret":
@@ -103,7 +103,7 @@ async def result(jid: str, x_document_token: str | None = Header(None),  # noqa:
 
 
 @router.post("/{jid}/cancel", summary="Annuler le traitement")
-async def cancel(jid: str, x_document_token: str | None = Header(None),  # noqa: B008
+async def cancel(jid: str, x_document_token: str | None = Header(None),
                  state: AppState = Depends(get_state)) -> dict:  # noqa: B008
     job = job_or_404(state, jid, x_document_token)
     await state.jobs.cancel(job)
@@ -111,7 +111,7 @@ async def cancel(jid: str, x_document_token: str | None = Header(None),  # noqa:
 
 
 @router.delete("/{jid}", status_code=204, summary="Supprimer immédiatement le document et ses fichiers")
-async def delete(jid: str, x_document_token: str | None = Header(None),  # noqa: B008
+async def delete(jid: str, x_document_token: str | None = Header(None),
                  state: AppState = Depends(get_state)) -> Response:  # noqa: B008
     job = job_or_404(state, jid, x_document_token)
     await state.jobs.delete(job)
@@ -123,7 +123,7 @@ class Reanalyze(BaseModel):
 
 
 @router.post("/{jid}/analyze", summary="Relancer l’analyse avec d’autres options")
-async def reanalyze(jid: str, body: Reanalyze, x_document_token: str | None = Header(None),  # noqa: B008
+async def reanalyze(jid: str, body: Reanalyze, x_document_token: str | None = Header(None),
                     state: AppState = Depends(get_state)) -> dict:  # noqa: B008
     job = job_or_404(state, jid, x_document_token)
     if job.status not in {"pret"}:
@@ -158,7 +158,7 @@ def _stem(name: str) -> str:
 
 
 @router.post("/{jid}/export", summary="Produire un fichier corrigé, le texte corrigé ou un rapport")
-async def export(jid: str, body: ExportRequest, x_document_token: str | None = Header(None),  # noqa: B008
+async def export(jid: str, body: ExportRequest, x_document_token: str | None = Header(None),
                  state: AppState = Depends(get_state)) -> dict:  # noqa: B008
     job = job_or_404(state, jid, x_document_token)
     if job.status != "pret":
@@ -231,7 +231,7 @@ async def export(jid: str, body: ExportRequest, x_document_token: str | None = H
 
 @router.get("/{jid}/download/{kind}", summary="Télécharger un export")
 async def download(jid: str, kind: str, token: str | None = None,
-                   x_document_token: str | None = Header(None),  # noqa: B008
+                   x_document_token: str | None = Header(None),
                    state: AppState = Depends(get_state)) -> FileResponse:  # noqa: B008
     job = job_or_404(state, jid, x_document_token or token)
     info = job.exports.get(kind)
@@ -242,7 +242,7 @@ async def download(jid: str, kind: str, token: str | None = None,
 
 
 @router.get("/{jid}/original", summary="Fichier original (aperçu)")
-async def original(jid: str, token: str | None = None, x_document_token: str | None = Header(None),  # noqa: B008
+async def original(jid: str, token: str | None = None, x_document_token: str | None = Header(None),
                    state: AppState = Depends(get_state)) -> FileResponse:  # noqa: B008
     job = job_or_404(state, jid, x_document_token or token)
     return FileResponse(job.dir / "original", media_type="application/octet-stream", filename=job.filename,
