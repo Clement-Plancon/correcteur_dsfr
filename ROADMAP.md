@@ -31,7 +31,8 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ TXT, Markdown, CSV (réinjection exacte)
 - ✅ DOCX (limites : `docs/FORMAT_SUPPORT.md`)
 - ✅ PPTX (limites : `docs/FORMAT_SUPPORT.md`)
-- ⬜ XLSX, ODT, ODP, ODS
+- ✅ XLSX (cellules de texte uniquement ; limites : `docs/FORMAT_SUPPORT.md`)
+- ⬜ ODT, ODP, ODS
 - ⬜ Formats historiques via LibreOffice (DOC, XLS, PPT)
 - 🔶 Tests de fidélité : parties inchangées identiques octet pour octet, ouverture par LibreOffice
 - ⬜ Tests de fidélité avec rendu visuel avant/après

@@ -26,14 +26,17 @@ partiellement. Il est mis à jour à chaque lot de travail.
 
 Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
 
-- Formats pris en charge : TXT, Markdown, CSV, DOCX, PPTX. Tous les autres sont
-  **refusés** (Excel, OpenDocument, anciens formats Office, RTF, HTML, PDF, images).
+- Formats pris en charge : TXT, Markdown, CSV, DOCX, PPTX, XLSX. Tous les autres sont
+  **refusés** (OpenDocument, anciens formats Office, RTF, HTML, PDF, images).
 - Pas d'OCR : le texte présent dans les images n'est jamais analysé.
 - Word et PowerPoint : graphiques, SmartArt et objets incorporés non analysés ;
   champs (sommaire, numéros, dates) jamais modifiés ; une correction couvrant
   plusieurs mises en forme prend celle du début du passage (avertissement).
 - PowerPoint : masques et dispositions non analysés ; débordement d'une zone de
   texte après correction non vérifié.
+- Excel : seules les cellules de texte sont analysées ; une correction s'applique à
+  toutes les cellules contenant exactement le même texte ; commentaires, formes et
+  graphiques non analysés.
 - Les corrections exportées ne sont pas enregistrées comme modifications suivies.
 - Un document signé numériquement perd la validité de sa signature après
   correction (avertissement affiché).

@@ -38,8 +38,10 @@ def _load() -> None:
     try:
         from .docx_adapter import DocxAdapter
         from .pptx_adapter import PptxAdapter
+        from .xlsx_adapter import XlsxAdapter
         register(DocxAdapter())
         register(PptxAdapter())
+        register(XlsxAdapter())
     except ImportError:  # pragma: no cover
         pass
     _loaded = True

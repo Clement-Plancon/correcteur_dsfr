@@ -163,3 +163,66 @@ def make_pptx(path: Path, parts: dict[str, str] | None = None) -> Path:
         for name, data in {**PPTX_PARTS, **(parts or {})}.items():
             zf.writestr(name, data)
     return path
+
+
+# --- Excel ------------------------------------------------------------------------------------
+
+X_NS = ('xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+        'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"')
+SST = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<sst {X_NS} count="7" uniqueCount="6">'
+       '<si><t>Libellé</t></si>'                                         # 0
+       '<si><t xml:space="preserve">Les agent ont travailler. </t></si>'   # 1 (deux cellules)
+       '<si><t>SNCF</t></si>'                                            # 2 sigle : ignoré
+       '<si><r><rPr><b/></rPr><t>Rap</t></r><r><rPr><b/></rPr><t>ort final</t></r>'
+       '<rPh sb="0" eb="1"><t>ラポ</t></rPh></si>'                          # 3 texte enrichi + phonétique
+       '<si><t>Feuille cachée avec une faute: oui</t></si>'                # 4
+       '<si><t>Inutilisée</t></si>'                                       # 5 jamais référencée
+       '</sst>')
+SHEET1 = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet {X_NS}><sheetData>'
+          '<row r="1"><c r="A1" t="s"><v>0</v></c><c r="B1" t="s"><v>2</v></c><c r="C1"><v>12.5</v></c></row>'
+          '<row r="2"><c r="A2" t="s"><v>1</v></c><c r="B2" t="str"><f>A2&amp;"x"</f><v>Les agent x</v></c>'
+          '<c r="C2" t="inlineStr"><is><t>Un texte en ligne avec un eror.</t></is></c></row>'
+          '<row r="3"><c r="A3" t="s"><v>3</v></c><c r="B3" t="s"><v>1</v></c></row>'
+          '</sheetData><sheetProtection sheet="1"/></worksheet>')
+SHEET2 = (f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet {X_NS}><sheetData>'
+          '<row r="1"><c r="A1" t="s"><v>4</v></c></row></sheetData></worksheet>')
+
+XLSX_PARTS = {
+    "[Content_Types].xml": (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+        '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+        '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+        '<Default Extension="xml" ContentType="application/xml"/>'
+        '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.'
+        'spreadsheetml.sheet.main+xml"/>'
+        '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-'
+        'officedocument.spreadsheetml.worksheet+xml"/>'
+        '<Override PartName="/xl/worksheets/sheet2.xml" ContentType="application/vnd.openxmlformats-'
+        'officedocument.spreadsheetml.worksheet+xml"/>'
+        '<Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.'
+        'spreadsheetml.sharedStrings+xml"/></Types>'),
+    "_rels/.rels": (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        f'<Relationship Id="rId1" Type="{R}officeDocument" Target="xl/workbook.xml"/></Relationships>'),
+    "xl/workbook.xml": (
+        f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook {X_NS}><sheets>'
+        '<sheet name="Synthèse" sheetId="1" r:id="rId1"/>'
+        '<sheet name="Archives" sheetId="2" state="hidden" r:id="rId2"/></sheets></workbook>'),
+    "xl/_rels/workbook.xml.rels": (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+        '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        f'<Relationship Id="rId1" Type="{R}worksheet" Target="worksheets/sheet1.xml"/>'
+        f'<Relationship Id="rId2" Type="{R}worksheet" Target="worksheets/sheet2.xml"/>'
+        f'<Relationship Id="rId3" Type="{R}sharedStrings" Target="sharedStrings.xml"/></Relationships>'),
+    "xl/worksheets/sheet1.xml": SHEET1,
+    "xl/worksheets/sheet2.xml": SHEET2,
+    "xl/sharedStrings.xml": SST,
+}
+
+
+def make_xlsx(path: Path, parts: dict[str, str] | None = None) -> Path:
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as zf:
+        for name, data in {**XLSX_PARTS, **(parts or {})}.items():
+            zf.writestr(name, data)
+    return path

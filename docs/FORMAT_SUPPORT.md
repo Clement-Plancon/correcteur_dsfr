@@ -36,7 +36,8 @@ La liste exacte des formats acceptés par une instance est fournie par l'API
 | Word (`.docx`) | Corps, tableaux, en-têtes et pieds de page, notes, commentaires, zones de texte | Oui | **Pris en charge, avec limites** |
 | PowerPoint (`.pptx`) | Diapositives (y compris masquées), tableaux, notes de l'orateur | Oui | **Pris en charge, avec limites** |
 | Word/PowerPoint avec macros (`.docm`, `.pptm`) | — | — | Refusé par sécurité |
-| Excel (`.xlsx`) | — | — | Non pris en charge (prévu, phase 4) |
+| Excel (`.xlsx`) | Cellules de texte (jamais formules, nombres, dates, codes) | Oui | **Pris en charge, avec limites** |
+| Excel avec macros (`.xlsm`) | — | — | Refusé par sécurité |
 | OpenDocument (`.odt`, `.odp`, `.ods`) | — | — | Non pris en charge (prévu, phase 4) |
 | Anciens formats Office (`.doc`, `.ppt`, `.xls`) | — | — | Non pris en charge (prévu via conversion LibreOffice, phase 4) |
 | RTF, HTML | — | — | Non pris en charge (prévu, phase 4) |
@@ -89,11 +90,36 @@ Limites :
   mises en forme ; les attributs sans effet visuel (langue, marques de vérification)
   ne déclenchent pas d'avertissement.
 
+## Détail : Excel (XLSX)
+
+Analysé : cellules de texte de toutes les feuilles, dans l'ordre du classeur, y
+compris les feuilles masquées (signalées) ; texte enrichi (plusieurs mises en forme
+dans une cellule) ; cellules à texte « en ligne ».
+
+Jamais analysé ni modifié : formules et leurs résultats, nombres, dates, booléens,
+sigles et codes en majuscules, identifiants contenant des chiffres, adresses
+électroniques et web, noms des feuilles, texte phonétique.
+
+Non analysé (signalé) : commentaires et notes de cellules, formes et zones de
+texte, graphiques, tableaux croisés dynamiques, objets incorporés.
+
+Limites :
+- Excel range un texte répété une seule fois : **une correction s'applique à toutes
+  les cellules qui contiennent exactement ce texte** (le libellé du segment indique
+  le nombre de cellules concernées et un avertissement est affiché) ;
+- une cellule dont le texte contient des caractères échappés par Excel
+  (`_x000D_`…) est analysée mais ces caractères ne sont jamais modifiés ;
+- les caches de tableaux croisés dynamiques ne sont pas mis à jour (actualiser le
+  tableau dans le tableur après correction) ;
+- le texte d'une cellule est limité à 32 767 caractères : une correction qui
+  dépasserait cette limite n'est pas appliquée.
+
 ## Tests de fidélité
 
-- `backend/tests/test_docx.py`, `backend/tests/test_pptx.py` : documents construits
+- `backend/tests/test_docx.py`, `test_pptx.py`, `test_xlsx.py` : documents construits
   à la main couvrant les cas difficiles (runs fragmentés, champs, notes, zones de
-  texte, tableaux, diapositives masquées, ordre de présentation), comparaison octet
+  texte, tableaux, diapositives et feuilles masquées, ordre de présentation, chaînes
+  partagées, texte enrichi, formules), comparaison octet
   par octet des parties non modifiées, ouverture du fichier corrigé par LibreOffice.
 - Contrôle manuel réalisé sur des documents produits par pandoc et LibreOffice :
   le texte extrait par LibreOffice du fichier corrigé ne diffère de l'original que

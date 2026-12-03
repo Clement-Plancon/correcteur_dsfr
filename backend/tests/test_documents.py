@@ -39,8 +39,9 @@ def test_csv_only_text_cells(tmp_path):
     src.write_text('id;libellé;montant;date\nA12;"Un texte, avec ""guillemets""";12,5;2024-01-02\n', encoding="utf-8")
     ad = CsvAdapter()
     ex = ad.extract(src)
-    assert [s.text for s in ex.segments] == ["libellé", 'Un texte, avec ""guillemets""']
-    seg = ex.segments[1]
+    # Les cellules d'un seul mot sont analysées ; codes, nombres et dates ne le sont pas.
+    assert [s.text for s in ex.segments] == ["id", "libellé", "montant", "date", 'Un texte, avec ""guillemets""']
+    seg = ex.segments[-1]
     out = tmp_path / "b.csv"
     ad.apply(src, {seg.id: [Edit(0, 2, 'Le "vrai"', "x")]}, out, {s.id: s.__dict__ for s in ex.segments})
     assert '"Le ""vrai"" texte' in out.read_text(encoding="utf-8")

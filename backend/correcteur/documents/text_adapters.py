@@ -19,6 +19,18 @@ def _encode(text: str, enc: str) -> bytes:
     return text.encode(enc)
 
 
+# Contenu de cellule qui n'est pas du texte rédigé : nombres, dates, adresses, sigles et codes en
+# majuscules, identifiants contenant des chiffres, booléens.
+NOT_TEXT = re.compile(
+    r"^\s*(?:[-+]?[\d\s.,]+%?|\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}(?:[ T]\d{1,2}:\d{2}(?::\d{2})?)?|"
+    r"[\w.+-]+@[\w-]+\.[\w.-]+|https?://\S+|[A-Z0-9_-]{2,}|[\w-]*\d[\w-]*|(?i:true|false|null|vrai|faux))\s*$")
+
+
+def is_textual_cell(cell: str) -> bool:
+    """Vrai si une cellule contient du texte rédigé à analyser."""
+    return bool(cell.strip()) and not NOT_TEXT.match(cell) and any(c.isalpha() for c in cell)
+
+
 class _RangeAdapter(Adapter):
     """Adaptateur générique : segments = plages du texte brut."""
 
@@ -173,11 +185,6 @@ class CsvAdapter(_RangeAdapter):
     mime = "text/csv; charset=utf-8"
     limitations = ("Les cellules numériques, les dates, les identifiants et les adresses ne sont pas analysés.",)
 
-    _NOT_TEXT = re.compile(
-        r"^\s*(?:[-+]?[\d\s.,]+%?|\d{1,4}[-/.]\d{1,2}[-/.]\d{1,4}(?:[ T]\d{1,2}:\d{2}(?::\d{2})?)?|"
-        r"[\w.+-]+@[\w-]+\.[\w.-]+|https?://\S+|[A-Z0-9_-]{2,}|[\w-]*\d[\w-]*|true|false|null)\s*$",
-        re.IGNORECASE)
-
     def _delimiter(self, text: str) -> str:
         first = text.split("\n", 1)[0]
         return max([",", ";", "\t", "|"], key=first.count)
@@ -206,7 +213,7 @@ class CsvAdapter(_RangeAdapter):
                     k += 1
                 a, b = i, k
             cell = text[a:b]
-            if cell.strip() and not self._NOT_TEXT.match(cell.replace('""', '"')) and any(c.isalpha() for c in cell):
+            if is_textual_cell(cell.replace('""', '"')):
                 out.append((a, b, {"row": row, "col": col, "quoted": quoted}))
             while k < n and text[k] not in (delim, "\n"):
                 k += 1

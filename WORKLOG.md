@@ -34,3 +34,10 @@
   de ligne protégés ; notes de l'orateur ; diapositives masquées signalées ; pas de
   `xml:space` (DrawingML). Essai réel pandoc → API → LibreOffice : 6 corrections, seuls
   les `a:t` concernés modifiés.
+- CSV : le motif « sigle » `[A-Z0-9_-]{2,}` compilé avec `IGNORECASE` excluait toute
+  cellule d'un seul mot → filtre partagé `is_textual_cell`, insensibilité à la casse
+  limitée aux booléens.
+- XLSX : segment = chaîne partagée (localisée par sa première cellule, correction
+  appliquée à toutes les cellules qui la partagent, signalé) ; formules et leurs
+  résultats jamais lus ; `rPh` ignoré. Essai LibreOffice → API → LibreOffice : 4
+  corrections, montants et codes intacts.
