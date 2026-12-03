@@ -8,6 +8,18 @@ from ..textutil import Utf16Mapper
 from .base import EngineRequest, EngineUnavailable, RawMatch
 
 
+def _real_replacements(original: str, raw: list[dict]) -> list[str]:
+    """Écarte les « propositions » indicatives de LanguageTool, comme « (été) » : ce ne sont pas
+    des textes de remplacement et les appliquer introduirait une erreur."""
+    out = []
+    for x in raw:
+        v = x.get("value", "")
+        if len(v) > 2 and v.startswith("(") and v.endswith(")") and "(" not in original:
+            continue
+        out.append(v)
+    return out[:10]
+
+
 class LanguageToolEngine:
     name = "languagetool"
     label = "LanguageTool"
@@ -54,7 +66,7 @@ class LanguageToolEngine:
                 engine_type=rule.get("issueType", ""),
                 message=m.get("message", ""),
                 short_message=m.get("shortMessage", ""),
-                replacements=[x.get("value", "") for x in m.get("replacements", [])][:10],
+                replacements=_real_replacements(req.text[start:end], m.get("replacements", [])),
             ))
         return out
 

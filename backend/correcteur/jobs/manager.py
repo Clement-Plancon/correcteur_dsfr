@@ -241,10 +241,11 @@ class JobManager:
             nonlocal batch, batch_len, degraded
             if not batch:
                 return
-            # Jointure par « \n » : les moteurs analysent chaque segment comme un paragraphe.
             # Les sauts de ligne internes sont remplacés par une espace (même longueur : positions intactes).
             texts = [s["text"].replace("\r", " ").replace("\n", " ").replace("\x0b", " ") for s in batch]
-            joined = "\n".join(texts)
+            # Double saut de ligne : séparateur de paragraphes pour les deux moteurs (LanguageTool
+            # rattache sinon deux segments consécutifs à la même phrase).
+            joined = "\n\n".join(texts)
             res = await orch.check(joined, job.options, terms)
             degraded = degraded or res.degraded
             for e in res.engines:
@@ -255,7 +256,7 @@ class JobManager:
             pos = 0
             for t in texts:
                 offsets.append(pos)
-                pos += len(t) + 1
+                pos += len(t) + 2
             for sug in res.suggestions:
                 # Segment contenant la suggestion (une suggestion à cheval sur deux segments est ignorée).
                 idx = max(i for i, o in enumerate(offsets) if o <= sug.start)

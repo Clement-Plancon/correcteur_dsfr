@@ -128,3 +128,10 @@ async def test_utf16_offsets_with_emoji():
     res = await Orchestrator([gl]).check(text, CheckOptions())
     s = res.suggestions[0]
     assert (s.start, s.start_utf16) == (6, 7)
+
+
+def test_propositions_indicatives_languagetool_ecartees():
+    from correcteur.engines.languagetool import _real_replacements
+    raw = [{"value": "(été)"}, {"value": "a été"}]
+    assert _real_replacements("été", raw) == ["a été"]
+    assert _real_replacements("(x)", [{"value": "(y)"}]) == ["(y)"]

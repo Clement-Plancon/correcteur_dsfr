@@ -24,7 +24,7 @@ def test_minimal_edit():
 
 
 def test_chunk_text_keeps_paragraphs():
-    paras = ["Phrase numéro %d. Une autre phrase ici." % i for i in range(200)]
+    paras = [f"Phrase numéro {i}. Une autre phrase ici." for i in range(200)]
     text = "\n".join(paras)
     chunks = chunk_text(text, max_chars=1000)
     assert len(chunks) > 1
@@ -35,7 +35,7 @@ def test_chunk_text_keeps_paragraphs():
 
 
 def test_chunk_text_long_paragraph_split_on_sentences():
-    text = " ".join("Voici la phrase %d du paragraphe." % i for i in range(300))
+    text = " ".join(f"Voici la phrase {i} du paragraphe." for i in range(300))
     chunks = chunk_text(text, max_chars=500)
     assert "".join(c.text for c in chunks) == text
     for c in chunks[1:]:
