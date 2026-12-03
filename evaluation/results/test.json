@@ -1,0 +1,429 @@
+{
+ "split": "test",
+ "profile": "standard",
+ "date": "2026-12-03",
+ "machine": {
+  "cpu": 4,
+  "platform": "Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39",
+  "python": "3.13.18"
+ },
+ "configs": {
+  "lt": {
+   "items": 111,
+   "words": 932,
+   "gold_objective": 82,
+   "tp": 69,
+   "fp": 2,
+   "fn": 13,
+   "precision": 0.9718,
+   "recall": 0.8415,
+   "f1": 0.902,
+   "f05": 0.9426,
+   "fp_per_1000_words": 2.15,
+   "correct_items": 30,
+   "correct_items_with_fp": 1,
+   "miss_rate": 0.1585,
+   "correction_accuracy": 0.942,
+   "top1_accuracy": 0.8551,
+   "per_category": {
+    "conjugaison": {
+     "gold": 19,
+     "detected": 14,
+     "top1": 12
+    },
+    "orthographe": {
+     "gold": 28,
+     "detected": 28,
+     "top1": 24
+    },
+    "grammaire": {
+     "gold": 27,
+     "detected": 24,
+     "top1": 20
+    },
+    "typographie": {
+     "gold": 8,
+     "detected": 3,
+     "top1": 3
+    }
+   },
+   "style": {
+    "gold": 5,
+    "detected": 2,
+    "suggestions": 4
+   },
+   "fp_rules": {
+    "languagetool:QUE_AVOIR": 1,
+    "languagetool:AGREEMENT_POSTPONED_ADJ": 1
+   },
+   "rule_precision": {
+    "languagetool:QUE_AVOIR": {
+     "tp": 3,
+     "fp": 1
+    },
+    "languagetool:AGREEMENT_POSTPONED_ADJ": {
+     "tp": 2,
+     "fp": 1
+    }
+   },
+   "latency_ms": {
+    "median": 52.1,
+    "p95": 75.8
+   }
+  },
+  "gl": {
+   "items": 111,
+   "words": 932,
+   "gold_objective": 82,
+   "tp": 65,
+   "fp": 7,
+   "fn": 17,
+   "precision": 0.9028,
+   "recall": 0.7927,
+   "f1": 0.8442,
+   "f05": 0.8784,
+   "fp_per_1000_words": 7.51,
+   "correct_items": 30,
+   "correct_items_with_fp": 0,
+   "miss_rate": 0.2073,
+   "correction_accuracy": 0.9385,
+   "top1_accuracy": 0.8923,
+   "per_category": {
+    "conjugaison": {
+     "gold": 19,
+     "detected": 16,
+     "top1": 15
+    },
+    "orthographe": {
+     "gold": 28,
+     "detected": 22,
+     "top1": 20
+    },
+    "grammaire": {
+     "gold": 27,
+     "detected": 20,
+     "top1": 18
+    },
+    "typographie": {
+     "gold": 8,
+     "detected": 7,
+     "top1": 5
+    }
+   },
+   "style": {
+    "gold": 5,
+    "detected": 4,
+    "suggestions": 5
+   },
+   "fp_rules": {
+    "grammalecte:g3__gn_les_2m__b1_a3_1": 2,
+    "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": 1,
+    "grammalecte:gv1__ppas_3sg_mas_verbe_état__b4_a1_1": 1,
+    "grammalecte:g3__gn_leurs_1m__b1_a1_1": 1,
+    "grammalecte:g3__gn_une_1m__b1_a1_1": 1,
+    "grammalecte:gv1__ppas_être_accord_plur__b1_a1_1": 1
+   },
+   "rule_precision": {
+    "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:gv1__ppas_3sg_mas_verbe_état__b4_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_leurs_1m__b1_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_une_1m__b1_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_les_2m__b1_a3_1": {
+     "tp": 0,
+     "fp": 2
+    },
+    "grammalecte:gv1__ppas_être_accord_plur__b1_a1_1": {
+     "tp": 0,
+     "fp": 1
+    }
+   },
+   "latency_ms": {
+    "median": 47.7,
+    "p95": 64.1
+   }
+  },
+  "union": {
+   "items": 111,
+   "words": 932,
+   "gold_objective": 82,
+   "tp": 78,
+   "fp": 9,
+   "fn": 4,
+   "precision": 0.8966,
+   "recall": 0.9512,
+   "f1": 0.9231,
+   "f05": 0.907,
+   "fp_per_1000_words": 9.66,
+   "correct_items": 30,
+   "correct_items_with_fp": 1,
+   "miss_rate": 0.0488,
+   "correction_accuracy": 0.9231,
+   "top1_accuracy": 0.8462,
+   "per_category": {
+    "conjugaison": {
+     "gold": 19,
+     "detected": 17,
+     "top1": 15
+    },
+    "orthographe": {
+     "gold": 28,
+     "detected": 28,
+     "top1": 24
+    },
+    "grammaire": {
+     "gold": 27,
+     "detected": 25,
+     "top1": 21
+    },
+    "typographie": {
+     "gold": 8,
+     "detected": 8,
+     "top1": 6
+    }
+   },
+   "style": {
+    "gold": 5,
+    "detected": 4,
+    "suggestions": 9
+   },
+   "fp_rules": {
+    "grammalecte:g3__gn_les_2m__b1_a3_1": 2,
+    "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": 1,
+    "grammalecte:gv1__ppas_3sg_mas_verbe_état__b4_a1_1": 1,
+    "grammalecte:g3__gn_leurs_1m__b1_a1_1": 1,
+    "grammalecte:g3__gn_une_1m__b1_a1_1": 1,
+    "languagetool:QUE_AVOIR": 1,
+    "languagetool:AGREEMENT_POSTPONED_ADJ": 1,
+    "grammalecte:gv1__ppas_être_accord_plur__b1_a1_1": 1
+   },
+   "rule_precision": {
+    "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:gv1__ppas_3sg_mas_verbe_état__b4_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_leurs_1m__b1_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_une_1m__b1_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_les_2m__b1_a3_1": {
+     "tp": 0,
+     "fp": 2
+    },
+    "languagetool:QUE_AVOIR": {
+     "tp": 3,
+     "fp": 1
+    },
+    "languagetool:AGREEMENT_POSTPONED_ADJ": {
+     "tp": 2,
+     "fp": 1
+    },
+    "grammalecte:gv1__ppas_être_accord_plur__b1_a1_1": {
+     "tp": 0,
+     "fp": 1
+    }
+   },
+   "latency_ms": {
+    "median": 52.0,
+    "p95": 72.4
+   }
+  },
+  "fusion": {
+   "items": 111,
+   "words": 932,
+   "gold_objective": 82,
+   "tp": 78,
+   "fp": 8,
+   "fn": 4,
+   "precision": 0.907,
+   "recall": 0.9512,
+   "f1": 0.9286,
+   "f05": 0.9155,
+   "fp_per_1000_words": 8.58,
+   "correct_items": 30,
+   "correct_items_with_fp": 1,
+   "miss_rate": 0.0488,
+   "correction_accuracy": 0.9487,
+   "top1_accuracy": 0.8846,
+   "per_category": {
+    "conjugaison": {
+     "gold": 19,
+     "detected": 17,
+     "top1": 15
+    },
+    "orthographe": {
+     "gold": 28,
+     "detected": 28,
+     "top1": 25
+    },
+    "grammaire": {
+     "gold": 27,
+     "detected": 25,
+     "top1": 23
+    },
+    "typographie": {
+     "gold": 8,
+     "detected": 8,
+     "top1": 6
+    }
+   },
+   "style": {
+    "gold": 5,
+    "detected": 4,
+    "suggestions": 6
+   },
+   "fp_rules": {
+    "grammalecte:g3__gn_les_2m__b1_a3_1": 2,
+    "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": 1,
+    "grammalecte:gv1__ppas_3sg_mas_verbe_état__b4_a1_1": 1,
+    "grammalecte:g3__gn_une_1m__b1_a1_1": 1,
+    "languagetool:QUE_AVOIR": 1,
+    "languagetool:AGREEMENT_POSTPONED_ADJ": 1,
+    "grammalecte:gv1__ppas_être_accord_plur__b1_a1_1": 1
+   },
+   "rule_precision": {
+    "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:gv1__ppas_3sg_mas_verbe_état__b4_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_une_1m__b1_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_les_2m__b1_a3_1": {
+     "tp": 0,
+     "fp": 2
+    },
+    "languagetool:QUE_AVOIR": {
+     "tp": 3,
+     "fp": 1
+    },
+    "languagetool:AGREEMENT_POSTPONED_ADJ": {
+     "tp": 2,
+     "fp": 1
+    },
+    "grammalecte:gv1__ppas_être_accord_plur__b1_a1_1": {
+     "tp": 0,
+     "fp": 1
+    }
+   },
+   "latency_ms": {
+    "median": 52.0,
+    "p95": 76.0
+   }
+  },
+  "optimisee": {
+   "items": 111,
+   "words": 932,
+   "gold_objective": 82,
+   "tp": 78,
+   "fp": 3,
+   "fn": 4,
+   "precision": 0.963,
+   "recall": 0.9512,
+   "f1": 0.9571,
+   "f05": 0.9606,
+   "fp_per_1000_words": 3.22,
+   "correct_items": 30,
+   "correct_items_with_fp": 1,
+   "miss_rate": 0.0488,
+   "correction_accuracy": 0.9487,
+   "top1_accuracy": 0.8846,
+   "per_category": {
+    "conjugaison": {
+     "gold": 19,
+     "detected": 17,
+     "top1": 15
+    },
+    "orthographe": {
+     "gold": 28,
+     "detected": 28,
+     "top1": 25
+    },
+    "grammaire": {
+     "gold": 27,
+     "detected": 25,
+     "top1": 23
+    },
+    "typographie": {
+     "gold": 8,
+     "detected": 8,
+     "top1": 6
+    }
+   },
+   "style": {
+    "gold": 5,
+    "detected": 4,
+    "suggestions": 6
+   },
+   "fp_rules": {
+    "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": 1,
+    "grammalecte:gv1__ppas_3sg_mas_verbe_état__b4_a1_1": 1,
+    "languagetool:QUE_AVOIR": 1
+   },
+   "rule_precision": {
+    "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:gv1__ppas_3sg_mas_verbe_état__b4_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:QUE_AVOIR": {
+     "tp": 3,
+     "fp": 1
+    }
+   },
+   "latency_ms": {
+    "median": 52.2,
+    "p95": 75.6
+   }
+  }
+ },
+ "engines": {
+  "languagetool": "",
+  "grammalecte": "2.3.0"
+ },
+ "performance": [
+  {
+   "characters": 1000,
+   "seconds": 0.191
+  },
+  {
+   "characters": 10000,
+   "seconds": 1.174
+  },
+  {
+   "characters": 50000,
+   "seconds": 3.157
+  },
+  {
+   "characters": 200000,
+   "seconds": 8.33
+  }
+ ]
+}

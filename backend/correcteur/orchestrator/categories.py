@@ -211,6 +211,8 @@ EXPLANATIONS: dict[str, str] = {
     "Négation": "À l’écrit soutenu, la négation comporte deux éléments : « ne… pas », « ne… jamais ».",
     "Élision et euphonie": "Devant une voyelle ou un h muet, certains mots s’élident (le → l’, que → qu’).",
     "Mot répété": "Le même mot apparaît deux fois de suite.",
+    "Sigle ou nom propre inconnu": "Ce mot commence par une majuscule ou est un sigle absent des dictionnaires. "
+                                   "Vérifiez son orthographe ; s’il est correct, ajoutez-le à votre dictionnaire.",
     "Termes déconseillés": "Ce terme est déconseillé par un dictionnaire actif de l’instance ou par votre "
                            "dictionnaire personnel.",
     "Phrases longues": "Une phrase très longue est plus difficile à lire ; envisagez de la scinder.",

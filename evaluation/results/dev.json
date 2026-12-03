@@ -1,0 +1,556 @@
+{
+ "split": "dev",
+ "profile": "standard",
+ "date": "2026-12-03",
+ "machine": {
+  "cpu": 4,
+  "platform": "Linux-6.18.44-fc-v1157-x86_64-with-glibc2.39",
+  "python": "3.13.18"
+ },
+ "configs": {
+  "lt": {
+   "items": 206,
+   "words": 1539,
+   "gold_objective": 143,
+   "tp": 113,
+   "fp": 10,
+   "fn": 30,
+   "precision": 0.9187,
+   "recall": 0.7902,
+   "f1": 0.8496,
+   "f05": 0.8898,
+   "fp_per_1000_words": 6.5,
+   "correct_items": 50,
+   "correct_items_with_fp": 4,
+   "miss_rate": 0.2098,
+   "correction_accuracy": 0.9027,
+   "top1_accuracy": 0.7788,
+   "per_category": {
+    "grammaire": {
+     "gold": 44,
+     "detected": 37,
+     "top1": 25
+    },
+    "orthographe": {
+     "gold": 50,
+     "detected": 45,
+     "top1": 36
+    },
+    "conjugaison": {
+     "gold": 35,
+     "detected": 27,
+     "top1": 23
+    },
+    "typographie": {
+     "gold": 14,
+     "detected": 4,
+     "top1": 4
+    }
+   },
+   "style": {
+    "gold": 13,
+    "detected": 6,
+    "suggestions": 11
+   },
+   "fp_rules": {
+    "languagetool:ETRE_VPPA_OU_ADJ": 3,
+    "languagetool:FR_SPELLING_RULE": 2,
+    "languagetool:ACCORD_SUJET_VERBE": 1,
+    "languagetool:D_N_QUE_R_AVOIR_PPA": 1,
+    "languagetool:QUE_AVOIR": 1,
+    "languagetool:ACCORD_R_PERS_VERBE": 1,
+    "languagetool:MOTS_INCOMP": 1
+   },
+   "rule_precision": {
+    "languagetool:FR_SPELLING_RULE": {
+     "tp": 22,
+     "fp": 2
+    },
+    "languagetool:ACCORD_SUJET_VERBE": {
+     "tp": 4,
+     "fp": 1
+    },
+    "languagetool:D_N_QUE_R_AVOIR_PPA": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:QUE_AVOIR": {
+     "tp": 2,
+     "fp": 1
+    },
+    "languagetool:ETRE_VPPA_OU_ADJ": {
+     "tp": 4,
+     "fp": 3
+    },
+    "languagetool:ACCORD_R_PERS_VERBE": {
+     "tp": 8,
+     "fp": 1
+    },
+    "languagetool:MOTS_INCOMP": {
+     "tp": 1,
+     "fp": 1
+    }
+   },
+   "latency_ms": {
+    "median": 52.1,
+    "p95": 71.9
+   }
+  },
+  "gl": {
+   "items": 206,
+   "words": 1539,
+   "gold_objective": 143,
+   "tp": 119,
+   "fp": 11,
+   "fn": 24,
+   "precision": 0.9154,
+   "recall": 0.8322,
+   "f1": 0.8718,
+   "f05": 0.8974,
+   "fp_per_1000_words": 7.15,
+   "correct_items": 50,
+   "correct_items_with_fp": 2,
+   "miss_rate": 0.1678,
+   "correction_accuracy": 0.8908,
+   "top1_accuracy": 0.7647,
+   "per_category": {
+    "grammaire": {
+     "gold": 44,
+     "detected": 32,
+     "top1": 27
+    },
+    "orthographe": {
+     "gold": 50,
+     "detected": 42,
+     "top1": 33
+    },
+    "conjugaison": {
+     "gold": 35,
+     "detected": 32,
+     "top1": 23
+    },
+    "typographie": {
+     "gold": 14,
+     "detected": 13,
+     "top1": 8
+    }
+   },
+   "style": {
+    "gold": 13,
+    "detected": 7,
+    "suggestions": 9
+   },
+   "fp_rules": {
+    "grammalecte:graphspell": 3,
+    "grammalecte:g3__gn_une_1m__b1_a1_1": 1,
+    "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a4_1": 1,
+    "grammalecte:g3__gn_la_1m__b3_a1_1": 1,
+    "grammalecte:g2__conj_ils__b1_a2_1": 1,
+    "grammalecte:gv1__ppas_det_sing_COD_que_avoir__b7_a1_1": 1,
+    "grammalecte:g2__conj_on__b1_a1_1": 1,
+    "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": 1,
+    "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a1_1": 1
+   },
+   "rule_precision": {
+    "grammalecte:graphspell": {
+     "tp": 34,
+     "fp": 3
+    },
+    "grammalecte:g3__gn_une_1m__b1_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a4_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_la_1m__b3_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g2__conj_ils__b1_a2_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:gv1__ppas_det_sing_COD_que_avoir__b7_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g2__conj_on__b1_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a1_1": {
+     "tp": 1,
+     "fp": 1
+    }
+   },
+   "latency_ms": {
+    "median": 47.5,
+    "p95": 68.0
+   }
+  },
+  "union": {
+   "items": 206,
+   "words": 1539,
+   "gold_objective": 143,
+   "tp": 134,
+   "fp": 21,
+   "fn": 9,
+   "precision": 0.8645,
+   "recall": 0.9371,
+   "f1": 0.8993,
+   "f05": 0.8781,
+   "fp_per_1000_words": 13.65,
+   "correct_items": 50,
+   "correct_items_with_fp": 4,
+   "miss_rate": 0.0629,
+   "correction_accuracy": 0.8657,
+   "top1_accuracy": 0.7537,
+   "per_category": {
+    "grammaire": {
+     "gold": 44,
+     "detected": 40,
+     "top1": 28
+    },
+    "orthographe": {
+     "gold": 50,
+     "detected": 47,
+     "top1": 38
+    },
+    "conjugaison": {
+     "gold": 35,
+     "detected": 33,
+     "top1": 26
+    },
+    "typographie": {
+     "gold": 14,
+     "detected": 14,
+     "top1": 9
+    }
+   },
+   "style": {
+    "gold": 13,
+    "detected": 8,
+    "suggestions": 20
+   },
+   "fp_rules": {
+    "grammalecte:graphspell": 3,
+    "languagetool:ETRE_VPPA_OU_ADJ": 3,
+    "languagetool:FR_SPELLING_RULE": 2,
+    "languagetool:ACCORD_SUJET_VERBE": 1,
+    "languagetool:D_N_QUE_R_AVOIR_PPA": 1,
+    "grammalecte:g3__gn_une_1m__b1_a1_1": 1,
+    "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a4_1": 1,
+    "grammalecte:g3__gn_la_1m__b3_a1_1": 1,
+    "grammalecte:g2__conj_ils__b1_a2_1": 1,
+    "languagetool:QUE_AVOIR": 1,
+    "grammalecte:gv1__ppas_det_sing_COD_que_avoir__b7_a1_1": 1,
+    "languagetool:ACCORD_R_PERS_VERBE": 1,
+    "grammalecte:g2__conj_on__b1_a1_1": 1,
+    "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": 1,
+    "languagetool:MOTS_INCOMP": 1,
+    "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a1_1": 1
+   },
+   "rule_precision": {
+    "languagetool:FR_SPELLING_RULE": {
+     "tp": 22,
+     "fp": 2
+    },
+    "grammalecte:graphspell": {
+     "tp": 2,
+     "fp": 3
+    },
+    "languagetool:ACCORD_SUJET_VERBE": {
+     "tp": 4,
+     "fp": 1
+    },
+    "languagetool:D_N_QUE_R_AVOIR_PPA": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_une_1m__b1_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a4_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_la_1m__b3_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g2__conj_ils__b1_a2_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:QUE_AVOIR": {
+     "tp": 2,
+     "fp": 1
+    },
+    "grammalecte:gv1__ppas_det_sing_COD_que_avoir__b7_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:ETRE_VPPA_OU_ADJ": {
+     "tp": 4,
+     "fp": 3
+    },
+    "languagetool:ACCORD_R_PERS_VERBE": {
+     "tp": 8,
+     "fp": 1
+    },
+    "grammalecte:g2__conj_on__b1_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:MOTS_INCOMP": {
+     "tp": 1,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a1_1": {
+     "tp": 0,
+     "fp": 1
+    }
+   },
+   "latency_ms": {
+    "median": 52.1,
+    "p95": 76.6
+   }
+  },
+  "fusion": {
+   "items": 206,
+   "words": 1539,
+   "gold_objective": 143,
+   "tp": 134,
+   "fp": 14,
+   "fn": 9,
+   "precision": 0.9054,
+   "recall": 0.9371,
+   "f1": 0.921,
+   "f05": 0.9116,
+   "fp_per_1000_words": 9.1,
+   "correct_items": 50,
+   "correct_items_with_fp": 4,
+   "miss_rate": 0.0629,
+   "correction_accuracy": 0.8806,
+   "top1_accuracy": 0.7612,
+   "per_category": {
+    "grammaire": {
+     "gold": 44,
+     "detected": 40,
+     "top1": 31
+    },
+    "orthographe": {
+     "gold": 50,
+     "detected": 47,
+     "top1": 37
+    },
+    "conjugaison": {
+     "gold": 35,
+     "detected": 33,
+     "top1": 25
+    },
+    "typographie": {
+     "gold": 14,
+     "detected": 14,
+     "top1": 9
+    }
+   },
+   "style": {
+    "gold": 13,
+    "detected": 8,
+    "suggestions": 15
+   },
+   "fp_rules": {
+    "grammalecte:graphspell": 3,
+    "languagetool:ETRE_VPPA_OU_ADJ": 3,
+    "languagetool:FR_SPELLING_RULE": 2,
+    "languagetool:ACCORD_SUJET_VERBE": 1,
+    "languagetool:D_N_QUE_R_AVOIR_PPA": 1,
+    "grammalecte:g3__gn_une_1m__b1_a1_1": 1,
+    "grammalecte:g3__gn_la_1m__b3_a1_1": 1,
+    "languagetool:QUE_AVOIR": 1,
+    "grammalecte:gv1__ppas_det_sing_COD_que_avoir__b7_a1_1": 1,
+    "languagetool:ACCORD_R_PERS_VERBE": 1,
+    "grammalecte:g2__conj_on__b1_a1_1": 1,
+    "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": 1,
+    "languagetool:MOTS_INCOMP": 1,
+    "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a1_1": 1
+   },
+   "rule_precision": {
+    "languagetool:FR_SPELLING_RULE": {
+     "tp": 22,
+     "fp": 2
+    },
+    "grammalecte:graphspell": {
+     "tp": 34,
+     "fp": 3
+    },
+    "languagetool:ACCORD_SUJET_VERBE": {
+     "tp": 4,
+     "fp": 1
+    },
+    "languagetool:D_N_QUE_R_AVOIR_PPA": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_une_1m__b1_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_la_1m__b3_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:QUE_AVOIR": {
+     "tp": 2,
+     "fp": 1
+    },
+    "grammalecte:gv1__ppas_det_sing_COD_que_avoir__b7_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:ETRE_VPPA_OU_ADJ": {
+     "tp": 4,
+     "fp": 3
+    },
+    "languagetool:ACCORD_R_PERS_VERBE": {
+     "tp": 8,
+     "fp": 1
+    },
+    "grammalecte:g2__conj_on__b1_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:MOTS_INCOMP": {
+     "tp": 1,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a1_1": {
+     "tp": 1,
+     "fp": 1
+    }
+   },
+   "latency_ms": {
+    "median": 53.8,
+    "p95": 72.4
+   }
+  },
+  "optimisee": {
+   "items": 206,
+   "words": 1539,
+   "gold_objective": 143,
+   "tp": 134,
+   "fp": 6,
+   "fn": 9,
+   "precision": 0.9571,
+   "recall": 0.9371,
+   "f1": 0.947,
+   "f05": 0.9531,
+   "fp_per_1000_words": 3.9,
+   "correct_items": 50,
+   "correct_items_with_fp": 2,
+   "miss_rate": 0.0629,
+   "correction_accuracy": 0.8806,
+   "top1_accuracy": 0.7612,
+   "per_category": {
+    "grammaire": {
+     "gold": 44,
+     "detected": 40,
+     "top1": 31
+    },
+    "orthographe": {
+     "gold": 50,
+     "detected": 47,
+     "top1": 37
+    },
+    "conjugaison": {
+     "gold": 35,
+     "detected": 33,
+     "top1": 25
+    },
+    "typographie": {
+     "gold": 14,
+     "detected": 14,
+     "top1": 9
+    }
+   },
+   "style": {
+    "gold": 13,
+    "detected": 8,
+    "suggestions": 18
+   },
+   "fp_rules": {
+    "languagetool:ACCORD_SUJET_VERBE": 1,
+    "languagetool:D_N_QUE_R_AVOIR_PPA": 1,
+    "languagetool:QUE_AVOIR": 1,
+    "grammalecte:gv1__ppas_det_sing_COD_que_avoir__b7_a1_1": 1,
+    "languagetool:ACCORD_R_PERS_VERBE": 1,
+    "grammalecte:g2__conj_on__b1_a1_1": 1,
+    "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": 1,
+    "languagetool:MOTS_INCOMP": 1,
+    "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a1_1": 1
+   },
+   "rule_precision": {
+    "languagetool:ACCORD_SUJET_VERBE": {
+     "tp": 4,
+     "fp": 1
+    },
+    "languagetool:D_N_QUE_R_AVOIR_PPA": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:QUE_AVOIR": {
+     "tp": 2,
+     "fp": 1
+    },
+    "grammalecte:gv1__ppas_det_sing_COD_que_avoir__b7_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:ACCORD_R_PERS_VERBE": {
+     "tp": 8,
+     "fp": 1
+    },
+    "grammalecte:g2__conj_on__b1_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:MOTS_INCOMP": {
+     "tp": 1,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a1_1": {
+     "tp": 1,
+     "fp": 1
+    }
+   },
+   "latency_ms": {
+    "median": 52.2,
+    "p95": 72.2
+   }
+  }
+ },
+ "engines": {
+  "languagetool": "",
+  "grammalecte": "2.3.0"
+ }
+}

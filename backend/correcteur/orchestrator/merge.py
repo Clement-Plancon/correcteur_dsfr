@@ -136,9 +136,16 @@ def merge_candidates(text: str, cands: list[Candidate]) -> list[Candidate]:
             continue
         ms = [cands[i] for i in members]
         primary = min(ms, key=lambda c: (c.end - c.start, _engine_rank(c), _SEV_RANK[c.cls.severity]))
+        # Si une proposition ne peut pas s'exprimer sur le passage le plus court, on retient
+        # l'union des passages : aucune proposition d'un moteur n'est perdue.
+        # (seule la première proposition de chaque moteur est prise en compte pour ce choix)
+        if any(c.replacements and _reexpress(text, primary, c, c.replacements[0]) is None for c in ms):
+            u0, u1 = min(c.start for c in ms), max(c.end for c in ms)
+            primary = Candidate(start=u0, end=u1, original=text[u0:u1], replacements=[], cls=primary.cls,
+                                message=primary.message, sources=primary.sources, rule_id=primary.rule_id)
         votes: dict[str, int] = {}
         first_seen: list[str] = []
-        for c in sorted(ms, key=lambda c: (c is not primary, _engine_rank(c))):
+        for c in sorted(ms, key=lambda c: (_engine_rank(c), c.end - c.start)):
             seen_here = set()
             for r in c.replacements:
                 rr = _reexpress(text, primary, c, r)

@@ -1,0 +1,233 @@
+"""Banc d'évaluation reproductible de la qualité linguistique et des performances.
+
+Usage (depuis la racine du dépôt, moteurs démarrés) ::
+
+    cd backend && uv run python ../evaluation/benchmark.py --split dev
+    cd backend && uv run python ../evaluation/benchmark.py --split test --output ../evaluation/results/test.json
+
+Configurations comparées :
+  lt          LanguageTool seul
+  gl          Grammalecte seul
+  union       les deux moteurs, résultats juxtaposés sans fusion
+  fusion      les deux moteurs, fusion des doublons et conflits (orchestrateur)
+  optimisee   fusion + politique de réduction des faux positifs (policy.py)
+
+Définitions (voir docs/BENCHMARKS.md) :
+- une erreur de référence est « détectée » si un signalement de nature « erreur »
+  recouvre au moins un caractère de son passage (ou le touche pour une insertion) ;
+- un signalement de nature « erreur » qui ne recouvre aucune erreur de référence
+  est un faux positif ; les signalements de nature « suggestion » (style) sont
+  comptés à part ;
+- la correction est « exacte » si l'une des propositions, appliquée au texte,
+  produit localement l'une des corrections de référence ; « première suggestion
+  exacte » si c'est la première proposition.
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import os
+import platform
+import statistics
+import sys
+import time
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "backend"))
+
+import httpx  # noqa: E402
+
+from corpus_format import Item, load_split  # noqa: E402
+from correcteur.engines.grammalecte import GrammalecteEngine  # noqa: E402
+from correcteur.engines.languagetool import LanguageToolEngine  # noqa: E402
+from correcteur.models import CheckOptions  # noqa: E402
+from correcteur.orchestrator.orchestrator import Orchestrator  # noqa: E402
+
+CONFIGS = {
+    "lt": {"engines": ["languagetool"], "merge_strategy": "union"},
+    "gl": {"engines": ["grammalecte"], "merge_strategy": "union"},
+    "union": {"engines": ["languagetool", "grammalecte"], "merge_strategy": "brute"},
+    "fusion": {"engines": ["languagetool", "grammalecte"], "merge_strategy": "union"},
+    "optimisee": {"engines": ["languagetool", "grammalecte"], "merge_strategy": "optimisee"},
+}
+OBJECTIVE = {"orthographe", "grammaire", "conjugaison", "typographie"}
+
+
+def _overlaps(ps: int, pe: int, gs: int, ge: int) -> bool:
+    if gs == ge or ps == pe:
+        return ps <= ge and gs <= pe
+    return ps < ge and gs < pe
+
+
+def _correct(text: str, ps: int, pe: int, repl: str, gs: int, ge: int, golds: list[str]) -> bool:
+    a, b = min(ps, gs), max(pe, ge)
+    pred = text[a:ps] + repl + text[pe:b]
+    return any(pred == text[a:gs] + g + text[ge:b] for g in golds)
+
+
+def evaluate(items: list[Item], results: dict[str, list[dict]]) -> dict:
+    tp = fn = fp = 0
+    corr_any = corr_top = 0
+    style_tp = style_gold = style_pred = 0
+    fp_rules: dict[str, int] = {}
+    tp_rules: dict[str, int] = {}
+    fn_list = []
+    per_cat = {c: {"gold": 0, "detected": 0, "top1": 0} for c in OBJECTIVE}
+    words = 0
+    correct_items_with_fp = 0
+    for it in items:
+        sugg = results[it.id]
+        words += len(it.text.split())
+        errs = [s for s in sugg if s["kind"] == "erreur"]
+        styles = [s for s in sugg if s["kind"] != "erreur"]
+        golds_obj = [g for g in it.errors if g.category in OBJECTIVE]
+        golds_sty = [g for g in it.errors if g.category == "style"]
+        used = set()
+        for g in golds_obj:
+            per_cat[g.category]["gold"] += 1
+            match = None
+            for k, s in enumerate(errs):
+                if k not in used and _overlaps(s["start"], s["end"], g.start, g.end):
+                    match = k
+                    break
+            if match is None:
+                # Un signalement de style peut aussi couvrir une erreur objective (catégorisation différente).
+                fn += 1
+                fn_list.append({"id": it.id, "original": g.original, "attendu": g.corrections[0],
+                                "categorie": g.category})
+                continue
+            used.add(match)
+            for src in errs[match]["sources"]:
+                key = f"{src['engine']}:{src['rule_id']}"
+                tp_rules[key] = tp_rules.get(key, 0) + 1
+            tp += 1
+            per_cat[g.category]["detected"] += 1
+            s = errs[match]
+            ok = [_correct(it.text, s["start"], s["end"], r, g.start, g.end, g.corrections) for r in s["replacements"]]
+            if any(ok):
+                corr_any += 1
+            if ok and ok[0]:
+                corr_top += 1
+                per_cat[g.category]["top1"] += 1
+        item_fp = 0
+        for k, s in enumerate(errs):
+            if k in used:
+                continue
+            if any(_overlaps(s["start"], s["end"], g.start, g.end) for g in it.errors):
+                continue  # doublon d'une erreur déjà comptée, ou erreur de style signalée comme erreur
+            fp += 1
+            item_fp += 1
+            for src in s["sources"]:
+                key = f"{src['engine']}:{src['rule_id']}"
+                fp_rules[key] = fp_rules.get(key, 0) + 1
+        if not it.errors and item_fp:
+            correct_items_with_fp += 1
+        style_gold += len(golds_sty)
+        style_pred += len(styles)
+        for g in golds_sty:
+            if any(_overlaps(s["start"], s["end"], g.start, g.end) for s in sugg):
+                style_tp += 1
+    p = tp / (tp + fp) if tp + fp else 0.0
+    r = tp / (tp + fn) if tp + fn else 0.0
+    f1 = 2 * p * r / (p + r) if p + r else 0.0
+    f05 = 1.25 * p * r / (0.25 * p + r) if p + r else 0.0
+    n_correct = sum(1 for i in items if not i.errors)
+    return {
+        "items": len(items), "words": words,
+        "gold_objective": tp + fn, "tp": tp, "fp": fp, "fn": fn,
+        "precision": round(p, 4), "recall": round(r, 4), "f1": round(f1, 4), "f05": round(f05, 4),
+        "fp_per_1000_words": round(1000 * fp / max(1, words), 2),
+        "correct_items": n_correct, "correct_items_with_fp": correct_items_with_fp,
+        "miss_rate": round(fn / max(1, tp + fn), 4),
+        "correction_accuracy": round(corr_any / max(1, tp), 4),
+        "top1_accuracy": round(corr_top / max(1, tp), 4),
+        "per_category": per_cat,
+        "style": {"gold": style_gold, "detected": style_tp, "suggestions": style_pred},
+        "fp_rules": dict(sorted(fp_rules.items(), key=lambda kv: -kv[1])),
+        "rule_precision": {k: {"tp": tp_rules.get(k, 0), "fp": v} for k, v in fp_rules.items()},
+        "false_negatives": fn_list,
+    }
+
+
+async def run_config(orch: Orchestrator, items: list[Item], cfg: dict, profile: str) -> tuple[dict, list[float]]:
+    opts = CheckOptions(profile=profile, engines=cfg["engines"], merge_strategy=cfg["merge_strategy"])
+    results, latencies = {}, []
+    for it in items:
+        t0 = time.perf_counter()
+        res = await orch.check(it.text, opts)
+        latencies.append(time.perf_counter() - t0)
+        if res.degraded:
+            raise RuntimeError("Un moteur est indisponible : mesure interrompue.")
+        results[it.id] = [s.model_dump() for s in res.suggestions]
+    return results, latencies
+
+
+async def perf(orch: Orchestrator, items: list[Item]) -> list[dict]:
+    """Temps de réponse sur des textes de tailles croissantes (concaténation du corpus)."""
+    base = "\n".join(i.corrected for i in items)
+    out = []
+    opts = CheckOptions(profile="standard")
+    for size in (1_000, 10_000, 50_000, 200_000):
+        text = (base * (size // max(1, len(base)) + 1))[:size]
+        t0 = time.perf_counter()
+        await orch.check(text, opts)
+        out.append({"characters": size, "seconds": round(time.perf_counter() - t0, 3)})
+    return out
+
+
+async def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--split", default="dev", choices=["dev", "test"])
+    ap.add_argument("--profile", default="standard")
+    ap.add_argument("--configs", default=",".join(CONFIGS))
+    ap.add_argument("--perf", action="store_true", help="mesurer aussi les temps sur textes longs")
+    ap.add_argument("--output", type=Path)
+    ap.add_argument("--details", action="store_true", help="afficher faux positifs et erreurs manquées")
+    args = ap.parse_args()
+
+    items = load_split(HERE / "corpus", args.split)
+    lt_url = os.environ.get("LANGUAGETOOL_URL", "http://127.0.0.1:8081")
+    gl_url = os.environ.get("GRAMMALECTE_URL", "http://127.0.0.1:8082")
+    report = {"split": args.split, "profile": args.profile, "date": time.strftime("%Y-%m-%d"),
+              "machine": {"cpu": os.cpu_count(), "platform": platform.platform(), "python": platform.python_version()},
+              "configs": {}}
+    async with httpx.AsyncClient(trust_env=False) as client:
+        lt = LanguageToolEngine(lt_url, client)
+        gl = GrammalecteEngine(gl_url, client)
+        orch = Orchestrator([lt, gl])
+        health = await orch.health()
+        report["engines"] = {k: v.get("version") for k, v in health.items()}
+        # Préchauffage (JIT Java, caches).
+        for it in items[:20]:
+            await orch.check(it.text, CheckOptions())
+        for name in args.configs.split(","):
+            cfg = CONFIGS[name]
+            results, lat = await run_config(orch, items, cfg, args.profile)
+            metrics = evaluate(items, results)
+            metrics["latency_ms"] = {
+                "median": round(1000 * statistics.median(lat), 1),
+                "p95": round(1000 * sorted(lat)[int(0.95 * (len(lat) - 1))], 1),
+            }
+            report["configs"][name] = metrics
+            print(f"{name:10s} P={metrics['precision']:.3f} R={metrics['recall']:.3f} F1={metrics['f1']:.3f} "
+                  f"F0.5={metrics['f05']:.3f} FP={metrics['fp']:3d} FN={metrics['fn']:3d} "
+                  f"top1={metrics['top1_accuracy']:.3f} corr={metrics['correction_accuracy']:.3f} "
+                  f"style={metrics['style']['detected']}/{metrics['style']['gold']} "
+                  f"lat_med={metrics['latency_ms']['median']}ms")
+            if args.details:
+                print("   faux positifs par règle :", metrics["fp_rules"])
+                print("   manqués :", [(f["id"], f["original"]) for f in metrics["false_negatives"]])
+        if args.perf:
+            report["performance"] = await perf(orch, items)
+            print("performance :", report["performance"])
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    asyncio.run(main())
