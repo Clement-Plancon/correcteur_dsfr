@@ -38,7 +38,13 @@ selon le [versionnage sémantique](https://semver.org/lang/fr/).
 - Nomenclatures logicielles CycloneDX 1.5 (`scripts/sbom.sh`) : dépendances Python et npm,
   contenu de chaque image ; produites par `build.sh`, jointes au paquet hors ligne et à la CI.
 
+- Test de charge reproductible (`scripts/charge.py`) et dimensionnement mesuré.
+- `TRUSTED_PROXIES` : adresse réelle du client derrière un mandataire inverse.
+
 ### Corrigé
+- Derrière le mandataire inverse recommandé, la limitation de débit par adresse
+  s'appliquait au mandataire, donc à tous les utilisateurs ensemble (10 analyses par
+  seconde pour toute l'instance) : réglage `TRUSTED_PROXIES`.
 - Interface : les boutons à icône des groupes « Sauvegarde des paramètres », import/export
   du dictionnaire personnel et actions d'un signalement s'affichaient réduits à leur
   icône (libellé masqué par le DSFR) ; libellés de nouveau visibles.

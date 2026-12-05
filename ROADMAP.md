@@ -48,7 +48,7 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ⬜ Correction directe lorsque fiable
 
 ## Phase 6 — Consolidation
-- ⬜ Tests de charge
+- ✅ Test de charge reproductible (`scripts/charge.py`, résultats dans `docs/ADMINISTRATION.md`)
 - ✅ Accessibilité : axe sur toutes les pages (thèmes clair et sombre), parcours clavier testés
 - ✅ Tests de sécurité (XXE, archives piégées, macros, chiffrement, HTML actif, confidentialité)
 - ⬜ Authentification OIDC / LDAP facultative

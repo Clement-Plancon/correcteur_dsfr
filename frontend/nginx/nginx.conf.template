@@ -23,6 +23,7 @@ http {
   log_format sobre '$time_iso8601 $request_method $uri $status $body_bytes_sent ${request_time}s';
   access_log /dev/stdout sobre;
 
+  ${REAL_IP_CONF}
   limit_req_zone $binary_remote_addr zone=check:10m rate=${RATE_LIMIT_CHECK};
   limit_req_zone $binary_remote_addr zone=upload:10m rate=${RATE_LIMIT_UPLOAD};
   limit_req_status 429;

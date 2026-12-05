@@ -29,6 +29,7 @@ services:
       MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-50}
       RATE_LIMIT_CHECK: ${RATE_LIMIT_CHECK:-10r/s}
       RATE_LIMIT_UPLOAD: ${RATE_LIMIT_UPLOAD:-2r/s}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
     tmpfs: ["/tmp:size=64m,mode=1777"]
     networks: [front, interne]
     depends_on:

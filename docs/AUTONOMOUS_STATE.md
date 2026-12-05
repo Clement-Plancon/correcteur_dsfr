@@ -83,3 +83,13 @@ Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-
 - Exécution locale (2026-12-05, 13 s) : `api-python` 26 composants, `web-npm` 23,
   images : api 163, convertisseur 262, grammalecte 93 (dont Grammalecte 2.3.0 et son
   SHA-256), languagetool 267 (dont 113 bibliothèques Maven), web 114.
+
+### Tâche 6 — Test de charge (E2)
+- `scripts/charge.py` ; `cd backend && uv run python ../scripts/charge.py --paliers 5,10,20,40,80
+  --duree 60 --documents 10 --sortie ../evaluation/results/charge.json` (pile lancée avec
+  `TRUSTED_PROXIES=172.16.0.0/12`). Aucune erreur jusqu'à 80 utilisateurs ; p95 0,34 s à
+  40, 1,23 s à 80 ; LanguageTool limitant. Dimensionnement de `docs/ADMINISTRATION.md` réécrit
+  à partir de ces mesures.
+- Défaut trouvé en préparant le test : limitation de débit par adresse inopérante
+  derrière un mandataire (tous les utilisateurs partageaient la limite) → `TRUSTED_PROXIES`
+  (`set_real_ip_from`, validé : configuration nginx testée, valeur invalide refusée).

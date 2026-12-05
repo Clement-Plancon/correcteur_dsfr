@@ -106,3 +106,8 @@
   `npm sbom` intégrés ; pas d'outil tiers (syft) pour les images : `dpkg-query` exécuté
   dans chaque image sans réseau, jars de LanguageTool copiés hors du conteneur et
   identifiés par leurs `pom.properties` (113 sur 143 archives, le reste par empreinte).
+- Test de charge : premier essai prévu depuis une seule adresse → la limite nginx de
+  10 req/s par adresse aurait faussé la mesure ; en creusant, même défaut en production
+  derrière un mandataire. Correction `TRUSTED_PROXIES` ; le script donne une adresse
+  distincte à chaque utilisateur virtuel. LanguageTool sature à ~80 rédacteurs actifs
+  (4 cœurs, limites par défaut).

@@ -21,7 +21,7 @@ import sys
 import tempfile
 import uuid
 import zipfile
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,7 +39,7 @@ def run(*cmd: str) -> str:
 
 def dockerfile_args(path: Path) -> dict[str, str]:
     args = {}
-    for m in re.finditer(r"^ARG\s+(\w+)=(\S+)", path.read_text(encoding="utf-8"), re.M):
+    for m in re.finditer(r"^ARG\s+(\w+)=(\S+)", path.read_text(encoding="utf-8"), re.MULTILINE):
         args[m.group(1)] = m.group(2)
     return args
 
@@ -123,7 +123,7 @@ def image_sbom(image: str) -> dict:
         "serialNumber": f"urn:uuid:{uuid.uuid4()}",
         "version": 1,
         "metadata": {
-            "timestamp": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "timestamp": datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "tools": {"components": [{"type": "application", "name": "scripts/sbom_images.py"}]},
             "component": {
                 "type": "container", "name": name, "version": tag, "bom-ref": f"image:{image}",

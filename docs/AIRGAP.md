@@ -66,7 +66,9 @@ doivent être présentes sur l'hôte ou dans le registre interne.
 ### Exposition
 
 Le service `web` écoute sur `127.0.0.1:8080` (`WEB_BIND`, `WEB_PORT`). Placer
-devant le mandataire inverse HTTPS de l'organisation. Aucun autre service ne
+devant le mandataire inverse HTTPS de l'organisation et déclarer son adresse dans
+`TRUSTED_PROXIES` (sinon la limitation de débit par adresse s'applique au mandataire,
+donc à tous les utilisateurs ensemble). Aucun autre service ne
 publie de port.
 
 ## 3. Vérifier
