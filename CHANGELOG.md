@@ -35,6 +35,9 @@ selon le [versionnage sémantique](https://semver.org/lang/fr/).
 - Tests d'accessibilité : espace de travail d'un document, administration connectée,
   thème sombre, parcours complets au clavier seul ; déclaration d'accessibilité précisée.
 
+- Nomenclatures logicielles CycloneDX 1.5 (`scripts/sbom.sh`) : dépendances Python et npm,
+  contenu de chaque image ; produites par `build.sh`, jointes au paquet hors ligne et à la CI.
+
 ### Corrigé
 - Interface : les boutons à icône des groupes « Sauvegarde des paramètres », import/export
   du dictionnaire personnel et actions d'un signalement s'affichaient réduits à leur

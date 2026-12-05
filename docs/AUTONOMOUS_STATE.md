@@ -76,3 +76,10 @@ Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-
   (couverture partielle du RGAA, aucun essai avec lecteur d'écran, copie annotée PDF).
   Statut maintenu à « non conforme » (aucun audit RGAA).
 - Résultat : `npx playwright test` 35 tests réussis sur la pile Docker (2026-12-05).
+
+### Tâche 7 — SBOM (S3)
+- `scripts/sbom.sh` (+ `scripts/sbom_images.py`, bibliothèque standard seule) appelé par
+  `scripts/build.sh` ; copié dans le paquet par `export-airgap.sh` ; artefact `sbom` de la CI.
+- Exécution locale (2026-12-05, 13 s) : `api-python` 26 composants, `web-npm` 23,
+  images : api 163, convertisseur 262, grammalecte 93 (dont Grammalecte 2.3.0 et son
+  SHA-256), languagetool 267 (dont 113 bibliothèques Maven), web 114.

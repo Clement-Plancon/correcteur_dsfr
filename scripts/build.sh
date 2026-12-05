@@ -16,3 +16,5 @@ else
   compose build "$@"
 fi
 ok "Images construites :"; images
+# Nomenclatures logicielles (CycloneDX) des dépendances et des images ; SBOM=0 pour s'en passer.
+if [ "${SBOM:-1}" = 1 ] && [ -z "${PUSH:-}" ]; then "$ROOT/scripts/sbom.sh"; fi

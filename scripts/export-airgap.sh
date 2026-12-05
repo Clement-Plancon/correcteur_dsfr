@@ -14,6 +14,9 @@ for img in $(images); do
   docker save "$img" -o "$f"
 done
 images > "$OUT/images/liste.txt"
+# Nomenclatures logicielles (CycloneDX) : produites ici si la construction ne l'a pas fait.
+[ -d "$ROOT/dist/sbom" ] && ls "$ROOT/dist/sbom"/image-*.cdx.json >/dev/null 2>&1 || "$ROOT/scripts/sbom.sh"
+cp -r "$ROOT/dist/sbom" "$OUT/sbom"
 mkdir -p "$OUT/deploy"
 cp "$ROOT/deploy/docker-compose.yml" "$ROOT/deploy/.env.example" "$ROOT/deploy/build-ca-vide.pem" "$OUT/deploy/"
 cp -r "$ROOT/scripts" "$OUT/"

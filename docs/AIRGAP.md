@@ -28,7 +28,7 @@ scripts/export-airgap.sh
 Résultat : `airgap-bundle/correcteur-X.Y.Z.tar` et son empreinte
 `correcteur-X.Y.Z.tar.sha256`. Le paquet contient les images (`docker save`), le
 fichier Compose, les scripts, la documentation, les licences, les sources du
-service Grammalecte (GPL) et un fichier `SHA256SUMS`.
+service Grammalecte (GPL), les nomenclatures logicielles (`sbom/`) et un fichier `SHA256SUMS`.
 
 Construction multi-architecture (amd64 et arm64) vers un registre :
 `PLATFORMS=linux/amd64,linux/arm64 PUSH=1 scripts/build.sh`.

@@ -58,7 +58,7 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ Bundle airgap et scripts (construction, export, installation, mise à jour, vérification, sauvegarde, restauration)
 - ✅ Fichiers de publication (README fr/en, CONTRIBUTING, code de conduite, NOTICE,
   licences tierces, publiccode.yml, modèles de tickets)
-- ⬜ SBOM (CycloneDX) des images
+- ✅ SBOM CycloneDX (Python, npm, images) produit par `build.sh`, inclus dans le paquet hors ligne
 
 ## Phase 8 — IA locale optionnelle
 - ⬜ Étude des modèles, benchmark, intégration facultative

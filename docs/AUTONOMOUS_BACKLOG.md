@@ -11,7 +11,7 @@ P2 après 1.0. Statut : ⬜ à faire · 🔶 en cours · ✅ fait (preuve dans `
 | 4 | P0 | Accessibilité : axe sur l'espace de travail des documents, parcours clavier | A1, A2 | ✅ |
 | 5 | P0 | Corpus ≥ 1 000 erreurs, nouvelle mesure, BENCHMARKS.md | Q1, Q2 | ⬜ |
 | 6 | P0 | Test de charge reproductible et dimensionnement | E2 | ⬜ |
-| 7 | P0 | SBOM CycloneDX dans build.sh / paquet hors ligne | S3 | ⬜ |
+| 7 | P0 | SBOM CycloneDX dans build.sh / paquet hors ligne | S3 | ✅ |
 | 8 | P0 | Paquet hors ligne : construction, installation vierge, vérification | E1, S4 | ⬜ |
 | 9 | P0 | Passage en 1.0.0, CHANGELOG, relecture de la documentation | P1, P2 | ⬜ |
 | 10 | P1 | Tests de fidélité par rendu visuel avant/après (LibreOffice → PNG) | C2 | ⬜ |

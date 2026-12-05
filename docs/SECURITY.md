@@ -82,6 +82,16 @@ prévue en phase 6.
   l'exécution**.
 - Dépendances Python figées (`uv.lock`), npm figées (`package-lock.json`).
 - Paquet hors ligne accompagné de `SHA256SUMS`, vérifié par `install-airgap.sh`.
+- Nomenclatures logicielles CycloneDX 1.5 (`scripts/sbom.sh`, appelé par `build.sh`,
+  incluses dans le paquet hors ligne sous `sbom/`) :
+  - `api-python.cdx.json` : dépendances Python d'exécution (`uv.lock`) ;
+  - `web-npm.cdx.json` : dépendances npm livrées dans l'interface (hors outils de développement) ;
+  - `image-*.cdx.json` : pour chaque image, paquets Debian (dpkg), moteurs tiers (version,
+    empreinte SHA-256, licence) et, pour LanguageTool, bibliothèques Java (identifiants
+    Maven lus dans les archives `.jar`, empreinte des archives sans métadonnées).
+  Elles permettent de croiser les composants avec un outil d'analyse de vulnérabilités
+  (Dependency-Track, Grype…) sur le réseau de l'organisation. Limite : les bibliothèques
+  embarquées par LibreOffice ou Tesseract ne sont connues qu'au niveau du paquet Debian.
 - Un certificat d'autorité de mandataire d'entreprise peut être fourni à la
   construction (secret BuildKit `build_ca`) : il n'est jamais copié dans les images.
 

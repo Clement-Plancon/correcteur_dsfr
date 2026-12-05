@@ -102,3 +102,7 @@
 - Accessibilité : axe sur l'espace de travail d'un document, l'administration connectée
   et le thème sombre : aucune violation. Parcours au clavier seul (texte et document)
   automatisés ; Tab sort bien de l'éditeur CodeMirror (pas de piège clavier).
+- SBOM : `uv export --format cyclonedx1.5` (expérimental dans uv, sortie vérifiée) et
+  `npm sbom` intégrés ; pas d'outil tiers (syft) pour les images : `dpkg-query` exécuté
+  dans chaque image sans réseau, jars de LanguageTool copiés hors du conteneur et
+  identifiés par leurs `pom.properties` (113 sur 143 archives, le reste par empreinte).
