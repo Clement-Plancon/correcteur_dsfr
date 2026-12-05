@@ -1,0 +1,294 @@
+# Corpus de DÉVELOPPEMENT (extension) — grammaire, typographie, style
+# Données synthétiques rédigées pour le projet — licence CC0-1.0.
+dg2-001 | administratif | accord-gn | Les demandes [incomplet=>incomplètes:grammaire] seront retournées à leurs auteurs.
+dg2-002 | general | accord-gn | Nous avons recruté deux [stagiaire=>stagiaires:grammaire] pour l’été.
+dg2-003 | technique | accord-gn | Les serveurs [principal=>principaux:grammaire] ont été mis à jour cette nuit.
+dg2-004 | sante | accord-gn | Les patients présentant des symptômes [grippal=>grippaux:grammaire] doivent consulter rapidement.
+dg2-005 | juridique | accord-gn | Les clauses [abusive=>abusives:grammaire] sont réputées non écrites.
+dg2-006 | scientifique | accord-gn | Les mesures ont été répétées à des intervalles [régulier=>réguliers:grammaire].
+dg2-007 | education | accord-gn | Les élèves de cette classe ont obtenu de très bonnes [note=>notes:grammaire] au dernier contrôle.
+dg2-008 | courriel | accord-gn | Merci pour vos [remarque=>remarques:grammaire], je les intégrerai dans la prochaine version.
+dg2-009 | general | accord-gn | Cette [nouveau=>nouvelle:grammaire] application facilite la prise de rendez-vous.
+dg2-010 | administratif | accord-gn | Une attestation [signé=>signée:grammaire] par l’employeur doit être fournie.
+dg2-011 | technique | accord-gn | La [dernier=>dernière:grammaire] version du logiciel corrige plusieurs [faille=>failles:grammaire] de sécurité.
+dg2-012 | sante | accord-gn | Le patient se plaint de douleurs [abdominal=>abdominales:grammaire] depuis deux jours.
+dg2-013 | general | accord-gn | Les [vieux=>vieilles:grammaire] maisons du centre-ville seront rénovées l’an prochain.
+dg2-014 | juridique | accord-gn | Les parties [contractante=>contractantes:grammaire] conservent chacune un exemplaire signé.
+dg2-015 | education | accord-gn | Les [cahier=>cahiers:grammaire] d’exercices seront distribués à la rentrée.
+dg2-016 | scientifique | accord-gn | Les températures [moyenne=>moyennes:grammaire] ont augmenté de deux degrés en un siècle.
+dg2-017 | courriel | accord-gn,participe | Je vous transmets les [document=>documents:grammaire] [demandé=>demandés:grammaire] lors de notre échange.
+dg2-018 | general | accord-gn,couleur | Elle porte toujours des chaussures [marrons=>marron:grammaire].
+dg2-019 | general | accord-gn,couleur | Les volets sont verts et les portes sont [bleues foncées=>bleu foncé:grammaire].
+dg2-020 | general | accord-gn,couleur | Il a acheté deux pantalons [kakis=>kaki:grammaire] pour la randonnée.
+dg2-021 | general | accord-gn,demi | Le spectacle dure deux heures et [demi=>demie:grammaire].
+dg2-022 | administratif | accord-gn,demi | Le guichet ferme pendant une [demie-heure=>demi-heure:grammaire] à midi.
+dg2-023 | general | accord-gn,demi,piege | Nous nous retrouverons à midi et [demie=>demi:grammaire] devant la mairie.
+dg2-024 | general | nombre | La facture s’élève à [quatre-vingt=>quatre-vingts:grammaire] euros.
+dg2-025 | general | nombre | Le terrain mesure [deux cent=>deux cents||deux-cents:grammaire] mètres de long.
+dg2-026 | general | nombre | L’association compte [quatre-vingts-dix=>quatre-vingt-dix:grammaire] adhérents.
+dg2-027 | administratif | nombre | Les travaux ont coûté [trois cents mille=>trois cent mille||trois-cent-mille:grammaire] euros.
+dg2-028 | general | nombre | Plus de deux [milles=>mille:grammaire] personnes ont assisté au concert.
+dg2-029 | general | accord-gn,compose | Les [chef-d’œuvres=>chefs-d’œuvre:grammaire] de la Renaissance sont exposés au premier étage.
+dg2-030 | administratif | accord-gn,compose | Les [compte-rendus=>comptes rendus||comptes-rendus:grammaire] des réunions sont disponibles sur l’intranet.
+dg2-031 | juridique | accord-gn,compose | Les [procès-verbals=>procès-verbaux:grammaire] ont été signés par les deux parties.
+dg2-032 | general | accord-gn,compose | Les [chou-fleurs=>choux-fleurs:grammaire] sont en promotion cette semaine.
+dg2-033 | general | accord-gn,compose | Ses deux [belle-sœurs=>belles-sœurs:grammaire] viendront au mariage.
+dg2-034 | technique | accord-gn,compose | Les [arrières-plans=>arrière-plans:grammaire] de l’interface ont été simplifiés.
+dg2-035 | administratif | accord-gn,compose | Les [avants-projets=>avant-projets:grammaire] seront examinés en commission.
+dg2-036 | general | accord-gn,compose | Les [coffre-forts=>coffres-forts:grammaire] de la banque sont inspectés chaque année.
+dg2-037 | administratif | accord-gn,compose | Les [sous-préfet=>sous-préfets:grammaire] de la région se réuniront à Rennes.
+dg2-038 | general | determinant | [Cet=>Cette:grammaire] erreur a été corrigée rapidement.
+dg2-039 | technique | determinant | [Ce=>Cet:grammaire] article décrit la procédure d’installation.
+dg2-040 | general | determinant | Chaque [agents=>agent:grammaire] doit badger en arrivant.
+dg2-041 | administratif | determinant | Nous n’avons reçu [aucunes remarques=>aucune remarque:grammaire] sur ce projet.
+dg2-042 | sante | accord-gn | Les [infirmière=>infirmières:grammaire] de nuit sont [épuisé=>épuisées:grammaire] après cette semaine chargée.
+dg2-043 | general | accord-gn | Les rues [principale=>principales:grammaire] seront fermées à la circulation dimanche.
+dg2-044 | scientifique | accord-gn | Les résultats [préliminaire=>préliminaires:grammaire] doivent être confirmés par une étude plus large.
+dg2-045 | education | accord-gn | Les enseignants ont reçu des consignes [précise=>précises:grammaire] pour les examens [final=>finals||finaux:grammaire].
+dg2-046 | technique | accord-gn | Les fichiers [temporaire=>temporaires:grammaire] sont supprimés au redémarrage.
+dg2-047 | juridique | accord-gn,participe | Le tribunal a rejeté les demandes [formulé=>formulées:grammaire] par le requérant.
+dg2-048 | general | accord-gn | Les [nouveaux=>nouvelles:grammaire] recrues commencent lundi.
+dg2-049 | administratif | accord-gn | Les frais de déplacement sont remboursés sur présentation des justificatifs [original=>originaux:grammaire].
+dg2-050 | general | accord-gn | Les [journals=>journaux:grammaire] locaux ont relayé l’information.
+dg2-051 | sante | accord-gn | Les [hôpitals=>hôpitaux:grammaire] de la région manquent de personnel.
+dg2-052 | technique | accord-gn | Les [détail=>détails:grammaire] techniques figurent en annexe.
+dg2-053 | general | accord-gn | Les [bijou=>bijoux:grammaire] volés ont été retrouvés par la police.
+dg2-054 | scientifique | accord-gn | Les [échantillon=>échantillons:grammaire] prélevés ont été analysés en double.
+dg2-055 | education | accord-gn | Une [bon=>bonne:grammaire] méthode de travail s’acquiert progressivement.
+dg2-056 | general | accord-gn | Toutes les places [disponible=>disponibles:grammaire] ont été réservées en une heure.
+dg2-057 | sante | accord-gn | Elle souffre d’une infection [viral=>virale:grammaire] sans gravité.
+dg2-058 | juridique | accord-gn,participe | Les [témoin=>témoins:grammaire] ont été [entendu=>entendus:grammaire] séparément.
+dg2-059 | general | accord-gn | Les animaux [sauvage=>sauvages:grammaire] ne doivent pas être nourris.
+dg2-060 | administratif | accord-gn | Veuillez joindre deux photos d’identité [récente=>récentes:grammaire].
+dg2-061 | general | accord-gn | Il a changé les [pneu=>pneus:grammaire] avant de partir en vacances.
+dg2-062 | courriel | accord-gn | Je reste à votre disposition pour toute information [complémentaires=>complémentaire:grammaire].
+dg2-063 | technique | accord-gn,compose | Les mises à [jours=>jour:grammaire] sont installées automatiquement.
+dg2-064 | general | accord-gn | Elle a rangé ses [vêtement=>vêtements:grammaire] d’hiver au grenier.
+dg2-065 | education | accord-gn | Les travaux [pratique=>pratiques:grammaire] auront lieu en laboratoire.
+dg2-066 | general | accord-sv,inversion | Où se [trouve=>trouvent:grammaire] les formulaires de demande ?
+dg2-067 | administratif | accord-sv,inversion | À cette réunion [participera=>participeront:grammaire] les représentants du personnel.
+dg2-068 | juridique | accord-sv,inversion | Ainsi en [a=>ont:grammaire] décidé les juges de la cour d’appel.
+dg2-069 | general | accord-sv,inversion | Que [pense=>pensent:grammaire] vos collègues de cette proposition ?
+dg2-070 | technique | accord-sv,inversion | Dans ce répertoire se [trouve=>trouvent:grammaire] les fichiers de configuration.
+dg2-071 | scientifique | accord-sv,inversion | Les données qu’[a=>ont:grammaire] recueillies les chercheurs sont publiques.
+dg2-072 | general | accord-sv,distant | Les résultats de l’enquête menée auprès des habitants [montre=>montrent:grammaire] une forte attente.
+dg2-073 | administratif | accord-sv,distant | Le nombre de demandes déposées par les entreprises [ont=>a:grammaire] doublé en un an.
+dg2-074 | sante | accord-sv,distant | Les effets secondaires de ce traitement, souvent bénins, [disparaît=>disparaissent:grammaire] en quelques jours.
+dg2-075 | technique | accord-sv,distant | La configuration des différents serveurs de l’infrastructure [doivent=>doit:grammaire] être documentée.
+dg2-076 | education | accord-sv,distant | Les élèves de la classe de Mme Martin [participera=>participeront:grammaire] au concours.
+dg2-077 | juridique | accord-sv,distant | La liste des pièces versées au dossier [ont=>a:grammaire] été communiquée à la défense.
+dg2-078 | general | accord-sv,relatif | Les agents qui [travaille=>travaillent:grammaire] le week-end perçoivent une prime.
+dg2-079 | general | accord-sv,relatif | C’est nous qui [a=>avons:grammaire] organisé cette fête.
+dg2-080 | courriel | accord-sv,relatif | C’est toi qui [a=>as:grammaire] les clés du bureau ?
+dg2-081 | administratif | accord-sv,relatif | Les usagers qui le [souhaite=>souhaitent:grammaire] peuvent prendre rendez-vous en ligne.
+dg2-082 | technique | accord-sv,relatif | Les modules qui [dépend=>dépendent:grammaire] de cette bibliothèque doivent être recompilés.
+dg2-083 | general | accord-sv,relatif | Vous qui [connaît=>connaissez:grammaire] bien la région, que nous conseillez-vous ?
+dg2-084 | general | accord-sv,collectif | La plupart des candidats [a=>ont:grammaire] réussi l’épreuve écrite.
+dg2-085 | administratif | accord-sv,collectif | Beaucoup de dossiers [est=>sont:grammaire] encore en attente.
+dg2-086 | sante | accord-sv,collectif | Peu de patients [signale=>signalent:grammaire] des effets indésirables.
+dg2-087 | general | accord-sv,collectif | Bon nombre d’habitants s’[oppose=>opposent:grammaire] au projet de rocade.
+dg2-088 | education | accord-sv,collectif | Trop d’élèves [arrive=>arrivent:grammaire] en retard le lundi.
+dg2-089 | general | accord-sv,coordination | Le directeur et la secrétaire générale [assistera=>assisteront:grammaire] à la cérémonie.
+dg2-090 | general | accord-sv,coordination | Ma collègue et moi [sont=>sommes:grammaire] disponibles jeudi.
+dg2-091 | courriel | accord-sv,coordination | Vous et votre équipe [sont=>êtes:grammaire] invités à la présentation.
+dg2-092 | technique | accord-sv,coordination | Le pare-feu et l’antivirus [bloque=>bloquent:grammaire] cette connexion.
+dg2-093 | juridique | accord-sv,coordination | Le bailleur et le locataire s’[engage=>engagent:grammaire] à respecter les clauses du bail.
+dg2-094 | general | accord-sv,cest | [Ce sont=>C’est:grammaire] mon frère qui m’a conseillé ce livre.
+dg2-095 | general | accord-sv | Je [croit=>crois:grammaire] que vous avez raison.
+dg2-096 | education | accord-sv | Tu [doit=>dois:grammaire] rendre ton dossier avant vendredi.
+dg2-097 | scientifique | accord-sv | Les deux méthodes [donne=>donnent:grammaire] des résultats comparables.
+dg2-098 | administratif | accord-sv | Les inscriptions [sera=>seront:grammaire] closes le 15~mars.
+dg2-099 | sante | accord-sv | Les visites [est=>sont:grammaire] autorisées de 14~h à 19~h.
+dg2-100 | technique | accord-sv | Les sauvegardes s’[effectue=>effectuent:grammaire] chaque nuit à 2~h.
+dg2-101 | general | accord-sv,inversion | Peut-être [viendra=>viendront:grammaire]-ils plus tôt que prévu.
+dg2-102 | education | accord-sv,distant | Chacun des élèves [doivent=>doit:grammaire] présenter un exposé.
+dg2-103 | general | accord-sv,distant | Aucun des participants n’[ont=>a:grammaire] posé de question.
+dg2-104 | general | accord-sv | Ils [pense=>pensent:grammaire] que la date est trop proche.
+dg2-105 | courriel | accord-sv | Mes collègues me [demande=>demandent:grammaire] de vous transmettre leurs remerciements.
+dg2-106 | general | accord-sv | Elles [finira=>finiront:grammaire] le chantier en mai.
+dg2-107 | technique | accord-sv | Les utilisateurs [peut=>peuvent:grammaire] modifier leur mot de passe à tout moment.
+dg2-108 | juridique | accord-sv | Les présentes conditions s’[applique=>appliquent:grammaire] à toute commande.
+dg2-109 | scientifique | accord-sv,distant | L’augmentation des concentrations de gaz à effet de serre [expliquent=>explique:grammaire] en partie ce phénomène.
+dg2-110 | sante | accord-sv,relatif | Les personnes qui [présente=>présentent:grammaire] de la fièvre doivent rester chez elles.
+dg2-111 | general | accord-sv,inversion | Qu’en [pense=>pensent:grammaire] les principaux intéressés ?
+dg2-112 | administratif | accord-sv,distant | Les demandes de remboursement adressées au service après la date limite [sera=>seront:grammaire] rejetées.
+dg2-113 | education | accord-sv,coordination | La lecture et l’écriture [constitue=>constituent:grammaire] les priorités du cycle~2.
+dg2-114 | general | accord-sv | Les enfants [dort=>dorment:grammaire] déjà.
+dg2-115 | general | accord-sv,relatif | C’est vous qui [prendra=>prendrez:grammaire] la parole en premier.
+dg2-116 | general | participe,avoir-cod | Les décisions que nous avons [pris=>prises:grammaire] seront appliquées dès lundi.
+dg2-117 | courriel | participe,avoir-cod | La lettre que vous m’avez [envoyé=>envoyée:grammaire] est bien arrivée.
+dg2-118 | administratif | participe,avoir-cod | Ces factures, je les ai [payé=>payées:grammaire] la semaine dernière.
+dg2-119 | technique | participe,avoir-cod | Les erreurs que le système a [détecté=>détectées:grammaire] ont été corrigées.
+dg2-120 | juridique | participe,avoir-cod | Les sommes que le débiteur a [versé=>versées:grammaire] seront déduites de sa dette.
+dg2-121 | general | participe,avoir-cod | Quelle solution avez-vous [retenu=>retenue:grammaire] ?
+dg2-122 | education | participe,avoir-cod | Les exercices que la maîtresse a [corrigé=>corrigés:grammaire] sont rendus aux élèves.
+dg2-123 | sante | participe,avoir-cod | Les médicaments que le médecin a [prescrit=>prescrits:grammaire] sont remboursés.
+dg2-124 | general | participe,avoir-cod | Ma sœur ? Je l’ai [croisé=>croisée:grammaire] hier au marché.
+dg2-125 | scientifique | participe,avoir-cod | Les hypothèses que nous avons [formulé=>formulées:grammaire] ont été vérifiées.
+dg2-126 | general | participe,avoir | Elle a [mangée=>mangé:grammaire] au restaurant avec ses amies.
+dg2-127 | administratif | participe,avoir | Nous avons [envoyés=>envoyé:grammaire] les convocations à tous les membres.
+dg2-128 | technique | participe,avoir | L’équipe a [installée=>installé:grammaire] la nouvelle version hier soir.
+dg2-129 | general | participe,avoir | Ils ont [reçus=>reçu:grammaire] leurs diplômes en juin.
+dg2-130 | courriel | participe,avoir | J’ai bien [reçue=>reçu:grammaire] votre candidature.
+dg2-131 | general | participe,etre | Mes parents sont [arrivé=>arrivés:grammaire] ce matin.
+dg2-132 | sante | participe,etre | La patiente est [sorti=>sortie:grammaire] de l’hôpital lundi.
+dg2-133 | administratif | participe,etre | Les nouvelles règles sont [entré=>entrées:grammaire] en vigueur le 1ᵉʳ~janvier.
+dg2-134 | general | participe,etre | Les invitées sont [reparti=>reparties:grammaire] tard dans la soirée.
+dg2-135 | juridique | participe,passif | La requête a été [rejeté=>rejetée:grammaire] pour défaut de motivation.
+dg2-136 | technique | participe,passif | Les données ont été [chiffré=>chiffrées:grammaire] avant leur transfert.
+dg2-137 | education | participe,passif | Les copies seront [rendu=>rendues:grammaire] la semaine prochaine.
+dg2-138 | scientifique | participe,passif | Les souris ont été [répartie=>réparties:grammaire] en trois groupes.
+dg2-139 | general | participe,pronominal | Ils se sont [parlés=>parlé:grammaire] pendant des heures.
+dg2-140 | general | participe,pronominal | Elle s’est [lavée=>lavé:grammaire] les mains avant de passer à table.
+dg2-141 | general | participe,pronominal | Elles se sont [aperçu=>aperçues:grammaire] de leur erreur trop tard.
+dg2-142 | general | participe,pronominal | Elle s’est [rendue=>rendu:grammaire] compte de son oubli.
+dg2-143 | courriel | participe,pronominal | Les deux équipes se sont [téléphonées=>téléphoné:grammaire] ce matin.
+dg2-144 | general | participe,pronominal | Les candidates se sont [plaint=>plaintes:grammaire] de la difficulté de l’épreuve.
+dg2-145 | administratif | participe,pronominal | Les présidents qui se sont [succédés=>succédé:grammaire] à la tête de l’association ont tous défendu ce projet.
+dg2-146 | general | participe,pronominal | Elles se sont [écrites=>écrit:grammaire] pendant des années.
+dg2-147 | general | participe,pronominal | Elles se sont [levé=>levées:grammaire] tôt pour prendre le train.
+dg2-148 | juridique | participe,pronominal | Les parties se sont [engagé=>engagées:grammaire] à garder le secret.
+dg2-149 | general | participe,pronominal | Les vacances qu’ils se sont [offert=>offertes:grammaire] étaient bien méritées.
+dg2-150 | general | participe,fait-infinitif | Elle s’est [faite=>fait:grammaire] opérer du genou.
+dg2-151 | general | participe,fait-infinitif | Ces étudiants, je les ai [faits=>fait:grammaire] venir pour la démonstration.
+dg2-152 | technique | participe,fait-infinitif | Les correctifs que nous avons [faits=>fait:grammaire] développer par un prestataire sont livrés.
+dg2-153 | general | participe,laisse-infinitif | Elle s’est [laissée=>laissé:grammaire] convaincre par les arguments du vendeur.
+dg2-154 | general | participe,impersonnel | Les fortes chaleurs qu’il a [faites=>fait:grammaire] cet été ont épuisé les cultures.
+dg2-155 | administratif | participe,impersonnel | Les efforts qu’il a [fallus=>fallu:grammaire] pour boucler le budget sont considérables.
+dg2-156 | general | participe,avoir | Les ouvriers ont [terminés=>terminé:grammaire] le chantier avec un mois d’avance.
+dg2-157 | scientifique | participe,avoir-cod | Les trois expériences qu’ils ont [mené=>menées:grammaire] confirment ce résultat.
+dg2-158 | sante | participe,etre | Les vaccins sont [arrivé=>arrivés:grammaire] à la pharmacie ce matin.
+dg2-159 | courriel | participe,avoir-cod | Je vous remercie pour les informations que vous m’avez [communiqué=>communiquées:grammaire].
+dg2-160 | education | participe,pronominal | Les élèves se sont [inscrit=>inscrits||inscrites:grammaire] en ligne.
+dg2-161 | general | participe,avoir-cod | La maison qu’ils ont [construit=>construite:grammaire] domine la vallée.
+dg2-162 | general | participe,pronominal | Elles se sont [permises=>permis:grammaire] de modifier le planning.
+dg2-163 | general | tout | Elle était [tout=>toute:grammaire] contente de revoir ses amis.
+dg2-164 | general | tout | Les filles sont [tout=>toutes:grammaire] surprises de la nouvelle.
+dg2-165 | administratif | tout | [Tout=>Toutes:grammaire] les pièces doivent être fournies en original.
+dg2-166 | general | tout | [Tous=>Tout:grammaire] le personnel est convoqué à dix heures.
+dg2-167 | general | meme | Les responsables [eux-même=>eux-mêmes:grammaire] reconnaissent leur erreur.
+dg2-168 | general | meme | Elles ont réparé la clôture [elles-même=>elles-mêmes:grammaire].
+dg2-169 | general | meme | Les [même=>mêmes:grammaire] causes produisent les [même=>mêmes:grammaire] effets.
+dg2-170 | general | quelque | [Quelques=>Quelque:grammaire] deux cents personnes ont manifesté samedi.
+dg2-171 | general | quelque | [Quelque soient=>Quelles que soient:grammaire] vos raisons, prévenez-nous.
+dg2-172 | administratif | quelque | Il reste [quelque=>quelques:grammaire] places dans la salle du conseil.
+dg2-173 | general | quelque | [Quelque=>Quel:grammaire] que soit le temps, la course aura lieu.
+dg2-174 | general | preposition | Ces mesures permettront de [pallier aux=>pallier les:grammaire] difficultés de recrutement.
+dg2-175 | general | preposition | Je me [rappelle de=>rappelle||souviens de:grammaire] cette réunion comme si c’était hier.
+dg2-176 | general | negation | [On a jamais=>On n’a jamais:grammaire] vu une telle affluence.
+dg2-177 | courriel | negation | [Je sais pas=>Je ne sais pas:grammaire] si je pourrai venir.
+dg2-178 | general | negation | [Il y a pas=>Il n’y a pas:grammaire] de solution simple.
+dg2-179 | general | relatif | Voici l’outil [que=>dont:grammaire] vous aurez besoin.
+dg2-180 | administratif | relatif | Le document [dont=>que:grammaire] vous m’avez remis est incomplet.
+dg2-181 | general | relatif | C’est une personne [que=>sur qui||sur laquelle:grammaire] on peut compter.
+dg2-182 | general | quoique | [Quoique=>Quoi que:grammaire] vous décidiez, nous vous soutiendrons.
+dg2-183 | general | quoique | [Quoi que=>Quoique:grammaire] fatigué, il a terminé son rapport.
+dg2-184 | general | pronom | Je [leurs=>leur:grammaire] ai transmis le compte rendu.
+dg2-185 | courriel | pronom | Pouvez-vous [leurs=>leur:grammaire] répondre avant demain ?
+dg2-186 | general | pronom | [Donne-moi-le=>Donne-le-moi:grammaire] tout de suite.
+dg2-187 | general | determinant | Il a égaré [son=>sa:grammaire] carte d’accès.
+dg2-188 | general | determinant | [Quel=>Quelle:grammaire] heure est-il ?
+dg2-189 | administratif | determinant | [Quels=>Quelles:grammaire] sont les pièces à fournir ?
+dg2-190 | general | typo-brute | Le rapport est terminé[ ,=>,:typographie] il sera diffusé demain.
+dg2-191 | administratif | typo-brute | Pièces à fournir[:=>~:|| ::typographie] justificatif de domicile et pièce d’identité.
+dg2-192 | general | typo-brute | Vous venez ce soir[?=> ?||~?:typographie]
+dg2-193 | general | typo-brute | Quelle belle journée[ !=> !||~!:typographie]
+dg2-194 | technique | typo-brute | Le serveur a redémarré[;=> ;||~;:typographie] les journaux ne signalent aucune erreur.
+dg2-195 | courriel | typo-brute | Merci pour votre retour[.Je=>. Je:typographie] reviens vers vous rapidement.
+dg2-196 | general | typo-brute | Nous avons acheté du pain[,=>, :typographie]du fromage et des fruits.
+dg2-197 | administratif | typo-brute | Le dossier[  => :typographie]est complet.
+dg2-198 | general | typo-brute | Il hésita[...=>…:typographie] puis accepta la proposition.
+dg2-199 | scientifique | typo-brute | Le taux de réussite atteint 87[%=>~%|| %:typographie] cette année.
+dg2-200 | technique | typo-brute | Le fichier pèse 250[ =>~|| :typographie]Mo.
+dg2-201 | scientifique | typo-brute | La solution est chauffée à 80[°C=>~°C|| °C:typographie] pendant dix minutes.
+dg2-202 | administratif | typo-brute | Rendez-vous à [9h=>9~h||9 h:typographie] devant l’entrée principale.
+dg2-203 | general | typo-brute | Il m’a dit ["c’est d’accord"=>«~c’est d’accord~»||« c’est d’accord »:typographie].
+dg2-204 | general | typo-brute | Le slogan [« Ensemble »=>«~Ensemble~»||« Ensemble »:typographie] a été retenu.
+dg2-205 | general | typo-brute | Elle a répondu [«non»=>«~non~»||« non »:typographie] sans hésiter.
+dg2-206 | courriel | typo-brute | Je vous adresse [l’ ensemble=>l’ensemble:typographie] des documents.
+dg2-207 | general | typo-brute,majuscule | [le=>Le:orthographe] musée est fermé le mardi.
+dg2-208 | general | typo-brute,majuscule | La séance est levée. [la=>La:orthographe] prochaine réunion aura lieu lundi.
+dg2-209 | administratif | typo-brute | Vous trouverez les formulaires, les notices, les annexes, [etc...=>etc.:typographie]
+dg2-210 | education | typo-brute | Les élèves de [3ème=>3ᵉ||3e:typographie] partiront en voyage en mai.
+dg2-211 | general | typo-brute | [Mr=>M.:typographie] Durand vous recevra à 10~h.
+dg2-212 | general | typo-brute | Attention[!=> !||~!:typographie] Le sol est glissant.
+dg2-213 | technique | typo-brute | La commande a échoué[ :=>~:|| ::typographie] le disque est plein.
+dg2-214 | courriel | typo-brute | Bonjour Paul[ ,=>,:typographie] pourrais-tu me rappeler[?=> ?||~?:typographie]
+dg2-215 | juridique | typo-brute | L’article~3 est abrogé[.Les=>. Les:typographie] autres dispositions restent applicables.
+dg2-216 | general | typo-brute | Il faisait froid[;=> ;||~;:typographie] nous sommes rentrés tôt.
+dg2-217 | scientifique | typo-brute | L’échantillon contient [125000=>125~000||125 000:typographie] cellules par millilitre.
+dg2-218 | administratif | typo-brute | La subvention s’élève à [2500000=>2~500~000||2 500 000:typographie] euros.
+dg2-219 | general | typo-brute | Que faire[ ??=> ?||~?:typographie]
+dg2-220 | sante | typo-brute | Prendre un comprimé matin et soir[,=>, :typographie]pendant sept jours.
+dg2-221 | technique | typo-brute | Pour[  => :typographie]installer l’application, suivez le guide.
+dg2-222 | general | typo-brute | Je ne sais pas[...=>…:typographie] peut-être demain.
+dg2-223 | education | typo-brute | Le [2ème=>2ᵉ||2e:typographie] trimestre commence en janvier.
+dg2-224 | courriel | typo-brute | Merci d’avance[ !!=> !||~!:typographie]
+dg2-225 | administratif | typo-brute | La permanence ouvre à [16h45=>16~h~45||16 h 45:typographie] le jeudi.
+dg2-226 | scientifique | typo-brute | La masse varie de 10 à 20[kg=>~kg|| kg:typographie] selon les individus.
+dg2-227 | juridique | typo-brute | Le juge a déclaré[ :=>~:|| ::typographie] «~La séance est suspendue.~»
+dg2-228 | general | typo-brute | Où est la gare[ ?=> ?||~?:typographie]
+dg2-229 | administratif | typo-brute | Objet[:=>~:|| ::typographie] demande de congé annuel.
+dg2-230 | general | typo-brute | Elle est partie[ .=>.:typographie] Personne ne sait où.
+dg2-231 | technique | typo-brute | Vérifiez la connexion[,puis=>, puis:typographie] relancez le service.
+dg2-232 | sante | typo-brute | Le patient a perdu 3[ =>~|| :typographie]kg en un mois.
+dg2-233 | courriel | typo-brute | Bonne journée[!=> !||~!:typographie]
+dg2-234 | general | typo-brute,majuscule | [aujourd’hui=>Aujourd’hui:orthographe], le temps est doux.
+dg2-235 | general | typo-brute | Je l’ai lu dans [l’ article=>l’article:typographie] de Marie.
+dg2-236 | general | pleonasme | Prenez l’ascenseur pour [monter en haut=>monter:style].
+dg2-237 | administratif | pleonasme | [Au jour d’aujourd’hui=>Aujourd’hui:style], aucune décision n’a été prise.
+dg2-238 | technique | anglicisme | Cette panne risque [d’impacter=>d’affecter||de toucher||d’avoir des conséquences sur:style] l’ensemble des services.
+dg2-239 | courriel | anglicisme | La [deadline=>date limite||échéance:style] est fixée à vendredi midi.
+dg2-240 | general | critique | [Malgré qu’il=>Bien qu’il||Quoiqu’il:style] pleuve, le marché aura lieu.
+dg2-241 | general | pleonasme | Il faut [descendre en bas=>descendre:style] pour récupérer le courrier.
+dg2-242 | general | pleonasme | Les collègues doivent [s’entraider mutuellement=>s’entraider:style].
+dg2-243 | administratif | pleonasme | Le comité a [reporté à plus tard=>reporté:style] sa décision.
+dg2-244 | technique | anglicisme | Nous organiserons [un meeting=>une réunion:style] lundi avec l’éditeur.
+dg2-245 | courriel | anglicisme | Pouvez-vous me faire un [reporting=>compte rendu||rapport:style] hebdomadaire ?
+dg2-246 | general | pleonasme | Ce remède n’est pas une [panacée universelle=>panacée:style].
+dg2-247 | general | pleonasme | Nous devons refuser, [car en effet=>car||en effet:style] le délai est dépassé.
+dg2-248 | sante | pleonasme | Le patient a fait [une hémorragie de sang=>une hémorragie:style].
+dg2-249 | technique | anglicisme | Il faut [checker=>vérifier||contrôler:style] les journaux avant la mise en production.
+dg2-250 | courriel | anglicisme | Nous avons eu un [call=>appel||échange téléphonique:style] avec le client.
+dg2-251 | general | critique | [Malgré que=>Bien que||Quoique:style] la salle soit petite, tout le monde a pu entrer.
+dg2-252 | administratif | anglicisme | Les nouvelles règles [impactent=>affectent||touchent:style] les agents contractuels.
+dg2-253 | scientifique | pleonasme | Les résultats ont été [comparés entre eux=>comparés:style].
+dg2-254 | general | pleonasme | Il est [sorti dehors=>sorti:style] prendre l’air.
+dg2-255 | general | pleonasme | Il faut [prévoir d’avance=>prévoir:style] les besoins en personnel.
+dg2-256 | general | correct,piege | Les quelques remarques que vous avez faites ont été prises en compte.
+dg2-257 | general | correct,piege | Ce sont des questions tout autres qui nous occupent aujourd’hui.
+dg2-258 | general | correct,piege | Quelque 200 personnes ont assisté à la conférence.
+dg2-259 | administratif | correct,piege | Les gouvernements se sont succédé sans que la réforme aboutisse.
+dg2-260 | general | correct,piege | Je leur ai remis leurs badges ce matin.
+dg2-261 | general | correct,piege | La majorité des votants a approuvé la motion.
+dg2-262 | general | correct,piege | C’est eux qui ont proposé cette solution.
+dg2-263 | administratif | correct,piege | Ci-joint les pièces demandées par vos services.
+dg2-264 | general | correct,piege | Elle s’est rendu compte de son erreur le lendemain.
+dg2-265 | general | correct,piege | Les trois heures qu’a duré la réunion ont paru interminables.
+dg2-266 | general | correct,piege | Les maisons qu’il a fait construire sont toutes vendues.
+dg2-267 | general | correct,piege | Elles se sont parlé longuement avant de prendre leur décision.
+dg2-268 | general | correct,piege | Elles se sont écrit pendant des années.
+dg2-269 | general | correct,piege | Les chanteuses que j’ai entendues chanter hier étaient remarquables.
+dg2-270 | sante | correct,piege | Une dizaine de patients ont signalé des nausées.
+dg2-271 | general | correct,nombre | Le livre compte quatre-vingts pages et deux cents illustrations.
+dg2-272 | education | correct,nombre | Ouvrez votre manuel à la page quatre-vingt.
+dg2-273 | general | correct,nombre | La salle peut accueillir deux cent cinquante personnes.
+dg2-274 | general | correct,piege | Il est trois heures et demie, et la réunion n’a pas commencé.
+dg2-275 | technique | correct,acronymes | Le SGBD PostgreSQL stocke les métadonnées tandis que les fichiers sont conservés sur un volume chiffré.
+dg2-276 | technique | correct,technique | Le conteneur écoute sur le port 8080 et redémarre automatiquement en cas d’échec.
+dg2-277 | administratif | correct,acronymes | La CNIL recommande de limiter la durée de conservation des données personnelles.
+dg2-278 | juridique | correct | Les sommes indûment perçues seront reversées dans un délai de deux mois.
+dg2-279 | scientifique | correct,nombre | Les échantillons ont été centrifugés à 4~000~tours par minute pendant dix minutes.
+dg2-280 | general | correct,piege | Tout le personnel est convié au pot de départ de Mme Leroy.
+dg2-281 | general | correct,piege | Elle est tout heureuse de ce résultat.
+dg2-282 | education | correct,piege | Les élèves se sont souri en recevant leurs résultats.
+dg2-283 | courriel | correct | Je vous remercie de votre réponse rapide et vous souhaite une excellente journée.
+dg2-284 | general | correct,piege | Aucuns frais ne seront facturés pour cette démarche.
+dg2-285 | general | correct,piege | Les efforts qu’a coûtés ce projet ont porté leurs fruits.
+dg2-286 | general | correct,piege | Quelles que soient les conditions météorologiques, la course aura lieu.
+dg2-287 | sante | correct | Le patient doit être à jeun depuis au moins six heures avant l’intervention.
+dg2-288 | general | correct,piege | Elle s’est laissé surprendre par l’orage.
+dg2-289 | general | correct,piege | Nous avons acheté des chemises bleu marine et des cravates marron.
+dg2-290 | technique | correct,piege | Les mises à jour de sécurité sont appliquées chaque mardi.
+dg2-291 | general | correct,piege | Le peu de temps dont nous disposons ne permet pas d’approfondir la question.
+dg2-292 | general | correct,piege | Les rendez-vous et les comptes rendus sont consignés dans l’agenda partagé.
