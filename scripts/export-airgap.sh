@@ -15,7 +15,7 @@ for img in $(images); do
 done
 images > "$OUT/images/liste.txt"
 mkdir -p "$OUT/deploy"
-cp "$ROOT/deploy/docker-compose.yml" "$ROOT/deploy/.env.example" "$OUT/deploy/"
+cp "$ROOT/deploy/docker-compose.yml" "$ROOT/deploy/.env.example" "$ROOT/deploy/build-ca-vide.pem" "$OUT/deploy/"
 cp -r "$ROOT/scripts" "$OUT/"
 cp -r "$ROOT/docs" "$OUT/"
 cp "$ROOT/LICENSE" "$ROOT/README.md" "$OUT/" 2>/dev/null || true

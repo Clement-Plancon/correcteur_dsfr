@@ -36,7 +36,7 @@ async def status(state: AppState = Depends(get_state)) -> dict:  # noqa: B008
             "max_concurrent_jobs": s.max_concurrent_jobs, "job_retention_minutes": s.job_retention_minutes,
             "job_timeout_s": s.job_timeout_s,
         },
-        "features": {"ocr": s.ocr_enabled, "llm": s.llm_enabled},
+        "features": {"ocr": s.ocr_active, "llm": s.llm_enabled},
         "work_disk": disk,
         "jobs": jobs,
     }

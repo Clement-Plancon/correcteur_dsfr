@@ -130,4 +130,5 @@ secrets:
     file: ${ADMIN_TOKEN_PATH:-./secrets/admin_token}
   # Construction uniquement : certificat d'un mandataire ou dépôt interne (facultatif).
   build_ca:
-    file: ${BUILD_CA_FILE:-/dev/null}
+    # Fichier vide par défaut (ignoré à la construction) ; /dev/null serait refusé par buildx bake.
+    file: ${BUILD_CA_FILE:-./build-ca-vide.pem}

@@ -23,8 +23,9 @@ _PARSER = etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=Fals
 
 
 def parse_xml(data: bytes) -> etree._ElementTree:
-    head = data[:2048]
-    if b"<!DOCTYPE" in head or b"<!ENTITY" in data:
+    # Recherche dans tout le contenu (une DTD peut suivre de longs commentaires) ; l'analyseur
+    # lui-même ne charge ni DTD ni entité, ce contrôle rend le refus explicite.
+    if b"<!DOCTYPE" in data or b"<!ENTITY" in data:
         raise DocumentError("Le document contient une déclaration XML interdite (DTD ou entité).")
     try:
         return etree.ElementTree(etree.fromstring(data, _PARSER))

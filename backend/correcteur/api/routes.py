@@ -9,7 +9,7 @@ import re
 
 from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile
 from fastapi.responses import Response
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from ..engines.base import EngineUnavailable
 from ..models import Category, CheckRequest, CheckResponse, DictionaryEntryIn
@@ -147,8 +147,14 @@ def parse_dictionary_file(raw: bytes, filename: str) -> list[DictionaryEntryIn]:
                 line = line.strip()
                 if line and not line.startswith("#"):
                     out.append(DictionaryEntryIn(term=line))
+    except ValidationError as exc:
+        # Ni la valeur reçue ni le message complet de validation : ils reprennent le contenu du fichier.
+        fields = sorted({str(e["loc"][0]) for e in exc.errors() if e.get("loc")})
+        raise HTTPException(400, f"Fichier de dictionnaire invalide : entrée n° {len(out) + 1}, "
+                                 f"champ(s) {', '.join(fields) or 'inconnu'} incorrect(s).") from exc
     except (ValueError, KeyError, TypeError) as exc:
-        raise HTTPException(400, f"Fichier de dictionnaire invalide : {exc}") from exc
+        raise HTTPException(400, "Fichier de dictionnaire invalide : structure non reconnue "
+                                 "(voir le format attendu dans la documentation).") from exc
     if len(out) > 100_000:
         raise HTTPException(413, "Trop d’entrées (maximum 100 000).")
     return out
