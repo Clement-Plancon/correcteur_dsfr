@@ -122,5 +122,21 @@ Charge multi-utilisateur et dimensionnement : voir
 - Les rédacteurs et le relecteur du corpus sont des modèles de langage : des erreurs
   d'annotation subsistent probablement (une erreur d'annotation compte comme un faux
   positif ou un oubli).
-- Non encore mesuré : données n-grammes (ADR 0006), IA locale (ADR 0008),
-  orthographe rectifiée/traditionnelle selon la variante de dictionnaire.
+- Non encore mesuré : données n-grammes (ADR 0006), IA locale (ADR 0008).
+
+## Orthographe traditionnelle et rectifiée
+
+Mesure : `SCRIPT=variantes.py evaluation/benchmark-docker.sh --output /out/variantes.json`,
+30 paires traditionnelle / rectifiée en contexte (`evaluation/corpus/variantes/paires.tsv`),
+résultats dans `evaluation/results/variantes.json` (2026-12-05). Nombre de formes signalées
+comme erreur, sur 30 :
+
+| Option | Formes traditionnelles signalées | Formes rectifiées signalées |
+|---|---|---|
+| Toutes variantes acceptées | 0 | 0 |
+| Orthographe classique | 0 | 22 |
+| Orthographe rectifiée (1990) | 26 | 0 |
+
+Toutes les détections viennent de Grammalecte : LanguageTool accepte les deux graphies
+quelle que soit l'option. Aucune forme de la variante choisie n'est signalée à tort.
+Formes non signalées : voir `docs/LIMITATIONS.md`.

@@ -14,7 +14,12 @@ partiellement. Il est mis à jour à chaque lot de travail.
 - Le style (répétitions, phrases longues, tournures) reste limité aux règles des
   deux moteurs ; aucune reformulation n'est proposée sans IA locale (phase 8, non
   disponible).
-- Variantes orthographiques (rectifiée / traditionnelle) : non mesurées.
+- Variantes orthographiques (mesure sur 30 paires, `docs/BENCHMARKS.md`) : l'option
+  « toutes » n'en signale aucune ; « classique » signale 22 formes rectifiées sur 30 et
+  « rectifiée » 26 formes traditionnelles sur 30. Seul Grammalecte applique cette option
+  (LanguageTool accepte les deux graphies). Non signalées notamment : « boite » (aussi
+  forme du verbe *boiter*), « évènement », « ognon », « nénufar », « relai »,
+  « vingt-et-un », et en mode rectifié « porte-monnaie », « chauve-souris », « vingt et un ».
 
 ## Outils linguistiques
 

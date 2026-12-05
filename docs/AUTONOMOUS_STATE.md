@@ -135,3 +135,8 @@ Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-
   modifiée, pixels différents dans une bande < 8 % de la hauteur. 4 tests réussis.
 - La fixture PPTX n'avait pas de géométrie (zones de largeur nulle, texte rendu hors
   de la diapositive) : géométrie explicite ajoutée.
+
+### Tâche 11 — Orthographe classique / rectifiée (P1)
+- `evaluation/variantes.py`, 30 paires ; résultats `evaluation/results/variantes.json` :
+  toutes 0/0, classique 0 trad. / 22 rect. signalées, rectifiée 26 trad. / 0 rect. ;
+  uniquement Grammalecte. Consigné dans BENCHMARKS et LIMITATIONS.

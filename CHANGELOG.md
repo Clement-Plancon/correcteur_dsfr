@@ -53,6 +53,8 @@ selon le [versionnage sémantique](https://semver.org/lang/fr/).
 
 - Tests de fidélité visuelle : rendu LibreOffice avant/après, seule la zone corrigée change.
 
+- Mesure des options d'orthographe classique / rectifiée (`evaluation/variantes.py`).
+
 ### Corrigé
 - Derrière le mandataire inverse recommandé, la limitation de débit par adresse
   s'appliquait au mandataire, donc à tous les utilisateurs ensemble (10 analyses par

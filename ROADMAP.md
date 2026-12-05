@@ -18,7 +18,7 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ⬜ Mesure des données n-grammes (ADR 0006)
 - ✅ Corpus d'évaluation élargi : 1 332 erreurs (dev 659, test 673), mesure publiée
 - ⬜ Textes réels sous licence libre dans le corpus
-- ⬜ Variantes orthographiques : mesure classique / rectifiée
+- ✅ Variantes orthographiques : mesure classique / rectifiée (30 paires)
 
 ## Phase 3 — Application web
 - ✅ Interface DSFR, éditeur CodeMirror, navigation, filtres, statistiques
