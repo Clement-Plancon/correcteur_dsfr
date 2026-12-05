@@ -39,13 +39,13 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "backend"))
 
-import httpx  # noqa: E402
+import httpx
+from corpus_format import Item, load_split
 
-from corpus_format import Item, load_split  # noqa: E402
-from correcteur.engines.grammalecte import GrammalecteEngine  # noqa: E402
-from correcteur.engines.languagetool import LanguageToolEngine  # noqa: E402
-from correcteur.models import CheckOptions  # noqa: E402
-from correcteur.orchestrator.orchestrator import Orchestrator  # noqa: E402
+from correcteur.engines.grammalecte import GrammalecteEngine
+from correcteur.engines.languagetool import LanguageToolEngine
+from correcteur.models import CheckOptions
+from correcteur.orchestrator.orchestrator import Orchestrator
 
 CONFIGS = {
     "lt": {"engines": ["languagetool"], "merge_strategy": "union"},

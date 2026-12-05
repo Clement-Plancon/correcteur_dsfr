@@ -13,7 +13,8 @@ def f(x, n=3):
 
 
 def main(path):
-    d = json.load(open(path, encoding="utf-8"))
+    with open(path, encoding="utf-8") as fh:
+        d = json.load(fh)
     c0 = next(iter(d["configs"].values()))
     print(f"Corpus `{d['split']}` : {c0['items']} éléments, {c0['words']} mots, {c0['gold_objective']} erreurs "
           f"objectives, {c0['correct_items']} éléments sans erreur ; mesure du {d['date']}.\n")
