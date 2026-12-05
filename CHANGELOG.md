@@ -51,6 +51,8 @@ selon le [versionnage sémantique](https://semver.org/lang/fr/).
 
 - `scripts/verifier-formats.py` : parcours complet de chaque format sur la pile déployée (CI).
 
+- Tests de fidélité visuelle : rendu LibreOffice avant/après, seule la zone corrigée change.
+
 ### Corrigé
 - Derrière le mandataire inverse recommandé, la limitation de débit par adresse
   s'appliquait au mandataire, donc à tous les utilisateurs ensemble (10 analyses par

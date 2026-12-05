@@ -128,3 +128,10 @@ Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-
   txt, md, csv, docx, pptx, xlsx, odt, odp, ods, html, pdf (copie annotée), png, jpeg,
   tiff, webp (texte corrigé), doc→docx, xls→xlsx, ppt→pptx, rtf→docx.
 - Formats refusés (docm, pptm, xlsm, chiffrés) : `tests/test_security.py`, `tests/test_api.py`.
+
+### Tâche 10 — Fidélité visuelle (P1)
+- `tests/test_rendu.py` : DOCX, PPTX, XLSX, ODT ; original et fichier corrigé convertis
+  en PDF par LibreOffice, rendus à 100 ppp ; même nombre de pages, une seule page
+  modifiée, pixels différents dans une bande < 8 % de la hauteur. 4 tests réussis.
+- La fixture PPTX n'avait pas de géométrie (zones de largeur nulle, texte rendu hors
+  de la diapositive) : géométrie explicite ajoutée.

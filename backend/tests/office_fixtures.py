@@ -83,7 +83,10 @@ R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
 
 def _sp(name: str, paras: str, ph: str | None = None, sid: int = 2) -> str:
     phx = f'<p:nvPr><p:ph type="{ph}"/></p:nvPr>' if ph else "<p:nvPr/>"
-    return (f'<p:sp><p:nvSpPr><p:cNvPr id="{sid}" name="{name}"/><p:cNvSpPr/>{phx}</p:nvSpPr><p:spPr/>'
+    # Géométrie explicite : sans elle, LibreOffice rend les zones avec une largeur nulle.
+    geo = (f'<p:spPr><a:xfrm><a:off x="457200" y="{457200 + (sid - 2) * 1000000}"/>'
+           '<a:ext cx="8229600" cy="900000"/></a:xfrm></p:spPr>')
+    return (f'<p:sp><p:nvSpPr><p:cNvPr id="{sid}" name="{name}"/><p:cNvSpPr/>{phx}</p:nvSpPr>{geo}'
             f'<p:txBody><a:bodyPr/><a:lstStyle/>{paras}</p:txBody></p:sp>')
 
 

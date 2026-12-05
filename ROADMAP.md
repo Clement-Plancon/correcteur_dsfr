@@ -38,7 +38,7 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ HTML (réécriture des seuls caractères corrigés)
 - ✅ Formats historiques via LibreOffice (DOC, XLS, PPT, RTF), conteneur dédié facultatif (ADR 0009)
 - 🔶 Tests de fidélité : parties inchangées identiques octet pour octet, ouverture par LibreOffice
-- ⬜ Tests de fidélité avec rendu visuel avant/après
+- ✅ Tests de fidélité avec rendu visuel avant/après (DOCX, PPTX, XLSX, ODT : seule la zone corrigée change)
 
 ## Phase 5 — PDF et OCR
 - ✅ Extraction avec coordonnées (pypdfium2), paragraphes, en-têtes et pieds de page écartés
