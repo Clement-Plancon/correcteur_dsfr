@@ -119,3 +119,12 @@ Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-
 - `npx playwright test` sur cette installation : 35 tests réussis.
 - Amélioration : `install-airgap.sh` démarre avec `--pull never` (échec explicite plutôt
   qu'une tentative de téléchargement si une image manquait).
+
+### Critère C2 — Parcours de chaque format sur la pile
+- `scripts/verifier-formats.py` (ajouté à la CI) : pour chaque format déclaré, dépôt,
+  analyse, acceptation d'une proposition, export, téléchargement, contrôle (correction
+  présente, archive et XML valides, ouverture par LibreOffice).
+- 2026-12-05, pile locale : 19 formats sur 19 réussis (`evaluation/results/formats.json`) :
+  txt, md, csv, docx, pptx, xlsx, odt, odp, ods, html, pdf (copie annotée), png, jpeg,
+  tiff, webp (texte corrigé), doc→docx, xls→xlsx, ppt→pptx, rtf→docx.
+- Formats refusés (docm, pptm, xlsm, chiffrés) : `tests/test_security.py`, `tests/test_api.py`.

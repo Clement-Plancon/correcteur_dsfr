@@ -49,6 +49,8 @@ selon le [versionnage sémantique](https://semver.org/lang/fr/).
 
 - `install-airgap.sh` : démarrage avec `--pull never` (aucune tentative de téléchargement).
 
+- `scripts/verifier-formats.py` : parcours complet de chaque format sur la pile déployée (CI).
+
 ### Corrigé
 - Derrière le mandataire inverse recommandé, la limitation de débit par adresse
   s'appliquait au mandataire, donc à tous les utilisateurs ensemble (10 analyses par

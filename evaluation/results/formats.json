@@ -1,0 +1,202 @@
+{
+ "date": "2026-12-05",
+ "fonctions": {
+  "documents": true,
+  "ocr": true,
+  "llm": false,
+  "admin": true
+ },
+ "libreoffice_local": true,
+ "formats": [
+  {
+   "format": "txt",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "document",
+   "fichier": "txt",
+   "signalements": 2,
+   "duree_s": 0.6
+  },
+  {
+   "format": "md",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "document",
+   "fichier": "md",
+   "signalements": 2,
+   "duree_s": 0.6
+  },
+  {
+   "format": "csv",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "document",
+   "fichier": "csv",
+   "signalements": 3,
+   "duree_s": 0.6
+  },
+  {
+   "format": "docx",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "document",
+   "fichier": "docx",
+   "signalements": 9,
+   "duree_s": 0.9
+  },
+  {
+   "format": "pptx",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "document",
+   "fichier": "pptx",
+   "signalements": 4,
+   "duree_s": 0.9
+  },
+  {
+   "format": "xlsx",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "document",
+   "fichier": "xlsx",
+   "signalements": 6,
+   "duree_s": 0.8
+  },
+  {
+   "format": "odt",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "document",
+   "fichier": "odt",
+   "signalements": 11,
+   "duree_s": 0.9
+  },
+  {
+   "format": "odp",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "document",
+   "fichier": "odp",
+   "signalements": 4,
+   "duree_s": 0.9
+  },
+  {
+   "format": "ods",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "document",
+   "fichier": "ods",
+   "signalements": 9,
+   "duree_s": 0.8
+  },
+  {
+   "format": "html",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "document",
+   "fichier": "html",
+   "signalements": 9,
+   "duree_s": 0.6
+  },
+  {
+   "format": "pdf",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "document",
+   "fichier": "pdf",
+   "signalements": 4,
+   "duree_s": 0.8
+  },
+  {
+   "format": "png",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "texte",
+   "fichier": "txt",
+   "signalements": 5,
+   "duree_s": 0.5
+  },
+  {
+   "format": "jpeg",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "texte",
+   "fichier": "txt",
+   "signalements": 5,
+   "duree_s": 1.0
+  },
+  {
+   "format": "tiff",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "texte",
+   "fichier": "txt",
+   "signalements": 5,
+   "duree_s": 1.0
+  },
+  {
+   "format": "webp",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "texte",
+   "fichier": "txt",
+   "signalements": 4,
+   "duree_s": 1.0
+  },
+  {
+   "format": "doc",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "document",
+   "fichier": "docx",
+   "signalements": 8,
+   "duree_s": 1.4
+  },
+  {
+   "format": "xls",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "document",
+   "fichier": "xlsx",
+   "signalements": 4,
+   "duree_s": 0.8
+  },
+  {
+   "format": "ppt",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "document",
+   "fichier": "pptx",
+   "signalements": 4,
+   "duree_s": 1.4
+  },
+  {
+   "format": "rtf",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "document",
+   "fichier": "docx",
+   "signalements": 8,
+   "duree_s": 1.4
+  }
+ ]
+}
