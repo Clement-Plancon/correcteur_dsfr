@@ -37,6 +37,10 @@ jobs:
       - run: uv sync --frozen
       - run: uv run ruff check correcteur tests
       - run: uv run pytest -q
+      - name: Audit des dépendances Python d'exécution (pip-audit)
+        run: |
+          uv export --frozen --no-dev --no-hashes --no-emit-project -o /tmp/requirements.txt
+          uvx pip-audit -r /tmp/requirements.txt --no-deps --disable-pip
 
   interface:
     name: Interface (types, tests unitaires, construction)
@@ -53,6 +57,8 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci
+      - name: Audit des dépendances npm
+        run: npm audit --audit-level=high
       - run: npm run lint
       - run: npm test
       - run: npm run build
