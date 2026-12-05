@@ -15,7 +15,7 @@ to an online service.
 - **French government design system (DSFR)** interface, with a neutral theme for
   organisations outside the French State.
 
-> Status: under development (0.1.0 not released yet). See [ROADMAP.md](ROADMAP.md)
+> Status: version 1.0.0, released on 5 December 2026. See [ROADMAP.md](ROADMAP.md)
 > and [known limitations](docs/LIMITATIONS.md) (in French).
 
 ## Features
@@ -24,8 +24,8 @@ to an online service.
   bulk fixes, before/after comparison, statistics.
 - Both engines run in parallel; results are **merged** with provenance and a
   degraded mode when an engine is unavailable.
-- Document correction **without altering formatting**: only corrected text nodes
-  are rewritten; the original file is never modified. Formats: TXT, Markdown,
+- Document correction **preserving formatting**: only corrected text nodes
+  are rewritten (edge cases are reported, see `docs/FORMAT_SUPPORT.md`); the original file is never modified. Formats: TXT, Markdown,
   CSV, DOCX, PPTX, XLSX, ODT, ODP, ODS, HTML, PDF (annotated copy), images and scanned PDFs through local OCR; DOC, XLS, PPT and RTF through an optional
   LibreOffice conversion service (output in the modern format) — see
   [docs/FORMAT_SUPPORT.md](docs/FORMAT_SUPPORT.md) for exact support and limits.

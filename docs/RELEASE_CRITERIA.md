@@ -54,5 +54,5 @@ de fichiers de résultats versionnés.
 ## Hors périmètre de 1.0.0 (reporté, justifié)
 - IA générative locale (ADR 0008, facultative dans le cahier des charges).
 - Authentification OIDC/LDAP (déploiement derrière le mandataire de l'organisation).
-- Données n-grammes de LanguageTool (8 Go, ADR 0006).
+- Données n-grammes de LanguageTool (1,8 Go compressés, ~8 Go décompressés, ADR 0006).
 - Visualisation PDF.js, redressement des numérisations, correction directe des PDF.

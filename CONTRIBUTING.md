@@ -19,7 +19,7 @@ corpus, documentation, traductions) sont bienvenues.
 
 ## Mise en place
 
-Prérequis : Python 3.12+ et [uv](https://docs.astral.sh/uv/), Node.js 22, Docker.
+Prérequis : Python 3.13+ et [uv](https://docs.astral.sh/uv/), Node.js 22, Docker.
 
 Moteurs pour le développement, lancés localement depuis les archives officielles
 (Java 17+ requis pour LanguageTool). Télécharger d'abord les archives dans

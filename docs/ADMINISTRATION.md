@@ -42,14 +42,15 @@ Formats d'import (UTF-8) :
 
 | Variable | Défaut | Rôle |
 |---|---|---|
-| `VERSION` | `0.1.0` | Version des images |
+| `VERSION` | `1.0.0` | Version des images de l'application (web, api, convertisseur) |
+| `LT_VERSION`, `GRAMMALECTE_VERSION` | `6.6`, `2.3.0` | Étiquettes des images des moteurs (ne pas modifier sans reconstruire les images) |
 | `REGISTRY` | (vide) | Préfixe d'un registre interne, avec barre oblique finale |
 | `BASE_IMAGE`, `NODE_IMAGE` | images Debian/Node officielles | Images de base pour la construction (miroir interne possible) |
 | `WEB_BIND`, `WEB_PORT` | `127.0.0.1`, `8080` | Adresse et port publiés par `web` |
 | `INSTANCE_NAME` | `Correcteur` | Nom affiché |
 | `UI_THEME` | `dsfr` | `dsfr` (services de l'État) ou `neutre` (sans bloc-marque ni Marianne) |
 | `MAX_TEXT_CHARS` | `500000` | Taille maximale d'un texte analysé |
-| `MAX_UPLOAD_MB` | `50` | Taille maximale d'un document |
+| `MAX_UPLOAD_MB` | `50` | Taille maximale de chaque document (20 documents au plus par envoi) |
 | `MAX_CONCURRENT_JOBS` | `2` | Documents traités simultanément |
 | `JOB_RETENTION_MINUTES` | `60` | Suppression automatique des documents |
 | `JOB_TIMEOUT_S` | `900` | Durée maximale de traitement d'un document |
@@ -67,8 +68,11 @@ Formats d'import (UTF-8) :
 | `BUILD_CA_FILE` | (vide) | Certificat d'un mandataire TLS, construction uniquement |
 
 Variables avancées du service `api` (à ajouter dans le fichier Compose) :
-`OCR_LANG` (`fra` ; plusieurs langues : `fra+eng`, données Tesseract à installer),
-`OCR_DPI` (300) ;
+`OCR_LANG` (`fra` ; une autre langue, par exemple `fra+eng`, exige de reconstruire
+l'image `api` avec le paquet `tesseract-ocr-eng`, sinon l'OCR est désactivé),
+`OCR_DPI` (300), `OCR_PAGE_TIMEOUT_S` (180, délai par page) ;
+`CONVERTER_TIMEOUT_S` (240), `CHUNK_CHARS` (20000, découpage des longs textes),
+`LANGUAGETOOL_ENABLED` / `GRAMMALECTE_ENABLED` (`true` ; `false` retire le moteur de l'instance) ;
 `SANDBOX_MEMORY_MB` (1536) et `SANDBOX_CPU_S` (= `JOB_TIMEOUT_S`) pour le
 sous-processus de traitement des documents.
 

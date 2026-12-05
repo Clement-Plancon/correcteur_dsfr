@@ -60,8 +60,6 @@ class Settings:
         from .documents.ocr import available
 
         return self.ocr_enabled and available(self.ocr_lang)
-    llm_enabled: bool = field(default_factory=lambda: _bool("LLM_ENABLED", False))
-    llm_url: str = field(default_factory=lambda: os.environ.get("LLM_URL", "http://llm:8080"))
     instance_name: str = field(default_factory=lambda: os.environ.get("INSTANCE_NAME", "Correcteur"))
     theme: str = field(default_factory=lambda: os.environ.get("UI_THEME", "dsfr"))
 

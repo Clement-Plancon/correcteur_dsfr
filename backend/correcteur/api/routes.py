@@ -34,7 +34,7 @@ async def public_config(state: AppState = Depends(get_state)) -> dict:  # noqa: 
         "instance_name": s.instance_name,
         "theme": s.theme,
         "limits": {"max_text_chars": s.max_text_chars, "max_upload_mb": s.max_upload_mb},
-        "features": {"documents": True, "ocr": s.ocr_active, "llm": s.llm_enabled,
+        "features": {"documents": True, "ocr": s.ocr_active,
                      "admin": bool(s.admin_token)},
         "engines": {k: {"ok": v["ok"], "enabled": v["enabled"]} for k, v in eng.items()},
         "categories": [c.value for c in Category],

@@ -80,16 +80,26 @@ export function HelpPage() {
               <li key={f.id}>
                 <strong>{f.label}</strong> — {f.annotations
                   ? "copie annotée, texte corrigé et rapport"
-                  : f.reinjection
-                    ? "document corrigé, texte et rapport"
-                    : "texte corrigé et rapport"}
+                  : f.converted_to
+                    ? `converti par LibreOffice : document corrigé fourni au format ${f.converted_to.toUpperCase()}, texte et rapport`
+                    : f.reinjection
+                      ? "document corrigé, texte et rapport"
+                      : "texte corrigé et rapport"}
+                {f.limitations.length > 0 && (
+                  <ul>
+                    {f.limitations.map((l) => (
+                      <li key={l}>{l}</li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
           <p>
             Les formats absents de cette liste (par exemple EPUB, courriels, archives)
-            sont refusés tant que leur adaptateur n’est pas disponible sur cette instance ; consultez{" "}
-            <code>docs/FORMAT_SUPPORT.md</code> pour le détail de ce qui est pris en charge et des limites.
+            sont refusés. Les limites propres à chaque format sont indiquées ci-dessus et dans le rapport de
+            chaque document ; votre administrateur dispose du détail complet dans la documentation
+            d’installation.
           </p>
         </Accordion>
         <Accordion label="Confidentialité">

@@ -10,7 +10,7 @@ vérifier. Pour signaler une vulnérabilité : [SECURITY.md](../SECURITY.md).
 | Fuite de textes vers l'extérieur | Aucun appel sortant : réseau Docker `interne` en `internal: true` ; aucune ressource distante dans l'interface (CSP `default-src 'none'`, vérifié par `scripts/verify-airgap.sh`) ; aucune télémétrie |
 | Fuite de textes dans les journaux ou la base | Journaux limités à méthode, chemin sans paramètres, statut, durée ; base SQLite réduite aux dictionnaires d'instance et réglages ; messages d'erreur génériques |
 | Document piégé (XXE, bombe de décompression, chemins) | Contrôles avant lecture, analyse XML sans DTD ni entités, traitement en sous-processus limité |
-| Exécution de code via un document | Macros jamais exécutées ; DOCM/PPTM/XLSM refusés ; aucun moteur de rendu exécuté dans l'API |
+| Exécution de code via un document | Macros jamais exécutées ; DOCM/PPTM/XLSM refusés ; LibreOffice confiné dans le conteneur facultatif `convertisseur` ; rendu PDFium des pages numérisées et OCR Tesseract exécutés dans le sous-processus isolé et limité de l'API |
 | Accès aux documents d'un autre utilisateur | Identifiant aléatoire (128 bits) et jeton secret par document (192 bits), comparé sous forme d'empreinte ; jeton jamais placé dans une URL |
 | Abus de l'administration | Jeton d'administration (secret Docker), comparaison à temps constant ; administration désactivée sans jeton |
 | Déni de service | Limitation de débit nginx, tailles maximales (texte, fichier), file de tâches bornée, limites de mémoire, de CPU et de processus par conteneur |
@@ -46,7 +46,8 @@ unique puis vérifie qu'il n'apparaît dans les journaux d'aucun conteneur.
 3. **XML** : lxml avec `resolve_entities=False`, `no_network=True`, `load_dtd=False`,
    `huge_tree=False` ; tout document contenant `<!DOCTYPE` ou `<!ENTITY` est refusé.
 4. **Isolement** : extraction et réinjection s'exécutent dans un sous-processus
-   Python lancé avec `-I`, un environnement vide, le répertoire de la tâche comme
+   Python lancé avec `-I`, un environnement réduit (chemins, langue, réglages OCR ;
+   aucune variable héritée de l'API), le répertoire de la tâche comme
    répertoire courant, et des limites `RLIMIT_AS` (1,5 Go par défaut,
    `SANDBOX_MEMORY_MB`), `RLIMIT_CPU`, `RLIMIT_FSIZE`, `RLIMIT_NOFILE`, sans
    fichier `core`. Le processus est tué à l'expiration de `JOB_TIMEOUT_S`.
@@ -57,7 +58,8 @@ unique puis vérifie qu'il n'apparaît dans les journaux d'aucun conteneur.
 ## 4. Interface web
 
 - CSP : `default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline';
-  img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; base-uri 'none';
+  img-src 'self' data: blob:; font-src 'self'; connect-src 'self';
+  manifest-src 'self'; base-uri 'none';
   form-action 'self'; frame-ancestors 'none'; object-src 'none'`.
   `'unsafe-inline'` pour les styles est requis par le DSFR et CodeMirror (styles
   calculés) ; aucun script en ligne n'est autorisé.
@@ -72,8 +74,9 @@ unique puis vérifie qu'il n'apparaît dans les journaux d'aucun conteneur.
 
 L'application est prévue derrière le mandataire inverse HTTPS de l'organisation,
 qui porte le certificat et, le cas échéant, l'authentification (SSO). Le service
-`web` n'écoute par défaut que sur `127.0.0.1`. L'intégration OIDC/LDAP native est
-prévue en phase 6.
+`web` n'écoute par défaut que sur `127.0.0.1`. Aucune authentification
+native (OIDC/LDAP) n'est disponible en version 1.0.0 ; elle est envisagée pour une
+version ultérieure.
 
 ## 6. Chaîne d'approvisionnement
 

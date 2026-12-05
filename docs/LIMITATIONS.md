@@ -5,8 +5,12 @@ partiellement. Il est mis à jour à chaque lot de travail.
 
 ## Qualité linguistique
 
-- Les scores publiés (`docs/BENCHMARKS.md`) proviennent d'un corpus **petit et
-  synthétique** (82 erreurs en test) : ils indiquent une tendance, pas une garantie.
+- Les scores publiés (`docs/BENCHMARKS.md`) proviennent d'un corpus **synthétique**
+  rédigé pour le projet (1 332 erreurs annotées, dont 673 en test) : ils indiquent
+  une tendance, pas une garantie.
+- Sur le corpus de test, la configuration retenue (F0.5 0,901) **ne fait pas mieux
+  que LanguageTool seul** (0,902) : elle détecte davantage d'erreurs (rappel 0,859
+  contre 0,787) au prix d'une précision plus faible (0,912 contre 0,936).
 - Aucun score de confiance n'est affiché : les moteurs n'en fournissent pas de
   calibré, et un chiffre non calibré tromperait l'utilisateur.
 - Les données n-grammes de LanguageTool (confusions de mots) ne sont pas installées ;
@@ -68,9 +72,11 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
 
 ## Exploitation
 
-- Pas d'authentification des utilisateurs : l'application est prévue pour un
-  réseau interne ; l'administration est protégée par un jeton. OIDC/LDAP est prévu
-  en phase 6.
+- Pas d'authentification des utilisateurs (OIDC/LDAP non disponible en 1.0.0) :
+  l'application est prévue pour un réseau interne, derrière le mandataire de
+  l'organisation ; l'administration est protégée par un jeton.
+- Aucune IA locale (reformulation par modèle de langue) en 1.0.0.
 - Les préférences et le dictionnaire personnel sont conservés dans le navigateur
   (stockage local) : ils ne suivent pas l'utilisateur d'un poste à l'autre.
-- Tests de charge multi-utilisateurs : non réalisés à ce jour.
+- Test de charge réalisé sur une seule machine (voir `docs/ADMINISTRATION.md`) :
+  les chiffres sont à refaire sur le serveur cible.

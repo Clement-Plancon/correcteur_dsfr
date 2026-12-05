@@ -72,6 +72,8 @@ export interface FormatInfo {
   reinjection: boolean;
   /** La copie produite surligne et commente les corrections (PDF) au lieu de modifier le texte. */
   annotations?: boolean;
+  /** Ancien format converti par LibreOffice : format du fichier corrigé (docx, xlsx, pptx). */
+  converted_to?: string;
   limitations: string[];
 }
 
@@ -79,7 +81,7 @@ export interface InstanceConfig {
   instance_name: string;
   theme: "dsfr" | "neutre";
   limits: { max_text_chars: number; max_upload_mb: number };
-  features: { documents: boolean; ocr: boolean; llm: boolean; admin: boolean };
+  features: { documents: boolean; ocr: boolean; admin: boolean };
   engines: Record<string, { ok: boolean; enabled: boolean }>;
   categories: Category[];
   profiles: Profile[];

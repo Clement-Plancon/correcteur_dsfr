@@ -6,7 +6,9 @@ vérification se font sur le serveur isolé, avec les seuls fichiers du paquet.
 
 ## 1. Préparer le paquet (poste connecté)
 
-Prérequis : Docker avec BuildKit, `sha256sum`, `tar`, `python3`.
+Prérequis : Docker avec BuildKit, `sha256sum`, `tar`, `python3`, ainsi que `uv` et
+`npm` pour produire les nomenclatures Python et npm (sans eux, ces deux fichiers
+manquent dans `sbom/`).
 
 ```bash
 cp deploy/.env.example deploy/.env

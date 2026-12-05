@@ -167,7 +167,8 @@ class JobManager:
                # Reconnaissance de caractères : réglages et cache des pages lues (réutilisé à l'export).
                "OCR_ENABLED": "true" if self.settings.ocr_active else "false", "OCR_LANG": self.settings.ocr_lang,
                "OCR_MAX_PAGES": str(self.settings.ocr_max_pages), "OCR_DPI": str(self.settings.ocr_dpi),
-               "OCR_CACHE": str(job.dir / "ocr-cache.json")}
+               "OCR_CACHE": str(job.dir / "ocr-cache.json"),
+               "OCR_PAGE_TIMEOUT_S": os.environ.get("OCR_PAGE_TIMEOUT_S", "180")}
         mem = int(os.environ.get("SANDBOX_MEMORY_MB", "1536"))
         cpu = int(os.environ.get("SANDBOX_CPU_S", str(self.settings.job_timeout_s)))
         job.proc = await asyncio.create_subprocess_exec(

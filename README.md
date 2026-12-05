@@ -15,8 +15,8 @@ peuvent pas envoyer leurs textes à un service en ligne.
 - **Interface conforme au DSFR** (thème neutre disponible pour les organismes qui
   ne relèvent pas de l'État).
 
-> État : en développement (version 0.1.0 non publiée). Voir
-> [ROADMAP.md](ROADMAP.md) et les [limites connues](docs/LIMITATIONS.md).
+> État : version 1.0.0 publiée le 5 décembre 2026. Voir [ROADMAP.md](ROADMAP.md)
+> et les [limites connues](docs/LIMITATIONS.md).
 
 ## Fonctionnalités
 
@@ -25,8 +25,9 @@ peuvent pas envoyer leurs textes à un service en ligne.
   application individuelle ou groupée, comparaison avant/après, statistiques.
 - Deux moteurs analysés en parallèle puis **fusionnés** (doublons, divergences,
   provenance de chaque signalement). Mode dégradé si un moteur est indisponible.
-- Correction de documents **sans altérer leur mise en forme** : seul le texte
-  corrigé est réécrit dans le fichier, l'original n'est jamais modifié.
+- Correction de documents **en préservant leur mise en forme** : seul le texte
+  corrigé est réécrit dans le fichier (cas limites signalés, voir
+  `docs/FORMAT_SUPPORT.md`), l'original n'est jamais modifié.
   Formats : TXT, Markdown, CSV, Word (DOCX), PowerPoint (PPTX), Excel (XLSX),
   OpenDocument (ODT, ODP, ODS), HTML, PDF (copie annotée), images et PDF numérisés par OCR local ; DOC, XLS, PPT et RTF par conversion (service
   facultatif, fichier corrigé au format moderne). Détail et limites :
@@ -46,7 +47,8 @@ indiquent une tendance.
 ## Installation rapide (serveur connecté)
 
 Prérequis : Docker Engine 24+ avec Compose v2 (Debian 13 recommandé), 2 cœurs et
-6 Go de mémoire (limites cumulées des conteneurs : environ 5,3 Go).
+8 Go de mémoire avec la configuration d'exemple, qui active le service de conversion
+(limites cumulées des conteneurs : environ 6,8 Go) ; 6 Go sans ce service (environ 5,3 Go).
 
 ```bash
 cp deploy/.env.example deploy/.env

@@ -48,9 +48,10 @@ description:
       transmettre leurs textes à un service en ligne. Elle combine les moteurs
       LanguageTool et Grammalecte, fusionne leurs résultats et les présente dans
       une interface conforme au système de design de l'État (DSFR). Elle corrige
-      des documents Word, PowerPoint, Excel et OpenDocument sans altérer leur mise
-      en forme : seul le texte corrigé est réécrit, l'original n'est jamais
-      modifié. L'application s'installe avec Docker Compose sur un serveur sans
+      des documents Word, PowerPoint, Excel, OpenDocument et HTML en ne réécrivant
+      que le texte corrigé, ce qui préserve la mise en forme dans la plupart des
+      cas (limites détaillées dans docs/FORMAT_SUPPORT.md) ; l'original n'est
+      jamais modifié. L'application s'installe avec Docker Compose sur un serveur sans
       accès à Internet ; elle n'utilise aucune ressource distante, aucune
       télémétrie et ne conserve ni ne journalise les textes analysés. Les
       performances linguistiques sont mesurées sur un corpus annoté avec
@@ -58,7 +59,8 @@ description:
     features:
       - Correction orthographique, grammaticale, typographique et stylistique
       - Fusion de deux moteurs libres avec provenance des signalements
-      - Correction de documents DOCX, PPTX, XLSX, ODT, ODP, ODS, Markdown, CSV sans perte de mise en forme
+      - Correction de documents DOCX, PPTX, XLSX, ODT, ODP, ODS, HTML, Markdown, CSV et TXT par réécriture ciblée du seul texte corrigé (limites documentées)
+      - PDF en copie annotée ; images et PDF numérisés par OCR local
       - Dictionnaires personnels et d'instance
       - Fonctionnement entièrement hors ligne, sans télémétrie
       - Interface conforme au DSFR

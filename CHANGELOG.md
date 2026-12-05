@@ -5,6 +5,10 @@ selon le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [1.0.0] — 2026-12-05
+
+Première version publiée.
+
 ### Ajouté
 - Service Grammalecte 2.3.0 sans état (conteneur dédié, GPL) et service LanguageTool 6.6.
 - API FastAPI et orchestrateur multi-moteurs : fusion, divergences, provenance,
@@ -72,3 +76,13 @@ selon le [versionnage sémantique](https://semver.org/lang/fr/).
 - LanguageTool : les pseudo-suggestions entre parenthèses (« (été) ») ne sont plus proposées.
 - Documents : les segments sont séparés par un paragraphe vide afin que LanguageTool
   ne fusionne pas deux paragraphes en une phrase.
+- `OCR_PAGE_TIMEOUT_S` n'était pas transmis au sous-processus d'analyse : le délai
+  par page restait de 180 s quelle que soit la configuration.
+- Documentation : chiffres de qualité, prérequis mémoire, composants réellement
+  intégrés (pas de PDF.js, d'OCRmyPDF ni d'IA locale), variables de configuration,
+  formats acceptés et limites mis en cohérence avec le code ; page d'aide : limites
+  de chaque format affichées.
+
+### Retiré
+- Réglages `LLM_ENABLED` / `LLM_URL` et indicateur `features.llm` de l'API : aucune
+  fonction d'IA locale n'existe en 1.0.0, l'option ne doit pas pouvoir l'annoncer.

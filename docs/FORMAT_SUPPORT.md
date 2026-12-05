@@ -31,7 +31,7 @@ La liste exacte des formats acceptés par une instance est fournie par l'API
 | Format | Analyse | Fichier corrigé | État |
 |---|---|---|---|
 | Texte brut (`.txt`) | Oui | Oui, même encodage | Pris en charge |
-| Markdown (`.md`) | Oui, hors code, en-tête YAML et HTML brut | Oui | Pris en charge |
+| Markdown (`.md`, `.markdown`) | Oui, hors code, en-tête YAML et HTML brut | Oui | Pris en charge |
 | CSV (`.csv`, `.tsv`) | Cellules textuelles uniquement | Oui, guillemets respectés | Pris en charge |
 | Word (`.docx`) | Corps, tableaux, en-têtes et pieds de page, notes, commentaires, zones de texte | Oui | **Pris en charge, avec limites** |
 | PowerPoint (`.pptx`) | Diapositives (y compris masquées), tableaux, notes de l'orateur | Oui | **Pris en charge, avec limites** |
@@ -41,7 +41,7 @@ La liste exacte des formats acceptés par une instance est fournie par l'API
 | OpenDocument texte (`.odt`) | Corps, titres, tableaux, notes, en-têtes et pieds de page, zones de texte | Oui | **Pris en charge, avec limites** |
 | OpenDocument présentation (`.odp`) | Diapositives, tableaux, notes de l'orateur | Oui | **Pris en charge, avec limites** |
 | OpenDocument classeur (`.ods`) | Cellules de texte (jamais formules, nombres, dates, codes) | Oui | **Pris en charge, avec limites** |
-| Anciens formats Office (`.doc`, `.xls`, `.ppt`) | Après conversion en DOCX, XLSX, PPTX | Oui, **au format moderne** | **Pris en charge par conversion** (service facultatif) |
+| Anciens formats Office (`.doc`, `.dot`, `.xls`, `.xlt`, `.ppt`, `.pot`, `.pps`) | Après conversion en DOCX, XLSX, PPTX | Oui, **au format moderne** | **Pris en charge par conversion** (service facultatif) |
 | RTF (`.rtf`) | Après conversion en DOCX | Oui, **au format DOCX** | **Pris en charge par conversion** (service facultatif) |
 | HTML (`.html`, `.htm`, `.xhtml`) | Texte visible (hors code, scripts, attributs) | Oui, source inchangé hors corrections | **Pris en charge, avec limites** |
 | PDF | Texte des pages (natif, ou lu par OCR pour les pages numérisées), hors en-têtes et pieds de page répétés | Non : **copie annotée** (corrections surlignées et commentées), texte corrigé, rapport | **Pris en charge, avec limites** |

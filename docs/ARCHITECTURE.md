@@ -36,8 +36,8 @@ critère d'arbitrage des règles.
 
 Une observation importante pour l'exploitation : **sans configuration, le serveur
 LanguageTool reconstruit son pipeline à chaque requête** (environ 800 ms par
-requête, même pour une phrase). Activer `pipelineCaching` ramène la latence à
-environ 30 ms (WORKLOG du 03/12/2026).
+requête, même pour une phrase). Activer `pipelineCaching` ramène la latence
+médiane à environ 50 ms par élément du corpus (`docs/BENCHMARKS.md`).
 
 ### 1.2 Traitement documentaire
 
@@ -51,8 +51,8 @@ environ 30 ms (WORKLOG du 03/12/2026).
 | pikepdf (qpdf) | MPL-2.0 | Annotations PDF, nettoyage des contenus actifs, modifications structurelles |
 | PyMuPDF | AGPL-3.0 | Écarté : la licence AGPL imposerait ses conditions à l'ensemble du service |
 | Tesseract + données `fra` | Apache-2.0 | OCR local |
-| OCRmyPDF | MPL-2.0 | Couche texte des PDF scannés, redressement, orientation |
-| PDF.js | Apache-2.0 | Visualisation embarquée dans le navigateur |
+| OCRmyPDF | MPL-2.0 | Non retenu en 1.0.0 : OCR direct par Tesseract sur les pages rendues par PDFium ; pas de redressement ni de détection d'orientation |
+| PDF.js | Apache-2.0 | Non intégré en 1.0.0 (visualisation envisagée, voir ROADMAP) |
 
 ### 1.3 Interface
 
@@ -67,7 +67,7 @@ environ 30 ms (WORKLOG du 03/12/2026).
 ## 2. Architecture retenue
 
 ```
-                 navigateur (React + DSFR + CodeMirror + PDF.js, aucune ressource distante)
+                 navigateur (React + DSFR + CodeMirror, aucune ressource distante)
                                          │ HTTPS (reverse proxy de l'organisation)
                                          ▼
 ┌────────────────────────────── réseau « front » ──────────────────────────────┐
@@ -80,13 +80,14 @@ environ 30 ms (WORKLOG du 03/12/2026).
 │        documentaires, adaptateurs exécutés en sous-processus limités          │
 │     │                     │                        │                          │
 │     ▼                     ▼                        ▼                          │
-│  languagetool          grammalecte              llm (optionnel, profil        │
-│  (Java, LGPL)          (Python, GPL, dédié)      « avance », llama.cpp)       │
+│  languagetool          grammalecte              convertisseur (facultatif,    │
+│  (Java, LGPL)          (Python, GPL, dédié)      LibreOffice : DOC, XLS, PPT…) │
 └──────────────────────────────────────────────────────────────────────────────┘
 ```
 
 * **4 conteneurs** en configuration standard (web, api, languagetool, grammalecte),
-  un 5ᵉ facultatif pour l'IA locale. Pas de base de données serveur, pas de
+  un 5ᵉ facultatif pour la conversion des anciens formats. Aucune IA locale n'est
+  disponible en 1.0.0 (phase 8, ADR 0008). Pas de base de données serveur, pas de
   courtier de messages, pas de Kubernetes.
 * Le réseau `interne` est déclaré `internal: true` : aucun conteneur métier ne
   peut joindre Internet. Seul `web` publie un port.
