@@ -4,12 +4,12 @@ Mis à jour à chaque lot. Les preuves (commandes et résultats) sont consignée
 le détail technique reste dans `WORKLOG.md`.
 
 ## Point de reprise
-- Branche : `claude/elegant-gates-ot6xq5`.
-- Dernier lot validé avant la reprise : `9d255e7` (OCR local, puis retrait de
-  `egg-info`). Arbre de travail propre.
-- Environnement : le démon Docker était arrêté au redémarrage du poste de
-  développement ; relancé, les images 0.1.0 étaient intactes, pile redémarrée
-  (5 services sains).
+- Branche : `claude/elegant-gates-ot6xq5`. **Version 1.0.0 : tous les critères de
+  `docs/RELEASE_CRITERIA.md` sont cochés** (preuves ci-dessous).
+- Pile locale : images 1.0.0 (web, api, convertisseur), LanguageTool 6.6,
+  Grammalecte 2.3.0 ; images 0.1.0 supprimées.
+- Suite possible : tâches P2 du backlog (PDF.js, orientation OCR, IA locale, OIDC/LDAP),
+  hors périmètre de 1.0.0.
 
 ## Preuves
 
@@ -140,3 +140,23 @@ Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-
 - `evaluation/variantes.py`, 30 paires ; résultats `evaluation/results/variantes.json` :
   toutes 0/0, classique 0 trad. / 22 rect. signalées, rectifiée 26 trad. / 0 rect. ;
   uniquement Grammalecte. Consigné dans BENCHMARKS et LIMITATIONS.
+
+### Tâche 9 — Publication 1.0.0 (C1, P1, P2)
+- Numéros de version 1.0.0 (`pyproject.toml`, `__init__.py`, `package.json`, Compose,
+  `.env.example`, `publiccode.yml` « stable ») ; `CHANGELOG.md` section `[1.0.0] — 2026-12-05`.
+- Relecture documentaire indépendante (lecture seule, 30 constats confrontés au code) :
+  tous traités. Affirmations fausses corrigées (PDF.js, OCRmyPDF, conteneur d'IA locale,
+  chiffres du corpus, tests de charge « non réalisés », prérequis mémoire, CSP,
+  isolement), variables manquantes documentées, formats `.dot/.xlt/.pot/.pps/.markdown`
+  ajoutés ; dans le code : réglages LLM sans fonction retirés, `OCR_PAGE_TIMEOUT_S`
+  désormais transmis au sous-processus ; page d'aide : limites de chaque format.
+- Vérification finale sur images 1.0.0 reconstruites (`scripts/build.sh`, 2026-12-05) :
+  `ruff` propre, `pytest` 95 réussis, `vitest` 4 réussis, `verify-airgap.sh` réussi,
+  `verifier-formats.py` 19/19 formats (`evaluation/results/formats.json`),
+  `npx playwright test` 35 réussis. **C1 validé.**
+- Paquet `correcteur-1.0.0.tar` (751 Mo) exporté, empreinte et `SHA256SUMS` vérifiés.
+  L'installation vierge (E1) a été faite avec le paquet 0.1.0 produit par les mêmes
+  scripts ; elle n'a pas été rejouée avec le paquet 1.0.0.
+- Point restant non bloquant : `publiccode.yml` déclare `maintenance: community` sans
+  contact ; le standard en exige un. Le nom et l'adresse d'un contact relèvent du
+  mainteneur et n'ont pas été inventés.

@@ -120,3 +120,10 @@
   du rappel sur le test ; non retouchée (pas d'ajustement sur le test).
 - Paquet hors ligne : installation vierge réelle (images supprimées puis rechargées depuis
   le paquet, projet Compose distinct), vérification et tests de bout en bout réussis.
+- Relecture documentaire avant 1.0.0 : plusieurs affirmations décrivaient l'architecture
+  prévue et non livrée (PDF.js, OCRmyPDF, conteneur d'IA locale) ou des chiffres périmés
+  (82 erreurs, 30 ms). Corrigé. Deux défauts de code trouvés au passage : `LLM_ENABLED`
+  pouvait annoncer une fonction inexistante (retiré), `OCR_PAGE_TIMEOUT_S` n'atteignait
+  pas le sous-processus (environnement réduit) — transmis.
+- Version 1.0.0 : images reconstruites, vérifications complètes rejouées sur la pile.
+

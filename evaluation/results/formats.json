@@ -3,7 +3,6 @@
  "fonctions": {
   "documents": true,
   "ocr": true,
-  "llm": false,
   "admin": true
  },
  "libreoffice_local": true,
@@ -46,7 +45,7 @@
    "export": "document",
    "fichier": "docx",
    "signalements": 9,
-   "duree_s": 0.9
+   "duree_s": 1.4
   },
   {
    "format": "pptx",
@@ -56,7 +55,7 @@
    "export": "document",
    "fichier": "pptx",
    "signalements": 4,
-   "duree_s": 0.9
+   "duree_s": 0.8
   },
   {
    "format": "xlsx",
@@ -76,7 +75,7 @@
    "export": "document",
    "fichier": "odt",
    "signalements": 11,
-   "duree_s": 0.9
+   "duree_s": 1.0
   },
   {
    "format": "odp",
@@ -116,7 +115,7 @@
    "export": "document",
    "fichier": "pdf",
    "signalements": 4,
-   "duree_s": 0.8
+   "duree_s": 0.7
   },
   {
    "format": "png",
@@ -126,7 +125,7 @@
    "export": "texte",
    "fichier": "txt",
    "signalements": 5,
-   "duree_s": 0.5
+   "duree_s": 1.0
   },
   {
    "format": "jpeg",
@@ -186,7 +185,7 @@
    "export": "document",
    "fichier": "pptx",
    "signalements": 4,
-   "duree_s": 1.4
+   "duree_s": 0.8
   },
   {
    "format": "rtf",

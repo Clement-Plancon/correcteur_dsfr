@@ -13,7 +13,7 @@ P2 après 1.0. Statut : ⬜ à faire · 🔶 en cours · ✅ fait (preuve dans `
 | 6 | P0 | Test de charge reproductible et dimensionnement | E2 | ✅ |
 | 7 | P0 | SBOM CycloneDX dans build.sh / paquet hors ligne | S3 | ✅ |
 | 8 | P0 | Paquet hors ligne : construction, installation vierge, vérification | E1, S4 | ✅ |
-| 9 | P0 | Passage en 1.0.0, CHANGELOG, relecture de la documentation | P1, P2 | ⬜ |
+| 9 | P0 | Passage en 1.0.0, CHANGELOG, relecture de la documentation | P1, P2 | ✅ |
 | 10 | P1 | Tests de fidélité par rendu visuel avant/après (LibreOffice → PNG) | C2 | ✅ |
 | 11 | P1 | Mesure orthographe classique / rectifiée | — | ✅ |
 | 12 | P2 | Visualisation PDF.js avec repérage des suggestions | — | ⬜ |
