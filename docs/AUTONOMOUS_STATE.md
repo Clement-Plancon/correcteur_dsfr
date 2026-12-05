@@ -106,3 +106,16 @@ Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-
   R 0,859, F0.5 0,901 ; LanguageTool seul F0.5 0,902. Résultat moins favorable que
   l'ancienne mesure : publié tel quel dans `docs/BENCHMARKS.md`, ADR 0001 et
   ARCHITECTURE révisés.
+
+### Tâche 8 — Paquet hors ligne (E1, S4)
+- 2026-12-05 : `scripts/build.sh` (images + nomenclatures), `scripts/export-airgap.sh` →
+  `correcteur-0.1.0.tar` (751 Mo, empreinte vérifiée par `sha256sum -c`).
+- Installation vierge : pile de développement arrêtée, **les 5 images supprimées**
+  (`docker rmi`), paquet extrait dans un répertoire vide, `scripts/install-airgap.sh`
+  sous un autre nom de projet (aucun volume existant réutilisé) : sommes de contrôle,
+  chargement des images, `.env` et jeton créés, démarrage en 35 s, `verify-airgap.sh`
+  20 vérifications réussies (dont réseau interne sans sortie, échec effectif d'une
+  connexion sortante, uid ≠ 0, aucune ressource distante, texte témoin absent des journaux).
+- `npx playwright test` sur cette installation : 35 tests réussis.
+- Amélioration : `install-airgap.sh` démarre avec `--pull never` (échec explicite plutôt
+  qu'une tentative de téléchargement si une image manquait).

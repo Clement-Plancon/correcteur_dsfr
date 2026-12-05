@@ -19,5 +19,5 @@ fi
 [ -f deploy/.env ] || { cp deploy/.env.example deploy/.env; warn "deploy/.env créé depuis l'exemple : à relire."; }
 "$ROOT/scripts/init-secrets.sh"
 info "Démarrage"
-compose up -d --no-build
+compose up -d --no-build --pull never  # hors ligne : aucune image tirée du réseau
 "$ROOT/scripts/verify-airgap.sh"

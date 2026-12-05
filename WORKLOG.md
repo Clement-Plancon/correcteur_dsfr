@@ -118,3 +118,5 @@
 - Résultat test : F0.5 équivalente à LanguageTool seul (0,901 / 0,902), rappel +7 points.
   L'avantage mesuré sur 82 erreurs ne tient pas : documentation corrigée. P2 coûte
   du rappel sur le test ; non retouchée (pas d'ajustement sur le test).
+- Paquet hors ligne : installation vierge réelle (images supprimées puis rechargées depuis
+  le paquet, projet Compose distinct), vérification et tests de bout en bout réussis.

@@ -47,6 +47,8 @@ selon le [versionnage sémantique](https://semver.org/lang/fr/).
   82 erreurs n'est pas confirmé ; documentation corrigée en conséquence.
 - `evaluation/benchmark-docker.sh` (mesure sur la pile déployée) et `evaluation/tableaux.py`.
 
+- `install-airgap.sh` : démarrage avec `--pull never` (aucune tentative de téléchargement).
+
 ### Corrigé
 - Derrière le mandataire inverse recommandé, la limitation de débit par adresse
   s'appliquait au mandataire, donc à tous les utilisateurs ensemble (10 analyses par
