@@ -92,6 +92,7 @@ export function SettingsPage() {
             label="Analyse automatique pendant la saisie"
             checked={prefs.autoCheck}
             onChange={(v) => setPrefs({ autoCheck: v })}
+            className={fr.cx("fr-mb-3w")}
           />
           <Select
             label="Délai avant analyse automatique"
@@ -107,6 +108,7 @@ export function SettingsPage() {
             helperText="Désactivé par défaut pour éviter des soulignements contradictoires. Certains navigateurs transmettent le texte à un service distant lorsque leur correcteur « amélioré » est activé."
             checked={prefs.browserSpellcheck}
             onChange={(v) => setPrefs({ browserSpellcheck: v })}
+            className={fr.cx("fr-mb-3w")}
           />
           <Select
             label="Taille du texte dans l’éditeur"
@@ -162,7 +164,7 @@ export function SettingsPage() {
       )}
 
       <h2 className={fr.cx("fr-h5", "fr-mt-4w")}>Sauvegarde des paramètres</h2>
-      <ul className={fr.cx("fr-btns-group", "fr-btns-group--inline-md")}>
+      <ul className={fr.cx("fr-btns-group", "fr-btns-group--inline-md", "fr-btns-group--icon-left")}>
         <li>
           <Button
             priority="secondary"

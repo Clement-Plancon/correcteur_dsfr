@@ -85,3 +85,17 @@
   (largeur du mot répartie). Cache par page dans le répertoire de la tâche
   (`OCR_CACHE`) pour éviter une seconde lecture à l'export. Écart mesuré de la boîte
   OCR par rapport au texte natif : < 3 pt (test).
+
+## 2026-12-05 — vers 1.0.0 (CI, sécurité, audit de l'interface)
+
+- CI GitHub Actions : premier passage en échec à la construction (`buildx bake`
+  refuse `/dev/null` comme fichier de secret) → fichier vide versionné. Passage suivant
+  entièrement vert.
+- Tests de sécurité consolidés ; un vrai défaut trouvé : l'import d'un dictionnaire
+  invalide renvoyait le contenu du fichier (`input_value` de pydantic) → message générique.
+- Audit de l'interface : DSFR réduit à leur icône les `fr-btn` à icône placés dans un
+  `fr-btns-group` sans modificateur `--icon-left` (`max-width: 2.5rem; overflow: hidden`).
+  Invisible dans les tests fonctionnels (le libellé existe dans le DOM) ; détecté par
+  comparaison `scrollWidth > clientWidth`, désormais vérifiée par un test permanent.
+- Thème neutre : la police Marianne restait utilisée par les composants qui la
+  déclarent directement ; remplacement global (hors code), icône d'onglet propre.

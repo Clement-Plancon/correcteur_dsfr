@@ -20,7 +20,9 @@ le détail technique reste dans `WORKLOG.md`.
 - Premier passage (run 47452146852) : `api` ✅, `interface` ✅, `pile` ❌ à la
   construction : `buildx bake` refusait le secret par défaut `/dev/null`
   (« additional privileges requested: fs.read=/dev/null ») → fichier vide
-  `deploy/build-ca-vide.pem`. Nouveau passage : voir ci-dessous.
+  `deploy/build-ca-vide.pem`.
+- Passage du commit `ffad6cf` (run 47452740576) : `api` ✅, `interface` ✅, `pile` ✅
+  (construction des 5 images, Compose `--wait`, `verify-airgap.sh`, Playwright). **E3 validé.**
 
 ### Tâche 2 — Sécurité (S1, S2)
 - `tests/test_security.py` (12 tests) et `tests/test_api.py` (10 tests) ; suite complète :
@@ -33,4 +35,30 @@ le détail technique reste dans `WORKLOG.md`.
   0 vulnérabilité. Audits ajoutés à la CI.
 
 ## Audit de l'interface
-(à compléter : tâche 3 du backlog)
+Tâche 3 (C3, C4), 2026-12-05, pile Docker locale (http://127.0.0.1:8080).
+
+Méthode : inventaire automatisé de chaque bouton et lien des 9 pages (texte, nom
+accessible, largeur et propriétés CSS calculées, état désactivé), captures d'écran,
+puis vérification manuelle des cas suspects. L'inventaire est devenu un test
+permanent : `frontend/tests/e2e/interface.spec.ts` (bouton ou lien visible sans nom,
+libellé tronqué, lien interne en erreur, route sans titre `h1`).
+
+Constats et suites :
+| Constat | Cause | Suite |
+|---|---|---|
+| Paramètres → « Exporter / Importer / Tout réinitialiser » réduits à un carré de 40 px, libellé invisible | DSFR : dans `fr-btns-group`, un `fr-btn` à icône sans `fr-btns-group--icon-left` est rendu en icône seule | `fr-btns-group--icon-left` ajouté ; corrigé |
+| Dictionnaires → import/export du dictionnaire personnel ; actions d'un signalement | idem | corrigé |
+| Outils → deux boutons « sans texte » | boutons des onglets inactifs (masqués) | faux positif ; le test ignore les éléments non affichés |
+| Paramètres → interrupteurs collés au champ suivant | marge manquante | `fr-mb-3w` |
+| Exports du dictionnaire personnel désactivés | dictionnaire vide | comportement voulu (rien à exporter) |
+| Thème neutre : police Marianne encore chargée, icône d'onglet Marianne, nom décalé | règles partielles | corrigé, vérifié par capture et axe sous `UI_THEME=neutre` |
+
+Aucun bouton inopérant trouvé : chaque bouton actif déclenche une action vérifiée par
+un test de bout en bout (texte, documents, outils dont informations grammaticales et
+lisibilité, dictionnaires, paramètres) ou un test d'API (administration).
+
+Éléments 🔶 de la phase 3 (C4) : interface, dictionnaires, profils, outils et thème neutre
+passés à ✅ ; restent hors périmètre, documentés dans `docs/LIMITATIONS.md` : définitions
+et antonymes (aucune source libre intégrée).
+
+Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-05).

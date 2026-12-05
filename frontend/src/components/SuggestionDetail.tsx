@@ -82,7 +82,7 @@ export function SuggestionDetail({
       ) : s.replacements.length === 0 ? (
         <p className={fr.cx("fr-text--sm", "fr-mb-2w")}>Aucune correction automatique : à reformuler manuellement.</p>
       ) : null}
-      <ul className={fr.cx("fr-btns-group", "fr-btns-group--sm", "fr-btns-group--inline-md", "fr-mb-1w")}>
+      <ul className={fr.cx("fr-btns-group", "fr-btns-group--sm", "fr-btns-group--inline-md", "fr-btns-group--icon-left", "fr-mb-1w")}>
         {actions.ignore && (
           <li>
             <Button size="small" priority="tertiary" iconId="fr-icon-close-line" onClick={actions.ignore}>

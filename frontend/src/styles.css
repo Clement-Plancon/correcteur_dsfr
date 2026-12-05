@@ -34,10 +34,9 @@
 }
 
 /* Thème neutre : sans bloc-marque Marianne ni police Marianne (usage réservé aux services de l'État). */
-.theme-neutre body,
-.theme-neutre .fr-header,
-.theme-neutre .fr-footer {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Liberation Sans", Arial, sans-serif;
+.theme-neutre,
+.theme-neutre :not(code, pre, kbd, samp) {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Liberation Sans", Arial, sans-serif !important;
 }
 .theme-neutre .fr-logo::before,
 .theme-neutre .fr-logo::after {
@@ -45,6 +44,7 @@
 }
 .theme-neutre .fr-logo {
   padding: 0 !important;
+  margin: 0 !important;
 }
 
 /* ---------------------------------------------------------------- barre d'outils */

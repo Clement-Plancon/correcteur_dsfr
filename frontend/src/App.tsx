@@ -50,6 +50,9 @@ function Layout() {
 
   useEffect(() => {
     document.documentElement.classList.toggle("theme-neutre", neutral);
+    // Icône d'onglet sans Marianne pour les organisations hors services de l'État.
+    const icon = document.querySelector<HTMLLinkElement>("link[rel=icon]");
+    if (icon) icon.href = neutral ? "/favicon-neutre.svg" : "/dsfr/favicon/favicon.svg?v=1.14.2";
   }, [neutral]);
 
   const navigation = NAV.map((n) => ({

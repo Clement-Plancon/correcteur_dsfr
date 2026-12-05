@@ -33,6 +33,12 @@ selon le [versionnage sémantique](https://semver.org/lang/fr/).
 - `verify-airgap.sh` vérifie que le texte analysé n'apparaît dans aucun journal.
 
 ### Corrigé
+- Interface : les boutons à icône des groupes « Sauvegarde des paramètres », import/export
+  du dictionnaire personnel et actions d'un signalement s'affichaient réduits à leur
+  icône (libellé masqué par le DSFR) ; libellés de nouveau visibles.
+- Thème neutre (`UI_THEME=neutre`) : plus aucune utilisation de la police Marianne,
+  icône d'onglet sans Marianne, nom de l'instance aligné sur le contenu.
+- Import d'un dictionnaire invalide : le message d'erreur ne reprend plus le contenu du fichier.
 - nginx : résolution dynamique de l'API ; un conteneur `api` recréé provoquait des
   erreurs 502 jusqu'au redémarrage de `web`.
 - Statistiques d'installation de `@scarf/scarf` (dépendance de Swagger UI) désactivées.

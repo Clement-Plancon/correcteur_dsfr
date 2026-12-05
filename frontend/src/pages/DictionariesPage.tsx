@@ -86,7 +86,7 @@ function PersonalDictionary() {
         </Button>
       </form>
       {msg && <Alert small severity={msg.ok ? "success" : "error"} description={msg.text} className="fr-mt-2w" closable onClose={() => setMsg(null)} />}
-      <ul className={fr.cx("fr-btns-group", "fr-btns-group--inline-md", "fr-btns-group--sm", "fr-mt-2w")}>
+      <ul className={fr.cx("fr-btns-group", "fr-btns-group--inline-md", "fr-btns-group--sm", "fr-btns-group--icon-left", "fr-mt-2w")}>
         <li>
           <label className={fr.cx("fr-btn", "fr-btn--sm", "fr-btn--secondary", "fr-icon-upload-line", "fr-btn--icon-left")}>
             Importer (TXT, CSV, JSON)

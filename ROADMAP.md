@@ -20,11 +20,12 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ⬜ Variantes orthographiques : mesure classique / rectifiée
 
 ## Phase 3 — Application web
-- 🔶 Interface DSFR, éditeur CodeMirror, navigation, filtres, statistiques
-- 🔶 Dictionnaire personnel (navigateur) et dictionnaires d'instance
-- 🔶 Profils de correction
-- 🔶 Outils linguistiques (conjugaison, synonymes, analyse)
-- ⬜ Thème neutre complet
+- ✅ Interface DSFR, éditeur CodeMirror, navigation, filtres, statistiques
+- ✅ Dictionnaire personnel (navigateur) et dictionnaires d'instance
+- ✅ Profils de correction
+- ✅ Outils linguistiques (conjugaison, synonymes, informations grammaticales, lisibilité ;
+  définitions et antonymes non disponibles faute de source libre, voir `docs/LIMITATIONS.md`)
+- ✅ Thème neutre complet (`UI_THEME=neutre` : ni Marianne ni bloc-marque)
 
 ## Phase 4 — Documents Office
 - ✅ Architecture des adaptateurs, isolation par sous-processus, file de tâches
