@@ -41,6 +41,12 @@ selon le [versionnage sémantique](https://semver.org/lang/fr/).
 - Test de charge reproductible (`scripts/charge.py`) et dimensionnement mesuré.
 - `TRUSTED_PROXIES` : adresse réelle du client derrière un mandataire inverse.
 
+- Corpus d'évaluation élargi à 1 332 erreurs (développement 659, test 673) et nouvelle
+  mesure : sur le test, la configuration retenue a une F0.5 de 0,901 (LanguageTool seul :
+  0,902) et un rappel de 0,859 (0,787). Le gain en F0.5 annoncé sur l'ancien corpus de
+  82 erreurs n'est pas confirmé ; documentation corrigée en conséquence.
+- `evaluation/benchmark-docker.sh` (mesure sur la pile déployée) et `evaluation/tableaux.py`.
+
 ### Corrigé
 - Derrière le mandataire inverse recommandé, la limitation de débit par adresse
   s'appliquait au mandataire, donc à tous les utilisateurs ensemble (10 analyses par

@@ -93,3 +93,16 @@ Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-
 - Défaut trouvé en préparant le test : limitation de débit par adresse inopérante
   derrière un mandataire (tous les utilisateurs partageaient la limite) → `TRUSTED_PROXIES`
   (`set_real_ip_from`, validé : configuration nginx testée, valeur invalide refusée).
+
+### Tâche 5 — Corpus et mesure (Q1, Q2)
+- Corpus : dev 803 éléments / 659 erreurs objectives ; test 429 éléments / 673 erreurs
+  objectives (total 1 332). Extensions rédigées par quatre agents sans accès aux moteurs ;
+  extension de test relue par deux agents indépendants (22 corrections), versionnée au
+  commit `58d5a3b` avant toute mesure.
+- Dev : contrôle des faux positifs sur les nouveaux éléments ; 2 annotations corrigées
+  (passage mal délimité, dg2-196, dg2-220). Aucune règle modifiée.
+- Mesure : `evaluation/benchmark-docker.sh` → `evaluation/results/{dev,test}.json`
+  (2026-12-05, deux exécutions identiques). Test : configuration retenue P 0,912,
+  R 0,859, F0.5 0,901 ; LanguageTool seul F0.5 0,902. Résultat moins favorable que
+  l'ancienne mesure : publié tel quel dans `docs/BENCHMARKS.md`, ADR 0001 et
+  ARCHITECTURE révisés.

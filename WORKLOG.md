@@ -111,3 +111,10 @@
   derrière un mandataire. Correction `TRUSTED_PROXIES` ; le script donne une adresse
   distincte à chaque utilisateur virtuel. LanguageTool sature à ~80 rédacteurs actifs
   (4 cœurs, limites par défaut).
+- Corpus élargi (1 332 erreurs). Banc exécuté dans l'image de l'API sur le réseau interne
+  (les moteurs n'exposent aucun port) ; premier essai : résultats non écrits (utilisateur
+  10001 du conteneur sans droit sur `evaluation/results`), d'où `--user` dans
+  `benchmark-docker.sh`. Ancien dev reproduit à l'identique (9 oublis, mêmes identifiants).
+- Résultat test : F0.5 équivalente à LanguageTool seul (0,901 / 0,902), rappel +7 points.
+  L'avantage mesuré sur 82 erreurs ne tient pas : documentation corrigée. P2 coûte
+  du rappel sur le test ; non retouchée (pas d'ajustement sur le test).

@@ -16,7 +16,8 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ Benchmarks reproductibles (`docs/BENCHMARKS.md`)
 - ✅ Politique P1/P2 de réduction des faux positifs
 - ⬜ Mesure des données n-grammes (ADR 0006)
-- ⬜ Corpus d'évaluation élargi (≥ 1 000 erreurs), y compris textes réels sous licence libre
+- ✅ Corpus d'évaluation élargi : 1 332 erreurs (dev 659, test 673), mesure publiée
+- ⬜ Textes réels sous licence libre dans le corpus
 - ⬜ Variantes orthographiques : mesure classique / rectifiée
 
 ## Phase 3 — Application web

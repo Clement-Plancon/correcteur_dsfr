@@ -12,16 +12,23 @@ Hunspell et les dictionnaires Dicollecte sont déjà intégrés aux deux.
 Utiliser les deux moteurs, orchestrés (fusion, conflits, politique de réduction des
 faux positifs), et ne retenir la combinaison que parce que la mesure la justifie.
 
-## Justification mesurée (corpus de test, profil standard)
+## Justification mesurée (corpus de test élargi, 673 erreurs, profil standard, 2026-12-05)
 | | Précision | Rappel | F0.5 |
 |---|---|---|---|
-| LanguageTool | 0,972 | 0,842 | 0,943 |
-| Grammalecte | 0,903 | 0,793 | 0,878 |
-| Juxtaposition sans fusion | 0,897 | 0,951 | 0,907 |
-| Orchestrateur optimisé | 0,963 | 0,951 | 0,961 |
+| LanguageTool | 0,936 | 0,787 | 0,902 |
+| Grammalecte | 0,852 | 0,767 | 0,833 |
+| Juxtaposition sans fusion | 0,827 | 0,893 | 0,839 |
+| Orchestrateur optimisé | 0,912 | 0,859 | 0,901 |
 
-La juxtaposition naïve dégrade la précision ; la fusion et la politique la
-restaurent tout en gardant le gain de rappel.
+La juxtaposition naïve dégrade la précision ; la fusion et la politique en
+restaurent l'essentiel en gardant la plus grande partie du gain de rappel
+(+48 erreurs détectées par rapport à LanguageTool seul).
+
+**Révision (2026-12-05).** La première mesure (82 erreurs) donnait une F0.5 de 0,961
+contre 0,943 pour LanguageTool seul. Sur le corpus élargi, la F0.5 est équivalente
+(0,901 contre 0,902) : la combinaison reste retenue pour son rappel nettement supérieur
+à précision encore élevée, mais l'avantage en F0.5 n'est pas établi. Détail :
+`docs/BENCHMARKS.md`.
 
 ## Conséquences
 - Deux services à maintenir ; mode dégradé si l'un est indisponible.

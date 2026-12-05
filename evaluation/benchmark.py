@@ -76,6 +76,7 @@ def evaluate(items: list[Item], results: dict[str, list[dict]]) -> dict:
     fp_rules: dict[str, int] = {}
     tp_rules: dict[str, int] = {}
     fn_list = []
+    fp_list = []
     per_cat = {c: {"gold": 0, "detected": 0, "top1": 0} for c in OBJECTIVE}
     words = 0
     correct_items_with_fp = 0
@@ -121,6 +122,8 @@ def evaluate(items: list[Item], results: dict[str, list[dict]]) -> dict:
                 continue  # doublon d'une erreur déjà comptée, ou erreur de style signalée comme erreur
             fp += 1
             item_fp += 1
+            fp_list.append({"id": it.id, "original": it.text[s["start"]:s["end"]], "propositions": s["replacements"][:3],
+                            "regles": [f"{src['engine']}:{src['rule_id']}" for src in s["sources"]]})
             for src in s["sources"]:
                 key = f"{src['engine']}:{src['rule_id']}"
                 fp_rules[key] = fp_rules.get(key, 0) + 1
@@ -150,6 +153,7 @@ def evaluate(items: list[Item], results: dict[str, list[dict]]) -> dict:
         "fp_rules": dict(sorted(fp_rules.items(), key=lambda kv: -kv[1])),
         "rule_precision": {k: {"tp": tp_rules.get(k, 0), "fp": v} for k, v in fp_rules.items()},
         "false_negatives": fn_list,
+        "false_positives": fp_list,
     }
 
 
@@ -221,6 +225,8 @@ async def main() -> None:
             if args.details:
                 print("   faux positifs par règle :", metrics["fp_rules"])
                 print("   manqués :", [(f["id"], f["original"]) for f in metrics["false_negatives"]])
+                for f in metrics["false_positives"]:
+                    print("   FP", f["id"], repr(f["original"]), f["propositions"], ",".join(f["regles"]))
         if args.perf:
             report["performance"] = await perf(orch, items)
             print("performance :", report["performance"])

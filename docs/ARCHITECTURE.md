@@ -19,18 +19,20 @@ modèle de données. Les décisions structurantes sont détaillées dans les
 | **LLM locaux** (Mistral, Lucie, Qwen…) | Apache-2.0 selon les modèles | — | — | Génératif | Optionnels, séparés, phase 8 (ADR 0008) |
 
 **Essai reproductible.** Les deux moteurs ont été exécutés localement sur un corpus
-annoté (voir [BENCHMARKS.md](BENCHMARKS.md)). Sur le corpus de test :
+annoté (voir [BENCHMARKS.md](BENCHMARKS.md)). Sur le corpus de test (673 erreurs) :
 
 | Configuration | Précision | Rappel | F0.5 |
 |---|---|---|---|
-| LanguageTool seul | 0,972 | 0,842 | 0,943 |
-| Grammalecte seul | 0,903 | 0,793 | 0,878 |
-| Orchestrateur optimisé | 0,963 | 0,951 | 0,961 |
+| LanguageTool seul | 0,936 | 0,787 | 0,902 |
+| Grammalecte seul | 0,852 | 0,767 | 0,833 |
+| Orchestrateur optimisé | 0,912 | 0,859 | 0,901 |
 
 Les deux moteurs sont **complémentaires** : LanguageTool manque surtout les erreurs
 typographiques fines et certaines conjugaisons (« vous faisez », impératif) ;
 Grammalecte manque des homophones et accords que LanguageTool détecte. La
-combinaison a été retenue parce que son intérêt est démontré par la mesure.
+combinaison détecte 48 erreurs de plus que LanguageTool seul, à F0.5 équivalente
+(précision plus faible) : elle est retenue pour ce rappel, la précision restant le
+critère d'arbitrage des règles.
 
 Une observation importante pour l'exploitation : **sans configuration, le serveur
 LanguageTool reconstruit son pipeline à chaque requête** (environ 800 ms par
