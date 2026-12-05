@@ -32,6 +32,9 @@ selon le [versionnage sémantique](https://semver.org/lang/fr/).
   sécurité, installation hors ligne, administration ; fichiers de publication.
 - `verify-airgap.sh` vérifie que le texte analysé n'apparaît dans aucun journal.
 
+- Tests d'accessibilité : espace de travail d'un document, administration connectée,
+  thème sombre, parcours complets au clavier seul ; déclaration d'accessibilité précisée.
+
 ### Corrigé
 - Interface : les boutons à icône des groupes « Sauvegarde des paramètres », import/export
   du dictionnaire personnel et actions d'un signalement s'affichaient réduits à leur

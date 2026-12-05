@@ -62,3 +62,17 @@ passés à ✅ ; restent hors périmètre, documentés dans `docs/LIMITATIONS.md
 et antonymes (aucune source libre intégrée).
 
 Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-05).
+
+### Tâche 4 — Accessibilité (A1, A2)
+- `frontend/tests/e2e/accessibilite.spec.ts` :
+  - axe (WCAG 2.1 A/AA) sur la liste des documents et l'espace de travail d'un document
+    avec un signalement ouvert ; sur l'administration connectée ; en thème sombre sur
+    6 pages (les 9 pages en thème clair restent couvertes par `texte.spec.ts`) ;
+  - parcours au clavier seul : lien d'évitement → éditeur (atteint par Tab) → saisie →
+    F8 → Alt+1 → sortie de l'éditeur par Tab → « Télécharger » (fichier vérifié) ;
+    document : « Ouvrir » → signalement → proposition → « Document corrigé » (fichier
+    identique à l'original hors correction).
+- Déclaration d'accessibilité mise à jour : mesures réellement testées, limites
+  (couverture partielle du RGAA, aucun essai avec lecteur d'écran, copie annotée PDF).
+  Statut maintenu à « non conforme » (aucun audit RGAA).
+- Résultat : `npx playwright test` 35 tests réussis sur la pile Docker (2026-12-05).

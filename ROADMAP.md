@@ -48,7 +48,9 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ⬜ Correction directe lorsque fiable
 
 ## Phase 6 — Consolidation
-- ⬜ Tests de charge, accessibilité (axe), sécurité
+- ⬜ Tests de charge
+- ✅ Accessibilité : axe sur toutes les pages (thèmes clair et sombre), parcours clavier testés
+- ✅ Tests de sécurité (XXE, archives piégées, macros, chiffrement, HTML actif, confidentialité)
 - ⬜ Authentification OIDC / LDAP facultative
 
 ## Phase 7 — Distribution

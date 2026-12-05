@@ -20,7 +20,15 @@ export function AccessibilityPage() {
           soulignement propre et son nom est affiché dans la liste.
         </li>
         <li>Annonces des actions aux technologies d’assistance (zone d’état).</li>
-        <li>Tests automatisés avec axe-core sur les pages principales (voir le dépôt).</li>
+        <li>
+          Tests automatisés à chaque modification (axe-core, critères WCAG 2.1 A et AA) sur toutes les pages, y
+          compris l’éditeur et l’espace de travail d’un document avec des signalements ouverts.
+        </li>
+        <li>
+          Parcours testés au clavier seul : lien d’évitement, saisie, passage d’un signalement à l’autre, application
+          d’une proposition et téléchargement ; ouverture d’un document déposé, choix d’un signalement, correction et
+          export.
+        </li>
       </ul>
       <h2 className={fr.cx("fr-h5")}>Limites connues</h2>
       <ul>
@@ -29,6 +37,14 @@ export function AccessibilityPage() {
           signalements, à droite, donne la même information de manière accessible.
         </li>
         <li>L’aperçu des documents ne restitue pas la mise en page d’origine.</li>
+        <li>
+          Les tests automatisés ne couvrent qu’une partie des critères du RGAA ; aucun essai n’a été mené avec des
+          lecteurs d’écran (NVDA, JAWS, VoiceOver) ni avec des utilisateurs en situation de handicap.
+        </li>
+        <li>
+          La copie annotée d’un PDF reprend le fichier d’origine : elle n’est pas plus accessible que lui (balisage,
+          ordre de lecture), et les surlignages ajoutés ne sont pas restitués par tous les lecteurs de PDF.
+        </li>
       </ul>
     </div>
   );

@@ -99,3 +99,6 @@
   comparaison `scrollWidth > clientWidth`, désormais vérifiée par un test permanent.
 - Thème neutre : la police Marianne restait utilisée par les composants qui la
   déclarent directement ; remplacement global (hors code), icône d'onglet propre.
+- Accessibilité : axe sur l'espace de travail d'un document, l'administration connectée
+  et le thème sombre : aucune violation. Parcours au clavier seul (texte et document)
+  automatisés ; Tab sort bien de l'éditeur CodeMirror (pas de piège clavier).
