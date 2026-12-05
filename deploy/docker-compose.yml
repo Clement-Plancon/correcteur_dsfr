@@ -17,10 +17,10 @@ x-durci: &durci
 services:
   web:
     <<: *durci
-    image: ${REGISTRY:-}correcteur/web:${VERSION:-0.1.0}
+    image: ${REGISTRY:-}correcteur/web:${VERSION:-1.0.0}
     build:
       context: ../frontend
-      args: { BASE_IMAGE: "${BASE_IMAGE:-debian:trixie-slim}", NODE_IMAGE: "${NODE_IMAGE:-node:22-trixie-slim}", VERSION: "${VERSION:-0.1.0}" }
+      args: { BASE_IMAGE: "${BASE_IMAGE:-debian:trixie-slim}", NODE_IMAGE: "${NODE_IMAGE:-node:22-trixie-slim}", VERSION: "${VERSION:-1.0.0}" }
       secrets: [build_ca]
     ports:
       - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:8080"
@@ -40,10 +40,10 @@ services:
 
   api:
     <<: *durci
-    image: ${REGISTRY:-}correcteur/api:${VERSION:-0.1.0}
+    image: ${REGISTRY:-}correcteur/api:${VERSION:-1.0.0}
     build:
       context: ../backend
-      args: { BASE_IMAGE: "${BASE_IMAGE:-debian:trixie-slim}", VERSION: "${VERSION:-0.1.0}" }
+      args: { BASE_IMAGE: "${BASE_IMAGE:-debian:trixie-slim}", VERSION: "${VERSION:-1.0.0}" }
       secrets: [build_ca]
     environment:
       LANGUAGETOOL_URL: http://languagetool:8010
@@ -106,7 +106,7 @@ services:
   convertisseur:
     <<: *durci
     profiles: [conversion]
-    image: ${REGISTRY:-}correcteur/convertisseur:${VERSION:-0.1.0}
+    image: ${REGISTRY:-}correcteur/convertisseur:${VERSION:-1.0.0}
     build: { context: ../services/convertisseur, args: { BASE_IMAGE: "${BASE_IMAGE:-debian:trixie-slim}" } }
     environment:
       CONV_WORKERS: ${CONV_WORKERS:-1}

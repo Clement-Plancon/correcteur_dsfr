@@ -3,8 +3,9 @@ publiccodeYmlVersion: "0.4"
 name: Correcteur
 url: https://github.com/Clement-Plancon/correcteur_dsfr
 landingURL: https://github.com/Clement-Plancon/correcteur_dsfr
-softwareVersion: 0.1.0
-developmentStatus: development
+softwareVersion: 1.0.0
+releaseDate: "2026-12-05"
+developmentStatus: stable
 softwareType: standalone/web
 platforms:
   - web
