@@ -12,7 +12,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from .base import Adapter, ApplyReport, DocumentError, Edit, Extraction, Segment, Warning_
+from .base import Adapter, ApplyReport, DocumentError, Edit, Extraction, Segment, Warning_, plan_edits
 from .docx_adapter import _rels
 from .package import Package
 from .runs import Para, Piece, apply_edit, fmt_key
@@ -199,17 +199,14 @@ class PptxAdapter(Adapter):
                                     for e in lst]
                     continue
                 para = make_para(elements[sid])
-                last = len(seg.text) + 1
-                for e in sorted(lst, key=lambda e: (e.start, e.end), reverse=True):
-                    if e.end > last:
-                        rep.skipped.append({"suggestion_id": e.suggestion_id, "reason": "chevauchement"})
-                        continue
+                kept, bad = plan_edits(lst, len(seg.text))
+                rep.skipped += bad
+                for e in kept:
                     # DrawingML ne normalise pas les espaces : pas d'attribut xml:space.
                     res = apply_edit(para, e.start, e.end, e.replacement, preserve_space=False)
                     if not res.applied:
                         rep.skipped.append({"suggestion_id": e.suggestion_id, "reason": res.reason})
                         continue
-                    last = e.start
                     rep.applied.append(e.suggestion_id)
                     fmt_warn += bool(res.warning)
                 modified[seg.meta["part"]] = pkg.xml(seg.meta["part"])

@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
 
-from .base import Adapter, ApplyReport, DocumentError, Edit, Extraction, Segment, Warning_
+from .base import Adapter, ApplyReport, DocumentError, Edit, Extraction, Segment, Warning_, plan_edits
 from .detect import read_text_file
 
 INLINE = {"a", "abbr", "b", "bdi", "bdo", "cite", "data", "dfn", "em", "font", "i", "ins", "mark", "q", "s",
@@ -289,11 +289,9 @@ class HtmlAdapter(Adapter):
                                 for e in lst]
                 continue
             chars = blocks[idx].chars
-            last = len(chars) + 1
-            for e in sorted(lst, key=lambda e: (e.start, e.end), reverse=True):
-                if e.end > last or not (0 <= e.start <= e.end <= len(chars)):
-                    rep.skipped.append({"suggestion_id": e.suggestion_id, "reason": "chevauchement"})
-                    continue
+            kept, bad = plan_edits(lst, len(chars))
+            rep.skipped += bad
+            for e in kept:
                 span = chars[e.start:e.end]
                 if any(c.protected for c in span):
                     rep.skipped.append({"suggestion_id": e.suggestion_id,
@@ -317,7 +315,6 @@ class HtmlAdapter(Adapter):
                         raw_edits.append((g[0].start, g[-1].end, ""))
                     if len({c.ctx for c in span}) > 1:
                         fmt_warn += 1
-                last = e.start
                 rep.applied.append(e.suggestion_id)
         out_text = src
         prev = len(src) + 1

@@ -17,7 +17,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from .base import Adapter, ApplyReport, DocumentError, Edit, Extraction, Segment, Warning_
+from .base import Adapter, ApplyReport, DocumentError, Edit, Extraction, Segment, Warning_, plan_edits
 from .package import Package
 from .runs import Para, Piece, apply_edit
 from .text_adapters import is_textual_cell
@@ -270,11 +270,9 @@ class OdfAdapter(Adapter):
                     continue
                 part, el = elements[sid]
                 para = make_para(el)
-                last = len(seg.text) + 1
-                for e in sorted(lst, key=lambda e: (e.start, e.end), reverse=True):
-                    if e.end > last:
-                        rep.skipped.append({"suggestion_id": e.suggestion_id, "reason": "chevauchement"})
-                        continue
+                kept, bad = plan_edits(lst, len(seg.text))
+                rep.skipped += bad
+                for e in kept:
                     if _RAW_WS.search(e.replacement) or (e.start == 0 and e.replacement[:1] == " "):
                         # Ces espaces seraient normalisés à l'affichage : ils exigent un codage text:s.
                         rep.skipped.append({"suggestion_id": e.suggestion_id,
@@ -284,7 +282,6 @@ class OdfAdapter(Adapter):
                     if not res.applied:
                         rep.skipped.append({"suggestion_id": e.suggestion_id, "reason": res.reason})
                         continue
-                    last = e.start
                     rep.applied.append(e.suggestion_id)
                     fmt_warn += bool(res.warning)
                 modified[part] = pkg.xml(part)

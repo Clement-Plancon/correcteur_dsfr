@@ -17,7 +17,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from .base import Adapter, ApplyReport, DocumentError, Edit, Extraction, Segment, Warning_
+from .base import Adapter, ApplyReport, DocumentError, Edit, Extraction, Segment, Warning_, plan_edits
 from .package import Package
 from .runs import Para, Piece, apply_edit, fmt_key
 
@@ -306,18 +306,15 @@ class DocxAdapter(Adapter):
                 para = make_para(p)
                 twins = [make_para(t) for t in _fallback_twins(p)]
                 twins = [t for t in twins if t.text == para.text]
-                last = len(seg.text) + 1
-                for e in sorted(lst, key=lambda e: (e.start, e.end), reverse=True):
-                    if e.end > last:
-                        rep.skipped.append({"suggestion_id": e.suggestion_id, "reason": "chevauchement"})
-                        continue
+                kept, bad = plan_edits(lst, len(seg.text))
+                rep.skipped += bad
+                for e in kept:
                     res = apply_edit(para, e.start, e.end, e.replacement)
                     if not res.applied:
                         rep.skipped.append({"suggestion_id": e.suggestion_id, "reason": res.reason})
                         continue
                     for t in twins:
                         apply_edit(t, e.start, e.end, e.replacement)
-                    last = e.start
                     rep.applied.append(e.suggestion_id)
                     if res.warning:
                         fmt_warn += 1

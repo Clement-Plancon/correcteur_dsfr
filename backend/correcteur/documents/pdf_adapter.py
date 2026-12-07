@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import ocr
-from .base import Adapter, ApplyReport, DocumentError, Edit, Extraction, Segment, Warning_
+from .base import Adapter, ApplyReport, DocumentError, Edit, Extraction, Segment, Warning_, plan_edits
 from .ocr import OCR_FLAG
 
 MAX_PAGES = 2000
@@ -508,10 +508,9 @@ class PdfAdapter(Adapter):
                     report.skipped += [{"suggestion_id": e.suggestion_id,
                                         "reason": "paragraphe introuvable dans le PDF"} for e in lst]
                     continue
-                for e in lst:
-                    if not 0 <= e.start <= e.end <= len(para.chars):
-                        report.skipped.append({"suggestion_id": e.suggestion_id, "reason": "position invalide"})
-                        continue
+                kept, bad = plan_edits(lst, len(para.chars))
+                report.skipped += bad
+                for e in sorted(kept, key=lambda e: (e.start, e.end)):
                     s, t = e.start, e.end
                     if s == t:  # insertion : on marque le caractère voisin
                         s, t = (s - 1, s) if s > 0 else (s, min(s + 1, len(para.chars)))

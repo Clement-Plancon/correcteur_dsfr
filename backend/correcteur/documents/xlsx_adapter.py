@@ -20,7 +20,7 @@ from pathlib import Path
 
 from lxml import etree
 
-from .base import Adapter, ApplyReport, DocumentError, Edit, Extraction, Segment, Warning_
+from .base import Adapter, ApplyReport, DocumentError, Edit, Extraction, Segment, Warning_, plan_edits
 from .docx_adapter import _rels
 from .package import Package
 from .runs import Para, Piece, apply_edit, fmt_key
@@ -246,11 +246,9 @@ class XlsxAdapter(Adapter):
                     shared_uses[idx] -= 1
                     detached = True
                 para = make_para(el)
-                last = len(seg.text) + 1
-                for e in sorted(lst, key=lambda e: (e.start, e.end), reverse=True):
-                    if e.end > last:
-                        rep.skipped.append({"suggestion_id": e.suggestion_id, "reason": "chevauchement"})
-                        continue
+                kept, bad = plan_edits(lst, len(seg.text))
+                rep.skipped += bad
+                for e in kept:
                     if len(para.text) - (e.end - e.start) + len(e.replacement) > MAX_CELL:
                         rep.skipped.append({"suggestion_id": e.suggestion_id,
                                             "reason": "texte trop long pour une cellule"})
@@ -259,7 +257,6 @@ class XlsxAdapter(Adapter):
                     if not res.applied:
                         rep.skipped.append({"suggestion_id": e.suggestion_id, "reason": res.reason})
                         continue
-                    last = e.start
                     rep.applied.append(e.suggestion_id)
                     fmt_warn += bool(res.warning)
                 modified[part] = pkg.xml(part)

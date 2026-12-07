@@ -1,3 +1,4 @@
+import { overlaps } from "../lib/overlaps";
 import { fr } from "@codegouvfr/react-dsfr";
 import { Alert } from "@codegouvfr/react-dsfr/Alert";
 import { Badge } from "@codegouvfr/react-dsfr/Badge";
@@ -33,10 +34,6 @@ const STATUS_LABEL: Record<string, string> = {
   annule: "Annulé",
 };
 
-function overlaps(a: Suggestion, b: Suggestion) {
-  if (a.start === a.end || b.start === b.end) return a.start === b.start && a.end === b.end;
-  return a.start < b.end && b.start < a.end;
-}
 
 /* ---------------------------------------------------------------- dépôt */
 

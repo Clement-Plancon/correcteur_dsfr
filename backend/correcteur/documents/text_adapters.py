@@ -9,7 +9,16 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from .base import Adapter, ApplyReport, DocumentError, Edit, Extraction, Segment, apply_edits_to_string
+from .base import (
+    Adapter,
+    ApplyReport,
+    DocumentError,
+    Edit,
+    Extraction,
+    Segment,
+    apply_edits_to_string,
+    plan_edits,
+)
 from .detect import read_text_file
 
 _PARA = re.compile(r"(?:[^\S\n]*\S[^\n]*(?:\n|$))+")
@@ -66,7 +75,9 @@ class _RangeAdapter(Adapter):
             base = seg["meta"]["start"]
             if text[base:seg["meta"]["end"]] != seg["text"]:
                 raise DocumentError("Le fichier source a changé depuis l’analyse.")
-            for e in lst:
+            kept, bad = plan_edits(lst, len(seg["text"]))  # bornes vérifiées dans le segment
+            rep.skipped += bad
+            for e in kept:
                 try:
                     repl = self._escape(e.replacement, seg)
                 except DocumentError as exc:

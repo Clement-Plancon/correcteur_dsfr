@@ -113,15 +113,56 @@ class Adapter:
         self.extract(out)
 
 
-def apply_edits_to_string(text: str, edits: list[Edit]) -> tuple[str, list[str], list[dict]]:
-    """Applique des modifications non chevauchantes, de la fin vers le début."""
-    applied, skipped = [], []
-    last_start = len(text) + 1
-    for e in sorted(edits, key=lambda e: (e.start, e.end), reverse=True):
-        if not (0 <= e.start <= e.end <= len(text)) or e.end > last_start:
-            skipped.append({"suggestion_id": e.suggestion_id, "reason": "chevauchement ou position invalide"})
+def plan_edits(edits: list[Edit], length: int) -> tuple[list[Edit], list[dict]]:
+    """Sélectionne les modifications applicables à un texte de ``length`` caractères.
+
+    Renvoie (modifications retenues, de la fin vers le début ; modifications écartées avec motif).
+    Règles, appliquées dans l'ordre des décisions reçues (la première l'emporte) :
+
+    - position hors du texte ou fin avant le début : écartée ;
+    - doublon exact (mêmes bornes, même remplacement) : écarté ;
+    - deux remplacements dont les passages se recouvrent : le second est écarté ;
+    - insertion (passage vide) placée **à l'intérieur** d'un passage remplacé : écartée ;
+    - deux insertions au même endroit : la seconde est écartée (l'ordre du résultat serait
+      arbitraire, et deux insertions identiques doubleraient le signe inséré).
+
+    Une insertion au bord d'un passage remplacé (juste avant ou juste après) est compatible.
+    """
+    kept: list[Edit] = []
+    skipped: list[dict] = []
+    for e in edits:
+        if not (0 <= e.start <= e.end <= length):
+            skipped.append({"suggestion_id": e.suggestion_id, "reason": "position invalide"})
             continue
+        reason = None
+        for k in kept:
+            if (k.start, k.end, k.replacement) == (e.start, e.end, e.replacement):
+                reason = "doublon"
+            elif e.start == e.end and k.start == k.end:
+                reason = "chevauchement" if e.start == k.start else None
+            elif e.start == e.end:
+                reason = "chevauchement" if k.start < e.start < k.end else None
+            elif k.start == k.end:
+                reason = "chevauchement" if e.start < k.start < e.end else None
+            else:
+                reason = "chevauchement" if e.start < k.end and k.start < e.end else None
+            if reason:
+                break
+        if reason:
+            skipped.append({"suggestion_id": e.suggestion_id, "reason": reason})
+        else:
+            kept.append(e)
+    # De la fin vers le début ; à position égale, le remplacement (end > start) avant l'insertion,
+    # afin que l'insertion placée au début d'un passage remplacé reste devant lui.
+    kept.sort(key=lambda e: (e.start, e.end), reverse=True)
+    return kept, skipped
+
+
+def apply_edits_to_string(text: str, edits: list[Edit]) -> tuple[str, list[str], list[dict]]:
+    """Applique les modifications compatibles (voir ``plan_edits``), de la fin vers le début."""
+    kept, skipped = plan_edits(edits, len(text))
+    applied = []
+    for e in kept:
         text = text[:e.start] + e.replacement + text[e.end:]
-        last_start = e.start
         applied.append(e.suggestion_id)
     return text, applied, skipped

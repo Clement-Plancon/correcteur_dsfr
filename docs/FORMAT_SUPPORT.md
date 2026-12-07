@@ -23,6 +23,12 @@ La liste exacte des formats acceptés par une instance est fournie par l'API
   séparé, avec limites de mémoire et de durée.
 - **Rapport de fidélité** : chaque document affiche ce qui n'a pas été analysé
   (graphiques, images…) et les avertissements (signature, suivi des modifications…).
+- **Corrections incompatibles** (mêmes règles pour tous les formats et dans l'interface) :
+  deux corrections dont les passages se recouvrent, une insertion à l'intérieur d'un
+  passage remplacé, deux insertions au même endroit, un doublon ou une position hors
+  du paragraphe : seule la première décision est appliquée, les autres figurent dans
+  le rapport d'export avec leur motif. Une insertion au bord d'un passage remplacé
+  reste compatible.
 - **Vérification après export** : le fichier produit est relu par l'adaptateur ; s'il
   est illisible, l'export échoue au lieu de fournir un fichier abîmé.
 
