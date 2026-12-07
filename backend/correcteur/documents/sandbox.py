@@ -8,7 +8,7 @@ répertoire de la tâche, aucune connexion TCP, aucun signal vers l'extérieur.
 
 Usage :
   python -m correcteur.documents.sandbox extract <format> <entrée> <sortie.json>
-  python -m correcteur.documents.sandbox apply <format> <entrée> <segments.json> <edits.json> <sortie> <rapport.json>
+  python -m correcteur.documents.sandbox apply <format> <entrée> <segments.json> <edits.json> <sortie> <rapport.json> [mode]
   python -m correcteur.documents.sandbox zones <format> <aperçu.pdf> <segments.json> <sortie.json>
 """
 
@@ -72,7 +72,9 @@ def main(argv: list[str]) -> int:
             segments = {s["id"]: s for s in json.loads(Path(seg_path).read_text(encoding="utf-8"))["segments"]}
             raw = json.loads(Path(edits_path).read_text(encoding="utf-8"))
             edits = {sid: [Edit(**e) for e in lst] for sid, lst in raw.items()}
-            rep = adapter.apply(Path(src), edits, Path(out), segments)
+            opts = {"mode": argv[7]} if len(argv) > 7 and argv[7] else {}
+            rep = (adapter.apply(Path(src), edits, Path(out), segments, options=opts) if opts
+                   else adapter.apply(Path(src), edits, Path(out), segments))
             adapter.verify(Path(out))
             _write_json(report, rep.to_dict())
         else:

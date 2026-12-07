@@ -49,7 +49,7 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ Classeurs : vue en grille par feuille et par cellule
 - ✅ OCR local Tesseract : images (PNG, JPEG, TIFF, WebP) et pages de PDF numérisées
 - ⬜ Redressement et détection d'orientation des numérisations
-- ⬜ Correction directe lorsque fiable
+- ✅ Correction directe lorsque fiable (ADR 0012), copie annotée pour le reste
 
 ## Phase 6 — Consolidation
 - ✅ Test de charge reproductible (`scripts/charge.py`, résultats dans `docs/ADMINISTRATION.md`)

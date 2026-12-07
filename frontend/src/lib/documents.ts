@@ -35,10 +35,21 @@ export const previewZones = (j: Job) =>
 export const previewUrl = (j: Job, version: "original" | "corrige") =>
   `/api/v1/documents/${j.id}/apercu.pdf?version=${version}`;
 
-export async function exportJob(j: Job, kind: string, decisions: DecisionPayload[]) {
-  const info = await api<{ name: string; applied: number; skipped: unknown[]; warnings: unknown[] }>(
+export interface ExportWarning {
+  code: string;
+  message: string;
+  level: string;
+}
+
+/** ``modePdf`` : « annotation » (copie annotée) ou « directe » (texte remplacé lorsque c'est fiable). */
+export async function exportJob(j: Job, kind: string, decisions: DecisionPayload[], modePdf?: "annotation" | "directe") {
+  const info = await api<{ name: string; applied: number; skipped: unknown[]; warnings: ExportWarning[] }>(
     `/documents/${j.id}/export`,
-    { method: "POST", headers: h(j.token!), body: JSON.stringify({ kind, decisions }) },
+    {
+      method: "POST",
+      headers: h(j.token!),
+      body: JSON.stringify(modePdf ? { kind, decisions, mode_pdf: modePdf } : { kind, decisions }),
+    },
   );
   // Téléchargement par requête authentifiée : le jeton n'apparaît jamais dans une adresse.
   const r = await fetch(`/api/v1/documents/${j.id}/download/${kind}`, { headers: h(j.token!), cache: "no-store" });

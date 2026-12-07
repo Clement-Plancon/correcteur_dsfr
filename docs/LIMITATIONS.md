@@ -38,12 +38,16 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
 - Formats pris en charge : TXT, Markdown, CSV, DOCX, PPTX, XLSX, ODT, ODP, ODS ; DOC,
   XLS, PPT et RTF par conversion (service facultatif), le fichier corrigé étant alors
   fourni au format moderne ; HTML (texte visible) ; PDF à texte natif (copie
-  annotée, le texte du PDF n'étant jamais modifié) ; images et pages de PDF
+  annotée, ou correction directe lorsqu'elle est fiable) ; images et pages de PDF
   numérisées par OCR local (Tesseract, si activé). Tous les autres sont **refusés**
   (EPUB, courriels, archives…).
 - PDF : paragraphes reconstitués d'après la mise en page (tableaux et colonnes
-  imparfaits) ; en-têtes et pieds de page répétés écartés ; pas de correction
-  directe du texte.
+  imparfaits) ; en-têtes et pieds de page répétés écartés. Correction directe du
+  texte seulement lorsqu'elle est fiable (ADR 0012) : restent annotés les passages
+  répartis sur plusieurs opérations de texte (changement de mise en forme dans un
+  mot, glyphes placés un à un), les caractères absents de la police incorporée
+  (fréquent dans les titres), les remplacements dont la largeur change trop, le
+  texte lu par OCR.
 - OCR : erreurs de lecture possibles (faux signalements), écriture manuscrite et
   texte incliné non pris en charge ; images insérées dans une page qui contient du
   texte non lues ; texte des images dans les documents Office jamais analysé.

@@ -91,7 +91,7 @@ consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
   synchronisées avec les zones du document.
 - [x] D2 — Aperçus Word, PowerPoint, OpenDocument (rendu fidèle) ; aperçu Excel par
   feuille et cellule.
-- [ ] D3 — Correction directe des PDF lorsque techniquement fiable.
+- [x] D3 — Correction directe des PDF lorsque techniquement fiable (ADR 0012).
 - [ ] D4 — PowerPoint : graphiques, masques, objets textuels ; détection des
   débordements de texte ; fidélité des exports.
 - [ ] D5 — EPUB et EML étudiés (intégrés ou impossibilité démontrée).

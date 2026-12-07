@@ -386,21 +386,25 @@ function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
     select(visible[n].id);
   };
 
-  const doExport = async (kind: string) => {
-    setBusy(kind);
+  const doExport = async (kind: string, modePdf?: "annotation" | "directe") => {
+    setBusy(modePdf === "directe" ? "directe" : kind);
     setExportMsg(null);
     try {
-      const info = await exportJob(job, kind, [...decisions.values()]);
+      const info = await exportJob(job, kind, [...decisions.values()], modePdf);
       if (kind === "document") setExportedDoc((n) => n + 1);
       const skipped = Array.isArray(info.skipped) ? info.skipped.length : 0;
-      const warnings = Array.isArray(info.warnings) ? info.warnings.length : 0;
+      const all = Array.isArray(info.warnings) ? info.warnings : [];
+      // Bilan de la correction directe d'un PDF : affiché tel quel (corrections appliquées, annotées et motifs).
+      const pdfNotes = all.filter((w) => w.code === "pdf-directe" || (modePdf === "directe" && w.code === "pdf-annotation"));
+      const warnings = all.filter((w) => w.level !== "information").length;
       setExportMsg({
         ok: true,
         text:
           `« ${info.name} » téléchargé.` +
           (kind === "document" || kind === "texte" ? ` ${plural(info.applied, "correction appliquée", "corrections appliquées")}.` : "") +
           (skipped ? ` ${plural(skipped, "correction n’a pas pu être appliquée", "corrections n’ont pas pu être appliquées")} (détail dans le rapport).` : "") +
-          (warnings ? ` ${plural(warnings, "avertissement", "avertissements")} de fidélité.` : ""),
+          (warnings ? ` ${plural(warnings, "avertissement", "avertissements")} de fidélité.` : "") +
+          (pdfNotes.length ? ` ${pdfNotes.map((w) => w.message).join(" ")}` : ""),
       });
     } catch (e) {
       setExportMsg({ ok: false, text: (e as Error).message });
@@ -672,11 +676,30 @@ function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
               </Button>
               {job.annotations && (
                 <p className={fr.cx("fr-text--xs")}>
-                  Le texte d’un PDF n’est pas modifiable : les corrections retenues y sont surlignées et commentées.
+                  Le texte n’est pas modifié : les corrections retenues y sont surlignées et commentées.
                 </p>
               )}
               {!job.reinjection && <p className={fr.cx("fr-text--xs")}>Réinjection non disponible pour ce format.</p>}
             </li>
+            {job.format === "pdf" && (
+              <li>
+                <Button
+                  size="small"
+                  priority="secondary"
+                  iconId="fr-icon-file-download-line"
+                  disabled={busy !== null}
+                  onClick={() => void doExport("document", "directe")}
+                  title="Le texte des corrections est remplacé dans le PDF lorsque c’est sans risque pour la mise en page ; les autres sont surlignées et commentées"
+                >
+                  PDF corrigé (correction directe)
+                </Button>
+                <p className={fr.cx("fr-text--xs")}>
+                  Chaque correction est appliquée dans le texte du PDF seulement si la police contient déjà les
+                  caractères nécessaires et si la ligne garde sa mise en page ; les autres restent surlignées et
+                  commentées. Le bilan s’affiche après l’export.
+                </p>
+              </li>
+            )}
             <li>
               <Button size="small" priority="secondary" disabled={busy !== null} onClick={() => void doExport("texte")}>
                 Texte corrigé (TXT)

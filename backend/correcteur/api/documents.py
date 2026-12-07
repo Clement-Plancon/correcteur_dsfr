@@ -155,6 +155,8 @@ class Decision(BaseModel):
 class ExportRequest(BaseModel):
     kind: str = Field(pattern="^(document|texte|rapport-csv|rapport-json)$")
     decisions: list[Decision] = Field(default_factory=list, max_length=200_000)
+    # PDF : « annotation » (copie annotée, texte inchangé) ou « directe » (texte remplacé lorsque c'est fiable).
+    mode_pdf: str = Field("annotation", pattern="^(annotation|directe)$")
 
 
 def _group(decisions: list[Decision]) -> dict[str, list[Edit]]:
@@ -185,12 +187,14 @@ async def export(jid: str, body: ExportRequest, x_document_token: str | None = H
             raise HTTPException(400, "Ce format ne permet pas encore la réinjection des corrections ; "
                                      "téléchargez le texte corrigé ou le rapport.")
         suffix = f".{job.format}" if job.source_format else (Path(job.filename).suffix or f".{job.format}")
-        out_name = f"{stem} (annoté){suffix}" if getattr(adapter, "annotations", False) else f"{stem} (corrigé){suffix}"
+        annotated = getattr(adapter, "annotations", False) and body.mode_pdf != "directe"
+        out_name = f"{stem} (annoté){suffix}" if annotated else f"{stem} (corrigé){suffix}"
         (job.dir / "edits.json").write_text(json.dumps(
             {k: [e.__dict__ for e in v] for k, v in edits.items()}, ensure_ascii=False), encoding="utf-8")
         try:
             await state.jobs.run_sandbox(job, ["apply", job.format, "original", "extraction.json", "edits.json",
-                                               "export.bin", "export-report.json"])
+                                               "export.bin", "export-report.json",
+                                               body.mode_pdf if job.format == "pdf" else ""])
         except DocumentError as exc:
             raise HTTPException(422, str(exc)) from exc
         report = json.loads((job.dir / "export-report.json").read_text(encoding="utf-8"))

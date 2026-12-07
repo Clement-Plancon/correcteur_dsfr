@@ -9,6 +9,11 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- PDF : export « PDF corrigé (correction directe) » (ADR 0012). Le texte d'une correction
+  est remplacé dans la page lorsque c'est fiable (une seule opération de texte, caractères
+  déjà présents dans la police incorporée, écart absorbé par les espaces de la ligne) ;
+  relecture du résultat par pdfium, page rétablie en cas d'écart ; les autres corrections
+  restent surlignées et commentées, avec le bilan des motifs.
 - Aperçu de mise en page (PDF.js, servi localement) : PDF d'origine, rendu LibreOffice
   des documents Word, PowerPoint, Excel et OpenDocument ; signalements superposés à leur
   emplacement, atteignables au clavier ; vue « après corrections ».

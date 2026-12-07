@@ -1,11 +1,11 @@
-"""Adaptateur PDF : analyse du texte natif et copie annotée.
+"""Adaptateur PDF : analyse du texte natif, copie annotée et correction directe fiable.
 
 Un PDF ne contient pas de texte « éditable » : les glyphes sont positionnés un à un
-et réécrire un mot imposerait de recomposer la page (polices sous-ensembles,
-justification, crénage). Le correcteur ne modifie donc **jamais** le texte d'un PDF.
-Il produit une **copie annotée** : les corrections retenues y sont surlignées et
-commentées (annotations standard « Highlight » lisibles par tous les lecteurs PDF),
-le contenu des pages restant inchangé.
+(polices sous-ensembles, justification, crénage). Par défaut, le correcteur produit une
+**copie annotée** : les corrections retenues y sont surlignées et commentées
+(annotations standard « Highlight » lisibles par tous les lecteurs PDF), le contenu des
+pages restant inchangé. En mode « directe », le texte des corrections est remplacé
+lorsque c'est fiable (``pdf_direct``, ADR 0012) et les autres sont annotées.
 
 Extraction (pdfium) : le texte de chaque page est découpé en lignes, puis regroupé
 en paragraphes d'après la géométrie (interligne, taille de police, puces, lignes
@@ -404,7 +404,8 @@ class PdfAdapter(Adapter):
     reinjection = True
     annotations = True  # la « copie corrigée » est une copie annotée, le texte n'est pas modifié
     limitations = (
-        "Le texte du PDF n’est jamais modifié : la copie produite surligne et commente les corrections retenues.",
+        "Copie annotée (texte inchangé) ou correction directe du texte lorsqu’elle est sans risque pour la mise "
+        "en page ; les autres corrections sont surlignées et commentées.",
         "Pages numérisées lues par reconnaissance de caractères (si disponible) : erreurs de lecture possibles.",
         "Paragraphes reconstitués d’après la mise en page : tableaux et colonnes peuvent être découpés.",
         "Les en-têtes et pieds de page répétés, les formulaires et les annotations existantes ne sont pas analysés.",
@@ -470,9 +471,10 @@ class PdfAdapter(Adapter):
             warnings.append(Warning_("pdf-encodage", "Une partie du texte utilise des polices sans table de "
                                      "correspondance Unicode : certains caractères sont illisibles et peuvent "
                                      "produire de fausses alertes."))
-        warnings.append(Warning_("pdf-annotation", "Le texte d’un PDF n’est pas modifiable : la copie produite "
-                                 "surligne et commente les corrections retenues, à reporter dans le document "
-                                 "source.", "information"))
+        warnings.append(Warning_("pdf-annotation", "La copie annotée surligne et commente les corrections "
+                                 "retenues ; la correction directe remplace le texte seulement lorsque la police "
+                                 "et la mise en page le permettent, les autres corrections restant annotées.",
+                                 "information"))
         if signed:
             warnings.append(Warning_("signature", "Ce PDF est signé : la copie annotée ne conservera pas une "
                                      "signature valide (l’original n’est pas modifié)."))
@@ -492,9 +494,17 @@ class PdfAdapter(Adapter):
 
     # ------------------------------------------------------------------ annotation
 
-    def apply(self, path: Path, edits: dict[str, list[Edit]], out: Path, segments: dict[str, dict]) -> ApplyReport:
+    def apply(self, path: Path, edits: dict[str, list[Edit]], out: Path, segments: dict[str, dict],
+              options: dict | None = None) -> ApplyReport:
+        """Copie annotée ; avec ``options["mode"] == "directe"``, le texte des corrections fiables est
+        remplacé dans les pages (``pdf_direct``) et seules les autres sont annotées."""
         import pikepdf
 
+        from .pdf_direct import Candidate, apply_direct
+
+        direct = (options or {}).get("mode") == "directe"
+        candidates: list[Candidate] = []
+        not_direct: dict[str, str] = {}
         signed, encrypted, _ = _signed_or_protected(path)
         if encrypted:
             raise DocumentError("Ce PDF comporte des restrictions d’utilisation : la copie annotée n’est pas "
@@ -528,6 +538,12 @@ class PdfAdapter(Adapter):
                                                "reason": "emplacement introuvable dans la page"})
                         continue
                     comment = _comment(para.text[e.start:e.end], e.replacement)
+                    if direct:
+                        cand = _candidate(para, e)
+                        if isinstance(cand, str):
+                            not_direct[e.suggestion_id] = cand
+                        else:
+                            candidates.append(cand)
                     by_page: dict[int, list[int]] = {}
                     for i in sorted(set(idxs)):
                         by_page.setdefault(i >> PAGE_SHIFT, []).append(i)
@@ -550,7 +566,15 @@ class PdfAdapter(Adapter):
             doc.close()
 
         with pikepdf.open(path) as pdf:
+            done: set[str] = set()
+            if candidates:
+                outcome = apply_direct(pdf, path, candidates, out.parent)
+                done = {sid for sid, why in outcome.items() if not why}
+                not_direct.update({sid: why for sid, why in outcome.items() if why})
+                report.applied += sorted(done)
             for pno, rects, text, sid in notes:
+                if sid in done:
+                    continue
                 page = pdf.pages[pno]
                 annot = _highlight(pdf, rects, text)
                 if "/Annots" not in page.obj:
@@ -559,7 +583,20 @@ class PdfAdapter(Adapter):
                 if sid not in report.applied:
                     report.applied.append(sid)
             pdf.save(out, object_stream_mode=pikepdf.ObjectStreamMode.preserve)
-        if report.applied:
+        annotated = len(report.applied) - len(done)
+        if direct:
+            if done:
+                report.warnings.append(Warning_("pdf-directe", f"{len(done)} correction(s) appliquée(s) directement "
+                                                "dans le texte du PDF (même police, place inchangée, contrôle "
+                                                "après réécriture).", "information"))
+            if annotated:
+                why = Counter(not_direct.get(sid, "") for sid in report.applied if sid not in done and
+                              not_direct.get(sid))
+                detail = " ; ".join(f"{r} : {n}" for r, n in why.most_common())
+                report.warnings.append(Warning_("pdf-annotation", f"{annotated} correction(s) non applicable(s) sans "
+                                                "risque pour la mise en page, surlignée(s) et commentée(s)"
+                                                + (f" ({detail})." if detail else "."), "information"))
+        elif report.applied:
             report.warnings.append(Warning_("pdf-annotation", f"{len(report.applied)} correction(s) surlignée(s) et "
                                             "commentée(s) ; le texte du PDF n’est pas modifié.", "information"))
         if signed:
@@ -574,6 +611,38 @@ class PdfAdapter(Adapter):
                 doc[i].close()
         finally:
             doc.close()
+
+
+def _candidate(para: Para, e: Edit):
+    """Correction directe envisageable : caractères pdfium du passage (étendu aux ligatures, ou au
+    caractère voisin pour une insertion) ; sinon le motif."""
+    from .pdf_direct import Candidate
+
+    n = len(para.chars)
+    s, t = e.start, e.end
+    if s == t:
+        if s > 0:
+            s -= 1
+        elif t < n:
+            t += 1
+        else:
+            return "emplacement introuvable"
+    # Étendre aux caractères issus du même glyphe (ligature « fi », « ffl »…).
+    while s > 0 and para.chars[s - 1][1] == para.chars[s][1]:
+        s -= 1
+    while t < n and para.chars[t][1] == para.chars[t - 1][1]:
+        t += 1
+    idxs = [i for _, i in para.chars[s:t]]
+    if any(i < 0 for i in idxs):
+        return "passage réparti sur plusieurs lignes"
+    if any(i & OCR_FLAG for i in idxs):
+        return "texte lu par reconnaissance de caractères (image)"
+    pages = {i >> PAGE_SHIFT for i in idxs}
+    if len(pages) != 1:
+        return "passage réparti sur plusieurs pages"
+    local = list(dict.fromkeys(i & ((1 << PAGE_SHIFT) - 1) for i in idxs))
+    text = para.text
+    return Candidate(pages.pop(), local, text[s:t], text[s:e.start] + e.replacement + text[e.end:t], e.suggestion_id)
 
 
 def _comment(original: str, replacement: str) -> str:

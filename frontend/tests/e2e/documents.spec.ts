@@ -55,6 +55,14 @@ test("PDF : analyse du texte natif et copie annotée", async ({ page }) => {
   const pdf = await readFile(await download.path(), "latin1");
   expect(pdf.startsWith("%PDF-")).toBe(true);
   expect(pdf).toContain("/Highlight");
+  // Correction directe : le texte du PDF est remplacé là où c'est fiable, bilan affiché.
+  const [direct] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: /PDF corrigé \(correction directe\)/ }).click(),
+  ]);
+  expect((await readFile(await direct.path(), "latin1")).startsWith("%PDF-")).toBe(true);
+  await expect(page.getByText(/appliquée\(s\) directement dans le texte du PDF/)).toBeVisible();
+  await page.locator("aside").filter({ hasText: "Exporter" }).screenshot({ path: "test-results/pdf-correction-directe.png" });
 });
 
 test("Word : aperçu de la mise en page rendu par LibreOffice", async ({ page, baseURL }) => {

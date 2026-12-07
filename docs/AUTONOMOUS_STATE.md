@@ -10,7 +10,8 @@ le détail technique reste dans `WORKLOG.md`.
 - Environnement : au redémarrage du poste, le démon Docker ne démarre pas seul
   (fichier `/var/run/docker.pid` périmé) : `rm -f /var/run/docker.pid; dockerd &`.
 - Qualité linguistique (L1–L4) terminée et mesurée ; objectif chiffré non atteint.
-  Documents : D1–D2 terminés (aperçus PDF.js, grille des classeurs) ; en cours : D3–D5,
+  Documents : D1–D3 terminés (aperçus PDF.js, grille des classeurs, correction directe
+  des PDF) ; en cours : D4–D5,
   puis OCR, P2, clôture.
 
 ## Preuves
@@ -244,3 +245,10 @@ Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-
 - `E2E_BASE_URL=http://127.0.0.1:8080 npx playwright test documents` : PDF (marque placée
   sur le mot), Word, Excel (grille puis mise en page) ; axe sans défaut ; aucune requête
   externe. Captures d'écran relues (PDF, DOCX, XLSX).
+
+### D3 — Correction directe des PDF
+- `uv run pytest -q tests/test_pdf_direct.py` : 6 réussis (remplacements et lignes
+  intactes, mode annotation inchangé, corrections non fiables annotées avec motifs,
+  polices CID et insertion, glyphes placés un à un non réécrits, API `mode_pdf`).
+- Rendus avant/après comparés visuellement (PDF LibreOffice et PDF de navigateur).
+- Playwright `documents` : 4 réussis, dont l'export « PDF corrigé (correction directe) ».

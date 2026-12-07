@@ -1,6 +1,6 @@
 # ADR 0010 — PDF : analyse du texte natif et copie annotée
 
-- Statut : accepté
+- Statut : accepté ; complété par l'ADR 0012 (correction directe lorsqu'elle est fiable)
 - Date : 2026-12-03
 
 ## Contexte

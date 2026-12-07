@@ -224,11 +224,20 @@ corrigés sont réécrits (vérifié par un test d'égalité complète du source
 
 ## Détail : PDF
 
-Le texte d'un PDF n'est **jamais modifié** (voir ADR 0010). L'export « Copie
-annotée » produit une copie de l'original dans laquelle chaque correction retenue
-est surlignée, avec un commentaire « Remplacer « x » par « y » » (annotation
-standard, affichée par tous les lecteurs PDF). Le contenu des pages est recopié
-sans modification (vérifié par les tests).
+Deux exports (ADR 0010 et 0012) :
+
+- **Copie annotée** : copie de l'original dans laquelle chaque correction retenue
+  est surlignée, avec un commentaire « Remplacer « x » par « y » » (annotation
+  standard, affichée par tous les lecteurs PDF). Le contenu des pages est recopié
+  sans modification (vérifié par les tests).
+- **PDF corrigé (correction directe)** : le texte de chaque correction est remplacé
+  dans la page **seulement si c'est fiable** — passage affiché par une seule
+  opération de texte, caractères de remplacement déjà présents dans la police
+  incorporée, écart de largeur absorbé par les espaces de la ligne (ou léger
+  resserrement), aucune autre ligne déplacée. Le fichier est relu après
+  réécriture ; une page qui ne passe pas le contrôle est rétablie telle quelle. Les
+  corrections non applicables sont surlignées et commentées ; le bilan (nombre et
+  motifs) est affiché après l'export et figure dans le rapport.
 
 - Analysé : le texte natif des pages, regroupé en paragraphes d'après la mise en
   page ; césures recollées ; paragraphes coupés par un saut de page réunis.

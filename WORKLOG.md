@@ -170,3 +170,15 @@
   espaces en dernier recours. Grille des classeurs : valeurs brutes des cellules non
   textuelles (XLSX : chaînes partagées, booléens, valeurs mémorisées ; ODS : texte
   affiché), plafonnées.
+
+- Documents D3 (correction directe des PDF). Étude sur trois familles (LibreOffice :
+  TrueType sous-ensemble sans table Unicode ni codage ; navigateur : CID Identity-H ;
+  glyphes placés un à un en Type 3). Premier essai « comparer la suite des glyphes et la
+  suite des caractères pdfium » : écarts de comptage (pdfium omet certains espaces) →
+  appariement par opération, une opération de texte = un objet texte pdfium (vérifié sur
+  les trois familles), opérations non appariées exclues. Codes appris du document.
+  Première version : blanc visible après une lettre supprimée (« effectué  de ») →
+  répartition de l'écart sur les espaces suivants de la ligne ; deux corrections dans la
+  même ligne retombaient sur le blanc → répartition commune ; elle déplaçait aussi le
+  début de ligne → seulement après le premier passage. Contrôle après réécriture : texte
+  attendu, autres lignes immobiles au centième de point.
