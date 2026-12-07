@@ -41,7 +41,9 @@ d'autres contributeurs. Elles complètent les données synthétiques rédigées 
      les unités. Un signalement sur ces points compte donc comme un faux positif.
 3. **Construction** : `evaluation/reel_construire.py` valide chaque annotation et écrit
    `corpus/{dev,test}/reel_wicopaco.txt` (domaine `encyclopedie`, étiquette `humain`,
-   plus `multi` si la phrase contient plusieurs erreurs).
+   plus `multi` si la phrase contient plusieurs erreurs). Il vérifie aussi qu'aucune phrase
+   n'apparaît dans les deux parties sous deux révisions différentes. Un élément dev de ce type a
+   été écarté (dev n° 190).
 
 La partie **test** a été relue et figée **avant toute mesure**, sans consulter la sortie des
 moteurs. Elle ne sert jamais à ajuster les règles ; seule la partie **dev** y sert.
@@ -51,6 +53,7 @@ moteurs. Elle ne sert jamais à ajuster les règles ; seule la partie **dev** y 
 | Partie | Candidats relus | Gardés | Écartés | Erreurs annotées |
 |---|---|---|---|---|
 | test | 410 (n° 1 à 410) | 296 | 114 | 421 |
+| dev | 240 (n° 1 à 240) | 156 | 84 | 218 |
 
 Empreinte SHA-256 de `corpus/test/reel_wicopaco.txt` au gel : `4374cc71c009c364c04346ffef5e9dd55a4f423df112f1b5c673c83b04f5dca4`.
 

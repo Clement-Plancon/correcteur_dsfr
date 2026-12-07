@@ -15,7 +15,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from corpus_format import parse_line  # noqa: E402
+from corpus_format import parse_line
 
 ENTETE = {
     "test": "# Corpus de TEST (erreurs humaines réelles) — figé avant toute mesure ; ne jamais l'utiliser pour ajuster les règles.",
@@ -52,7 +52,32 @@ def construire(split: str) -> tuple[int, int]:
     return gardes, ecartes
 
 
+def fuites() -> list[tuple[str, str]]:
+    """Paires (dev, test) issues de la même phrase de Wikipédia (autre révision) : interdites."""
+    import re
+
+    from corpus_format import load
+
+    def mots(it):
+        return set(re.findall(r"\w{4,}", it.corrected.lower()))
+
+    chemins = {s: HERE / "corpus" / s / "reel_wicopaco.txt" for s in ("dev", "test")}
+    if not all(p.exists() for p in chemins.values()):
+        return []
+    dev, test = (load(chemins[s], s) for s in ("dev", "test"))
+    out = []
+    for a in dev:
+        ka = mots(a)
+        for b in test:
+            kb = mots(b)
+            if len(ka & kb) / max(1, min(len(ka), len(kb))) > 0.6:
+                out.append((a.id, b.id))
+    return out
+
+
 if __name__ == "__main__":
     for split in ("dev", "test"):
         g, e = construire(split)
         print(f"{split} : {g} éléments gardés, {e} écartés", file=sys.stderr)
+    if f := fuites():
+        raise SystemExit(f"Même phrase dans dev et test : {f}")
