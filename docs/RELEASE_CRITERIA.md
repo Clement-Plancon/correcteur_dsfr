@@ -67,7 +67,7 @@ consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
 - [x] R3 — Isolation réseau de tous les conteneurs, `web` compris.
 - [x] R4 — Isolation renforcée des processus documentaires.
 - [x] R5 — Fichiers temporaires : emplacement, droits et suppression vérifiés par test.
-- [ ] R6 — Installation vierge réalisée avec le paquet de la version publiée.
+- [x] R6 — Installation vierge réalisée avec le paquet de la version publiée.
 
 ### P1 — Qualité linguistique (objectif : précision 0,95, rappel 0,90)
 - [ ] L1 — Nouveau corpus de test indépendant, constitué **avant** toute mesure des

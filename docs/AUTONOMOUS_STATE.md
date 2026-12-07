@@ -9,7 +9,7 @@ le détail technique reste dans `WORKLOG.md`.
   n'est pas publiée (statut bêta).
 - Environnement : au redémarrage du poste, le démon Docker ne démarre pas seul
   (fichier `/var/run/docker.pid` périmé) : `rm -f /var/run/docker.pid; dockerd &`.
-- Prochaine tâche : ligne 19 (installation vierge du paquet courant), puis qualité
+- Prochaine tâche : qualité
   linguistique (lignes 20–21).
 
 ## Preuves
@@ -212,3 +212,16 @@ Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-
   échec, annulation pendant le traitement, expiration, orphelins, redémarrage) ;
   inspection de `/tmp` et `/work` des 5 conteneurs après le parcours des formats : aucun
   fichier de document résiduel.
+
+### R6 — Installation vierge avec le paquet courant
+- 2026-12-07 : `scripts/build.sh` puis `scripts/export-airgap.sh` →
+  `correcteur-1.0.0.tar` (751 Mo, sha256 `aa68b549…a506ec`), contenant les
+  corrections R1 à R5.
+- `E2E=1 FORMATS=1 scripts/test-installation-vierge.sh airgap-bundle/correcteur-1.0.0.tar`
+  (script ajouté, rejouable) : pile arrêtée, **5 images supprimées** et absence
+  contrôlée, paquet extrait dans un répertoire vide, sommes de contrôle, chargement,
+  démarrage sous le projet `correcteur-vierge` ; `verify-airgap.sh` réussi (réseaux
+  cloisonnés, sortie bloquée depuis les 5 conteneurs, confinement) ; Playwright
+  35 réussis ; 19/19 formats ; désinstallation (aucun conteneur ni volume restant).
+- À rejouer sur le paquet final (critère Z1).
+

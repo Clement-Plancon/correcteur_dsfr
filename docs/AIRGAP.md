@@ -123,3 +123,12 @@ LanguageTool (LGPL-2.1-or-later) est distribué sous forme binaire officielle ; 
 sources correspondantes sont celles de la version 6.6 publiée par le projet
 LanguageTool et doivent être fournies sur demande aux destinataires du paquet.
 Voir [THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md).
+
+## Essai d'installation vierge (poste de construction)
+
+`scripts/test-installation-vierge.sh airgap-bundle/correcteur-X.Y.Z.tar` rejoue une
+installation complète à partir du paquet : suppression des images locales, extraction
+dans un répertoire vide, `install-airgap.sh` sous un autre nom de projet, vérification,
+puis désinstallation. `E2E=1` ajoute les tests de bout en bout, `FORMATS=1` le parcours
+de tous les formats.
+

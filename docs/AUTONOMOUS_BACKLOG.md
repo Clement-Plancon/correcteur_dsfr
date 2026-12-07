@@ -27,7 +27,7 @@ partie de 1.0.0 (`docs/RELEASE_CRITERIA.md`, section 7).
 | 16 | P0 | XLSX : chaînes partagées, correction limitée à la cellule visée | R1 | ✅ |
 | 17 | P0 | Chevauchements et insertions dans tous les adaptateurs | R2 | ✅ |
 | 18 | P0 | Isolation réseau (web compris), processus documentaires, fichiers temporaires | R3–R5 | ✅ |
-| 19 | P0 | Installation vierge avec le paquet courant | R6 | ⬜ |
+| 19 | P0 | Installation vierge avec le paquet courant | R6 | ✅ |
 | 20 | P1 | Nouveau corpus de test indépendant + erreurs humaines réelles | L1 | ⬜ |
 | 21 | P1 | n-grammes, moteurs récents, orchestrateur (classement, faux positifs, accords) | L2–L4 | ⬜ |
 | 22 | P1 | PDF.js, aperçus Office/ODF, aperçu Excel par cellule | D1, D2 | ⬜ |
