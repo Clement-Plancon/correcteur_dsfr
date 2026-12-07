@@ -195,7 +195,12 @@ async def main() -> None:
                     help="enregistrer les signalements de chaque élément (réutilisés par llm_benchmark.py)")
     ap.add_argument("--sous-corpus", choices=["tout", "reel", "synthetique"], default="tout",
                     help="reel : erreurs humaines réelles (étiquette « humain ») ; synthetique : le reste")
+    ap.add_argument("--sans-regles", action="store_true",
+                    help="désactiver les règles complémentaires R1 à R11 (mesure de la politique seule)")
     args = ap.parse_args()
+    if args.sans_regles:
+        from correcteur.orchestrator import regles
+        regles.scan = lambda text: []
 
     items = [it for it in load_split(HERE / "corpus", args.split)
              if args.sous_corpus == "tout" or (("humain" in it.tags) == (args.sous_corpus == "reel"))]
@@ -203,7 +208,7 @@ async def main() -> None:
     gl_url = os.environ.get("GRAMMALECTE_URL", "http://127.0.0.1:8082")
     report = {"split": args.split, "sous_corpus": args.sous_corpus, "profile": args.profile, "date": time.strftime("%Y-%m-%d"),
               "machine": {"cpu": os.cpu_count(), "platform": platform.platform(), "python": platform.python_version()},
-              "configs": {}}
+              "regles_complementaires": not args.sans_regles, "configs": {}}
     dump: dict[str, dict] = {}
     async with httpx.AsyncClient(trust_env=False) as client:
         lt = LanguageToolEngine(lt_url, client)

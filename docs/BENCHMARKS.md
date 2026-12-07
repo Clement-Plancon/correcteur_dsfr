@@ -134,7 +134,8 @@ Par origine des textes (erreurs humaines réelles, textes synthétiques) :
    rappel de 0,845 à 0,810 (15 erreurs de moins détectées sur 427). Les mots inconnus
    à majuscule restent signalés, comme suggestions « à vérifier ».
 4. **Les règles complémentaires R1 à R11 ne se généralisent pas** : elles ajoutent
-   21 détections sur le développement (rappel 0,861 → 0,885 mesuré avant/après sur dev)
+   21 détections sur le développement (rappel 0,861 → 0,885 ;
+   `dev_sans_regles.json`, `benchmark.py --sans-regles`, contre `dev.json`)
    mais aucune de plus sur le test synthétique : 95 erreurs manquées, autant que le
    2026-12-05 avec la seule politique P1/P2. Elles visent des tournures précises relevées dans
    le développement ; leur gain mesuré sur dev est donc optimiste. Elles sont

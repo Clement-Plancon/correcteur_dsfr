@@ -15,12 +15,13 @@ charge (`LT_NGRAMS_DIR`) et `deploy/docker-compose.ngrams.yml` les monte en lect
 Sur le corpus de développement complet (959 éléments, dont 156 phrases d'erreurs humaines
 réelles), avec LanguageTool 6.6 et Grammalecte 2.3.0. Les chiffres viennent de
 `evaluation/results/dev.json` (sans n-grammes) et `evaluation/results/dev_ngrams.json`
-(avec).
+(avec), politique actuelle (mesure refaite le 2026-12-07 après l'ajout des règles R1 à R11 ;
+même écart qu'avant : une erreur de plus).
 
 | Configuration | Sans n-grammes | Avec n-grammes |
 |---|---|---|
 | LanguageTool seul | P 0,806 · R 0,782 · FP 165 · FN 191 | P 0,807 · R 0,784 · FP 165 · FN 190 |
-| Optimisée | P 0,906 · R 0,855 · FP 78 · FN 127 | P 0,906 · R 0,857 · FP 78 · FN 126 |
+| Optimisée | P 0,910 · R 0,885 · FP 77 · FN 101 | P 0,910 · R 0,886 · FP 77 · FN 100 |
 
 La règle est bien active : « Je voudrais un vers d'eau » est signalé. Sur le corpus, elle
 ne détecte qu'**une** erreur de plus, sans faux positif. Les confusions qui manquent
@@ -29,7 +30,7 @@ pas dans les paires de confusion françaises de LanguageTool.
 
 ## Décision
 
-Les n-grammes restent **facultatifs et désactivés par défaut**. Le gain mesuré (+0,2 point
+Les n-grammes restent **facultatifs et désactivés par défaut**. Le gain mesuré (+0,1 point
 de rappel) ne justifie pas 4,9 Go de disque, la mémoire de cache et un paquet hors ligne
 trois fois plus lourd. L'option reste documentée pour les sites qui le souhaitent
 (`docs/ADMINISTRATION.md`).

@@ -25,12 +25,13 @@ plus récentes.
 ## Mesure
 
 Corpus de développement complet (959 éléments). Résultats dans
-`evaluation/results/dev.json` (6.6) et `evaluation/results/dev_lt69.json` (6.9-SNAPSHOT).
+`evaluation/results/dev.json` (6.6) et `evaluation/results/dev_lt69.json` (6.9-SNAPSHOT),
+politique actuelle (mesure refaite le 2026-12-07).
 
 | Configuration | LanguageTool 6.6 | LanguageTool 6.9-SNAPSHOT |
 |---|---|---|
 | LanguageTool seul | P 0,806 · R 0,782 · FP 165 · FN 191 | P 0,806 · R 0,782 · FP 165 · FN 191 |
-| Optimisée | P 0,906 · R 0,855 · FP 78 · FN 127 | P 0,906 · R 0,855 · FP 78 · FN 127 |
+| Optimisée | P 0,910 · R 0,885 · FP 77 · FN 101 | P 0,910 · R 0,885 · FP 77 · FN 101 |
 
 Aucune différence mesurable sur le corpus.
 

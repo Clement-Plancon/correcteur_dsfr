@@ -320,3 +320,10 @@
   (sans port, `$host` de nginx) → noms d'hôte comparés.
 - OCR : rapports de vitesse et de taille ramenés au seul modèle par défaut (2,2 à 11,3 fois
   plus lents, 149 à 180 fois plus lourds, `ocr.json`). Variables non documentées ajoutées.
+- Chiffres non sourcés relevés par l'audit, remesurés (politique actuelle, moteurs lancés à
+  part pour le banc) : n-grammes (`dev_ngrams.json`) P 0,910 / R 0,886 contre 0,910 / 0,885
+  sans (une erreur de plus, comme avant) ; LanguageTool 6.9-SNAPSHOT (`dev_lt69.json`)
+  identique à 6.6 ; politique sans règles R1-R11 (`dev_sans_regles.json`, nouvelle option
+  `benchmark.py --sans-regles`) R 0,861, 756 détections contre 777 : le « 0,861 → 0,885,
+  21 détections » de BENCHMARKS est confirmé et désormais sourcé. ADR 0006 et 0011 mis à jour.
+  Mesure du test du 2026-12-05 restaurée depuis git (`results/historique/`) pour l'ADR 0001.
