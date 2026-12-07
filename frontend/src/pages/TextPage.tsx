@@ -17,6 +17,7 @@ import {
   focusItem,
   type Live,
   removeKeys,
+  reorder,
   type SuggState,
   setHidden,
   suggField,
@@ -27,6 +28,7 @@ import {
 import { CATEGORIES, CATEGORY_ORDER, plural } from "../lib/categories";
 import { useConfig } from "../lib/config";
 import { downloadText } from "../lib/download";
+import { rerank } from "../lib/rerank";
 import { addPersonalWord, checkOptionsFromPrefs, getPrefs, setPrefs, usePrefs } from "../lib/prefs";
 import type { Category, EngineStatus } from "../types";
 
@@ -516,7 +518,18 @@ export function TextPage() {
               </p>
             )}
             {config?.features.relecture_ia && (
-              <RelectureIA view={view} maxChars={config.limits.relecture_ia_max_chars ?? 3000} say={say} />
+              <RelectureIA
+                view={view}
+                maxChars={config.limits.relecture_ia_max_chars ?? 3000}
+                say={say}
+                onResult={(mods) => {
+                  const v = view();
+                  if (!v) return 0;
+                  const order = rerank(v.state.doc.toString(), v.state.field(suggField).items, mods);
+                  if (order.size) v.dispatch({ effects: reorder.of(order) });
+                  return order.size;
+                }}
+              />
             )}
           </div>
         </aside>

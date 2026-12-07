@@ -30,7 +30,18 @@ function locate(doc: string, it: Item): number | null {
  * Relecture complémentaire par un modèle de langue local (facultative, ADR 0008).
  * Présentée à part des signalements des moteurs : chaque proposition est validée une à une.
  */
-export function RelectureIA({ view, maxChars, say }: { view: () => EditorView | null; maxChars: number; say(msg: string): void }) {
+export function RelectureIA({
+  view,
+  maxChars,
+  say,
+  onResult,
+}: {
+  view: () => EditorView | null;
+  maxChars: number;
+  say(msg: string): void;
+  /** Reçoit les propositions (positions dans le document) ; renvoie le nombre de signalements reclassés. */
+  onResult?(mods: { start: number; end: number; replacement: string }[]): number;
+}) {
   const [items, setItems] = useState<Item[] | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -63,10 +74,14 @@ export function RelectureIA({ view, maxChars, say }: { view: () => EditorView | 
       const res = await relecture(text, mode, abort.current.signal);
       const list = res.modifications.map((m, id) => ({ ...m, id, start: m.start + from, end: m.end + from }));
       setItems(list);
+      const reranked = onResult?.(list) ?? 0;
       setNote(
         `${list.length === 0 ? "Aucune proposition" : list.length === 1 ? "1 proposition" : `${list.length} propositions`}` +
           ` en ${res.secondes.toLocaleString("fr-FR")} s` +
           (res.paragraphes_ignores ? ` ; ${res.paragraphes_ignores} paragraphe(s) écarté(s) : réponse trop éloignée du texte` : "") +
+          (reranked
+            ? ` ; ${reranked === 1 ? "1 signalement des moteurs" : `${reranked} signalements des moteurs`} : proposition retenue par le modèle placée en tête`
+            : "") +
           ".",
       );
       say(list.length ? `Relecture terminée : ${list.length} proposition(s).` : "Relecture terminée : aucune proposition.");

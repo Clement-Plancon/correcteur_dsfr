@@ -40,6 +40,8 @@ export const replaceInRanges = StateEffect.define<{ ranges: [number, number][]; 
 export const removeKeys = StateEffect.define<string[]>();
 export const select = StateEffect.define<string | null>();
 export const setHidden = StateEffect.define<ReadonlySet<Category>>();
+/** Nouvel ordre des propositions de certains signalements (clé → propositions), voir lib/rerank.ts. */
+export const reorder = StateEffect.define<ReadonlyMap<string, string[]>>();
 
 function sortItems(items: Live[]): Live[] {
   return items.sort((a, b) => a.from - b.from || a.to - b.to);
@@ -99,6 +101,12 @@ export const suggField = StateField.define<SuggState>({
       } else if (e.is(select)) {
         selected = e.value;
         explicitSelect = true;
+        changed = true;
+      } else if (e.is(reorder)) {
+        items = items.map((it) => {
+          const r = e.value.get(it.key);
+          return r ? { ...it, replacements: r } : it;
+        });
         changed = true;
       } else if (e.is(setHidden)) {
         hidden = e.value;
