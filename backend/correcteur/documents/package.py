@@ -72,12 +72,18 @@ class Package:
             self._trees[name] = parse_xml(self.read(name))
         return self._trees[name]
 
-    def write(self, out: Path, modified: dict[str, etree._ElementTree]) -> None:
-        """Écrit une copie du paquet où seules les parties ``modified`` sont remplacées."""
+    def write(self, out: Path, modified: dict[str, etree._ElementTree | bytes]) -> None:
+        """Écrit une copie du paquet où seules les parties ``modified`` sont remplacées (arbre XML, ou
+        contenu binaire pour une partie non XML, comme un classeur incorporé)."""
         with zipfile.ZipFile(out, "w") as zout:
             for info in self.zip.infolist():
-                data = serialize(modified[info.filename], self.read(info.filename)) \
-                    if info.filename in modified else self.zip.read(info.filename)
+                new = modified.get(info.filename)
+                if new is None:
+                    data = self.zip.read(info.filename)
+                elif isinstance(new, bytes):
+                    data = new
+                else:
+                    data = serialize(new, self.read(info.filename))
                 zi = zipfile.ZipInfo(info.filename, date_time=info.date_time)
                 zi.compress_type = info.compress_type
                 zi.external_attr = info.external_attr

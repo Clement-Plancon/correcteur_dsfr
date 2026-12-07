@@ -92,7 +92,7 @@ consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
 - [x] D2 — Aperçus Word, PowerPoint, OpenDocument (rendu fidèle) ; aperçu Excel par
   feuille et cellule.
 - [x] D3 — Correction directe des PDF lorsque techniquement fiable (ADR 0012).
-- [ ] D4 — PowerPoint : graphiques, masques, objets textuels ; détection des
+- [x] D4 — PowerPoint : graphiques, masques, objets textuels ; détection des
   débordements de texte ; fidélité des exports.
 - [ ] D5 — EPUB et EML étudiés (intégrés ou impossibilité démontrée).
 

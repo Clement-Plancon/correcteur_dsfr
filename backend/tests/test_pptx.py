@@ -43,7 +43,7 @@ def test_detection_et_extraction(tmp_path):
     assert seg["Penser a remercier."].label == "Notes de l’orateur, diapositive 1"
     assert seg["Diapo cachée"].group_label == "Diapositive 2 (masquée)"
     assert [list(r) for r in seg["Page 1 sur dix"].meta["protected"]] == [[5, 6]]
-    assert "texte des graphiques" in ex.not_analyzed
+    assert "graphiques ou SmartArt placés hors des diapositives (modèles, notes)" in ex.not_analyzed
     assert any(w.code == "masquees" for w in ex.warnings)
 
 

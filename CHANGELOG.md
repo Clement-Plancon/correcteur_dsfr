@@ -9,6 +9,9 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- PowerPoint : graphiques (titres, noms de séries, catégories, corrigés aussi dans le
+  classeur incorporé), SmartArt (données et dessin affiché), zones de texte fixes des
+  masques et dispositions ; estimation du débordement des zones après correction.
 - PDF : export « PDF corrigé (correction directe) » (ADR 0012). Le texte d'une correction
   est remplacé dans la page lorsque c'est fiable (une seule opération de texte, caractères
   déjà présents dans la police incorporée, écart absorbé par les espaces de la ligne) ;

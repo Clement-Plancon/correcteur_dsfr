@@ -34,7 +34,7 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ Architecture des adaptateurs, isolation par sous-processus, file de tâches
 - ✅ TXT, Markdown, CSV (réinjection exacte)
 - ✅ DOCX (limites : `docs/FORMAT_SUPPORT.md`)
-- ✅ PPTX (limites : `docs/FORMAT_SUPPORT.md`)
+- ✅ PPTX : zones, tableaux, notes, graphiques (et classeur incorporé), SmartArt, masques et dispositions, estimation des débordements (limites : `docs/FORMAT_SUPPORT.md`)
 - ✅ XLSX (cellules de texte uniquement ; limites : `docs/FORMAT_SUPPORT.md`)
 - ✅ ODT, ODP, ODS (limites : `docs/FORMAT_SUPPORT.md`)
 - ✅ HTML (réécriture des seuls caractères corrigés)

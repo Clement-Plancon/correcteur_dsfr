@@ -182,3 +182,13 @@
   même ligne retombaient sur le blanc → répartition commune ; elle déplaçait aussi le
   début de ligne → seulement après le premier passage. Contrôle après réécriture : texte
   attendu, autres lignes immobiles au centième de point.
+
+- Documents D4 (PowerPoint). Jeu d'essai produit par un script reproductible
+  (`tests/fixtures/sources/presentation_riche.py`, python-pptx hors dépendances ; SmartArt
+  écrit à la main). Étiquettes de graphique : le cache seul serait écrasé par PowerPoint à
+  la prochaine édition des données → correction conjointe de la cellule du classeur
+  incorporé par l'adaptateur XLSX. Défauts trouvés : `id()` d'objets lxml éphémères utilisé
+  comme clé (deux éléments SmartArt sur trois perdus) → rangs des paragraphes ; la relecture
+  des cellules du classeur réécrivait la copie d'origine par-dessus la copie corrigée.
+  Débordement : estimation avant/après avec la police intégrée à Pillow (aucune ressource
+  externe), alerte seulement si la correction ajoute des lignes dans une zone fixe.

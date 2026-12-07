@@ -111,20 +111,42 @@ Limites :
 Analysé :
 - diapositives dans l'ordre de la présentation (et non l'ordre des fichiers), y
   compris les diapositives masquées (signalées) ;
-- zones de texte, espaces réservés (titres reconnus), tableaux ;
+- zones de texte, espaces réservés (titres reconnus), formes groupées, tableaux ;
+- **graphiques** : titres et textes enrichis ; noms de séries et catégories. Une
+  étiquette est corrigée **à la fois** dans le graphique (valeur affichée) et dans la
+  cellule correspondante du classeur incorporé, faute de quoi PowerPoint rétablirait
+  l'ancien texte à la prochaine modification des données. Une étiquette répétée
+  (catégories partagées par plusieurs séries) est corrigée partout. Étiquette non
+  modifiable (motif affiché) si le classeur est externe, illisible, ou si la cellule
+  ne contient pas le texte affiché ;
+- **SmartArt** : texte des éléments, lu dans le modèle de données ; la correction est
+  reportée dans le dessin mis en cache (affiché par LibreOffice et les visionneuses) ;
+  si le dessin n'affiche pas ce texte, la correction n'est pas appliquée ;
+- **masques et dispositions** utilisés : zones de texte fixes (mentions, pieds de page
+  rédigés), regroupées sous « Masques et dispositions » ;
 - notes de l'orateur (hors numéro de diapositive, en-tête, pied de page et date).
 
 Jamais modifié (protégé) : champs (numéro de diapositive, date), sauts de ligne.
 
-Non analysé (signalé) : masques et dispositions, graphiques, SmartArt, objets
-incorporés, commentaires de relecture, texte présent dans les images et vidéos.
+Non analysé (signalé) : texte d'invite des espaces réservés des modèles (« Cliquez
+pour modifier… », jamais affiché), graphiques de type récent (`chartEx` : cascade,
+compartimentage…), graphiques ou SmartArt placés hors des diapositives, objets
+incorporés autres que les classeurs de graphiques, commentaires de relecture, texte
+présent dans les images et vidéos.
+
+Débordement : après correction, la hauteur du texte de chaque zone modifiée est
+estimée (largeur et marges de la zone, corps du texte hérité du modèle, police de
+mesure générique). Une alerte « débordement » indique la diapositive et la zone
+lorsque la correction ajoute des lignes et que le texte dépasse alors une zone de
+taille fixe ; pour une zone à ajustement automatique, l'information précise que
+PowerPoint réduira le texte. Il s'agit d'une **estimation** : les polices réelles
+peuvent différer.
 
 Limites :
-- une correction peut allonger un texte : le débordement éventuel d'une zone de
-  texte n'est pas vérifié ;
 - même règle de mise en forme que pour Word lorsqu'une correction couvre plusieurs
   mises en forme ; les attributs sans effet visuel (langue, marques de vérification)
-  ne déclenchent pas d'avertissement.
+  ne déclenchent pas d'avertissement ;
+- catégories à plusieurs niveaux et étiquettes de données calculées non analysées.
 
 ## Détail : Excel (XLSX)
 

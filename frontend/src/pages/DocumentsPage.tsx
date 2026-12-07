@@ -138,7 +138,8 @@ function SegmentView({ seg, ...marks }: MarkProps & { seg: Segment }) {
     <div className={`doc-segment ${seg.editable ? "" : "is-readonly"}`} data-kind={seg.kind}>
       <p className="doc-segment__label">
         {seg.label}
-        {!seg.editable && " — lecture seule"}
+        {!seg.editable &&
+          ` — lecture seule${typeof seg.meta?.reason === "string" ? ` (${seg.meta.reason})` : ""}`}
       </p>
       <p className="doc-segment__text" lang="fr">
         {markedParts(seg.text, marks)}

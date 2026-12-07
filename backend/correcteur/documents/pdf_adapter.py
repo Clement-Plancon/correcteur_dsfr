@@ -404,8 +404,8 @@ class PdfAdapter(Adapter):
     reinjection = True
     annotations = True  # la « copie corrigée » est une copie annotée, le texte n'est pas modifié
     limitations = (
-        "Copie annotée (texte inchangé) ou correction directe du texte lorsqu’elle est sans risque pour la mise "
-        "en page ; les autres corrections sont surlignées et commentées.",
+        ("Copie annotée (texte inchangé) ou correction directe du texte lorsqu’elle est sans risque pour la mise "
+         "en page ; les autres corrections sont surlignées et commentées."),
         "Pages numérisées lues par reconnaissance de caractères (si disponible) : erreurs de lecture possibles.",
         "Paragraphes reconstitués d’après la mise en page : tableaux et colonnes peuvent être découpés.",
         "Les en-têtes et pieds de page répétés, les formulaires et les annotations existantes ne sont pas analysés.",

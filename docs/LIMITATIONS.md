@@ -51,11 +51,14 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
 - OCR : erreurs de lecture possibles (faux signalements), écriture manuscrite et
   texte incliné non pris en charge ; images insérées dans une page qui contient du
   texte non lues ; texte des images dans les documents Office jamais analysé.
-- Word et PowerPoint : graphiques, SmartArt et objets incorporés non analysés ;
-  champs (sommaire, numéros, dates) jamais modifiés ; une correction couvrant
-  plusieurs mises en forme prend celle du début du passage (avertissement).
-- PowerPoint : masques et dispositions non analysés ; débordement d'une zone de
-  texte après correction non vérifié.
+- Word : graphiques, SmartArt et objets incorporés non analysés ; champs (sommaire,
+  numéros, dates) jamais modifiés ; une correction couvrant plusieurs mises en forme
+  prend celle du début du passage (avertissement), comme dans PowerPoint.
+- PowerPoint : graphiques, SmartArt, masques et dispositions analysés et corrigés
+  (voir `docs/FORMAT_SUPPORT.md`) ; graphiques de type récent, catégories à plusieurs
+  niveaux et objets incorporés autres que les classeurs de graphiques non analysés ;
+  le débordement d'une zone après correction est une **estimation** (police de mesure
+  générique).
 - Excel : seules les cellules de texte sont analysées ; chaque cellule est corrigée
   séparément, même si son texte figure dans d'autres cellules ; commentaires, formes
   et graphiques non analysés.
