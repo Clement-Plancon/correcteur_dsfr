@@ -13,6 +13,9 @@ Utiliser les deux moteurs, orchestrés (fusion, conflits, politique de réductio
 faux positifs), et ne retenir la combinaison que parce que la mesure la justifie.
 
 ## Justification mesurée (corpus de test élargi, 673 erreurs, profil standard, 2026-12-05)
+
+Source : `evaluation/results/historique/test-2026-12-05.json` (mesure conservée telle
+quelle ; le corpus de test et la politique ont évolué depuis, voir `docs/BENCHMARKS.md`).
 | | Précision | Rappel | F0.5 |
 |---|---|---|---|
 | LanguageTool | 0,936 | 0,787 | 0,902 |
@@ -27,7 +30,7 @@ restaurent l'essentiel en gardant la plus grande partie du gain de rappel
 **Révision (2026-12-05).** La première mesure (82 erreurs) donnait une F0.5 de 0,961
 contre 0,943 pour LanguageTool seul. Sur le corpus élargi, la F0.5 est équivalente
 (0,901 contre 0,902) : la combinaison reste retenue pour son rappel nettement supérieur
-à précision encore élevée, mais l'avantage en F0.5 n'est pas établi. Détail :
+à précision encore élevée, mais l'avantage en F0.5 n'est pas établi. Mesure actuelle :
 `docs/BENCHMARKS.md`.
 
 ## Conséquences

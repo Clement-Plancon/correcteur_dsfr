@@ -162,7 +162,8 @@ test concaténé (mesure du 2026-12-07) :
 | 200000 | 19,173 s |
 
 Le texte concaténé comprend désormais les phrases encyclopédiques du corpus réel : il
-n'est pas comparable à celui de la mesure du 2026-12-05 (9,5 s pour 200 000 caractères).
+n'est pas comparable à celui de la mesure du 2026-12-05 (9,5 s pour 200 000 caractères,
+`evaluation/results/historique/test-2026-12-05.json`).
 Un profilage de l'analyse de 200 000 caractères (`cProfile`) attribue moins de 0,5 s au
 traitement de l'API (fusion, politique, règles) ; le reste est le temps de réponse des
 moteurs.
