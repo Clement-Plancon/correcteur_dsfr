@@ -2,6 +2,7 @@
 # Construit les images de la version courante.
 #   scripts/build.sh                     construction locale
 #   PLATFORMS=linux/amd64,linux/arm64 PUSH=1 scripts/build.sh   multi-architecture vers un registre
+#   IA=0 scripts/build.sh                sans l'image facultative de relecture (service ia)
 source "$(dirname "$0")/lib.sh"
 need docker
 [ -f "$ENV_FILE" ] || warn "Pas de $ENV_FILE : valeurs par défaut (copier deploy/.env.example)."
@@ -14,6 +15,11 @@ if [ -n "${PLATFORMS:-}" ]; then
   docker buildx bake -f /tmp/correcteur-compose.json --set "*.platform=$PLATFORMS" ${PUSH:+--push}
 else
   compose build "$@"
+fi
+# Service facultatif de relecture par modèle de langue (image sans modèle) ; IA=0 pour s'en passer.
+if [ "${IA:-1}" = 1 ] && [ -z "${PLATFORMS:-}" ]; then
+  info "Construction de l'image facultative $(optional_images)"
+  docker build --build-arg BASE_IMAGE="${BASE_IMAGE:-debian:trixie-slim}" -t "$(optional_images)" "$ROOT/services/ia"
 fi
 ok "Images construites :"; images
 # Nomenclatures logicielles (CycloneDX) des dépendances et des images ; SBOM=0 pour s'en passer.

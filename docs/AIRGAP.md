@@ -28,8 +28,9 @@ scripts/export-airgap.sh
 ```
 
 Résultat : `airgap-bundle/correcteur-X.Y.Z.tar` et son empreinte
-`correcteur-X.Y.Z.tar.sha256`. Le paquet contient les images (`docker save`), le
-fichier Compose, les scripts, la documentation, les licences, les sources du
+`correcteur-X.Y.Z.tar.sha256`. Le paquet contient les images (`docker save`), dont
+l'image facultative `correcteur/ia` (sans modèle de langue ; `IA=0 scripts/build.sh` pour
+s'en passer), les fichiers Compose et leurs compléments facultatifs, les scripts, la documentation, les licences, les sources du
 service Grammalecte (GPL), les nomenclatures logicielles (`sbom/`) et un fichier `SHA256SUMS`.
 
 Construction multi-architecture (amd64 et arm64) vers un registre :
@@ -95,7 +96,8 @@ scripts/update-airgap.sh /chemin/installation/actuelle
 
 Une sauvegarde est faite d'abord ; les données (volume `donnees`), `deploy/.env` et
 le jeton sont conservés ; les nouvelles images sont chargées et les services
-redémarrés, puis vérifiés.
+redémarrés, puis vérifiés. Les fichiers complémentaires listés dans `COMPOSE_COMPLEMENTS` (authentification,
+relecture par modèle de langue, lexique…) sont mis à jour et restent appliqués.
 
 ## 5. Sauvegarder et restaurer
 

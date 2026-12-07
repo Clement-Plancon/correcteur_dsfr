@@ -85,6 +85,24 @@ confinement est affiché dans la page d'administration.
 
 Après modification : `docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d`.
 
+### Fichiers complémentaires
+
+Les fonctions facultatives s'ajoutent par des fichiers Compose complémentaires livrés dans
+`deploy/` :
+
+| Fichier | Fonction |
+|---|---|
+| `docker-compose.auth.yml` | authentification |
+| `docker-compose.ia.yml` | relecture par modèle de langue |
+| `docker-compose.lexique.yml` | définitions et antonymes |
+| `docker-compose.ngrams.yml` | n-grammes |
+| `docker-compose.ocr-best.yml` | modèle OCR « best » |
+
+Renseigner leur nom dans `deploy/.env`, par exemple
+`COMPOSE_COMPLEMENTS=auth,ia`. Les scripts d'installation, de mise à jour, de vérification et
+de sauvegarde les prennent alors en compte. Une commande `docker compose` manuelle doit les
+citer explicitement, avec un `-f` par fichier.
+
 ## Dimensionnement
 
 Limites par défaut des conteneurs : `web` 256 Mo, `api` 2 Go, `languagetool` 2 Go,

@@ -7,18 +7,23 @@ need docker; need sha256sum; need tar
 VERSION="$(compose config --format json | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["services"]["api"]["image"].rsplit(":",1)[1])')"
 OUT="${1:-$ROOT/airgap-bundle}/correcteur-$VERSION"
 rm -rf "$OUT"; mkdir -p "$OUT/images"
-for img in $(images); do
-  docker image inspect "$img" >/dev/null 2>&1 || die "Image absente : $img (lancer scripts/build.sh)"
+: > "$OUT/images/liste.txt"
+for img in $(images) $(optional_images); do
+  if ! docker image inspect "$img" >/dev/null 2>&1; then
+    if images | grep -qx "$img"; then die "Image absente : $img (lancer scripts/build.sh)"; fi
+    warn "Image facultative absente, non livrée : $img"; continue
+  fi
   f="$OUT/images/$(echo "$img" | tr '/:' '__').tar"
   info "Export de $img"
   docker save "$img" -o "$f"
+  echo "$img" >> "$OUT/images/liste.txt"
 done
-images > "$OUT/images/liste.txt"
+sort -u -o "$OUT/images/liste.txt" "$OUT/images/liste.txt"
 # Nomenclatures logicielles (CycloneDX) : produites ici si la construction ne l'a pas fait.
 [ -d "$ROOT/dist/sbom" ] && ls "$ROOT/dist/sbom"/image-*.cdx.json >/dev/null 2>&1 || "$ROOT/scripts/sbom.sh"
 cp -r "$ROOT/dist/sbom" "$OUT/sbom"
 mkdir -p "$OUT/deploy"
-cp "$ROOT/deploy/docker-compose.yml" "$ROOT/deploy/.env.example" "$ROOT/deploy/build-ca-vide.pem" "$OUT/deploy/"
+cp "$ROOT"/deploy/docker-compose*.yml "$ROOT/deploy/.env.example" "$ROOT/deploy/build-ca-vide.pem" "$OUT/deploy/"
 cp -r "$ROOT/scripts" "$OUT/"
 cp -r "$ROOT/docs" "$OUT/"
 cp "$ROOT/LICENSE" "$ROOT/README.md" "$OUT/" 2>/dev/null || true
