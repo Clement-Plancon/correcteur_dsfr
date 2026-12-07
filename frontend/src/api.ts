@@ -10,13 +10,17 @@ export class ApiError extends Error {
 
 async function parseError(r: Response): Promise<ApiError> {
   let msg = `Erreur ${r.status}`;
+  let detail = false;
   try {
     const j = await r.json();
-    if (typeof j.detail === "string") msg = j.detail;
+    if (typeof j.detail === "string") {
+      msg = j.detail;
+      detail = true;
+    }
   } catch {
     /* corps non JSON */
   }
-  if (r.status === 502 || r.status === 503 || r.status === 504) {
+  if (!detail && (r.status === 502 || r.status === 503 || r.status === 504)) {
     msg = "Le service de correction est momentanément indisponible.";
   }
   return new ApiError(r.status, msg);
@@ -53,6 +57,17 @@ export interface CheckOptionsPayload {
 
 export function check(text: string, options: CheckOptionsPayload, signal?: AbortSignal) {
   return api<CheckResponse>("/check", { method: "POST", body: JSON.stringify({ text, options }), signal });
+}
+
+export interface RelectureResult {
+  modifications: { start: number; end: number; original: string; replacement: string }[];
+  paragraphes_ignores: number;
+  modele: string;
+  secondes: number;
+}
+
+export function relecture(text: string, signal?: AbortSignal) {
+  return api<RelectureResult>("/relecture", { method: "POST", body: JSON.stringify({ text }), signal });
 }
 
 export function getConfig() {

@@ -191,6 +191,8 @@ async def main() -> None:
     ap.add_argument("--perf", action="store_true", help="mesurer aussi les temps sur textes longs")
     ap.add_argument("--output", type=Path)
     ap.add_argument("--details", action="store_true", help="afficher faux positifs et erreurs manquées")
+    ap.add_argument("--signalements", type=Path,
+                    help="enregistrer les signalements de chaque élément (réutilisés par llm_benchmark.py)")
     ap.add_argument("--sous-corpus", choices=["tout", "reel", "synthetique"], default="tout",
                     help="reel : erreurs humaines réelles (étiquette « humain ») ; synthetique : le reste")
     args = ap.parse_args()
@@ -202,6 +204,7 @@ async def main() -> None:
     report = {"split": args.split, "sous_corpus": args.sous_corpus, "profile": args.profile, "date": time.strftime("%Y-%m-%d"),
               "machine": {"cpu": os.cpu_count(), "platform": platform.platform(), "python": platform.python_version()},
               "configs": {}}
+    dump: dict[str, dict] = {}
     async with httpx.AsyncClient(trust_env=False) as client:
         lt = LanguageToolEngine(lt_url, client)
         gl = GrammalecteEngine(gl_url, client)
@@ -215,6 +218,7 @@ async def main() -> None:
             cfg = CONFIGS[name]
             results, lat = await run_config(orch, items, cfg, args.profile)
             metrics = evaluate(items, results)
+            dump[name] = results
             metrics["latency_ms"] = {
                 "median": round(1000 * statistics.median(lat), 1),
                 "p95": round(1000 * sorted(lat)[int(0.95 * (len(lat) - 1))], 1),
@@ -245,6 +249,9 @@ async def main() -> None:
         if args.perf:
             report["performance"] = await perf(orch, items)
             print("performance :", report["performance"])
+    if args.signalements:
+        args.signalements.write_text(json.dumps({"split": args.split, "profile": args.profile, "configs": dump},
+                                                ensure_ascii=False), encoding="utf-8")
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")

@@ -20,6 +20,8 @@ class AppState:
     _terms_cache: dict[str, tuple[int, list[Term]]] = field(default_factory=dict)
     jobs: object | None = None
     _lexique: object | None = None
+    client: object | None = None  # httpx.AsyncClient partagé (services internes)
+    relecture_verrou: object | None = None
 
     @property
     def lexique(self):

@@ -280,7 +280,10 @@
   color: var(--text-mention-grey);
 }
 .sugg-list {
-  list-style: none;
+  /* Le DSFR numérote les listes par variable (--ol-type) : numéros tronqués sans retrait. */
+  --ol-type: none;
+  --ul-type: none;
+  list-style: none !important;
   padding-left: 0 !important;
   padding: 0;
   margin: 0;
@@ -702,4 +705,14 @@ q::after {
 }
 .sheet-grid td.is-readonly {
   color: var(--text-mention-grey);
+}
+
+/* Relecture par modèle de langue : proposition et actions sur deux lignes */
+.relecture-item {
+  margin-bottom: 0.5rem;
+}
+.relecture-item__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
 }

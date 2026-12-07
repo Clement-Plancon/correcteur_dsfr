@@ -59,11 +59,15 @@ class Settings:
     ocr_preprocess: bool = field(default_factory=lambda: _bool("OCR_PRETRAITEMENT", True))
     # Images des PDF à texte natif et images intégrées aux documents bureautiques.
     ocr_images: bool = field(default_factory=lambda: _bool("OCR_IMAGES", True))
-    # Confinement Landlock du sous-processus documentaire : auto (si le noyau le permet), requis, desactive.
     # Lexique facultatif (définitions, antonymes) construit par scripts/construire-lexique.py.
     lexique_path: Path = field(default_factory=lambda: Path(os.environ.get("LEXIQUE_PATH",
                                                                          "/lexique/lexique-fr.sqlite")))
     auth: AuthSettings = field(default_factory=AuthSettings)
+    # Relecture facultative par modèle de langue local (service « ia », ADR 0008) ; vide = désactivée.
+    ia_url: str = field(default_factory=lambda: os.environ.get("IA_URL", "").rstrip("/"))
+    ia_timeout_s: float = field(default_factory=lambda: float(os.environ.get("IA_TIMEOUT_S", "180")))
+    ia_max_chars: int = field(default_factory=lambda: _int("IA_MAX_CARACTERES", 3000))
+    # Confinement Landlock du sous-processus documentaire : auto (si le noyau le permet), requis, desactive.
     sandbox_confinement: str = field(default_factory=lambda: os.environ.get("SANDBOX_CONFINEMENT", "auto"))
 
     @property

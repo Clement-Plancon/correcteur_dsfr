@@ -33,8 +33,10 @@ async def public_config(state: AppState = Depends(get_state)) -> dict:  # noqa: 
     return {
         "instance_name": s.instance_name,
         "theme": s.theme,
-        "limits": {"max_text_chars": s.max_text_chars, "max_upload_mb": s.max_upload_mb},
+        "limits": {"max_text_chars": s.max_text_chars, "max_upload_mb": s.max_upload_mb,
+                   "relecture_ia_max_chars": s.ia_max_chars},
         "features": {"documents": True, "ocr": s.ocr_active, "lexique": state.lexique.available,
+                     "relecture_ia": bool(s.ia_url),
                      "admin": bool(s.admin_token) or bool(s.auth.enabled and s.auth.admin_group)},
         "auth": {"mode": s.auth.mode if s.auth.enabled else "aucune"},
         "engines": {k: {"ok": v["ok"], "enabled": v["enabled"]} for k, v in eng.items()},
@@ -302,3 +304,39 @@ async def suggest(body: dict, state: AppState = Depends(get_state)) -> dict:  # 
     word = str(body.get("word", "")).strip()[:60]
     variant = str(body.get("variant", "toutes"))
     return await _call(_grammalecte(state).suggest(word, variant))
+
+
+@router.post("/relecture", tags=["correction"], summary="Relecture par modèle de langue local (facultative)",
+             description="Propose des corrections complémentaires calculées par un modèle de langue local "
+             "(service « ia »). Positions en unités UTF-16. Chaque proposition doit être validée par "
+             "l'utilisateur ; voir docs/adr/0008-ia-locale.md pour les garde-fous et la mesure de qualité.")
+async def relecture_ia(body: dict, state: AppState = Depends(get_state)) -> dict:  # noqa: B008
+    import asyncio
+
+    from ..relecture import RelectureError, review
+    from ..textutil import Utf16Mapper
+
+    s = state.settings
+    text = body.get("text")
+    if not isinstance(text, str) or not text.strip():
+        raise HTTPException(400, "Indiquez un texte.")
+    if not s.ia_url:
+        raise HTTPException(404, "La relecture par modèle de langue n’est pas installée sur cette instance.")
+    if len(text) > s.ia_max_chars:
+        raise HTTPException(413, f"La relecture est limitée à {s.ia_max_chars} caractères : sélectionnez un "
+                                 "passage plus court.")
+    if state.relecture_verrou is None:
+        state.relecture_verrou = asyncio.Semaphore(1)
+    lock = state.relecture_verrou
+    if lock.locked():
+        raise HTTPException(429, "Une relecture est déjà en cours sur cette instance : réessayez dans un instant.")
+    async with lock:
+        try:
+            res = await review(state.client, s.ia_url, text, s.ia_timeout_s)
+        except RelectureError as e:
+            raise HTTPException(503, str(e)) from e
+    m = Utf16Mapper(text)
+    for e in res["modifications"]:
+        e["start"], e["end"] = m.to_utf16(e["start"]), m.to_utf16(e["end"])
+    return res
+

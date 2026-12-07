@@ -45,7 +45,7 @@ def build_state(settings: Settings, client: httpx.AsyncClient) -> AppState:
     db.seed_builtin()
     orch = Orchestrator(engines, chunk_chars=settings.chunk_chars)
     orch.disabled = set(db.get_setting("disabled_engines", [])) & set(orch.engines)
-    return AppState(settings=settings, db=db, orchestrator=orch)
+    return AppState(settings=settings, db=db, orchestrator=orch, client=client)
 
 
 # Accessibles sans session lorsque l'authentification est activée.

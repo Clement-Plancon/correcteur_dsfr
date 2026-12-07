@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CategoryFilters } from "../components/CategoryFilters";
 import { CompareView } from "../components/CompareView";
 import { EngineStatusAlert } from "../components/EngineStatusAlert";
+import { RelectureIA } from "../components/RelectureIA";
 import { StatsSummary, StatsTable } from "../components/StatsPanel";
 import { SuggestionDetail } from "../components/SuggestionDetail";
 import { CheckController } from "../editor/checker";
@@ -513,6 +514,9 @@ export function TextPage() {
                   .join(", ")}
                 {lastDuration !== null && ` — dernière analyse en ${(lastDuration / 1000).toLocaleString("fr-FR", { maximumFractionDigits: 2 })} s`}
               </p>
+            )}
+            {config?.features.relecture_ia && (
+              <RelectureIA view={view} maxChars={config.limits.relecture_ia_max_chars ?? 3000} say={say} />
             )}
           </div>
         </aside>
