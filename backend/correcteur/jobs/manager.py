@@ -173,6 +173,8 @@ class JobManager:
                "OCR_ENABLED": "true" if self.settings.ocr_active else "false", "OCR_LANG": self.settings.ocr_lang,
                "OCR_MAX_PAGES": str(self.settings.ocr_max_pages), "OCR_DPI": str(self.settings.ocr_dpi),
                "OCR_CACHE": str(job.dir / "ocr-cache.json"),
+               "OCR_PRETRAITEMENT": "true" if self.settings.ocr_preprocess else "false",
+               "OCR_IMAGES": "true" if self.settings.ocr_images else "false",
                "OCR_PAGE_TIMEOUT_S": os.environ.get("OCR_PAGE_TIMEOUT_S", "180"),
                "SANDBOX_CONFINEMENT": self.settings.sandbox_confinement}
         mem = int(os.environ.get("SANDBOX_MEMORY_MB", "1536"))

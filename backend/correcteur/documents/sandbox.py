@@ -35,6 +35,9 @@ def _write_json(path: str, data: dict) -> None:
     Path(path).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
 
 
+IMAGE_TEXT_FORMATS = {"docx", "pptx", "xlsx", "odt", "odp", "ods"}
+
+
 def main(argv: list[str]) -> int:
     # Confinement avant toute lecture du document : seul le répertoire de la tâche (répertoire
     # courant) reste accessible en écriture ; aucune connexion réseau (voir confinement.py).
@@ -66,16 +69,26 @@ def main(argv: list[str]) -> int:
     try:
         if cmd == "extract":
             ex = adapter.extract(Path(argv[2]))
+            if fmt in IMAGE_TEXT_FORMATS:  # texte des images intégrées (OCR, lecture seule)
+                from .image_text import add_image_text
+
+                add_image_text(Path(argv[2]), ex)
             _write_json(argv[3], ex.to_dict())
         elif cmd == "apply":
             src, seg_path, edits_path, out, report = argv[2:7]
             segments = {s["id"]: s for s in json.loads(Path(seg_path).read_text(encoding="utf-8"))["segments"]}
             raw = json.loads(Path(edits_path).read_text(encoding="utf-8"))
             edits = {sid: [Edit(**e) for e in lst] for sid, lst in raw.items()}
+            # Segments en lecture seule (texte d'une image…) : jamais transmis à l'adaptateur.
+            readonly = {sid: lst for sid, lst in edits.items() if not segments.get(sid, {}).get("editable", True)}
+            edits = {sid: lst for sid, lst in edits.items() if sid not in readonly}
             opts = {"mode": argv[7]} if len(argv) > 7 and argv[7] else {}
             rep = (adapter.apply(Path(src), edits, Path(out), segments, options=opts) if opts
                    else adapter.apply(Path(src), edits, Path(out), segments))
             adapter.verify(Path(out))
+            rep.skipped += [{"suggestion_id": e.suggestion_id,
+                             "reason": segments[sid].get("meta", {}).get("reason") or "passage en lecture seule"}
+                            for sid, lst in readonly.items() for e in lst]
             _write_json(report, rep.to_dict())
         else:
             return 2

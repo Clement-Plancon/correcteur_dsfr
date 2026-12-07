@@ -64,6 +64,8 @@ services:
       CONVERTER_URL: http://convertisseur:8090
       OCR_ENABLED: ${OCR_ENABLED:-true}
       OCR_MAX_PAGES: ${OCR_MAX_PAGES:-50}
+      OCR_PRETRAITEMENT: ${OCR_PRETRAITEMENT:-true}
+      OCR_IMAGES: ${OCR_IMAGES:-true}
       ADMIN_TOKEN_FILE: /run/secrets/admin_token
     secrets: [admin_token]
     volumes:

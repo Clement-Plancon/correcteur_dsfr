@@ -97,9 +97,9 @@ consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
 - [x] D5 — EPUB et EML étudiés (intégrés ou impossibilité démontrée).
 
 ### P1 — OCR
-- [ ] O1 — Orientation automatique, redressement, amélioration du contraste.
-- [ ] O2 — PDF hybrides (texte natif + pages ou zones numérisées).
-- [ ] O3 — OCR des images intégrées aux documents Office.
+- [x] O1 — Orientation automatique, redressement, amélioration du contraste.
+- [x] O2 — PDF hybrides (texte natif + pages ou zones numérisées).
+- [x] O3 — OCR des images intégrées aux documents Office.
 - [ ] O4 — Évaluation comparative des modèles OCR.
 
 ### P2 — Fonctions avancées

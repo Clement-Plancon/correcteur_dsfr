@@ -9,6 +9,11 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- OCR : prétraitement des numérisations (orientation par quart de tour, redressement jusqu'à
+  8°, contraste, fond irrégulier), positions ramenées sur l'image d'origine ; images des
+  pages à texte natif des PDF lues (texte déjà océrisé écarté) ; texte des images des
+  documents Word, PowerPoint, Excel et OpenDocument signalé en lecture seule. Réglages
+  `OCR_PRETRAITEMENT` et `OCR_IMAGES`.
 - EPUB (sans DRM) : chapitres analysés dans l'ordre de lecture et corrigés comme des pages
   HTML, le reste de l'archive recopié octet pour octet. Courriels EML : objet, corps texte et
   HTML ; seule la partie MIME corrigée est ré-encodée, correction de la version HTML reportée

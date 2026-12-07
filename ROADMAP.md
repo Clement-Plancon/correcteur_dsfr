@@ -49,7 +49,8 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ Visualisation PDF.js avec repérage des suggestions (PDF, et rendu LibreOffice des formats bureautiques)
 - ✅ Classeurs : vue en grille par feuille et par cellule
 - ✅ OCR local Tesseract : images (PNG, JPEG, TIFF, WebP) et pages de PDF numérisées
-- ⬜ Redressement et détection d'orientation des numérisations
+- ✅ Prétraitement des numérisations : orientation, redressement, contraste et fond irrégulier
+- ✅ PDF hybrides (images des pages à texte natif) et texte des images des documents bureautiques (lecture seule)
 - ✅ Correction directe lorsque fiable (ADR 0012), copie annotée pour le reste
 
 ## Phase 6 — Consolidation

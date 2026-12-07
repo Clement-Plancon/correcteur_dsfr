@@ -53,6 +53,10 @@ class Settings:
     ocr_lang: str = field(default_factory=lambda: os.environ.get("OCR_LANG", "fra"))
     ocr_max_pages: int = field(default_factory=lambda: _int("OCR_MAX_PAGES", 50))
     ocr_dpi: int = field(default_factory=lambda: _int("OCR_DPI", 300))
+    # Orientation, redressement et contraste corrigés avant la lecture.
+    ocr_preprocess: bool = field(default_factory=lambda: _bool("OCR_PRETRAITEMENT", True))
+    # Images des PDF à texte natif et images intégrées aux documents bureautiques.
+    ocr_images: bool = field(default_factory=lambda: _bool("OCR_IMAGES", True))
     # Confinement Landlock du sous-processus documentaire : auto (si le noyau le permet), requis, desactive.
     sandbox_confinement: str = field(default_factory=lambda: os.environ.get("SANDBOX_CONFINEMENT", "auto"))
 

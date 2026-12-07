@@ -55,9 +55,10 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
   mot, glyphes placés un à un), les caractères absents de la police incorporée
   (fréquent dans les titres), les remplacements dont la largeur change trop, le
   texte lu par OCR.
-- OCR : erreurs de lecture possibles (faux signalements), écriture manuscrite et
-  texte incliné non pris en charge ; images insérées dans une page qui contient du
-  texte non lues ; texte des images dans les documents Office jamais analysé.
+- OCR : erreurs de lecture possibles (faux signalements) ; écriture manuscrite, texte
+  incliné de plus de 8° et pages courbes non pris en charge ; petites images et
+  images vectorielles non lues ; le texte d'une image est signalé mais jamais corrigé
+  dans l'image ; images des formats historiques (DOC, PPT…) non lues.
 - Word : graphiques, SmartArt et objets incorporés non analysés ; champs (sommaire,
   numéros, dates) jamais modifiés ; une correction couvrant plusieurs mises en forme
   prend celle du début du passage (avertissement), comme dans PowerPoint.

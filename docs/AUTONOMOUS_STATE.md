@@ -11,7 +11,8 @@ le détail technique reste dans `WORKLOG.md`.
   (fichier `/var/run/docker.pid` périmé) : `rm -f /var/run/docker.pid; dockerd &`.
 - Qualité linguistique (L1–L4) terminée et mesurée ; objectif chiffré non atteint.
   Documents : D1–D5 terminés (aperçus PDF.js, grille des classeurs, correction directe
-  des PDF, objets PowerPoint, EPUB et EML) ; en cours : OCR, puis P2, clôture.
+  des PDF, objets PowerPoint, EPUB et EML). OCR : O1–O3 terminés (prétraitement, PDF
+  hybrides, images des documents) ; en cours : O4 (comparaison de modèles), puis P2, clôture.
 
 ## Preuves
 
@@ -264,3 +265,11 @@ Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-
   refusé, parties non corrigées identiques octet pour octet, `mimetype` en tête ; courriels
   en quoted-printable, base64, 8 bits, objet RFC 2047, report HTML → texte, chiffrement
   refusé, pièce jointe intacte).
+
+### O1–O3 — OCR
+- `uv run pytest -q tests/test_ocr_pretraitement.py tests/test_image_text.py tests/test_ocr.py` :
+  pages pivotées (90°, 180°), inclinée (4°), terne : texte identique au texte natif et
+  surlignage sur l'encre de la page numérisée ; PDF hybride (texte natif intact, image lue,
+  annotation dans l'image, correction directe du natif) ; PDF déjà océrisé non relu ; photo
+  ignorée ; DOCX avec image de texte, photo et petite image (seule la première lue, correction
+  refusée avec motif, image intacte).

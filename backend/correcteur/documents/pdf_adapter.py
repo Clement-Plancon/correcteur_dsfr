@@ -82,6 +82,8 @@ class Layout:
     ocr_pages: list[int] = field(default_factory=list)
     ocr_skipped: list[int] = field(default_factory=list)
     ocr_confidence: float = 0.0
+    ocr_prep: list = field(default_factory=list)  # (libellé de page, ocr.Prep)
+    ocr_images: list[int] = field(default_factory=list)  # pages à texte natif dont une image a été lue
     ocr_boxes: dict[int, tuple] = field(default_factory=dict)
 
 
@@ -180,8 +182,8 @@ def _furniture(pages: list[tuple[float, list[Line]]]) -> set[tuple[int, int]]:
 
 def _breaks(prev: Line, ln: Line, right_edge: float, gap_ref: float, para: Para) -> bool:
     size = max(prev.size, ln.size, 1.0)
-    if prev.group is not None and ln.group is not None and prev.group != ln.group:
-        return True  # OCR : paragraphes distincts pour Tesseract
+    if prev.group != ln.group:
+        return True  # OCR : paragraphes distincts pour Tesseract, ou passage du texte natif à une image lue
     if abs(prev.size - ln.size) > 0.15 * size:
         return True
     if ln.top > prev.top + 0.3 * size:  # remontée : nouvelle colonne ou bloc positionné
@@ -234,8 +236,10 @@ def _ocr_page(doc, p: int, cfg, cache: dict | None):
 
     key = str(p)
     if cache is not None and key in cache:
-        return ocr.OcrPage(words=[ocr.Word(**{**w, "key": tuple(w["key"])}) for w in cache[key]["words"]],
-                           width=cache[key]["width"], height=cache[key]["height"])
+        c = cache[key]
+        prep = ocr.Prep(**{**c.get("prep", {}), "ops": [tuple(o) for o in c.get("prep", {}).get("ops", [])]})
+        return ocr.OcrPage(words=[ocr.Word(**{**w, "key": tuple(w["key"])}) for w in c["words"]],
+                           width=c["width"], height=c["height"], prep=prep)
     page = doc[p]
     try:
         bitmap = page.render(scale=cfg.dpi / 72, grayscale=True)
@@ -243,8 +247,85 @@ def _ocr_page(doc, p: int, cfg, cache: dict | None):
     finally:
         page.close()
     if cache is not None:
-        cache[key] = {"words": [w.__dict__ for w in result.words], "width": result.width, "height": result.height}
+        cache[key] = {"words": [w.__dict__ for w in result.words], "width": result.width, "height": result.height,
+                      "prep": dict(result.prep.__dict__)}
     return result
+
+
+MIN_REGION_AREA = 0.04  # part de la page qu'une image doit couvrir pour être lue dans une page à texte natif
+MIN_REGION_PT = 60.0
+MIN_REGION_LETTERS = 12  # en dessous, ou sous la confiance minimale, l'image est tenue pour sans texte
+MIN_REGION_CONFIDENCE = 60.0
+
+
+def _image_regions(page) -> list[tuple[float, float, float, float]]:
+    """Images d'une page assez grandes pour contenir du texte (rectangles en points, fusionnés s'ils se
+    chevauchent), dans les limites de la page."""
+    import pypdfium2 as pdfium
+    import pypdfium2.raw as pdfium_c
+
+    w, h = page.get_width(), page.get_height()
+    rects = []
+    for obj in page.get_objects(filter=(pdfium_c.FPDF_PAGEOBJ_IMAGE,), max_depth=4):
+        try:
+            left, bottom, right, top = obj.get_bounds()
+        except pdfium.PdfiumError:  # objet illisible : ignoré
+            continue
+        left, bottom, right, top = max(0.0, left), max(0.0, bottom), min(w, right), min(h, top)
+        if right - left < MIN_REGION_PT or top - bottom < MIN_REGION_PT / 3:
+            continue
+        if (right - left) * (top - bottom) < MIN_REGION_AREA * w * h:
+            continue
+        rects.append([left, bottom, right, top])
+    merged: list[list[float]] = []
+    for r in sorted(rects, key=lambda r: (-r[3], r[0])):
+        for m in merged:
+            if r[0] < m[2] and m[0] < r[2] and r[1] < m[3] and m[1] < r[3]:
+                m[:] = [min(m[0], r[0]), min(m[1], r[1]), max(m[2], r[2]), max(m[3], r[3])]
+                break
+        else:
+            merged.append(r)
+    return [tuple(m) for m in merged]
+
+
+def _ocr_region(doc, p: int, rect, cfg, cache: dict | None, key: str):
+    """OCR d'une zone d'image dans une page qui contient aussi du texte natif."""
+    from . import ocr
+
+    if cache is not None and key in cache:
+        c = cache[key]
+        prep = ocr.Prep(**{**c.get("prep", {}), "ops": [tuple(o) for o in c.get("prep", {}).get("ops", [])]})
+        return ocr.OcrPage(words=[ocr.Word(**{**w, "key": tuple(w["key"])}) for w in c["words"]],
+                           width=c["width"], height=c["height"], prep=prep)
+    page = doc[p]
+    try:
+        k = cfg.dpi / 72
+        h = page.get_height()
+        left, bottom, right, top = rect
+        crop = (left, bottom, page.get_width() - right, h - top)  # marges retirées : gauche, bas, droite, haut
+        bitmap = page.render(scale=k, grayscale=True, crop=crop)
+        result = ocr.recognize(bitmap.to_pil(), cfg)
+    finally:
+        page.close()
+    if cache is not None:
+        cache[key] = {"words": [w.__dict__ for w in result.words], "width": result.width, "height": result.height,
+                      "prep": dict(result.prep.__dict__)}
+    return result
+
+
+def _drop_native(result, rect, native: list[Line], scale: float) -> int:
+    """Retire les mots lus dans l'image qui recouvrent du texte natif (couche de texte d'un PDF déjà
+    océrisé, légende superposée) ; renvoie le nombre de mots conservés."""
+    left, _, _, top = rect
+    keep = []
+    for w in result.words:
+        a, b, c, d = result.prep.box(w.left, w.top, w.left + w.width, w.top + w.height) if result.prep.ops \
+            else (w.left, w.top, w.left + w.width, w.top + w.height)
+        cx, cy = left + (a + c) / 2 * scale, top - (b + d) / 2 * scale
+        if not any(ln.left - 1 <= cx <= ln.right + 1 and ln.bottom - 1 <= cy <= ln.top + 1 for ln in native):
+            keep.append(w)
+    result.words = keep
+    return len(keep)
 
 
 def layout(doc, ocr_cfg=None, cache: dict | None = None) -> Layout:
@@ -257,7 +338,7 @@ def layout(doc, ocr_cfg=None, cache: dict | None = None) -> Layout:
         raise DocumentError(f"Le PDF dépasse la limite de {MAX_PAGES} pages.")
     pages: list[tuple[float, list[Line]]] = []
     total = 0
-    ocr_pages, ocr_skipped, confs = [], [], []
+    ocr_pages, ocr_skipped, confs, preps, ocr_images = [], [], [], [], []
     ocr_done = 0
     boxes: dict[int, tuple] = {}
     for p in range(n):
@@ -274,15 +355,49 @@ def layout(doc, ocr_cfg=None, cache: dict | None = None) -> Layout:
                 result = _ocr_page(doc, p, ocr_cfg, cache)
                 ocr_done += 1
                 lines = ocr.to_lines(result, 72 / ocr_cfg.dpi, height, p << PAGE_SHIFT, boxes)
+                if result.prep.ops:
+                    height = result.height * 72 / ocr_cfg.dpi  # repère de l'image pivotée ou redressée
+                preps.append((f"page {p + 1}", result.prep))
                 if result.words:
                     ocr_pages.append(p + 1)
                     confs.append((result.confidence, sum(len(w.text) for w in result.words)))
+        elif lines and ocr_cfg is not None and ocr_cfg.enabled and ocr_cfg.hybrid:
+            page = doc[p]
+            try:
+                regions = _image_regions(page)
+            finally:
+                page.close()
+            start, found = 0, False
+            for r, rect in enumerate(regions):
+                if ocr_done >= ocr_cfg.max_pages:
+                    ocr_skipped.append(p + 1)
+                    break
+                result = _ocr_region(doc, p, rect, ocr_cfg, cache, f"{p}:{r}")
+                ocr_done += 1
+                scale = 72 / ocr_cfg.dpi
+                if not _drop_native(result, rect, lines, scale):
+                    continue
+                letters = sum(1 for w in result.words for ch in w.text if ch.isalpha())
+                if letters < MIN_REGION_LETTERS or result.confidence < MIN_REGION_CONFIDENCE:
+                    continue  # photo, schéma, logo : pas de texte lisible
+                extra = ocr.to_lines(result, scale, rect[3] - rect[1], p << PAGE_SHIFT, boxes,
+                                     origin=(rect[0], rect[1]), start=start, region=r)
+                start += sum(1 for ln in extra for _, i in ln.chars if i >= 0)
+                # Zone insérée à sa place dans l'ordre de lecture (avant la première ligne située plus bas).
+                at = next((k for k, ln in enumerate(lines) if ln.group is None and ln.top < rect[3] - 1), len(lines))
+                lines[at:at] = extra
+                preps.append((f"page {p + 1}, image", result.prep))
+                confs.append((result.confidence, sum(len(w.text) for w in result.words)))
+                found = True
+            if found:
+                ocr_images.append(p + 1)
         pages.append((height, lines))
         total += sum(len(ln.chars) for ln in lines)
         if total > MAX_CHARS:
             raise DocumentError("Le PDF contient trop de texte pour être analysé en une fois.")
     lay = build(pages, n, total)
-    lay.ocr_pages, lay.ocr_skipped, lay.ocr_boxes = ocr_pages, ocr_skipped, boxes
+    lay.ocr_pages, lay.ocr_skipped, lay.ocr_boxes, lay.ocr_prep = ocr_pages, ocr_skipped, boxes, preps
+    lay.ocr_images = ocr_images
     weight = sum(w for _, w in confs)
     lay.ocr_confidence = sum(c * w for c, w in confs) / weight if weight else 0.0
     return lay
@@ -450,6 +565,14 @@ class PdfAdapter(Adapter):
             warnings.append(Warning_("ocr", f"{len(lay.ocr_pages)} page(s) numérisée(s) lue(s) par reconnaissance "
                                      f"de caractères (confiance moyenne {lay.ocr_confidence:.0f} %) : des erreurs "
                                      "de lecture peuvent produire de faux signalements."))
+        if lay.ocr_images:
+            warnings.append(Warning_("ocr-images", f"Texte d’images lu par reconnaissance de caractères dans "
+                                     f"{len(lay.ocr_images)} page(s) qui contiennent aussi du texte (pages "
+                                     f"{', '.join(map(str, lay.ocr_images))}) : signalé, mais jamais corrigé "
+                                     "dans l’image."))
+        if lay.ocr_pages or lay.ocr_images:
+            if note := ocr.prep_note(lay.ocr_prep):
+                warnings.append(Warning_("ocr-pretraitement", note, "information"))
             if lay.ocr_confidence and lay.ocr_confidence < 75:
                 warnings.append(Warning_("ocr-qualite", "La qualité de la numérisation est faible : de nombreux "
                                          "signalements peuvent provenir d’erreurs de lecture."))
@@ -482,7 +605,8 @@ class PdfAdapter(Adapter):
             warnings.append(Warning_("pdf-protege", "Ce PDF comporte des restrictions d’utilisation : la copie "
                                      "annotée n’est pas produite. Le texte corrigé et le rapport restent "
                                      "disponibles."))
-        not_analyzed = ["Images insérées dans des pages contenant du texte" if ocr_ok
+        not_analyzed = [("Petites images (moins de 4 % de la page) et images au-delà de la limite d’OCR"
+                         if cfg.hybrid else "Images insérées dans des pages contenant du texte") if ocr_ok
                         else "Texte des images (reconnaissance de caractères non disponible)",
                         "Annotations et commentaires existants"]
         if lay.furniture:

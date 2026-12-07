@@ -203,3 +203,19 @@
   `Content-Transfer-Encoding`/`charset` ajustés si nécessaire ; objet réécrit (RFC 2047).
   Défaut trouvé en test : messages en CRLF (politique SMTP) → fins de ligne normalisées au
   décodage et rétablies à l'encodage.
+
+## 2026-12-07 — O1–O3 : prétraitement OCR, PDF hybrides, images des documents
+- Prétraitement sans dépendance nouvelle (Pillow seul) : fond divisé par un fond estimé
+  (réduction + filtre maximum), contraste étiré, orientation par l'OSD de Tesseract
+  (« Rotate: R » = rotation horaire de R°, vérifié empiriquement), inclinaison par profil de
+  projection (rangées moyennées par `resize((1, h), BOX)`, variation maximale). Mesure sur
+  une page de synthèse dégradée (similarité des mots avec la lecture de la page droite) :
+  pivotée 90°/180° 0,00 → 1,00 ; inclinée −6° 0,00 → 1,00 ; ombre 0,19 → 1,00 (première
+  version par soustraction du fond : 0,52, remplacée par la division).
+- PDF hybrides : images ≥ 4 % de la page rendues et lues, mots recouvrant du texte natif
+  écartés (un PDF « interrogeable » produit par Tesseract n'est pas lu deux fois), photos
+  écartées (moins de 12 lettres ou confiance < 60). Défaut trouvé : `get_pos` inexistant
+  dans pypdfium2 5 (`get_bounds`), masqué par une exception trop large → exception ciblée.
+- Images des documents : segments `editable=False` (motif affiché), corrections refusées
+  à l'export par le sous-processus avec leur motif. Défaut trouvé en test : appeler
+  `sandbox.main` dans le processus de test y applique Landlock → appel en sous-processus.

@@ -20,7 +20,8 @@ class ImageAdapter(Adapter):
     limitations = (
         "Texte lu par reconnaissance de caractères : les erreurs de lecture peuvent produire de faux signalements.",
         "Résultat : texte corrigé et rapport (l’image n’est pas modifiée).",
-        "Texte manuscrit, très incliné ou de petite taille mal reconnu ; tableaux et colonnes approximatifs.",
+        ("Orientation, inclinaison (jusqu’à 8°) et contraste corrigés avant la lecture ; texte manuscrit ou de "
+         "petite taille mal reconnu ; tableaux et colonnes approximatifs."),
     )
 
     def __init__(self, format_id: str, label: str, extensions: tuple[str, ...], mime: str):
@@ -31,11 +32,12 @@ class ImageAdapter(Adapter):
         if not (cfg.enabled and ocr.available(cfg.lang)):
             raise DocumentError("La reconnaissance de caractères n’est pas disponible sur cette instance.")
         frames, total_frames = ocr.open_image(path, cfg.max_pages)
-        pages, confs, total = [], [], 0
+        pages, confs, total, preps = [], [], 0, []
         for p, img in enumerate(frames):
             result = ocr.recognize(img, cfg)
             lines = ocr.to_lines(result, 1.0, float(img.height), p << 24, {})
-            pages.append((float(img.height), lines))
+            pages.append((float(result.height), lines))
+            preps.append((f"page {p + 1}" if len(frames) > 1 else "", result.prep))
             total += sum(len(ln.chars) for ln in lines)
             if result.words:
                 confs.append((result.confidence, sum(len(w.text) for w in result.words)))
@@ -55,6 +57,8 @@ class ImageAdapter(Adapter):
         warnings = [Warning_("ocr", f"Texte lu par reconnaissance de caractères (confiance moyenne "
                              f"{confidence:.0f} %) : des erreurs de lecture peuvent produire de faux "
                              "signalements.", "information")]
+        if note := ocr.prep_note(preps):
+            warnings.append(Warning_("ocr-pretraitement", note, "information"))
         if not segs:
             warnings = [Warning_("ocr-vide", "Aucun texte n’a été reconnu dans cette image.", "bloquant")]
         elif confidence < 75:

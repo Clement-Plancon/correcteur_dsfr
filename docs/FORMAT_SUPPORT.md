@@ -98,7 +98,8 @@ Jamais modifié (protégé) :
 - texte supprimé en suivi des modifications (non analysé).
 
 Non analysé (signalé dans le rapport du document) : graphiques, SmartArt, objets
-incorporés, texte présent dans les images.
+incorporés. Texte des images : lu par OCR et signalé en lecture seule (voir la
+section sur la reconnaissance de caractères).
 
 Limites :
 - une correction à cheval sur deux mises en forme différentes (par exemple un mot
@@ -133,8 +134,8 @@ Jamais modifié (protégé) : champs (numéro de diapositive, date), sauts de li
 Non analysé (signalé) : texte d'invite des espaces réservés des modèles (« Cliquez
 pour modifier… », jamais affiché), graphiques de type récent (`chartEx` : cascade,
 compartimentage…), graphiques ou SmartArt placés hors des diapositives, objets
-incorporés autres que les classeurs de graphiques, commentaires de relecture, texte
-présent dans les images et vidéos.
+incorporés autres que les classeurs de graphiques, commentaires de relecture, vidéos.
+Texte des images : lu par OCR et signalé en lecture seule.
 
 Débordement : après correction, la hauteur du texte de chaque zone modifiée est
 estimée (largeur et marges de la zone, corps du texte hérité du modèle, police de
@@ -191,8 +192,8 @@ Jamais modifié (protégé) : champs (numéros de page, dates, renvois…), espa
 multiples codés, tabulations, sauts de ligne, appels de notes.
 
 Non analysé (signalé) : tables des matières et index (texte généré), texte supprimé
-en suivi des modifications, commentaires, objets incorporés, texte des images,
-pages maîtresses des présentations.
+en suivi des modifications, commentaires, objets incorporés, pages maîtresses des
+présentations. Texte des images : lu par OCR et signalé en lecture seule.
 
 Limites :
 - un paragraphe dont le fichier contient des espaces « bruts » (retours à la ligne,
@@ -309,8 +310,11 @@ Deux exports (ADR 0010 et 0012) :
 - Pages numérisées (sans texte) : lues par OCR si celui-ci est activé (voir
   ci-dessous), dans la limite de `OCR_MAX_PAGES` pages ; la copie annotée surligne
   alors la zone de l'image correspondant au mot.
-- Non analysés : images insérées dans des pages qui contiennent déjà du texte,
-  champs de formulaire, annotations existantes, pièces jointes.
+- Images dans des pages à texte natif (PDF « hybrides ») : lues par OCR si elles
+  couvrent au moins 4 % de la page et contiennent du texte lisible ; les mots qui
+  recouvrent du texte natif (PDF déjà océrisé, légende superposée) sont écartés. Ce
+  texte est signalé et annoté, jamais réécrit (même en correction directe).
+- Non analysés : petites images, champs de formulaire, annotations existantes, pièces jointes.
 - Tableaux et mises en page en colonnes : les cellules d'une même ligne peuvent être
   réunies en un paragraphe ; un trait d'union réel en fin de ligne est conservé
   (« porte-monnaie »), une césure marquée par un tiret ordinaire peut donc rester
@@ -332,7 +336,23 @@ signalées comme non analysées.
   non lues (signalé). Résultat : texte corrigé et rapport, l'image n'est jamais
   modifiée.
 - Pages de PDF sans texte : rendues à 300 points par pouce puis lues ; le
-  résultat est conservé pendant la vie du document pour l'export.
+  résultat est conservé pendant la vie du document pour l'export. Images des pages
+  qui contiennent aussi du texte natif : lues de la même façon (voir PDF).
+- Images intégrées aux documents Word, PowerPoint, Excel et OpenDocument (PNG,
+  JPEG, GIF, BMP, TIFF, WebP) : lues, leur texte est ajouté au document dans un
+  groupe « Texte des images (lecture seule) » avec l'emplacement de l'image
+  (diapositive, corps, en-tête…) ; les erreurs sont signalées, mais une image n'est
+  jamais modifiée (la correction est refusée à l'export, avec son motif). Écartées :
+  images vectorielles (EMF, WMF, SVG), images de moins de 150 × 40 pixels, images
+  sans texte lisible (moins de 12 lettres ou confiance inférieure à 60 %). Formats
+  historiques (DOC, PPT…) : non lues. Désactivable avec `OCR_IMAGES=false`.
+- Prétraitement (désactivable avec `OCR_PRETRAITEMENT=false`, environ une seconde
+  de plus par page) : fond irrégulier (ombre, jaunissement) aplani en rapportant
+  chaque pixel au fond local, contraste étiré s'il est faible, orientation par quart
+  de tour détectée par Tesseract (données `osd`), inclinaison jusqu'à 8° mesurée par
+  profil de projection et corrigée. Les positions des mots sont ramenées sur l'image
+  d'origine (surlignage de la copie annotée au bon endroit). Le prétraitement
+  appliqué est indiqué dans le rapport.
 - Paragraphes : ceux détectés par Tesseract, affinés par les mêmes règles que le
   texte natif ; les puces lues comme « + », « * » ou « _ » sont normalisées en
   « • ».
@@ -342,8 +362,8 @@ signalées comme non analysées.
 - Mots de confiance très faible (taches, bords de page) écartés. La confiance
   moyenne est indiquée ; en dessous de 75 %, un avertissement prévient que de
   nombreux signalements peuvent venir d'erreurs de lecture.
-- Non pris en charge : écriture manuscrite, texte fortement incliné (pas de
-  redressement), langues autres que le français (configurable avec `OCR_LANG` si
+- Non pris en charge : écriture manuscrite, texte incliné de plus de 8°, pages
+  déformées (courbure d'un livre photographié), langues autres que le français (configurable avec `OCR_LANG` si
   les données sont installées). Mises en page en colonnes numérisées : ordre de
   lecture parfois imparfait.
 
