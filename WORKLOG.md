@@ -354,3 +354,13 @@
 - Documentation réconciliée : ancien état archivé dans `docs/historique/`, nouvel
   `AUTONOMOUS_STATE.md`, backlog (tâches 20-26 faites, 27-47 ajoutées), limites et critères
   alignés sur `test.json`, `publiccode.yml` complété (aucun contact inventé).
+- Vulnérabilités de l'image LanguageTool (S5) : 6.6 est la dernière version publiée → jars
+  remplacés dans `libs/` (noms sans version, classpath du manifeste inchangé) par la version
+  corrective de la même branche (OSV : logback 1.5.34, Jackson 2.18.11, Guava 33.7.2, Netty
+  4.1.137, commons-lang3 3.18.0, OpenNLP 1.9.5, org.json 20260719, MariaDB 3.4.5), pris dans
+  `vendor/maven/` ou Maven Central, SHA-256 fixées. OGNL est relocalisé dans `mybatis.jar` :
+  exception justifiée (aucune base configurée). Réponses brutes de LanguageTool identiques à
+  l'image d'origine sur les 959 textes du `dev`. Debian : `apt-get upgrade` dans l'étage final
+  de chaque image. Image d'essai : 61 → 0 vulnérabilité corrigeable (150 sans correctif publié).
+  Reconstruction complète bloquée pour l'instant : Docker Hub répond 429 à la résolution de
+  `debian:trixie-slim` (essai fait sur une image dérivée de l'image locale).

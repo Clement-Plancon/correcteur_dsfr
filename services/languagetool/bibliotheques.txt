@@ -1,0 +1,21 @@
+# Bibliothèques de LanguageTool 6.6 remplacées par une version corrective de la même branche
+# (vulnérabilités publiées, base OSV ; voir docs/SECURITY.md). Une ligne : nom du fichier dans
+# libs/ (sans .jar), groupe Maven, artefact, version, SHA-256. Fichiers pris dans vendor/maven/
+# s'ils y sont (construction hors ligne), sinon téléchargés depuis Maven Central et vérifiés.
+logback-core ch.qos.logback logback-core 1.5.34 42eda264c0c650c2bec59e66151a88b708a8663dc1b49d788202d53e78b8caae
+logback-classic ch.qos.logback logback-classic 1.5.34 b65e05076a5c1aadb659b4fe4bc5fee31cb26cd70390292eb03e4a7a24cff10f
+jackson-core com.fasterxml.jackson.core jackson-core 2.18.11 825fa72dfb9e2f8a642322f1390dbac22c30d15ebd6dc6b3772158821ee124eb
+jackson-databind com.fasterxml.jackson.core jackson-databind 2.18.11 075ad94a76c3edf83e1972dc26f476361eb6b9d0e260d93fc11105509bc79cab
+jackson-annotations com.fasterxml.jackson.core jackson-annotations 2.18.11 9eab0d36da981645392427eedcb087e13be542488e37f935723dc0be50d18a53
+guava com.google.guava guava 33.7.2-jre b530942257fb935f8b2cfaa5f8eb5bd59c555fd8e8d01b8ce98912e077ea606c
+commons-lang3 org.apache.commons commons-lang3 3.18.0 4eeeae8d20c078abb64b015ec158add383ac581571cddc45c68f0c9ae0230720
+opennlp-tools org.apache.opennlp opennlp-tools 1.9.5 f59ea5f700349cde3b46c4d2be0679e5c027353aa5757f010de5ae4db24538f9
+json org.json json 20260719 c243f45f9590c12694a4142ed3f07fc70dfb71e4daebd05ae234bf92a2da92a6
+mariadb-java-client org.mariadb.jdbc mariadb-java-client 3.4.5 6fa345b2efc1ca884374e77e25479fba846c19f1d2884247a8781f06ce30dbba
+netty-buffer io.netty netty-buffer 4.1.137.Final f474b14c7734f15e0540394cb6f39d67777b7581a42919e4ac89d253d4efd929
+netty-codec io.netty netty-codec 4.1.137.Final 9987b6a660b0a6b1f0d791485dae33180b3d1c63687c006fe6d3fd025e9e3798
+netty-common io.netty netty-common 4.1.137.Final d31926b01adcc07af86f5e27b81b6d6c115df17d366e835d1fc3f5a1924e7e52
+netty-handler io.netty netty-handler 4.1.137.Final d0e4c6ee4779f59f6ab2fb5d388e4f57147c82270164b37945764bb9bda96a44
+netty-resolver io.netty netty-resolver 4.1.137.Final b4cf2aeedd9fc7c8c439bbfe574f63cfe5b83392e88bbc07ca0e8424b7cff955
+netty-transport io.netty netty-transport 4.1.137.Final 6251adc2a2921572382732a2db188d4f4f2251fd6ebb49c5d44bbf33d6bfb1a7
+netty-transport-native-unix-common io.netty netty-transport-native-unix-common 4.1.137.Final 8056e7637f9948f953314894cf995ab664711b66c73c4cd5b593ae84f0b1048c

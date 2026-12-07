@@ -32,8 +32,9 @@ de fichiers de résultats versionnés.
 - [x] S4 — `scripts/verify-airgap.sh` réussi sur la pile construite.
 - [ ] S5 — Audit des images livrées (paquets Debian, bibliothèques Java de LanguageTool) sans
   vulnérabilité corrigeable non traitée ou non justifiée (`scripts/audit-vulnerabilites.py`,
-  base OSV ; 2026-12-07 : 61 vulnérabilités corrigeables relevées dans l'image LanguageTool —
-  bibliothèques Java livrées avec LanguageTool 6.6 et OpenSSL — en cours de traitement).
+  base OSV). 2026-12-07 : 61 vulnérabilités corrigeables dans l'image LanguageTool ; après
+  remplacement des bibliothèques Java et mise à jour Debian, 0 sur une image d'essai (1
+  exception justifiée). À confirmer sur toutes les images reconstruites par `validate.sh --release`.
 
 ## 4. Accessibilité
 - [x] A1 — Analyse axe sans violation sur toutes les pages, y compris l'espace de

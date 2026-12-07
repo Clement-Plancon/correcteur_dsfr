@@ -100,9 +100,10 @@ if [ "$SOURCE" != worktree ]; then
   mkdir -p "$DIR"
   if [ "$SOURCE" = index ]; then git checkout-index -a --prefix="$DIR/"; else git archive "$SHA" | tar -x -C "$DIR"; fi
   # Archives des moteurs (non versionnées, vérifiées par empreinte à la construction).
-  for f in services/*/vendor/*; do
-    [ -f "$f" ] && [ "$(basename "$f")" != .gitkeep ] && { cp -l "$f" "$DIR/$f" 2>/dev/null || cp "$f" "$DIR/$f"; }
-  done
+  while IFS= read -r -d '' f; do
+    mkdir -p "$DIR/$(dirname "$f")"
+    cp -l "$f" "$DIR/$f" 2>/dev/null || cp "$f" "$DIR/$f"
+  done < <(find services/*/vendor -type f ! -name .gitkeep -print0)
   nettoyer_instantane() { [ "$GARDER" = 1 ] || rm -rf "$DIR"; }
 fi
 

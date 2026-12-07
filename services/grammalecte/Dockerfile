@@ -19,7 +19,7 @@ RUN set -eux; f=/vendor/Grammalecte-fr-v${GRAMMALECTE_VERSION}.zip; \
 FROM ${BASE_IMAGE}
 LABEL org.opencontainers.image.title="correcteur-grammalecte" \
       org.opencontainers.image.licenses="GPL-3.0-or-later"
-RUN apt-get update && apt-get install -y --no-install-recommends python3 \
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends python3 \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --system --uid 10001 --home /nonexistent --shell /usr/sbin/nologin correcteur
 COPY --from=fetch /src/grammalecte /opt/grammalecte/grammalecte

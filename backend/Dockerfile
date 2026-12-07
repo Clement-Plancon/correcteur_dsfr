@@ -35,7 +35,7 @@ LABEL org.opencontainers.image.title="correcteur-api" \
 # Tesseract (Apache-2.0) et données du français : reconnaissance de caractères locale (images,
 # PDF numérisés), désactivable par OCR_ENABLED=false.
 ENV DEBIAN_FRONTEND=noninteractive
-RUN apt-get update \
+RUN apt-get update && apt-get upgrade -y \
  && apt-get install -y --no-install-recommends python3 tini tesseract-ocr tesseract-ocr-fra \
  && rm -rf /var/lib/apt/lists/* \
  && groupadd --system --gid 10001 correcteur \

@@ -13,13 +13,23 @@ RUN set -eux; f=/vendor/LanguageTool-${LT_VERSION}.zip; \
     if [ ! -f "$f" ]; then curl -fsSL -o "$f" "${LT_URL}"; fi; \
     echo "${LT_SHA256}  $f" | sha256sum -c -; \
     unzip -q "$f" -d /tmp/lt && mv /tmp/lt/LanguageTool-${LT_VERSION} /opt/languagetool
+# Bibliothèques vulnérables remplacées par leur version corrective (même branche, empreintes fixées).
+COPY bibliotheques.txt /bibliotheques.txt
+RUN set -eu; grep -v '^#' /bibliotheques.txt | while read -r nom groupe artefact version sha; do \
+      f="/vendor/maven/${artefact}-${version}.jar"; \
+      if [ ! -f "$f" ]; then mkdir -p /vendor/maven; curl -fsSL -o "$f" \
+        "https://repo1.maven.org/maven2/$(echo "$groupe" | tr . /)/${artefact}/${version}/${artefact}-${version}.jar"; fi; \
+      echo "${sha}  $f" | sha256sum -c - >/dev/null; \
+      [ -f "/opt/languagetool/libs/${nom}.jar" ] || { echo "libs/${nom}.jar absent de LanguageTool"; exit 1; }; \
+      cp "$f" "/opt/languagetool/libs/${nom}.jar"; \
+    done
 # Remarque : les ressources des autres langues ne peuvent pas être retirées,
 # LanguageTool instancie toutes les langues au démarrage (essai documenté dans WORKLOG.md).
 
 FROM ${BASE_IMAGE}
 LABEL org.opencontainers.image.title="correcteur-languagetool" \
       org.opencontainers.image.licenses="LGPL-2.1-or-later"
-RUN apt-get update && apt-get install -y --no-install-recommends openjdk-21-jre-headless curl \
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends openjdk-21-jre-headless curl \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --system --uid 10001 --home /nonexistent --shell /usr/sbin/nologin correcteur
 COPY --from=fetch /opt/languagetool /opt/languagetool

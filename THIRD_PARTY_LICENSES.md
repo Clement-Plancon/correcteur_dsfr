@@ -9,7 +9,7 @@ du fichier de verrouillage au moment de la rédaction).
 
 | Composant | Version | Licence | Conteneur | Remarque |
 |---|---|---|---|---|
-| LanguageTool | 6.6 | LGPL-2.1-or-later | `languagetool` | Distribution officielle, empreinte SHA-256 vérifiée ; contient des dictionnaires et données sous leurs propres licences libres (voir les fichiers de licence de l'archive) |
+| LanguageTool | 6.6 | LGPL-2.1-or-later | `languagetool` | Distribution officielle, empreinte SHA-256 vérifiée ; contient des dictionnaires et données sous leurs propres licences libres (voir les fichiers de licence de l'archive) ; bibliothèques Java vulnérables remplacées par leur version corrective, sous la même licence (`services/languagetool/bibliotheques.txt`) |
 | Grammalecte | 2.3.0 | GPL-3.0-or-later (dictionnaire : MPL-2.0) | `grammalecte` | Exécuté dans un conteneur séparé et appelé uniquement par HTTP ; sources jointes au paquet hors ligne (`sources/`) |
 | `services/grammalecte/server.py` | — | GPL-3.0-or-later | `grammalecte` | Service HTTP sans état écrit pour ce projet |
 | Tesseract et `tesseract-ocr-fra` (paquets Debian) | 5.5 (Debian 13) | Apache-2.0 | `api` | Reconnaissance de caractères locale ; appelé en sous-processus |

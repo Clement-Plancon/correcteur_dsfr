@@ -108,6 +108,22 @@ l'ADR 0014).
   Elles permettent de croiser les composants avec un outil d'analyse de vulnérabilités
   (Dependency-Track, Grype…) sur le réseau de l'organisation. Limite : les bibliothèques
   embarquées par LibreOffice ou Tesseract ne sont connues qu'au niveau du paquet Debian.
+- Audit des vulnérabilités (`scripts/audit-vulnerabilites.py`, base OSV, en ligne ; appelé
+  par `scripts/validate.sh --full` pour Python et npm, `--release` pour les images) : toute
+  vulnérabilité ayant une version corrective publiée bloque la validation, sauf exception
+  justifiée et datée dans `scripts/audit-exceptions.json`. Les vulnérabilités sans correctif
+  publié sont listées à part ; une base injoignable n'est jamais lue comme une absence de
+  vulnérabilité. Mesures appliquées :
+  - paquets Debian mis à jour (`apt-get upgrade`) dans l'étage final de chaque image, pour ne
+    pas hériter d'une image de base ancienne ;
+  - bibliothèques Java de LanguageTool 6.6 (dernière version publiée) remplacées par leur
+    version corrective de la même branche (`services/languagetool/bibliotheques.txt`,
+    empreintes SHA-256 fixées) : Jackson, Guava, Netty, Logback, commons-lang3, OpenNLP,
+    org.json, client MariaDB. Résultats identiques sur les 959 textes du corpus `dev`
+    (comparaison des réponses brutes de LanguageTool, 2026-12-07) ;
+  - exception : OGNL 3.4.2, relocalisé dans `mybatis.jar`, non remplaçable, appelé seulement
+    pour une base de données que la configuration n'active pas (justification dans le fichier
+    d'exceptions, à revoir avant le 2027-06-30).
 - Un certificat d'autorité de mandataire d'entreprise peut être fourni à la
   construction (secret BuildKit `build_ca`) : il n'est jamais copié dans les images.
 

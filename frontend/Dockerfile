@@ -19,7 +19,7 @@ LABEL org.opencontainers.image.title="correcteur-web" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.licenses="EUPL-1.2"
 ENV DEBIAN_FRONTEND=noninteractive
-RUN apt-get update \
+RUN apt-get update && apt-get upgrade -y \
  && apt-get install -y --no-install-recommends nginx-light gettext-base curl \
  && rm -rf /var/lib/apt/lists/* /etc/nginx/sites-enabled /etc/nginx/conf.d/* \
  && groupadd --system --gid 10001 correcteur \

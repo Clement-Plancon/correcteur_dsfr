@@ -26,7 +26,7 @@ RUN set -eux; f=/vendor/${LLAMA_SDIST}; \
 
 FROM ${BASE_IMAGE}
 LABEL org.opencontainers.image.title="correcteur-ia" org.opencontainers.image.licenses="MIT"
-RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 curl \
+RUN apt-get update && apt-get upgrade -y && apt-get install -y --no-install-recommends libgomp1 curl \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --system --uid 10001 --home /nonexistent --shell /usr/sbin/nologin correcteur
 COPY --from=build /out/ /opt/llama/

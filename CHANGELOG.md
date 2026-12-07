@@ -113,6 +113,10 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 - Mesure des options d'orthographe classique / rectifiée (`evaluation/variantes.py`).
 
 ### Corrigé
+- Vulnérabilités des images : bibliothèques Java de LanguageTool 6.6 (Jackson, Guava, Netty,
+  Logback, commons-lang3, OpenNLP, org.json, client MariaDB) remplacées par leur version
+  corrective, empreintes fixées, résultats identiques sur le corpus `dev` ; paquets Debian mis à
+  jour dans chaque image (OpenSSL, zstd, shadow). OGNL intégré à MyBatis : exception justifiée.
 - `scripts/test-installation-vierge.sh` arrêtait la pile de développement et supprimait des
   images de force sur l'hôte → essai dans un démon isolé, sans rien toucher sur l'hôte,
   nettoyage garanti en cas d'échec ou d'interruption ; refus (code 77) si les prérequis manquent.
