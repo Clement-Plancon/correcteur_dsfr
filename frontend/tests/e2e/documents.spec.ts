@@ -74,3 +74,26 @@ test("Word : aperçu de la mise en page rendu par LibreOffice", async ({ page, b
   expect(await axeViolations(page)).toEqual([]);
   expect(external).toEqual([]); // PDF.js, ses polices et tables : servis localement
 });
+
+test("Excel : grille par feuille et par cellule, puis mise en page", async ({ page }) => {
+  await page.goto("/documents");
+  await page.locator('input[type="file"]').setInputFiles(new URL("./exemple.xlsx", import.meta.url).pathname);
+  await expect(page.getByText("Prêt")).toBeVisible({ timeout: 60_000 });
+  await page.getByRole("button", { name: /^Ouvrir/ }).click();
+  const grid = page.locator("table.sheet-grid");
+  await expect(grid).toBeVisible();
+  await expect(page.getByRole("button", { name: "Grille" })).toHaveAttribute("aria-pressed", "true");
+  // En-têtes de colonnes et de lignes, valeur non analysée en place, cellule de texte signalée.
+  await expect(grid.getByRole("columnheader", { name: "C" })).toBeVisible();
+  await expect(grid.locator("tbody tr").nth(0).locator("td").nth(1)).toHaveText("SNCF");
+  await expect(grid.locator("tbody tr").nth(0).locator("td").nth(2)).toHaveText("12.5");
+  const cellC2 = grid.locator("tbody tr").nth(1).locator("td").nth(2);
+  await expect(cellC2).toContainText("Un texte en ligne");
+  await cellC2.getByRole("button", { name: /^eror/ }).click();
+  await expect(page.locator(".detail-card")).toContainText("eror");
+  await page.screenshot({ path: "test-results/xlsx-grille.png", fullPage: true });
+  expect(await axeViolations(page)).toEqual([]);
+  await page.getByRole("button", { name: "Mise en page" }).click();
+  await expect(page.locator(".pdf-page canvas").first()).toBeVisible({ timeout: 60_000 });
+  await page.screenshot({ path: "test-results/xlsx-apercu.png", fullPage: true });
+});

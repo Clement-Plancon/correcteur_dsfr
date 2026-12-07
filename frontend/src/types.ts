@@ -155,6 +155,7 @@ export interface Segment {
   editable: boolean;
   kind: string;
   page: number | null;
+  meta?: Record<string, unknown>;
 }
 
 export interface JobResult {

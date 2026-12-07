@@ -659,3 +659,47 @@ q::after {
 .pdf-mark-typographie { border-bottom-color: var(--cat-typographie); border-bottom-style: dotted; border-bottom-width: 3px; }
 .pdf-mark-style { border-bottom-color: var(--cat-style); border-bottom-style: dotted; }
 .pdf-mark-terminologie { border-bottom-color: var(--cat-terminologie); }
+
+/* Vue en grille des classeurs */
+.preview-body--grid {
+  padding: 0.5rem;
+}
+.sheet-grid__wrap {
+  overflow: auto;
+}
+.sheet-grid {
+  border-collapse: collapse;
+  font-size: 0.875em;
+  background: var(--background-default-grey);
+}
+.sheet-grid th,
+.sheet-grid td {
+  border: 1px solid var(--border-default-grey);
+  padding: 0.25rem 0.5rem;
+  vertical-align: top;
+  min-width: 6rem;
+  max-width: 24rem;
+  white-space: pre-wrap;
+  text-align: left;
+}
+.sheet-grid th {
+  background: var(--background-alt-grey);
+  color: var(--text-mention-grey);
+  font-weight: 400;
+  text-align: center;
+  min-width: 2.5rem;
+  position: sticky;
+}
+.sheet-grid thead th {
+  top: 0;
+  z-index: 1;
+}
+.sheet-grid tbody th {
+  left: 0;
+}
+.sheet-grid td.is-value {
+  color: var(--text-mention-grey);
+}
+.sheet-grid td.is-readonly {
+  color: var(--text-mention-grey);
+}

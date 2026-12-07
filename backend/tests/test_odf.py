@@ -170,3 +170,10 @@ def test_classeur_et_presentation_corriges_ouverts_par_libreoffice(tmp_path):
                              check=False, capture_output=True, timeout=120)
         assert res.returncode == 0
         assert (tmp_path / "conv" / f"{src.stem}.{target}").stat().st_size > 0
+
+
+def test_ods_valeurs_pour_la_vue_en_grille(tmp_path):
+    ex = OdsAdapter().extract(make_odf(tmp_path / "c.ods", "ods", ODS_CONTENT))
+    # Valeur affichée (texte de la cellule) des nombres, sigles et formules.
+    assert ex.meta["cellules"] == {"feuille-1": {"B1": "12,5", "C1": "SNCF", "A4": "Libellé erreurr"}}
+    assert {s.group for s in ex.segments} == {"feuille-1"}

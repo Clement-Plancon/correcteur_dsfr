@@ -122,3 +122,11 @@ def test_fichier_corrige_ouvert_par_libreoffice(tmp_path):
     assert res.returncode == 0
     csv = (tmp_path / "conv" / "out.csv").read_text(encoding="utf-8", errors="replace")
     assert "Rapport final" in csv and "Les agent ont travailler." in csv
+
+
+def test_valeurs_pour_la_vue_en_grille(tmp_path):
+    ex = XlsxAdapter().extract(make_xlsx(tmp_path / "a.xlsx"))
+    vals = ex.meta["cellules"]
+    # Sigle, nombre et formule (valeur enregistrée) ; les cellules analysées n'y figurent pas.
+    assert vals["feuille-1"] == {"B1": "SNCF", "C1": "12.5", "B2": "Les agent x"}
+    assert set(vals) == {"feuille-1", "feuille-2"}

@@ -87,23 +87,16 @@ function Dropzone({ onFiles, maxMb, accept }: { onFiles(f: File[]): void; maxMb:
 
 /* ---------------------------------------------------------------- aperçu d'un segment */
 
-function SegmentView({
-  seg,
-  sugg,
-  decisions,
-  selected,
-  showCorrected,
-  onSelect,
-}: {
-  seg: Segment;
+interface MarkProps {
   sugg: Suggestion[];
   decisions: Map<string, DecisionPayload>;
   selected: string | null;
   showCorrected: boolean;
   onSelect(id: string): void;
-}) {
-  const text = seg.text;
-  // Découpage du texte en morceaux : texte simple / passage signalé (positions UTF-16).
+}
+
+/** Texte d'un segment découpé en passages simples et signalés (positions UTF-16). */
+function markedParts(text: string, { sugg, decisions, selected, showCorrected, onSelect }: MarkProps): React.ReactNode[] {
   const parts: React.ReactNode[] = [];
   let pos = 0;
   const sorted = [...sugg].sort((a, b) => a.start_utf16 - b.start_utf16 || a.end_utf16 - b.end_utf16);
@@ -123,6 +116,7 @@ function SegmentView({
         <button
           key={s.id}
           type="button"
+          data-suggestion={s.id}
           className={`doc-mark cm-sugg cm-sugg-${s.category} ${s.kind === "suggestion" ? "cm-sugg-optional" : ""} ${
             s.id === selected ? "cm-sugg-selected" : ""
           } ${d ? "is-decided" : ""}`}
@@ -136,6 +130,10 @@ function SegmentView({
     pos = s.end_utf16;
   }
   parts.push(text.slice(pos));
+  return parts.map((p, i) => <Fragment key={i}>{p}</Fragment>);
+}
+
+function SegmentView({ seg, ...marks }: MarkProps & { seg: Segment }) {
   return (
     <div className={`doc-segment ${seg.editable ? "" : "is-readonly"}`} data-kind={seg.kind}>
       <p className="doc-segment__label">
@@ -143,11 +141,112 @@ function SegmentView({
         {!seg.editable && " — lecture seule"}
       </p>
       <p className="doc-segment__text" lang="fr">
-        {parts.map((p, i) => (
-          <Fragment key={i}>{p}</Fragment>
-        ))}
+        {markedParts(seg.text, marks)}
       </p>
     </div>
+  );
+}
+
+/* ---------------------------------------------------------------- vue en grille (classeurs) */
+
+const MAX_GRID_ROWS = 500;
+const MAX_GRID_COLS = 60;
+
+function colIndex(letters: string) {
+  let n = 0;
+  for (const ch of letters) n = n * 26 + (ch.charCodeAt(0) - 64);
+  return n;
+}
+function colLetters(n: number) {
+  let out = "";
+  while (n > 0) {
+    const r = (n - 1) % 26;
+    out = String.fromCharCode(65 + r) + out;
+    n = Math.floor((n - 1) / 26);
+  }
+  return out;
+}
+const REF = /^([A-Z]{1,3})(\d{1,7})$/;
+
+function SheetGrid({
+  caption,
+  segments,
+  values,
+  suggestions,
+  ...marks
+}: Omit<MarkProps, "sugg"> & {
+  caption: string;
+  segments: Segment[];
+  values: Record<string, string>;
+  suggestions: Record<string, Suggestion[]>;
+}) {
+  const cells = new Map<string, { segs: Segment[]; value?: string }>();
+  let maxR = 1;
+  let maxC = 1;
+  const note = (ref: string) => {
+    const m = REF.exec(ref);
+    if (!m) return null;
+    maxR = Math.max(maxR, Number(m[2]));
+    maxC = Math.max(maxC, colIndex(m[1]));
+    if (!cells.has(ref)) cells.set(ref, { segs: [] });
+    return cells.get(ref)!;
+  };
+  for (const seg of segments) {
+    const ref = typeof seg.meta?.cell === "string" ? seg.meta.cell : "";
+    note(ref)?.segs.push(seg);
+  }
+  for (const [ref, v] of Object.entries(values)) {
+    const c = note(ref);
+    if (c && !c.segs.length) c.value = v;
+  }
+  const rows = Math.min(maxR, MAX_GRID_ROWS);
+  const cols = Math.min(maxC, MAX_GRID_COLS);
+  return (
+    <>
+      {(maxR > rows || maxC > cols) && (
+        <p className={fr.cx("fr-text--xs")}>
+          Grille limitée à {MAX_GRID_ROWS} lignes et {MAX_GRID_COLS} colonnes : les autres cellules restent accessibles dans la vue « Texte extrait ».
+        </p>
+      )}
+      <div className="sheet-grid__wrap">
+        <table className="sheet-grid">
+          <caption className="sr-only">{caption}</caption>
+          <thead>
+            <tr>
+              <td />
+              {Array.from({ length: cols }, (_, i) => (
+                <th key={i} scope="col">
+                  {colLetters(i + 1)}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: rows }, (_, r) => (
+              <tr key={r}>
+                <th scope="row">{r + 1}</th>
+                {Array.from({ length: cols }, (_, c) => {
+                  const ref = `${colLetters(c + 1)}${r + 1}`;
+                  const cell = cells.get(ref);
+                  if (!cell) return <td key={c} />;
+                  if (!cell.segs.length) return <td key={c} className="is-value">{cell.value}</td>;
+                  return (
+                    <td key={c} className={cell.segs.some((x) => !x.editable) ? "is-readonly" : ""} lang="fr">
+                      {cell.segs.map((seg, k) => (
+                        <Fragment key={seg.id}>
+                          {k > 0 && <br />}
+                          {markedParts(seg.text, { ...marks, sugg: suggestions[seg.id] ?? [] })}
+                        </Fragment>
+                      ))}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
 
@@ -166,7 +265,7 @@ function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [exportMsg, setExportMsg] = useState<{ ok: boolean; text: string } | null>(null);
   // Aperçu de mise en page (PDF.js) : « rendu » pour les documents bureautiques, « pdf » pour les PDF.
-  const [view, setView] = useState<"page" | "texte">("page");
+  const [view, setView] = useState<"page" | "grille" | "texte" | null>(null);
   const [zones, setZones] = useState<ZoneMap | null>(null);
   const [zoneInfo, setZoneInfo] = useState<{ found: number; total: number } | null>(null);
   const [layoutErr, setLayoutErr] = useState<string | null>(null);
@@ -206,7 +305,15 @@ function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
   }, [data, hidden]);
 
   const layoutKind = (data?.job.meta?.apercu as string | null | undefined) ?? null;
-  const layoutOn = layoutKind !== null && view === "page";
+  const gridValues = (data?.job.meta?.cellules as Record<string, Record<string, string>> | undefined) ?? null;
+  // Vue par défaut : grille pour un classeur, mise en page si disponible, sinon texte extrait.
+  const currentView = view ?? (gridValues ? "grille" : layoutKind ? "page" : "texte");
+  const layoutOn = layoutKind !== null && currentView === "page";
+  const gridOn = gridValues !== null && currentView === "grille";
+  useEffect(() => {
+    if (!gridOn || !selected) return;
+    document.querySelector<HTMLElement>(`.sheet-grid [data-suggestion="${CSS.escape(selected)}"]`)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [gridOn, selected, group]);
   useEffect(() => {
     if (!layoutOn || zones || layoutErr) return;
     previewZones(job)
@@ -374,12 +481,19 @@ function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
         {/* Aperçu */}
         <div className="workspace__preview">
           <div className="preview-toolbar">
-            {layoutKind && (
+            {(layoutKind || gridValues) && (
               <>
-                <Button size="small" priority={view === "page" ? "primary" : "secondary"} aria-pressed={view === "page"} onClick={() => setView("page")}>
-                  Mise en page
-                </Button>
-                <Button size="small" priority={view === "texte" ? "primary" : "secondary"} aria-pressed={view === "texte"} onClick={() => setView("texte")}>
+                {gridValues && (
+                  <Button size="small" priority={currentView === "grille" ? "primary" : "secondary"} aria-pressed={currentView === "grille"} onClick={() => setView("grille")}>
+                    Grille
+                  </Button>
+                )}
+                {layoutKind && (
+                  <Button size="small" priority={currentView === "page" ? "primary" : "secondary"} aria-pressed={currentView === "page"} onClick={() => setView("page")}>
+                    Mise en page
+                  </Button>
+                )}
+                <Button size="small" priority={currentView === "texte" ? "primary" : "secondary"} aria-pressed={currentView === "texte"} onClick={() => setView("texte")}>
                   Texte extrait
                 </Button>
                 <span className="preview-toolbar__sep" aria-hidden="true" />
@@ -412,7 +526,9 @@ function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
             </p>
           ) : (
           <p className={fr.cx("fr-text--xs", "fr-mb-1w")}>
-            Aperçu du texte extrait : la mise en page n’est pas représentée.
+            {gridOn && !q
+              ? "Vue en grille : cellules de texte analysées et, en gris, valeurs des autres cellules telles qu’enregistrées dans le fichier (sans format d’affichage pour les nombres et dates Excel)."
+              : "Aperçu du texte extrait : la mise en page n’est pas représentée."}
             {job.annotations
               ? " La copie annotée conserve le contenu de l’original et y ajoute les corrections en commentaires."
               : job.reinjection
@@ -442,6 +558,19 @@ function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
                 />
                 </Suspense>
               )}
+            </div>
+          ) : gridOn && !q ? (
+            <div className="preview-body preview-body--grid" style={{ fontSize: `${zoom}%` }}>
+              <SheetGrid
+                caption={groups.find((g) => g.id === group)?.label ?? ""}
+                segments={groupSegments}
+                values={gridValues?.[group ?? ""] ?? {}}
+                suggestions={visibleBySeg}
+                decisions={decisions}
+                selected={selected}
+                showCorrected={showCorrected}
+                onSelect={select}
+              />
             </div>
           ) : (
           <div className="preview-body" style={{ fontSize: `${zoom}%` }}>

@@ -175,6 +175,9 @@ class OdfAdapter(Adapter):
     def prepare(self, part: str, root: etree._Element) -> None:
         """Normalisation préalable de l'arbre (déterministe : appliquée à l'extraction et à la réinjection)."""
 
+    def start(self, part: str, root: etree._Element, ctx: dict) -> None:
+        """Préparation du contexte d'étiquetage avant le parcours des paragraphes d'une partie."""
+
     # -- commun --------------------------------------------------------------------------------
     def _check(self, pkg: Package) -> None:
         if pkg.has("META-INF/manifest.xml") and b"encryption-data" in pkg.read("META-INF/manifest.xml"):
@@ -192,6 +195,7 @@ class OdfAdapter(Adapter):
                 continue
             root = pkg.xml(part).getroot()
             self.prepare(part, root)
+            self.start(part, root, ctx)
             for idx, p in enumerate(el for el in root.iter(TP, TH)):
                 if _excluded(p):
                     continue
@@ -249,7 +253,11 @@ class OdfAdapter(Adapter):
         with Package(path) as pkg:
             segs, _ = self._segments(pkg)
             warnings, not_analyzed = self._inspect(pkg, segs)
-            return Extraction(segments=segs, warnings=warnings, not_analyzed=not_analyzed)
+            return Extraction(segments=segs, warnings=warnings, not_analyzed=not_analyzed,
+                              meta=self.extra_meta(pkg, segs))
+
+    def extra_meta(self, pkg: Package, segs: list[Segment]) -> dict:
+        return {}
 
     def apply(self, path: Path, edits: dict[str, list[Edit]], out: Path, segments: dict[str, dict]) -> ApplyReport:
         rep = ApplyReport(output_mime=self.mime)
@@ -396,6 +404,51 @@ class OdsAdapter(OdfAdapter):
 
     # Au-delà, une cellule répétée n'est pas dépliée : elle reste analysée mais non modifiable.
     MAX_UNFOLD = 1000
+    MAX_GRID_VALUES = 20_000
+
+    @staticmethod
+    def _tables(root: etree._Element) -> list[etree._Element]:
+        body = root.find(q("office", "body"))
+        return list(body.iter(q("table", "table"))) if body is not None else []
+
+    def start(self, part: str, root: etree._Element, ctx: dict) -> None:
+        # Feuilles numérotées dans l'ordre du classeur (vue en grille), y compris sans texte.
+        if part == "content.xml":
+            ctx["sheets"] = {}
+            for t in self._tables(root):
+                ctx["sheets"].setdefault(t.get(q("table", "name"), ""), len(ctx["sheets"]) + 1)
+
+    def extra_meta(self, pkg: Package, segs: list[Segment]) -> dict:
+        """Valeurs affichées des cellules non analysées (nombres, dates, formules), par feuille."""
+        root = pkg.xml("content.xml").getroot()
+        done = {(s.group, s.meta.get("cell")) for s in segs}
+        out: dict[str, dict[str, str]] = {}
+        budget = self.MAX_GRID_VALUES
+        names: dict[str, int] = {}
+        cell_tags = (q("table", "table-cell"), q("table", "covered-table-cell"))
+        for table in self._tables(root):
+            n = names.setdefault(table.get(q("table", "name"), ""), len(names) + 1)
+            group, vals, r = f"feuille-{n}", {}, 0
+            for row in table.iter(q("table", "table-row")):
+                rr = _repeat(row, "number-rows-repeated")
+                c = 0
+                for cell in row:
+                    if cell.tag not in cell_tags:
+                        continue
+                    rc = _repeat(cell, "number-columns-repeated")
+                    text = "\n".join("".join(p.itertext()) for p in cell.iter(TP, TH)).strip() or \
+                        cell.get(q("office", "value"), "")
+                    if text and rr * rc <= 50:
+                        for dr in range(rr):
+                            for dc in range(rc):
+                                ref = f"{col_name(c + dc + 1)}{r + dr + 1}"
+                                if (group, ref) not in done and budget > 0:
+                                    vals[ref] = text[:500]
+                                    budget -= 1
+                    c += rc
+                r += rr
+            out[group] = vals
+        return {"cellules": out}
 
     @staticmethod
     def _has_text(cell: etree._Element) -> bool:

@@ -31,6 +31,7 @@ RNS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
 OFFICE_DOC = REL + "officeDocument"
 MAX_CELL = 32767
+MAX_GRID_VALUES = 20_000  # valeurs non textuelles transmises pour la vue en grille
 # Caractères échappés par Excel (_x000D_ …) : le texte qui en contient n'est pas modifié.
 _ESCAPED = re.compile(r"_x[0-9A-Fa-f]{4}_")
 
@@ -206,7 +207,41 @@ class XlsxAdapter(Adapter):
                 warnings.append(Warning_("partage", "Certains textes figurent dans plusieurs cellules : chaque "
                                          "cellule est analysée et corrigée séparément.", "information"))
             return Extraction(segments=segs, warnings=warnings, not_analyzed=not_analyzed,
-                              meta={"sheets": len(workbook(pkg)[1])})
+                              meta={"sheets": len(workbook(pkg)[1]), "cellules": self._values(pkg, segs)})
+
+    def _values(self, pkg: Package, segs: list[Segment]) -> dict[str, dict[str, str]]:
+        """Valeurs des cellules non analysées (nombres, dates, formules, codes), par feuille, pour la
+        vue en grille : valeur enregistrée dans le fichier, sans le format d'affichage d'Excel."""
+        _main, sheets, shared = workbook(pkg)
+        sst = list(pkg.xml(shared).getroot().iter(SSI)) if shared else []
+        done = {sg.id for sg in segs}
+        out: dict[str, dict[str, str]] = {}
+        budget = MAX_GRID_VALUES
+        for sh in sheets:
+            vals: dict[str, str] = {}
+            for c in pkg.xml(sh["part"]).getroot().iter(SC):
+                ref = c.get("r", "")
+                if not ref or f"{sh['part']}#{ref}" in done:
+                    continue
+                t, v = c.get("t"), c.find(SV)
+                if t == "s" and v is not None and (v.text or "").strip().isdigit() and int(v.text) < len(sst):
+                    val = make_para(sst[int(v.text)]).text
+                elif t == "inlineStr" and c.find(SIS) is not None:
+                    val = make_para(c.find(SIS)).text
+                elif t == "b" and v is not None:
+                    val = "VRAI" if (v.text or "").strip() == "1" else "FAUX"
+                else:
+                    val = (v.text or "") if v is not None else ""
+                if not val:
+                    continue
+                vals[ref] = val[:500]
+                budget -= 1
+                if budget <= 0:
+                    break
+            out[f"feuille-{sh['n']}"] = vals
+            if budget <= 0:
+                break
+        return out
 
     def apply(self, path: Path, edits: dict[str, list[Edit]], out: Path, segments: dict[str, dict]) -> ApplyReport:
         rep = ApplyReport(output_mime=self.mime)
