@@ -100,7 +100,7 @@ consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
 - [x] O1 — Orientation automatique, redressement, amélioration du contraste.
 - [x] O2 — PDF hybrides (texte natif + pages ou zones numérisées).
 - [x] O3 — OCR des images intégrées aux documents Office.
-- [ ] O4 — Évaluation comparative des modèles OCR.
+- [x] O4 — Évaluation comparative des modèles OCR (ADR 0015, `evaluation/results/ocr.json`).
 
 ### P2 — Fonctions avancées
 - [x] F1 — Authentification OIDC / LDAP facultative (ADR 0014, `tests/test_auth.py`).

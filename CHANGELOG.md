@@ -9,6 +9,8 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- OCR : comparaison mesurée des modèles (`evaluation/ocr_benchmark.py`, `evaluation/results/ocr.json`) ;
+  modèle Tesseract « best » proposé en option (`deploy/docker-compose.ocr-best.yml`, ADR 0015).
 - Authentification facultative des utilisateurs (`AUTH_MODE=oidc` ou `ldap`, fichier
   `deploy/docker-compose.auth.yml`) : OpenID Connect (code + PKCE) ou annuaire LDAP (LDAPS ou
   StartTLS), session par cookie signé sans état, groupe d'administration donnant accès à

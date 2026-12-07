@@ -241,3 +241,15 @@
   (« aimable » : 3 sens et le prénom) et Antonymes (« grand » : 10 antonymes), source et
   licence affichées.
 
+## 2026-12-07 — O4 : comparaison des modèles OCR
+- Banc `evaluation/ocr_benchmark.py` : 28 pages de synthèse (4 polices × 7 états), CER/WER par
+  distance de Levenshtein bit-parallèle (Myers), vérifiée contre une programmation dynamique.
+- Défauts trouvés : premier passage du modèle `best` à CER 1,0, car son dossier tessdata n'avait
+  pas `configs/tsv` (sortie TSV vide) → `configs` et `tessconfigs` copiés depuis le paquet
+  Debian. Chargement local d'OnnxTR : `input_shape` en liste refusé → converti en tuple.
+- Résultats : prétraitement décisif (pages inclinées, pivotées, ombrées) ; `best` WER 0,023
+  contre 0,031 (fast) ; OnnxTR moins bon (alphabet sans ’ « » œ) et plus lent. Durées mesurées
+  sur une machine chargée : indicatives.
+- `deploy/docker-compose.ocr-best.yml` vérifié sur la pile : `tesseract --list-langs` lit
+  `/tessdata`, 21 formats sur 21 analysés (`scripts/verifier-formats.py`).
+

@@ -170,6 +170,37 @@ moteurs.
 Charge multi-utilisateur et dimensionnement : voir
 [ADMINISTRATION.md](ADMINISTRATION.md#mesure-de-charge) (`evaluation/results/charge.json`).
 
+## Reconnaissance de caractères (OCR)
+
+Mesure : `cd backend && uv run python ../evaluation/ocr_benchmark.py --tessdata-best … --onnxtr-python …
+--onnxtr-models …`, résultats dans `evaluation/results/ocr.json` (2026-12-07). Le corpus compte
+28 pages A4 de synthèse à 300 ppp, tirées des phrases du corpus de développement : 4 polices et
+7 états (propre, numérisation bruitée et compressée, basse résolution, petite police, page
+inclinée, éclairage irrégulier, page pivotée d'un quart de tour). Les durées sont mesurées sur
+un fil d'exécution.
+
+| Moteur et modèle | Taille | CER | CER normalisé | WER | s/page |
+|---|---|---|---|---|---|
+| Tesseract 5, `fra` fast (paquet Debian), avec prétraitement — **défaut** | 1,1 Mo | 0,0091 | 0,0053 | 0,0314 | 4,17 |
+| Tesseract 5, `fra` fast, sans prétraitement | 1,1 Mo | 0,1800 | 0,1767 | 0,2192 | 2,37 |
+| Tesseract 5, `fra` best, avec prétraitement | 4,0 Mo | 0,0089 | 0,0062 | 0,0233 | 5,16 |
+| OnnxTR (docTR) db_resnet50 + crnn_vgg16_bn | 164 Mo | 0,0146 | 0,0077 | 0,0802 | 9,22 |
+| OnnxTR (docTR) db_resnet50 + parseq multilingue | 198 Mo | 0,0234 | 0,0174 | 0,1064 | 47,05 |
+
+Lecture :
+- Le prétraitement est l'apport principal. Sur les pages inclinées, à éclairage irrégulier ou
+  pivotées, le CER normalisé passe de 0,37–0,60 à moins de 0,01. Sur les pages droites, rien ne change.
+- Le modèle `best` lit mieux les mots (WER 0,023 contre 0,031) pour un CER équivalent, au prix
+  de 24 % de temps en plus. Il est proposé en option (`deploy/docker-compose.ocr-best.yml`).
+- Les modèles OnnxTR ne font pas mieux que Tesseract : leur alphabet ne contient ni « ’ », ni
+  « « » », ni « œ ». Ils sont aussi 2 à 10 fois plus lents et pèsent 40 à 150 fois plus lourd.
+  Ils ne sont pas retenus (ADR 0015).
+- Les durées sont indicatives : elles ont été mesurées sur une machine virtuelle à 4 vCPU
+  partagés, pendant que d'autres calculs tournaient. Seul leur ordre de grandeur est significatif.
+- Limites : les pages sont synthétiques et dactylographiées. Il n'y a ni écriture manuscrite,
+  ni tableau complexe, ni vraie numérisation. Ces chiffres ne remplacent pas une mesure sur
+  les documents de l'organisation.
+
 ## Limites de l'évaluation
 
 - Le corpus **réel** provient d'une seule source (corrections de Wikipédia,

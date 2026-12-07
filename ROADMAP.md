@@ -52,6 +52,7 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ Prétraitement des numérisations : orientation, redressement, contraste et fond irrégulier
 - ✅ PDF hybrides (images des pages à texte natif) et texte des images des documents bureautiques (lecture seule)
 - ✅ Correction directe lorsque fiable (ADR 0012), copie annotée pour le reste
+- ✅ Comparaison des modèles OCR (Tesseract fast/best, OnnxTR) : `fast` par défaut, `best` en option (ADR 0015)
 
 ## Phase 6 — Consolidation
 - ✅ Test de charge reproductible (`scripts/charge.py`, résultats dans `docs/ADMINISTRATION.md`)
