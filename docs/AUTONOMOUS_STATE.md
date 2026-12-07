@@ -14,8 +14,9 @@ le détail technique reste dans `WORKLOG.md`.
   des PDF, objets PowerPoint, EPUB et EML). OCR : O1–O3 terminés (prétraitement, PDF
   hybrides, images des documents), O4 (comparaison de modèles, ADR 0015) terminés.
   P2 : F1 à F4 terminés (F4 : reclassement contextuel livré ; style par modèle de langue
-  mesuré nuisible, non livré, ADR 0008). Reste la clôture Z1 (audit, installation vierge,
-  paquet final, demande de fusion).
+  mesuré nuisible, non livré, ADR 0008). Z1 terminé : audit indépendant, paquet final,
+  installation vierge, demande de fusion. Seul critère ouvert : objectif chiffré de qualité
+  linguistique (0,95 / 0,90) non atteint, bloquant pour la publication de la 1.0.0.
 
 ## Preuves
 
@@ -287,3 +288,15 @@ Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-
 - Revue de sécurité indépendante de l'authentification et de la relecture : 1 défaut moyen
   (adresse client falsifiable → limitation des tentatives contournable) et 10 mineurs,
   corrigés et testés (`WORKLOG.md`).
+
+### Z1 — Clôture (2026-12-07)
+- Audit indépendant en lecture seule : 9 défauts confirmés (chiffres non sourcés, garde-fou des
+  noms propres, encodages TXT, registre interne à la mise à jour, sauvegarde des secrets,
+  contrôle d'origine, chiffres OCR), tous corrigés ; variantes remesurées
+  (`dev_ngrams.json`, `dev_lt69.json`, `dev_sans_regles.json`).
+- Paquet final : `scripts/build.sh && scripts/export-airgap.sh` ; défauts trouvés au rejeu
+  (image `ia` construite sans le miroir, absente du SBOM, empreinte du .tar à chemin absolu)
+  corrigés. `E2E=1 FORMATS=1 scripts/test-installation-vierge.sh` : empreinte vérifiée hors du
+  poste, installation et vérification réussies, 38 tests Playwright, 21 formats sur 21.
+- Intégration continue : test de rendu PowerPoint corrigé (retours à la ligne du rendu).
+- Tests : 218 (API), 14 (interface), 38 (bout en bout).

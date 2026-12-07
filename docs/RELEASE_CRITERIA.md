@@ -115,5 +115,7 @@ consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
   correctes ; non livré, impossibilité documentée (ADR 0008, `docs/LIMITATIONS.md`).
 
 ### Clôture
-- [ ] Z1 — Audit indépendant complet, paquet de distribution final, demande de
-  fusion vers `main`.
+- [x] Z1 — Audit indépendant complet (2 revues, défauts corrigés, `WORKLOG.md`), paquet de
+  distribution final reconstruit et installé à vierge (38 tests de bout en bout, 21 formats),
+  demande de fusion vers `main`. La 1.0.0 reste non publiée tant que l'objectif chiffré de
+  qualité linguistique n'est pas atteint (section P1 ci-dessus).
