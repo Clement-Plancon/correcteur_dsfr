@@ -77,7 +77,9 @@ L'interface propose, pour les documents, trois vues des signalements :
 | Anciens formats Office (`.doc`, `.dot`, `.xls`, `.xlt`, `.ppt`, `.pot`, `.pps`) | Après conversion en DOCX, XLSX, PPTX | Oui, **au format moderne** | **Pris en charge par conversion** (service facultatif) |
 | RTF (`.rtf`) | Après conversion en DOCX | Oui, **au format DOCX** | **Pris en charge par conversion** (service facultatif) |
 | HTML (`.html`, `.htm`, `.xhtml`) | Texte visible (hors code, scripts, attributs) | Oui, source inchangé hors corrections | **Pris en charge, avec limites** |
-| PDF | Texte des pages (natif, ou lu par OCR pour les pages numérisées), hors en-têtes et pieds de page répétés | Non : **copie annotée** (corrections surlignées et commentées), texte corrigé, rapport | **Pris en charge, avec limites** |
+| EPUB (`.epub`, sans DRM) | Chapitres XHTML dans l'ordre de lecture (texte visible) | Oui, seuls les caractères corrigés réécrits | **Pris en charge, avec limites** |
+| Courriel (`.eml`) | Objet, corps texte et HTML (hors texte cité, pièces jointes) | Oui, seule la partie corrigée ré-encodée | **Pris en charge, avec limites** |
+| PDF | Texte des pages (natif, ou lu par OCR pour les pages numérisées), hors en-têtes et pieds de page répétés | **Copie annotée**, ou **correction directe** du texte lorsqu'elle est fiable (le reste annoté) ; texte corrigé, rapport | **Pris en charge, avec limites** |
 | Images (PNG, JPEG, TIFF, WebP) | Texte lu par OCR local (Tesseract) | Non : texte corrigé et rapport | **Pris en charge, avec limites** (si l'OCR est activé) |
 
 ## Détail : Word (DOCX)
@@ -243,6 +245,45 @@ corrigés sont réécrits (vérifié par un test d'égalité complète du source
 - L'encodage d'origine est conservé (UTF-8 ou Windows-1252) ; un caractère non
   représentable est écrit sous forme de référence numérique.
 - Le texte produit dynamiquement par des scripts n'est pas analysé.
+
+## Détail : EPUB
+
+Archive ZIP dont l'épine (`spine`) du paquet OPF donne l'ordre de lecture. Chaque
+chapitre XHTML est analysé et corrigé comme une page HTML (voir ci-dessus) ; seuls
+les chapitres corrigés sont réécrits, toutes les autres parties (dont `mimetype`,
+toujours en tête et non compressé) sont recopiées octet pour octet.
+
+- Refusés : EPUB protégés par DRM (chapitres chiffrés dans `encryption.xml`),
+  chapitres contenant des déclarations d'entités. Les polices simplement masquées
+  (obfuscation) sont recopiées sans modification.
+- Non analysés : métadonnées (titre, auteur, description), images, attributs
+  (textes alternatifs), titres de fichier (`<title>`).
+- Une correction qui rendrait un chapitre non bien formé (XML) n'est pas appliquée.
+- La table des matières (`nav`, NCX) n'est pas mise à jour : un titre corrigé
+  dans le chapitre garde son ancienne forme dans la table des matières (signalé).
+- Un livre signé (`signatures.xml`) perd la validité de sa signature (signalé).
+
+## Détail : courriels (EML)
+
+Le message est découpé en parties MIME **sur ses octets**, sans re-sérialisation :
+en-têtes, frontières, pièces jointes et parties non corrigées restent identiques
+octet pour octet (vérifié par les tests) ; seule la partie corrigée est décodée
+puis ré-encodée avec son codage d'origine (quoted-printable, base64, 7 ou 8 bits).
+Si une partie en 7 bits ou en US-ASCII reçoit un caractère accentué, elle passe en
+quoted-printable ou en UTF-8 et son en-tête est mis à jour.
+
+- Analysés : objet (en-tête `Subject`, réécrit en mot encodé RFC 2047 s'il n'est
+  pas en ASCII), corps texte (paragraphes séparés par une ligne vide) et corps HTML
+  (texte visible).
+- Version HTML et version texte (`multipart/alternative`) : la version HTML est
+  analysée ; chaque correction est reportée dans la version texte lorsque le
+  paragraphe y figure à l'identique (aux retours à la ligne près), sinon un
+  avertissement indique le nombre de paragraphes non reportés.
+- Jamais analysés : texte cité (lignes commençant par « > ») et signature après
+  « -- » dans la version texte, expéditeur, destinataires et autres en-têtes,
+  pièces jointes (à déposer séparément), messages transférés en pièce jointe.
+- Refusés : messages chiffrés (S/MIME, OpenPGP). Un message signé (S/MIME,
+  OpenPGP, DKIM) n'a plus de signature valide après correction (signalé).
 
 ## Détail : PDF
 

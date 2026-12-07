@@ -31,7 +31,7 @@ partie de 1.0.0 (`docs/RELEASE_CRITERIA.md`, section 7).
 | 20 | P1 | Nouveau corpus de test indépendant + erreurs humaines réelles | L1 | ⬜ |
 | 21 | P1 | n-grammes, moteurs récents, orchestrateur (classement, faux positifs, accords) | L2–L4 | ⬜ |
 | 22 | P1 | PDF.js, aperçus Office/ODF, aperçu Excel par cellule | D1, D2 | ⬜ |
-| 23 | P1 | Correction directe PDF, PPTX (graphiques, masques), débordements, EPUB/EML | D3–D5 | ⬜ |
+| 23 | P1 | Correction directe PDF, PPTX (graphiques, masques), débordements, EPUB/EML | D3–D5 | ✅ |
 | 24 | P1 | OCR : orientation, redressement, contraste, PDF hybrides, images Office, modèles | O1–O4 | ⬜ |
 | 25 | P2 | OIDC/LDAP, définitions/antonymes, modèles locaux, style | F1–F4 | ⬜ |
 | 26 | — | Audit indépendant, paquet final, demande de fusion | Z1 | ⬜ |

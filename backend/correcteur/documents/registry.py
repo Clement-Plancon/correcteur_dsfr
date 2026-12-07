@@ -48,6 +48,10 @@ def _load() -> None:
             register(a)
         from .html_adapter import HtmlAdapter
         register(HtmlAdapter())
+        from .epub_adapter import EpubAdapter
+        register(EpubAdapter())
+        from .eml_adapter import EmlAdapter
+        register(EmlAdapter())
         from .pdf_adapter import PdfAdapter
         register(PdfAdapter())
         from .image_adapter import IMAGE_FORMATS

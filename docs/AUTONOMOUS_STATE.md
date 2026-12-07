@@ -10,9 +10,8 @@ le détail technique reste dans `WORKLOG.md`.
 - Environnement : au redémarrage du poste, le démon Docker ne démarre pas seul
   (fichier `/var/run/docker.pid` périmé) : `rm -f /var/run/docker.pid; dockerd &`.
 - Qualité linguistique (L1–L4) terminée et mesurée ; objectif chiffré non atteint.
-  Documents : D1–D4 terminés (aperçus PDF.js, grille des classeurs, correction directe
-  des PDF, objets PowerPoint) ; en cours : D5,
-  puis OCR, P2, clôture.
+  Documents : D1–D5 terminés (aperçus PDF.js, grille des classeurs, correction directe
+  des PDF, objets PowerPoint, EPUB et EML) ; en cours : OCR, puis P2, clôture.
 
 ## Preuves
 
@@ -259,3 +258,9 @@ Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-
   cache incohérent et dessin désynchronisé refusés, débordement estimé, rendu LibreOffice
   après correction contrôlé (texte corrigé présent, ancien texte absent).
 - Rendu avant/après relu visuellement (graphique, SmartArt, mention du masque).
+
+### D5 — EPUB et EML
+- `uv run pytest -q tests/test_epub.py tests/test_eml.py` : 13 réussis (épine OPF, DRM
+  refusé, parties non corrigées identiques octet pour octet, `mimetype` en tête ; courriels
+  en quoted-printable, base64, 8 bits, objet RFC 2047, report HTML → texte, chiffrement
+  refusé, pièce jointe intacte).

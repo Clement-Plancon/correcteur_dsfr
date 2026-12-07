@@ -96,7 +96,7 @@ export function HelpPage() {
             ))}
           </ul>
           <p>
-            Les formats absents de cette liste (par exemple EPUB, courriels, archives)
+            Les formats absents de cette liste (par exemple archives, messages Outlook .msg)
             sont refusés. Les limites propres à chaque format sont indiquées ci-dessus et dans le rapport de
             chaque document ; votre administrateur dispose du détail complet dans la documentation
             d’installation.

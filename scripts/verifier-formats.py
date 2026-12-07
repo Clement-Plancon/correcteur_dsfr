@@ -29,7 +29,15 @@ from lxml import etree
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "backend"))
-from tests.office_fixtures import ODT_CONTENT, ODT_STYLES, make_docx, make_odf, make_pptx, make_xlsx
+from tests.office_fixtures import (
+    ODT_CONTENT,
+    ODT_STYLES,
+    make_docx,
+    make_epub,
+    make_odf,
+    make_pptx,
+    make_xlsx,
+)
 
 FIX = ROOT / "backend" / "tests" / "fixtures"
 SOFFICE = shutil.which("soffice")
@@ -59,6 +67,11 @@ def samples(tmp: Path) -> dict[str, Path | None]:
     s["odp"] = _soffice_convert(s["pptx"], "odp", tmp)
     s["ods"] = _soffice_convert(s["xlsx"], "ods", tmp)
     s["html"] = FIX / "exemple.html"
+    s["epub"] = make_epub(tmp / "a.epub", None)
+    (tmp / "a.eml").write_bytes(("From: agent@exemple.fr\nTo: service@exemple.fr\nSubject: Essai\n"
+                                 "MIME-Version: 1.0\nContent-Type: text/plain; charset=utf-8\n"
+                                 f"Content-Transfer-Encoding: 8bit\n\n{TEXTE}\n").encode())
+    s["eml"] = tmp / "a.eml"
     s["pdf"] = FIX / "exemple.pdf"
     page = pdfium.PdfDocument(str(FIX / "exemple.pdf"))[0].render(scale=200 / 72).to_pil().convert("L")
     for fmt, ext in (("png", "png"), ("jpeg", "jpg"), ("tiff", "tif"), ("webp", "webp")):
@@ -75,7 +88,7 @@ def samples(tmp: Path) -> dict[str, Path | None]:
 def check_output(fmt: str, data: bytes, replacement: str, tmp: Path, kind: str) -> list[str]:
     """Contrôles du fichier produit ; renvoie la liste des problèmes."""
     problems = []
-    if kind == "texte" or fmt in ("txt", "md", "csv", "html"):
+    if kind == "texte" or fmt in ("txt", "md", "csv", "html", "eml"):
         text = data.decode("utf-8", "replace")
         if replacement not in text:
             problems.append("correction absente du fichier")
@@ -90,7 +103,7 @@ def check_output(fmt: str, data: bytes, replacement: str, tmp: Path, kind: str) 
                 problems.append("archive corrompue")
             xml_text = []
             for n in z.namelist():
-                if n.endswith(".xml"):
+                if n.endswith((".xml", ".xhtml")):
                     etree.fromstring(z.read(n))  # XML bien formé
                     xml_text.append(z.read(n).decode("utf-8", "replace"))
             if replacement not in "".join(xml_text):
@@ -98,7 +111,7 @@ def check_output(fmt: str, data: bytes, replacement: str, tmp: Path, kind: str) 
     except (zipfile.BadZipFile, etree.XMLSyntaxError) as exc:
         problems.append(f"fichier illisible : {exc.__class__.__name__}")
         return problems
-    if SOFFICE:
+    if SOFFICE and fmt != "epub":
         out_ext = {"doc": "docx", "xls": "xlsx", "ppt": "pptx", "rtf": "docx"}.get(fmt, fmt)
         f = tmp / f"sortie.{out_ext}"
         f.write_bytes(data)

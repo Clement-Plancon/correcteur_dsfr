@@ -9,6 +9,10 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- EPUB (sans DRM) : chapitres analysés dans l'ordre de lecture et corrigés comme des pages
+  HTML, le reste de l'archive recopié octet pour octet. Courriels EML : objet, corps texte et
+  HTML ; seule la partie MIME corrigée est ré-encodée, correction de la version HTML reportée
+  dans la version texte ; messages chiffrés refusés.
 - PowerPoint : graphiques (titres, noms de séries, catégories, corrigés aussi dans le
   classeur incorporé), SmartArt (données et dessin affiché), zones de texte fixes des
   masques et dispositions ; estimation du débordement des zones après correction.

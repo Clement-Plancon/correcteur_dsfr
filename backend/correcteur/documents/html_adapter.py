@@ -230,6 +230,61 @@ def _escape(s: str) -> str:
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+def rewrite(src: str, edits: dict[str, list[Edit]], segments: dict[str, dict], rep: ApplyReport) -> str:
+    """Source HTML corrigé : seules les étendues des caractères corrigés sont réécrites.
+
+    ``segments[sid]["meta"]["index"]`` désigne le bloc ; un bloc dont le texte a changé est ignoré."""
+    blocks, _ = parse(src)
+    raw_edits: list[tuple[int, int, str]] = []
+    fmt_warn = 0
+    for sid, lst in edits.items():
+        idx = segments.get(sid, {}).get("meta", {}).get("index")
+        if idx is None or idx >= len(blocks) or blocks[idx].text != segments[sid]["text"]:
+            rep.skipped += [{"suggestion_id": e.suggestion_id, "reason": "paragraphe introuvable ou modifié"}
+                            for e in lst]
+            continue
+        chars = blocks[idx].chars
+        kept, bad = plan_edits(lst, len(chars))
+        rep.skipped += bad
+        for e in kept:
+            span = chars[e.start:e.end]
+            if any(c.protected for c in span):
+                rep.skipped.append({"suggestion_id": e.suggestion_id,
+                                    "reason": "le passage contient un saut de ligne ou une entité composée"})
+                continue
+            repl = _escape(e.replacement)
+            if not span:  # insertion
+                at = chars[e.start - 1].end if e.start > 0 else chars[0].start
+                raw_edits.append((at, at, repl))
+            else:
+                # Le passage peut traverser des balises en ligne : remplacement dans le premier
+                # morceau de texte, suppression du reste dans les morceaux suivants.
+                groups: list[list[Char]] = []
+                for c in span:
+                    if groups and groups[-1][-1].end == c.start:
+                        groups[-1].append(c)
+                    else:
+                        groups.append([c])
+                raw_edits.append((groups[0][0].start, groups[0][-1].end, repl))
+                for g in groups[1:]:
+                    raw_edits.append((g[0].start, g[-1].end, ""))
+                if len({c.ctx for c in span}) > 1:
+                    fmt_warn += 1
+            rep.applied.append(e.suggestion_id)
+    out_text = src
+    prev = len(src) + 1
+    for a, b, r in sorted(raw_edits, key=lambda t: (t[0], t[1]), reverse=True):
+        if b > prev:  # garde-fou : jamais de chevauchement dans le source
+            raise DocumentError("Corrections incompatibles dans le source HTML.")
+        out_text = out_text[:a] + r + out_text[b:]
+        prev = a
+    if fmt_warn:
+        rep.warnings.append(Warning_("mise_en_forme", f"{fmt_warn} correction(s) portent sur un passage dont "
+                                     "la mise en forme varie : le texte corrigé prend la mise en forme du début "
+                                     "du passage.", "avertissement"))
+    return out_text
+
+
 class HtmlAdapter(Adapter):
     format_id = "html"
     label = "Page HTML"
@@ -278,55 +333,8 @@ class HtmlAdapter(Adapter):
 
     def apply(self, path: Path, edits: dict[str, list[Edit]], out: Path, segments: dict[str, dict]) -> ApplyReport:
         src, enc = self._read(path)
-        blocks, _ = parse(src)
         rep = ApplyReport(output_mime=self.mime)
-        raw_edits: list[tuple[int, int, str]] = []
-        fmt_warn = 0
-        for sid, lst in edits.items():
-            idx = segments.get(sid, {}).get("meta", {}).get("index")
-            if idx is None or idx >= len(blocks) or blocks[idx].text != segments[sid]["text"]:
-                rep.skipped += [{"suggestion_id": e.suggestion_id, "reason": "paragraphe introuvable ou modifié"}
-                                for e in lst]
-                continue
-            chars = blocks[idx].chars
-            kept, bad = plan_edits(lst, len(chars))
-            rep.skipped += bad
-            for e in kept:
-                span = chars[e.start:e.end]
-                if any(c.protected for c in span):
-                    rep.skipped.append({"suggestion_id": e.suggestion_id,
-                                        "reason": "le passage contient un saut de ligne ou une entité composée"})
-                    continue
-                repl = _escape(e.replacement)
-                if not span:  # insertion
-                    at = chars[e.start - 1].end if e.start > 0 else chars[0].start
-                    raw_edits.append((at, at, repl))
-                else:
-                    # Le passage peut traverser des balises en ligne : remplacement dans le premier
-                    # morceau de texte, suppression du reste dans les morceaux suivants.
-                    groups: list[list[Char]] = []
-                    for c in span:
-                        if groups and groups[-1][-1].end == c.start:
-                            groups[-1].append(c)
-                        else:
-                            groups.append([c])
-                    raw_edits.append((groups[0][0].start, groups[0][-1].end, repl))
-                    for g in groups[1:]:
-                        raw_edits.append((g[0].start, g[-1].end, ""))
-                    if len({c.ctx for c in span}) > 1:
-                        fmt_warn += 1
-                rep.applied.append(e.suggestion_id)
-        out_text = src
-        prev = len(src) + 1
-        for a, b, r in sorted(raw_edits, key=lambda t: (t[0], t[1]), reverse=True):
-            if b > prev:  # garde-fou : jamais de chevauchement dans le source
-                raise DocumentError("Corrections incompatibles dans le source HTML.")
-            out_text = out_text[:a] + r + out_text[b:]
-            prev = a
-        if fmt_warn:
-            rep.warnings.append(Warning_("mise_en_forme", f"{fmt_warn} correction(s) portent sur un passage dont "
-                                         "la mise en forme varie : le texte corrigé prend la mise en forme du début "
-                                         "du passage.", "avertissement"))
+        out_text = rewrite(src, edits, segments, rep)
         # Caractère non représentable dans l'encodage d'origine : référence numérique HTML.
         out.write_bytes(out_text.encode(enc, "xmlcharrefreplace"))
         rep.output_name = path.name

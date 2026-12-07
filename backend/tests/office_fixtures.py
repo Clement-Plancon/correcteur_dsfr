@@ -325,3 +325,60 @@ def make_odf(path: Path, kind: str, content: str, styles: str | None = None,
         for k, v in extra.items():
             zf.writestr(k, v)
     return path
+
+
+# --- EPUB ---------------------------------------------------------------------------------------
+
+EPUB_CH1 = """<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="fr">
+<head><title>Chapitre premier</title><link rel="stylesheet" href="style.css"/></head>
+<body>
+  <h1>Le dépard</h1>
+  <p>Les voyageur sont <em>arrivés</em> au port&#160;; la mer était calme.</p>
+  <p>Ils ont pris le bateau &amp; le train.</p>
+</body>
+</html>
+"""
+EPUB_CH2 = """<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><title>Deux</title></head>
+<body><h2>Le retour</h2><p>Ils sont rentrés le lendemin.</p><pre>code &lt;ignoré&gt;</pre></body></html>
+"""
+EPUB_NAV = """<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops"><head><title>Table</title></head>
+<body><nav epub:type="toc"><ol><li><a href="ch1.xhtml">Le dépard</a></li><li><a href="ch2.xhtml">Le retour</a></li>
+</ol></nav></body></html>
+"""
+EPUB_OPF = """<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id">
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">urn:uuid:1</dc:identifier>
+<dc:title>Récit</dc:title><dc:language>fr</dc:language><meta property="dcterms:modified">2026-01-01T00:00:00Z</meta>
+</metadata>
+<manifest>
+<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
+<item id="c1" href="ch1.xhtml" media-type="application/xhtml+xml"/>
+<item id="c2" href="ch2.xhtml" media-type="application/xhtml+xml"/>
+<item id="css" href="style.css" media-type="text/css"/>
+</manifest>
+<spine><itemref idref="c1"/><itemref idref="c2"/></spine>
+</package>
+"""
+EPUB_PARTS = {
+    "META-INF/container.xml": (
+        '<?xml version="1.0"?><container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">'
+        '<rootfiles><rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/>'
+        '</rootfiles></container>'),
+    "OEBPS/content.opf": EPUB_OPF,
+    "OEBPS/nav.xhtml": EPUB_NAV,
+    "OEBPS/ch1.xhtml": EPUB_CH1,
+    "OEBPS/ch2.xhtml": EPUB_CH2,
+    "OEBPS/style.css": "p { text-indent: 1em; }",
+}
+
+
+def make_epub(path: Path, parts: dict[str, str | bytes] | None = None) -> Path:
+    with zipfile.ZipFile(path, "w") as zf:
+        zf.writestr(zipfile.ZipInfo("mimetype"), "application/epub+zip")  # en tête, non compressé
+        for name, data in {**EPUB_PARTS, **(parts or {})}.items():
+            zf.writestr(name, data, compress_type=zipfile.ZIP_DEFLATED)
+    return path

@@ -29,7 +29,7 @@ peuvent pas envoyer leurs textes à un service en ligne.
   corrigé est réécrit dans le fichier (cas limites signalés, voir
   `docs/FORMAT_SUPPORT.md`), l'original n'est jamais modifié.
   Formats : TXT, Markdown, CSV, Word (DOCX), PowerPoint (PPTX), Excel (XLSX),
-  OpenDocument (ODT, ODP, ODS), HTML, PDF (copie annotée ou correction directe lorsqu’elle est fiable), images et PDF numérisés par OCR local ; DOC, XLS, PPT et RTF par conversion (service
+  OpenDocument (ODT, ODP, ODS), HTML, EPUB, courriels EML, PDF (copie annotée ou correction directe lorsqu’elle est fiable), images et PDF numérisés par OCR local ; DOC, XLS, PPT et RTF par conversion (service
   facultatif, fichier corrigé au format moderne). Détail et limites :
   [docs/FORMAT_SUPPORT.md](docs/FORMAT_SUPPORT.md).
 - Dictionnaire personnel (dans le navigateur) et dictionnaires d'instance.

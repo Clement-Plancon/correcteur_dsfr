@@ -26,7 +26,7 @@ to an online service.
   degraded mode when an engine is unavailable.
 - Document correction **preserving formatting**: only corrected text nodes
   are rewritten (edge cases are reported, see `docs/FORMAT_SUPPORT.md`); the original file is never modified. Formats: TXT, Markdown,
-  CSV, DOCX, PPTX, XLSX, ODT, ODP, ODS, HTML, PDF (annotated copy, or direct correction where reliable), images and scanned PDFs through local OCR; DOC, XLS, PPT and RTF through an optional
+  CSV, DOCX, PPTX, XLSX, ODT, ODP, ODS, HTML, EPUB, EML e-mails, PDF (annotated copy, or direct correction where reliable), images and scanned PDFs through local OCR; DOC, XLS, PPT and RTF through an optional
   LibreOffice conversion service (output in the modern format) — see
   [docs/FORMAT_SUPPORT.md](docs/FORMAT_SUPPORT.md) for exact support and limits.
 - Personal (browser) and instance dictionaries; conjugation, synonyms,

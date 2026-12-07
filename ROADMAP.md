@@ -38,6 +38,7 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ XLSX (cellules de texte uniquement ; limites : `docs/FORMAT_SUPPORT.md`)
 - ✅ ODT, ODP, ODS (limites : `docs/FORMAT_SUPPORT.md`)
 - ✅ HTML (réécriture des seuls caractères corrigés)
+- ✅ EPUB sans DRM (chapitres XHTML) et courriels EML (objet, corps texte et HTML, seule la partie corrigée ré-encodée)
 - ✅ Formats historiques via LibreOffice (DOC, XLS, PPT, RTF), conteneur dédié facultatif (ADR 0009)
 - 🔶 Tests de fidélité : parties inchangées identiques octet pour octet, ouverture par LibreOffice
 - ✅ Tests de fidélité avec rendu visuel avant/après (DOCX, PPTX, XLSX, ODT : seule la zone corrigée change)

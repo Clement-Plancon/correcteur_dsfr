@@ -1,5 +1,5 @@
 {
- "date": "2026-12-05",
+ "date": "2026-12-07",
  "fonctions": {
   "documents": true,
   "ocr": true,
@@ -15,7 +15,7 @@
    "export": "document",
    "fichier": "txt",
    "signalements": 2,
-   "duree_s": 0.6
+   "duree_s": 0.7
   },
   {
    "format": "md",
@@ -25,7 +25,7 @@
    "export": "document",
    "fichier": "md",
    "signalements": 2,
-   "duree_s": 0.6
+   "duree_s": 0.7
   },
   {
    "format": "csv",
@@ -35,7 +35,7 @@
    "export": "document",
    "fichier": "csv",
    "signalements": 3,
-   "duree_s": 0.6
+   "duree_s": 0.7
   },
   {
    "format": "docx",
@@ -45,7 +45,7 @@
    "export": "document",
    "fichier": "docx",
    "signalements": 9,
-   "duree_s": 1.4
+   "duree_s": 1.1
   },
   {
    "format": "pptx",
@@ -55,7 +55,7 @@
    "export": "document",
    "fichier": "pptx",
    "signalements": 4,
-   "duree_s": 0.8
+   "duree_s": 1.0
   },
   {
    "format": "xlsx",
@@ -64,8 +64,8 @@
    "detail": null,
    "export": "document",
    "fichier": "xlsx",
-   "signalements": 6,
-   "duree_s": 0.8
+   "signalements": 9,
+   "duree_s": 1.0
   },
   {
    "format": "odt",
@@ -85,7 +85,7 @@
    "export": "document",
    "fichier": "odp",
    "signalements": 4,
-   "duree_s": 0.9
+   "duree_s": 1.0
   },
   {
    "format": "ods",
@@ -95,7 +95,7 @@
    "export": "document",
    "fichier": "ods",
    "signalements": 9,
-   "duree_s": 0.8
+   "duree_s": 1.0
   },
   {
    "format": "html",
@@ -105,7 +105,27 @@
    "export": "document",
    "fichier": "html",
    "signalements": 9,
-   "duree_s": 0.6
+   "duree_s": 0.7
+  },
+  {
+   "format": "epub",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "document",
+   "fichier": "epub",
+   "signalements": 3,
+   "duree_s": 0.7
+  },
+  {
+   "format": "eml",
+   "ok": true,
+   "etape": "contrôle",
+   "detail": null,
+   "export": "document",
+   "fichier": "eml",
+   "signalements": 2,
+   "duree_s": 0.8
   },
   {
    "format": "pdf",
@@ -115,7 +135,7 @@
    "export": "document",
    "fichier": "pdf",
    "signalements": 4,
-   "duree_s": 0.7
+   "duree_s": 0.9
   },
   {
    "format": "png",
@@ -145,7 +165,7 @@
    "export": "texte",
    "fichier": "txt",
    "signalements": 5,
-   "duree_s": 1.0
+   "duree_s": 1.1
   },
   {
    "format": "webp",
@@ -165,7 +185,7 @@
    "export": "document",
    "fichier": "docx",
    "signalements": 8,
-   "duree_s": 1.4
+   "duree_s": 1.6
   },
   {
    "format": "xls",
@@ -174,8 +194,8 @@
    "detail": null,
    "export": "document",
    "fichier": "xlsx",
-   "signalements": 4,
-   "duree_s": 0.8
+   "signalements": 6,
+   "duree_s": 1.5
   },
   {
    "format": "ppt",
@@ -185,7 +205,7 @@
    "export": "document",
    "fichier": "pptx",
    "signalements": 4,
-   "duree_s": 0.8
+   "duree_s": 1.5
   },
   {
    "format": "rtf",
@@ -195,7 +215,7 @@
    "export": "document",
    "fichier": "docx",
    "signalements": 8,
-   "duree_s": 1.4
+   "duree_s": 1.6
   }
  ]
 }

@@ -192,3 +192,14 @@
   des cellules du classeur réécrivait la copie d'origine par-dessus la copie corrigée.
   Débordement : estimation avant/après avec la police intégrée à Pillow (aucune ressource
   externe), alerte seulement si la correction ajoute des lignes dans une zone fixe.
+
+## 2026-12-07 — D5 : EPUB et EML
+- EPUB : `epub_adapter.py` lit `container.xml` → OPF → épine ; chaque chapitre passe par
+  `html_adapter.parse`/`rewrite` (fonction extraite de l'adaptateur HTML). DRM refusé
+  (`encryption.xml` visant un chapitre), entités refusées, correction rendant le XHTML mal
+  formé écartée ; seules les parties corrigées sont réécrites dans l'archive.
+- EML : découpage MIME sur les octets (frontières), sans re-sérialisation par `email` ;
+  seule la partie corrigée est décodée et ré-encodée (QP, base64, 7/8 bits), en-têtes
+  `Content-Transfer-Encoding`/`charset` ajustés si nécessaire ; objet réécrit (RFC 2047).
+  Défaut trouvé en test : messages en CRLF (politique SMTP) → fins de ligne normalisées au
+  décodage et rétablies à l'encodage.

@@ -37,10 +37,17 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
 
 - Formats pris en charge : TXT, Markdown, CSV, DOCX, PPTX, XLSX, ODT, ODP, ODS ; DOC,
   XLS, PPT et RTF par conversion (service facultatif), le fichier corrigé étant alors
-  fourni au format moderne ; HTML (texte visible) ; PDF à texte natif (copie
-  annotée, ou correction directe lorsqu'elle est fiable) ; images et pages de PDF
-  numérisées par OCR local (Tesseract, si activé). Tous les autres sont **refusés**
-  (EPUB, courriels, archives…).
+  fourni au format moderne ; HTML (texte visible) ; EPUB sans DRM ; courriels EML
+  (objet et corps) ; PDF à texte natif (copie annotée, ou correction directe
+  lorsqu'elle est fiable) ; images et pages de PDF numérisées par OCR local
+  (Tesseract, si activé). Tous les autres sont **refusés** (archives, messages
+  Outlook `.msg`, EPUB protégés par DRM…).
+- EPUB : table des matières non mise à jour ; métadonnées et textes alternatifs non
+  analysés.
+- Courriels : texte cité, pièces jointes et en-têtes autres que l'objet non analysés ;
+  dans un message à deux versions, une correction de la version HTML n'est reportée
+  dans la version texte que si le paragraphe y est identique ; la signature
+  (S/MIME, OpenPGP, DKIM) n'est plus valide après correction.
 - PDF : paragraphes reconstitués d'après la mise en page (tableaux et colonnes
   imparfaits) ; en-têtes et pieds de page répétés écartés. Correction directe du
   texte seulement lorsqu'elle est fiable (ADR 0012) : restent annotés les passages
