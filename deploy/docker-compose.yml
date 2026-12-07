@@ -1,7 +1,11 @@
 # Correcteur linguistique — déploiement standard (4 conteneurs, 5 avec le profil « conversion »).
 # Démarrage : docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d
-# Seul le service « web » publie un port. Les autres services sont sur un réseau interne
-# sans accès à Internet (internal: true).
+# Seul le service « web » publie un port. Réseaux cloisonnés (voir docs/SECURITY.md) :
+#   front       : web seul, port publié, sans traduction d'adresse sortante (aucun accès Internet)
+#   liaison_api : web ↔ api              (internal: true)
+#   moteurs     : api ↔ LanguageTool, Grammalecte (internal: true)
+#   conversion  : api ↔ convertisseur    (internal: true)
+# Le service web ne peut joindre ni les moteurs ni le convertisseur.
 
 name: correcteur
 
@@ -31,7 +35,7 @@ services:
       RATE_LIMIT_UPLOAD: ${RATE_LIMIT_UPLOAD:-2r/s}
       TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
     tmpfs: ["/tmp:size=64m,mode=1777"]
-    networks: [front, interne]
+    networks: [front, liaison_api]
     depends_on:
       api: { condition: service_healthy }
     deploy:
@@ -66,7 +70,7 @@ services:
       - donnees:/data
       - travail:/work
     tmpfs: ["/tmp:size=256m,mode=1777"]
-    networks: [interne]
+    networks: [liaison_api, moteurs, conversion]
     depends_on:
       languagetool: { condition: service_started }
       grammalecte: { condition: service_started }
@@ -83,7 +87,7 @@ services:
     # Données n-grammes facultatives (voir docs/adr/0006) :
     # volumes: ["${NGRAMS_DIR}:/ngrams:ro"]
     tmpfs: ["/tmp:size=128m,mode=1777"]
-    networks: [interne]
+    networks: [moteurs]
     deploy:
       resources:
         limits: { cpus: "2", memory: 2g, pids: 400 }
@@ -95,7 +99,7 @@ services:
     environment:
       GL_WORKERS: ${GL_WORKERS:-2}
     tmpfs: ["/tmp:size=16m,mode=1777"]
-    networks: [interne]
+    networks: [moteurs]
     deploy:
       resources:
         limits: { cpus: "2", memory: 1g, pids: 100 }
@@ -111,14 +115,23 @@ services:
       CONV_WORKERS: ${CONV_WORKERS:-1}
       CONV_MAX_BODY_MB: ${MAX_UPLOAD_MB:-50}
     tmpfs: ["/tmp:size=1g,mode=1777"]
-    networks: [interne]
+    networks: [conversion]
     deploy:
       resources:
         limits: { cpus: "2", memory: 1500m, pids: 200 }
 
 networks:
-  front: {}
-  interne:
+  front:
+    # Réseau nécessaire à la publication du port (un réseau « internal » ne publie rien) ;
+    # sans traduction d'adresse, les paquets sortants ne sont pas routés vers Internet.
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+    enable_ipv6: false
+  liaison_api:
+    internal: true
+  moteurs:
+    internal: true
+  conversion:
     internal: true
 
 volumes:

@@ -1,9 +1,10 @@
 """Exécution isolée des adaptateurs documentaires.
 
 Ce module est lancé dans un sous-processus distinct de l'API, avec des limites de
-ressources (mémoire, temps CPU, taille des fichiers écrits, descripteurs), sans
-variables d'environnement héritées et dans le répertoire de la tâche. Le conteneur
-de l'API n'a de toute façon aucun accès à Internet (réseau Docker interne).
+ressources (mémoire, temps CPU, taille des fichiers écrits, descripteurs, processus),
+sans variables d'environnement héritées et dans le répertoire de la tâche, puis
+confiné par Landlock (``confinement.py``) : accès aux fichiers limité au code et au
+répertoire de la tâche, aucune connexion TCP, aucun signal vers l'extérieur.
 
 Usage :
   python -m correcteur.documents.sandbox extract <format> <entrée> <sortie.json>
@@ -34,6 +35,12 @@ def _write_json(path: str, data: dict) -> None:
 
 
 def main(argv: list[str]) -> int:
+    # Confinement avant toute lecture du document : seul le répertoire de la tâche (répertoire
+    # courant) reste accessible en écriture ; aucune connexion réseau (voir confinement.py).
+    from .confinement import apply_from_env
+
+    if apply_from_env(os.getcwd()) == 0 and os.environ.get("SANDBOX_CONFINEMENT") == "requis":
+        return 7
     from .base import DocumentError, Edit
     from .registry import get_adapter
 

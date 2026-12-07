@@ -70,27 +70,29 @@ médiane à environ 50 ms par élément du corpus (`docs/BENCHMARKS.md`).
                  navigateur (React + DSFR + CodeMirror, aucune ressource distante)
                                          │ HTTPS (reverse proxy de l'organisation)
                                          ▼
-┌────────────────────────────── réseau « front » ──────────────────────────────┐
+┌──── réseau « front » (port publié, sans traduction d'adresse sortante) ─────┐
 │  web : nginx — fichiers statiques, en-têtes de sécurité, CSP, limitation    │
 │        de débit, seul port exposé                                            │
 └───────────────────────────────────────┬──────────────────────────────────────┘
-                                        │ /api
-┌───────────────────────────── réseau « interne » (sans sortie Internet) ──────┐
+                                        │ /api — réseau « liaison_api » (internal)
+┌───────────────────────────────────────┴──────────────────────────────────────┐
 │  api : FastAPI — orchestrateur, profils, dictionnaires (SQLite), tâches       │
-│        documentaires, adaptateurs exécutés en sous-processus limités          │
-│     │                     │                        │                          │
-│     ▼                     ▼                        ▼                          │
-│  languagetool          grammalecte              convertisseur (facultatif,    │
-│  (Java, LGPL)          (Python, GPL, dédié)      LibreOffice : DOC, XLS, PPT…) │
-└──────────────────────────────────────────────────────────────────────────────┘
+│        documentaires ; adaptateurs en sous-processus limités et confinés      │
+│        (Landlock : fichiers de la tâche seuls, aucune connexion TCP)          │
+└──────────┬──────────────────────────────────────────────────┬────────────────┘
+           │ réseau « moteurs » (internal)                    │ « conversion » (internal)
+   languagetool (Java, LGPL)   grammalecte (Python, GPL)      convertisseur (facultatif,
+                                                              LibreOffice : DOC, XLS, PPT…)
 ```
 
 * **4 conteneurs** en configuration standard (web, api, languagetool, grammalecte),
   un 5ᵉ facultatif pour la conversion des anciens formats. Aucune IA locale n'est
   disponible en 1.0.0 (phase 8, ADR 0008). Pas de base de données serveur, pas de
   courtier de messages, pas de Kubernetes.
-* Le réseau `interne` est déclaré `internal: true` : aucun conteneur métier ne
-  peut joindre Internet. Seul `web` publie un port.
+* Réseaux cloisonnés : `liaison_api`, `moteurs` et `conversion` sont déclarés
+  `internal: true` ; `front`, nécessaire à la publication du port, n'effectue
+  aucune traduction d'adresse sortante. Aucun conteneur ne joint Internet, `web`
+  ne joint ni les moteurs ni le convertisseur (vérifié par `verify-airgap.sh`).
 * Grammalecte (GPL-3.0) s'exécute dans un conteneur dédié et ne communique que
   par HTTP : le reste du projet peut rester sous EUPL-1.2 (ADR 0003).
 

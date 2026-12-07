@@ -74,7 +74,10 @@ l'image `api` avec le paquet `tesseract-ocr-eng`, sinon l'OCR est désactivé),
 `CONVERTER_TIMEOUT_S` (240), `CHUNK_CHARS` (20000, découpage des longs textes),
 `LANGUAGETOOL_ENABLED` / `GRAMMALECTE_ENABLED` (`true` ; `false` retire le moteur de l'instance) ;
 `SANDBOX_MEMORY_MB` (1536) et `SANDBOX_CPU_S` (= `JOB_TIMEOUT_S`) pour le
-sous-processus de traitement des documents.
+sous-processus de traitement des documents ; `SANDBOX_CONFINEMENT` (`auto` : confinement
+Landlock appliqué si le noyau le permet ; `requis` : refuser de traiter un document sans
+confinement, recommandé sur un noyau ≥ 6.7 ; `desactive`). L'état effectif du
+confinement est affiché dans la page d'administration.
 
 Après modification : `docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d`.
 

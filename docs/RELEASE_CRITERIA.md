@@ -60,13 +60,13 @@ les éléments ci-dessous font partie de la version 1.0.0. Un élément ne peut 
 consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
 
 ### P0 — Sécurité et intégrité
-- [ ] R1 — XLSX : une correction individuelle ne modifie jamais plusieurs cellules
+- [x] R1 — XLSX : une correction individuelle ne modifie jamais plusieurs cellules
   partageant une chaîne (`sharedStrings.xml`).
-- [ ] R2 — Décisions qui se chevauchent (insertions comprises) : rejet explicite ou
+- [x] R2 — Décisions qui se chevauchent (insertions comprises) : rejet explicite ou
   application exacte, tests pour chaque adaptateur.
-- [ ] R3 — Isolation réseau de tous les conteneurs, `web` compris.
-- [ ] R4 — Isolation renforcée des processus documentaires.
-- [ ] R5 — Fichiers temporaires : emplacement, droits et suppression vérifiés par test.
+- [x] R3 — Isolation réseau de tous les conteneurs, `web` compris.
+- [x] R4 — Isolation renforcée des processus documentaires.
+- [x] R5 — Fichiers temporaires : emplacement, droits et suppression vérifiés par test.
 - [ ] R6 — Installation vierge réalisée avec le paquet de la version publiée.
 
 ### P1 — Qualité linguistique (objectif : précision 0,95, rappel 0,90)

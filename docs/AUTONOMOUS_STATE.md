@@ -4,12 +4,13 @@ Mis à jour à chaque lot. Les preuves (commandes et résultats) sont consignée
 le détail technique reste dans `WORKLOG.md`.
 
 ## Point de reprise
-- Branche : `claude/elegant-gates-ot6xq5`. **Version 1.0.0 : tous les critères de
-  `docs/RELEASE_CRITERIA.md` sont cochés** (preuves ci-dessous).
-- Pile locale : images 1.0.0 (web, api, convertisseur), LanguageTool 6.6,
-  Grammalecte 2.3.0 ; images 0.1.0 supprimées.
-- Suite possible : tâches P2 du backlog (PDF.js, orientation OCR, IA locale, OIDC/LDAP),
-  hors périmètre de 1.0.0.
+- Branche : `claude/elegant-gates-ot6xq5`. **Audit du 2026-12-07 : périmètre rouvert**
+  (`docs/RELEASE_CRITERIA.md`, section 7 ; backlog lignes 16 à 26). La version 1.0.0
+  n'est pas publiée (statut bêta).
+- Environnement : au redémarrage du poste, le démon Docker ne démarre pas seul
+  (fichier `/var/run/docker.pid` périmé) : `rm -f /var/run/docker.pid; dockerd &`.
+- Prochaine tâche : ligne 19 (installation vierge du paquet courant), puis qualité
+  linguistique (lignes 20–21).
 
 ## Preuves
 
@@ -160,3 +161,54 @@ Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-
 - Point restant non bloquant : `publiccode.yml` déclare `maintenance: community` sans
   contact ; le standard en exige un. Le nom et l'adresse d'un contact relèvent du
   mainteneur et n'ont pas été inventés.
+
+## Lot rouvert (audit du 2026-12-07)
+
+### R1 — Chaînes partagées XLSX, cellules répétées ODS
+- Constat : une chaîne de `sharedStrings.xml` utilisée par plusieurs cellules formait un
+  seul segment ; la corriger modifiait toutes ces cellules. Même défaut en ODS pour les
+  cellules et lignes répétées (`number-columns-repeated`, `number-rows-repeated`).
+- Correction : XLSX, un segment par cellule ; la chaîne est dupliquée avant correction et
+  seule la cellule visée pointe vers la copie. ODS, cellules de texte répétées dépliées
+  (au-delà de 1 000, analysées mais non modifiables, signalé).
+- Preuves : `test_xlsx.py` (A2 corrigée, B3 qui partage la chaîne inchangée ; corrections
+  différentes sur les deux cellules ; ouverture LibreOffice), `test_odf.py` (A2 corrigée,
+  B2/A3/B3 inchangées ; répétition de 5 000 lignes non modifiable).
+
+### R2 — Corrections incompatibles
+- Constat : DOCX, PPTX, XLSX et ODF ne vérifiaient pas les bornes des positions ; deux
+  insertions au même endroit étaient toutes deux appliquées ; l'interface et l'API ne
+  suivaient pas la même règle pour une insertion dans un passage remplacé.
+- Correction : `plan_edits` (API) et `overlaps` (interface), mêmes règles partout.
+- Preuves : `test_chevauchements.py` (règles + 8 formats modifiables),
+  `frontend/src/lib/overlaps.test.ts`.
+
+### R3 — Isolation réseau
+- Constat : le service `web` était sur un réseau avec traduction d'adresse (sortie
+  Internet possible) et partageait le réseau `interne` avec les moteurs et le
+  convertisseur.
+- Essai : un réseau `internal` ne publie aucun port (curl : échec) ; un réseau sans
+  traduction d'adresse publie le port et bloque la sortie (témoin sur réseau normal :
+  connexion vers 1.1.1.1:443 réussie ; sans traduction : délai dépassé).
+- Correction : réseaux `front` (sans traduction), `liaison_api`, `moteurs`, `conversion`.
+- Preuve : `verify-airgap.sh`, 2026-12-07 : réseaux de chaque service, échec effectif
+  d'une connexion sortante depuis les 5 conteneurs, web ne joint ni les moteurs ni le
+  convertisseur, témoin positif web → api.
+
+### R4 — Isolation des processus documentaires
+- Constat : le sous-processus (même compte que l'API) pouvait lire les autres documents
+  en cours (`/work`), la base, le jeton d'administration et joindre les moteurs.
+- Correction : confinement Landlock (`documents/confinement.py`, ABI 7 sur le serveur de
+  développement), mode `SANDBOX_CONFINEMENT`, état affiché dans l'administration.
+- Preuves : `test_confinement.py` (tentatives réelles : lecture d'une autre tâche, /tmp,
+  TCP et signal refusés ; exécution de programme autorisée) ; `verify-airgap.sh` (jeton et
+  base inaccessibles depuis un processus confiné dans le conteneur) ;
+  `verifier-formats.py` : 19/19 formats, OCR compris, sous confinement.
+
+### R5 — Fichiers temporaires
+- Constat : un document annulé gardait ses fichiers jusqu'à expiration ; pas de masque.
+- Correction : suppression à l'annulation, `umask 077`, balayage testable (`sweep`).
+- Preuves : `test_fichiers_temporaires.py` (droits 0700/077, suppression à la demande,
+  échec, annulation pendant le traitement, expiration, orphelins, redémarrage) ;
+  inspection de `/tmp` et `/work` des 5 conteneurs après le parcours des formats : aucun
+  fichier de document résiduel.

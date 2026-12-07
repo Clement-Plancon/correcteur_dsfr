@@ -37,6 +37,7 @@ async def status(state: AppState = Depends(get_state)) -> dict:  # noqa: B008
             "job_timeout_s": s.job_timeout_s,
         },
         "features": {"ocr": s.ocr_active},
+        "sandbox": _sandbox_state(s.sandbox_confinement),
         "work_disk": disk,
         "jobs": jobs,
     }
@@ -55,3 +56,11 @@ async def toggle_engine(name: str, body: EngineToggle, state: AppState = Depends
         orch.disabled.add(name)
     state.db.set_setting("disabled_engines", sorted(orch.disabled))
     return {"name": name, "enabled": body.enabled}
+
+
+def _sandbox_state(mode: str) -> dict:
+    """Confinement du sous-processus documentaire tel qu'il sera appliqué sur ce serveur."""
+    from ..documents.confinement import abi_version
+
+    abi = 0 if mode == "desactive" else abi_version()
+    return {"mode": mode, "landlock_abi": abi, "files": abi >= 1, "network": abi >= 4, "signals": abi >= 6}

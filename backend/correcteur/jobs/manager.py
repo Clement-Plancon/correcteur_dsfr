@@ -100,6 +100,8 @@ class JobManager:
 
     # ------------------------------------------------------------- cycle de vie
     async def start(self) -> None:
+        # Fichiers créés par l'API et le sous-processus : lisibles par leur seul propriétaire.
+        os.umask(0o077)
         # Suppression des fichiers abandonnés lors d'un arrêt précédent.
         if self.root.exists():
             shutil.rmtree(self.root, ignore_errors=True)
@@ -145,6 +147,8 @@ class JobManager:
         await self._kill(job)
         if job.status not in {"pret", "erreur"}:
             job.touch(status="annule", step="Traitement annulé", progress=0)
+            # Un document annulé ne peut plus être analysé ni exporté : ses fichiers sont supprimés.
+            self._purge_files(job)
 
     async def delete(self, job: Job) -> None:
         await self.cancel(job)
@@ -168,7 +172,8 @@ class JobManager:
                "OCR_ENABLED": "true" if self.settings.ocr_active else "false", "OCR_LANG": self.settings.ocr_lang,
                "OCR_MAX_PAGES": str(self.settings.ocr_max_pages), "OCR_DPI": str(self.settings.ocr_dpi),
                "OCR_CACHE": str(job.dir / "ocr-cache.json"),
-               "OCR_PAGE_TIMEOUT_S": os.environ.get("OCR_PAGE_TIMEOUT_S", "180")}
+               "OCR_PAGE_TIMEOUT_S": os.environ.get("OCR_PAGE_TIMEOUT_S", "180"),
+               "SANDBOX_CONFINEMENT": self.settings.sandbox_confinement}
         mem = int(os.environ.get("SANDBOX_MEMORY_MB", "1536"))
         cpu = int(os.environ.get("SANDBOX_CPU_S", str(self.settings.job_timeout_s)))
         job.proc = await asyncio.create_subprocess_exec(
@@ -191,7 +196,9 @@ class JobManager:
             try:
                 msg = json.loads(err.decode("utf-8", "replace").strip().splitlines()[-1])["error"]
             except (ValueError, IndexError, KeyError):
-                if rc and rc < 0:
+                if rc == 7:
+                    msg = "Confinement du traitement indisponible sur ce serveur (SANDBOX_CONFINEMENT=requis)."
+                elif rc and rc < 0:
                     msg = "Le traitement a été interrompu (ressources insuffisantes ou délai dépassé)."
             raise DocumentError(msg)
 
@@ -322,12 +329,15 @@ class JobManager:
     async def _cleanup_loop(self) -> None:
         while True:
             await asyncio.sleep(60)
-            limit = time.time() - self.settings.job_retention_minutes * 60
-            for job in list(self.jobs.values()):
-                if job.updated < limit:
-                    LOG.info("tâche %s expirée : suppression", job.id)
-                    await self.delete(job)
-            # Répertoires orphelins (tâche inconnue).
-            for d in self.root.iterdir() if self.root.exists() else []:
-                if d.name not in self.jobs:
-                    shutil.rmtree(d, ignore_errors=True)
+            await self.sweep()
+
+    async def sweep(self, now: float | None = None) -> None:
+        """Supprime les tâches inactives depuis plus de JOB_RETENTION_MINUTES et les répertoires orphelins."""
+        limit = (now or time.time()) - self.settings.job_retention_minutes * 60
+        for job in list(self.jobs.values()):
+            if job.updated < limit:
+                LOG.info("tâche %s expirée : suppression", job.id)
+                await self.delete(job)
+        for d in self.root.iterdir() if self.root.exists() else []:
+            if d.name not in self.jobs:
+                shutil.rmtree(d, ignore_errors=True)

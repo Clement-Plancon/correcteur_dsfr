@@ -26,16 +26,56 @@ check "Aucun moteur en mode dégradé" 'echo "$resp" | grep -q "\"degraded\":fal
 sleep 1
 check "Texte analysé absent des journaux de tous les conteneurs" '! compose logs --no-color 2>&1 | grep -q "$TEMOIN"'
 PROJECT="$(compose config --format json | python3 -c 'import json,sys; print(json.load(sys.stdin)["name"])')"
-check "Réseau « interne » sans sortie (internal: true)" \
-  '[ "$(docker network inspect "${PROJECT}_interne" -f "{{.Internal}}")" = true ]'
+for net in liaison_api moteurs conversion; do
+  check "Réseau « $net » sans sortie (internal: true)" \
+    '[ "$(docker network inspect "${PROJECT}_$net" -f "{{.Internal}}")" = true ]'
+done
+check "Réseau « front » sans traduction d'adresse sortante" \
+  '[ "$(docker network inspect "${PROJECT}_front" -f "{{index .Options \"com.docker.network.bridge.enable_ip_masquerade\"}}")" = false ]'
 SERVICES="$(compose ps --format '{{.Service}}' | sort | tr '\n' ' ')"
 INTERNES="$(echo "$SERVICES" | tr ' ' '\n' | grep -vx 'web' | grep -v '^$' | tr '\n' ' ')"
-for s in $INTERNES; do
-  check "Service $s rattaché au seul réseau interne" \
-    '[ "$(docker inspect "$(compose ps -q '"$s"')" -f "{{range \$k, \$v := .NetworkSettings.Networks}}{{\$k}} {{end}}")" = "${PROJECT}_interne " ]'
+attendus() {
+  case "$1" in
+    web) echo "front liaison_api" ;;
+    api) echo "conversion liaison_api moteurs" ;;
+    languagetool|grammalecte) echo "moteurs" ;;
+    convertisseur) echo "conversion" ;;
+  esac
+}
+reseaux() {
+  docker inspect "$(compose ps -q "$1")" -f '{{range $k, $v := .NetworkSettings.Networks}}{{$k}} {{end}}' |
+    tr ' ' '\n' | grep -v '^$' | sed "s/^${PROJECT}_//" | sort | tr '\n' ' ' | sed 's/ $//'
+}
+for s in $SERVICES; do
+  check "Service $s rattaché à ses seuls réseaux ($(attendus "$s"))" '[ "$(reseaux '"$s"')" = "$(attendus '"$s"')" ]'
 done
-check "Échec effectif d'une connexion sortante depuis l'API" \
-  "! compose exec -T api python3 -c 'import urllib.request; urllib.request.urlopen(\"https://example.org\", timeout=5)' >/dev/null 2>&1"
+# Tentative de connexion (bash, /dev/tcp) bornée à 5 s ; code 0 si la connexion aboutit.
+connexion() {  # service hôte port
+  compose exec -T "$1" bash -c '(exec 3<>"/dev/tcp/$0/$1") 2>/dev/null & p=$!
+    for _ in 1 2 3 4 5 6 7 8 9 10; do kill -0 $p 2>/dev/null || { wait $p; exit $?; }; sleep 0.5; done
+    kill $p 2>/dev/null; exit 1' "$2" "$3" >/dev/null 2>&1
+}
+# Connexion sortante réelle vers une adresse IP publique (aucune résolution DNS nécessaire).
+for s in $SERVICES; do
+  check "Échec effectif d'une connexion sortante depuis $s" "! connexion $s 1.1.1.1 443"
+done
+check "Le service web ne joint ni les moteurs ni le convertisseur" \
+  "! connexion web languagetool 8010 && ! connexion web grammalecte 8080 && ! connexion web convertisseur 8090"
+check "Contrôle : le service web joint l'API" "connexion web api 8000"
+# Confinement du sous-processus documentaire (Landlock) : essai réel dans le conteneur de l'API.
+confine='import os, sys, tempfile
+from correcteur.documents.confinement import confine
+d = tempfile.mkdtemp()
+abi = confine(d)
+for f in ("/run/secrets/admin_token", "/data"):
+    try:
+        os.listdir(f) if os.path.isdir(f) else open(f).read()
+        sys.exit(2)
+    except PermissionError:
+        pass
+sys.exit(0 if abi >= 4 else 3)'
+check "Sous-processus documentaire confiné (secrets et base inaccessibles)" \
+  "compose exec -T api python3 -c '$confine' >/dev/null 2>&1"
 for s in $SERVICES; do
   check "Service $s exécuté sans privilège (uid ≠ 0)" "[ \"\$(compose exec -T $s id -u)\" != 0 ]"
 done

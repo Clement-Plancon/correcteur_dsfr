@@ -127,3 +127,21 @@
   pas le sous-processus (environnement réduit) — transmis.
 - Version 1.0.0 : images reconstruites, vérifications complètes rejouées sur la pile.
 
+## 2026-12-07
+
+- Audit de l'utilisateur : refus du report de fonctionnalités pour déclarer 1.0.0.
+  Périmètre rouvert (RELEASE_CRITERIA section 7), statut ramené à bêta.
+- XLSX : la correction d'une chaîne partagée modifiait silencieusement toutes les
+  cellules qui l'utilisent. Un segment par cellule, chaîne dupliquée avant correction.
+  Même famille de défaut trouvée en ODS (cellules répétées) : dépliage.
+- Corrections incompatibles : bornes non vérifiées dans 4 adaptateurs, insertions
+  doublées possibles ; règle unique `plan_edits` / `overlaps`.
+- Réseau : `internal: true` empêche la publication de ports (essai) ; solution retenue,
+  réseau `front` sans traduction d'adresse (essai : sortie bloquée, publication
+  possible). Réseaux séparés par usage.
+- Landlock disponible (ABI 7) malgré `cap_drop: ALL` et le profil seccomp par défaut de
+  Docker : confinement du sous-processus documentaire. Premier essai : tests en échec
+  hors conteneur, la liste des chemins autorisés était figée sur l'image ; dérivée de
+  `sys.path` et des préfixes Python.
+- Démon Docker arrêté après redémarrage du poste (`docker.pid` périmé) : relancé.
+

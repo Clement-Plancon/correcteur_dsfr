@@ -14,6 +14,7 @@ import type { DictionaryInfo } from "../types";
 interface Status {
   version: string;
   python: string;
+  sandbox?: { mode: string; landlock_abi: number; files: boolean; network: boolean; signals: boolean };
   engines: Record<string, { ok: boolean; version?: string; enabled: boolean; detail?: string }>;
   limits: Record<string, number>;
   features: Record<string, boolean>;
@@ -265,6 +266,16 @@ export function AdminPage() {
                   Version {status.version} · Python {status.python}
                   {status.work_disk && ` · espace de travail : ${gb(status.work_disk.free)} libres sur ${gb(status.work_disk.total)}`}
                 </p>
+                {status.sandbox && (
+                  <p>
+                    Confinement du traitement des documents :{" "}
+                    {status.sandbox.files
+                      ? `actif (Landlock ${status.sandbox.landlock_abi} : fichiers${status.sandbox.network ? ", réseau" : ""}${status.sandbox.signals ? ", signaux" : ""})`
+                      : status.sandbox.mode === "desactive"
+                        ? "désactivé par la configuration"
+                        : "indisponible sur ce noyau (limites de ressources seules)"}
+                  </p>
+                )}
                 <div className={fr.cx("fr-table", "fr-table--sm")}>
                   <table>
                     <caption>Moteurs linguistiques</caption>

@@ -9,6 +9,9 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- Confinement Landlock du traitement des documents (fichiers de la tâche seuls, aucune
+  connexion TCP, aucun signal vers l'API) ; état affiché dans l'administration.
+- Réseaux Docker cloisonnés par usage ; le service web n'a plus d'accès sortant.
 - Service Grammalecte 2.3.0 sans état (conteneur dédié, GPL) et service LanguageTool 6.6.
 - API FastAPI et orchestrateur multi-moteurs : fusion, divergences, provenance,
   positions Unicode/UTF-16, mode dégradé, politique P1/P2 de réduction des faux positifs.
@@ -59,6 +62,11 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 - Mesure des options d'orthographe classique / rectifiée (`evaluation/variantes.py`).
 
 ### Corrigé
+- XLSX : corriger une cellule dont le texte figurait dans d'autres cellules modifiait
+  aussi ces cellules ; ODS : même défaut pour les cellules répétées.
+- Corrections incompatibles (recouvrements, insertions au même endroit, positions hors
+  du paragraphe) : règle unique, bornes vérifiées par tous les adaptateurs.
+- Un document annulé conservait ses fichiers jusqu'à l'expiration.
 - Derrière le mandataire inverse recommandé, la limitation de débit par adresse
   s'appliquait au mandataire, donc à tous les utilisateurs ensemble (10 analyses par
   seconde pour toute l'instance) : réglage `TRUSTED_PROXIES`.

@@ -53,6 +53,8 @@ class Settings:
     ocr_lang: str = field(default_factory=lambda: os.environ.get("OCR_LANG", "fra"))
     ocr_max_pages: int = field(default_factory=lambda: _int("OCR_MAX_PAGES", 50))
     ocr_dpi: int = field(default_factory=lambda: _int("OCR_DPI", 300))
+    # Confinement Landlock du sous-processus documentaire : auto (si le noyau le permet), requis, desactive.
+    sandbox_confinement: str = field(default_factory=lambda: os.environ.get("SANDBOX_CONFINEMENT", "auto"))
 
     @property
     def ocr_active(self) -> bool:

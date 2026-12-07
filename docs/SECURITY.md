@@ -7,9 +7,9 @@ vérifier. Pour signaler une vulnérabilité : [SECURITY.md](../SECURITY.md).
 
 | Menace | Mesure |
 |---|---|
-| Fuite de textes vers l'extérieur | Aucun appel sortant : réseau Docker `interne` en `internal: true` ; aucune ressource distante dans l'interface (CSP `default-src 'none'`, vérifié par `scripts/verify-airgap.sh`) ; aucune télémétrie |
+| Fuite de textes vers l'extérieur | Aucun appel sortant : réseaux Docker `liaison_api`, `moteurs`, `conversion` en `internal: true`, réseau `front` (service web) sans traduction d'adresse sortante ; connexion sortante effectivement tentée depuis chaque conteneur par `verify-airgap.sh` ; aucune ressource distante dans l'interface (CSP `default-src 'none'`, vérifié par `scripts/verify-airgap.sh`) ; aucune télémétrie |
 | Fuite de textes dans les journaux ou la base | Journaux limités à méthode, chemin sans paramètres, statut, durée ; base SQLite réduite aux dictionnaires d'instance et réglages ; messages d'erreur génériques |
-| Document piégé (XXE, bombe de décompression, chemins) | Contrôles avant lecture, analyse XML sans DTD ni entités, traitement en sous-processus limité |
+| Document piégé (XXE, bombe de décompression, chemins) | Contrôles avant lecture, analyse XML sans DTD ni entités, traitement en sous-processus limité et confiné (Landlock : seul le répertoire de la tâche est accessible, aucune connexion TCP, aucun signal vers l'API) |
 | Exécution de code via un document | Macros jamais exécutées ; DOCM/PPTM/XLSM refusés ; LibreOffice confiné dans le conteneur facultatif `convertisseur` ; rendu PDFium des pages numérisées et OCR Tesseract exécutés dans le sous-processus isolé et limité de l'API |
 | Accès aux documents d'un autre utilisateur | Identifiant aléatoire (128 bits) et jeton secret par document (192 bits), comparé sous forme d'empreinte ; jeton jamais placé dans une URL |
 | Abus de l'administration | Jeton d'administration (secret Docker), comparaison à temps constant ; administration désactivée sans jeton |
@@ -51,8 +51,19 @@ unique puis vérifie qu'il n'apparaît dans les journaux d'aucun conteneur.
    répertoire courant, et des limites `RLIMIT_AS` (1,5 Go par défaut,
    `SANDBOX_MEMORY_MB`), `RLIMIT_CPU`, `RLIMIT_FSIZE`, `RLIMIT_NOFILE`, sans
    fichier `core`. Le processus est tué à l'expiration de `JOB_TIMEOUT_S`.
-5. **Sortie** : le fichier corrigé est relu par l'adaptateur avant d'être proposé.
-6. Les noms de fichiers sont normalisés (caractères de contrôle et séparateurs
+   **Confinement Landlock** (noyau ≥ 5.13 ; réseau dès 6.7 ; signaux dès 6.12),
+   appliqué avant toute lecture du document et hérité par Tesseract : lecture seule
+   sur le code (`/usr`, `/etc`, environnement Python), lecture et écriture sur le seul
+   répertoire de la tâche ; les autres documents en cours, la base SQLite et le
+   jeton d'administration sont inaccessibles ; aucune connexion ni écoute TCP ;
+   aucun signal ni socket UNIX abstrait vers un processus extérieur. Vérifié par
+   `backend/tests/test_confinement.py` (tentatives réelles) et `verify-airgap.sh`.
+5. **Fichiers de travail** : répertoire propre à chaque tâche (droits `0700`, masque
+   `077`), supprimé à la demande, à l'annulation, en cas d'échec, après
+   `JOB_RETENTION_MINUTES` d'inactivité et au redémarrage ; répertoires orphelins
+   supprimés chaque minute (`backend/tests/test_fichiers_temporaires.py`).
+6. **Sortie** : le fichier corrigé est relu par l'adaptateur avant d'être proposé.
+7. Les noms de fichiers sont normalisés (caractères de contrôle et séparateurs
    retirés, 150 caractères au plus).
 
 ## 4. Interface web
