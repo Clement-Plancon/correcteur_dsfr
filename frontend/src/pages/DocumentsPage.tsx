@@ -5,9 +5,10 @@ import { Badge } from "@codegouvfr/react-dsfr/Badge";
 import { Button } from "@codegouvfr/react-dsfr/Button";
 import { Input } from "@codegouvfr/react-dsfr/Input";
 import { Select } from "@codegouvfr/react-dsfr/Select";
-import { type DragEvent, Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type DragEvent, Fragment, Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CategoryFilters } from "../components/CategoryFilters";
 import { EngineStatusAlert } from "../components/EngineStatusAlert";
+import type { ZoneMap } from "../components/PdfPreview";
 import { SuggestionDetail } from "../components/SuggestionDetail";
 import { CATEGORIES, CATEGORY_ORDER, plural } from "../lib/categories";
 import { useConfig } from "../lib/config";
@@ -18,11 +19,16 @@ import {
   exportJob,
   jobResult,
   jobStatus,
+  previewUrl,
+  previewZones,
   reanalyzeJob,
   uploadDocuments,
 } from "../lib/documents";
 import { checkOptionsFromPrefs, getPrefs, setPrefs, usePrefs } from "../lib/prefs";
 import type { Category, Job, JobResult, Segment, Suggestion } from "../types";
+
+// PDF.js n'est chargé qu'à l'ouverture d'un aperçu de mise en page.
+const PdfPreview = lazy(() => import("../components/PdfPreview"));
 
 const ACTIVE = new Set(["en_attente", "extraction", "analyse"]);
 const STATUS_LABEL: Record<string, string> = {
@@ -159,12 +165,19 @@ function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
   const [zoom, setZoom] = useState(100);
   const [busy, setBusy] = useState<string | null>(null);
   const [exportMsg, setExportMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  // Aperçu de mise en page (PDF.js) : « rendu » pour les documents bureautiques, « pdf » pour les PDF.
+  const [view, setView] = useState<"page" | "texte">("page");
+  const [zones, setZones] = useState<ZoneMap | null>(null);
+  const [zoneInfo, setZoneInfo] = useState<{ found: number; total: number } | null>(null);
+  const [layoutErr, setLayoutErr] = useState<string | null>(null);
+  const [exportedDoc, setExportedDoc] = useState(0);
 
   useEffect(() => {
     jobResult(job)
       .then((d) => {
         setData(d);
         setGroup(d.segments[0]?.group ?? null);
+        if (d.job.exports.some((e) => e.kind === "document")) setExportedDoc(1);
       })
       .catch((e: Error) => setErr(e.message));
   }, [job]);
@@ -191,6 +204,24 @@ function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
     }
     return g;
   }, [data, hidden]);
+
+  const layoutKind = (data?.job.meta?.apercu as string | null | undefined) ?? null;
+  const layoutOn = layoutKind !== null && view === "page";
+  useEffect(() => {
+    if (!layoutOn || zones || layoutErr) return;
+    previewZones(job)
+      .then((z) => {
+        setZones(z.zones);
+        setZoneInfo({ found: z.found, total: z.total });
+      })
+      .catch((e: Error) => setLayoutErr(e.message));
+  }, [layoutOn, zones, layoutErr, job]);
+  const visibleBySeg = useMemo(() => {
+    const out: Record<string, Suggestion[]> = {};
+    for (const [sid, list] of Object.entries(data?.suggestions ?? {})) out[sid] = list.filter((s) => !hidden.has(s.category));
+    return out;
+  }, [data, hidden]);
+  const decidedIds = useMemo(() => new Set(decisions.keys()), [decisions]);
 
   if (err) return <Alert severity="error" description={err} small />;
   if (!data) return <p>Chargement des résultats…</p>;
@@ -253,6 +284,7 @@ function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
     setExportMsg(null);
     try {
       const info = await exportJob(job, kind, [...decisions.values()]);
+      if (kind === "document") setExportedDoc((n) => n + 1);
       const skipped = Array.isArray(info.skipped) ? info.skipped.length : 0;
       const warnings = Array.isArray(info.warnings) ? info.warnings.length : 0;
       setExportMsg({
@@ -342,6 +374,17 @@ function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
         {/* Aperçu */}
         <div className="workspace__preview">
           <div className="preview-toolbar">
+            {layoutKind && (
+              <>
+                <Button size="small" priority={view === "page" ? "primary" : "secondary"} aria-pressed={view === "page"} onClick={() => setView("page")}>
+                  Mise en page
+                </Button>
+                <Button size="small" priority={view === "texte" ? "primary" : "secondary"} aria-pressed={view === "texte"} onClick={() => setView("texte")}>
+                  Texte extrait
+                </Button>
+                <span className="preview-toolbar__sep" aria-hidden="true" />
+              </>
+            )}
             <Button size="small" priority={showCorrected ? "secondary" : "primary"} aria-pressed={!showCorrected} onClick={() => setShowCorrected(false)}>
               Original
             </Button>
@@ -358,6 +401,16 @@ function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
               <span className="sr-only">Agrandir</span>
             </Button>
           </div>
+          {layoutOn ? (
+            <p className={fr.cx("fr-text--xs", "fr-mb-1w")}>
+              {layoutKind === "rendu"
+                ? "Aperçu de la mise en page produit par LibreOffice : de légers écarts avec Microsoft Office sont possibles."
+                : "Aperçu du PDF."}
+              {!showCorrected && zoneInfo && zoneInfo.found < zoneInfo.total &&
+                ` ${plural(zoneInfo.total - zoneInfo.found, "passage n’est pas localisé", "passages ne sont pas localisés")} dans l’aperçu (texte masqué, notes, hors zone d’impression) : ses signalements restent dans la liste et dans la vue « Texte extrait ».`}
+              {showCorrected && " Fichier corrigé tel qu’exporté en dernier."}
+            </p>
+          ) : (
           <p className={fr.cx("fr-text--xs", "fr-mb-1w")}>
             Aperçu du texte extrait : la mise en page n’est pas représentée.
             {job.annotations
@@ -366,6 +419,31 @@ function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
                 ? " Le fichier exporté conserve la mise en forme de l’original."
                 : " Ce format ne permet que l’export du texte corrigé et du rapport."}
           </p>
+          )}
+          {layoutOn ? (
+            <div className="preview-body preview-body--page">
+              {layoutErr ? (
+                <Alert severity="warning" small description={`${layoutErr} La vue « Texte extrait » reste disponible.`} />
+              ) : showCorrected && !exportedDoc ? (
+                <p>Produisez le fichier corrigé (bouton « Télécharger le document corrigé ») pour afficher son aperçu.</p>
+              ) : !zones ? (
+                <p>Préparation de l’aperçu…</p>
+              ) : (
+                <Suspense fallback={<p>Chargement de l’aperçu…</p>}>
+                <PdfPreview
+                  url={previewUrl(job, showCorrected ? "corrige" : "original") + (showCorrected ? `&n=${exportedDoc}` : "")}
+                  token={job.token!}
+                  zones={showCorrected ? {} : zones}
+                  suggestions={visibleBySeg}
+                  decided={decidedIds}
+                  selected={selected}
+                  zoom={zoom}
+                  onSelect={select}
+                />
+                </Suspense>
+              )}
+            </div>
+          ) : (
           <div className="preview-body" style={{ fontSize: `${zoom}%` }}>
             {groupSegments.length === 0 && <p>Aucun segment {q ? "ne contient ce texte" : "dans cette partie"}.</p>}
             {groupSegments.map((seg) => (
@@ -380,6 +458,7 @@ function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
               />
             ))}
           </div>
+          )}
         </div>
 
         {/* Corrections */}

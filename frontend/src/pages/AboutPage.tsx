@@ -14,6 +14,7 @@ const COMPONENTS: [string, string, string][] = [
   ["Swagger UI", "Apache-2.0", "Documentation de l’API"],
   ["React, React Router", "MIT", "Interface"],
   ["CodeMirror 6", "MIT", "Éditeur de texte"],
+  ["PDF.js", "Apache-2.0", "Aperçu de la mise en page des documents (servi localement)"],
   ["@codegouvfr/react-dsfr, DSFR", "MIT (code) ; Marianne et logo à usage réservé", "Système de design de l’État"],
 ];
 

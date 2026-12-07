@@ -26,6 +26,15 @@ export interface DecisionPayload {
   replacement: string;
 }
 
+/** Zones des segments dans l'aperçu de mise en page (voir components/PdfPreview.tsx). */
+export const previewZones = (j: Job) =>
+  api<{ zones: Record<string, [number, number, number, number, number, number, number][]>; found: number; total: number }>(
+    `/documents/${j.id}/apercu/zones`,
+    { headers: h(j.token!) },
+  );
+export const previewUrl = (j: Job, version: "original" | "corrige") =>
+  `/api/v1/documents/${j.id}/apercu.pdf?version=${version}`;
+
 export async function exportJob(j: Job, kind: string, decisions: DecisionPayload[]) {
   const info = await api<{ name: string; applied: number; skipped: unknown[]; warnings: unknown[] }>(
     `/documents/${j.id}/export`,

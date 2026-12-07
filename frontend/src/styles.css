@@ -594,3 +594,68 @@ q::after {
     min-height: 12rem;
   }
 }
+
+/* Aperçu de mise en page (PDF.js) */
+.preview-toolbar__sep {
+  width: 1px;
+  align-self: stretch;
+  background: var(--border-default-grey);
+  margin: 0 0.25rem;
+}
+.preview-body--page {
+  padding: 1rem;
+  background: var(--background-alt-grey);
+}
+.pdf-pages {
+  display: flex;
+  flex-direction: column;
+  align-items: safe center;
+  gap: 1rem;
+}
+.pdf-page {
+  position: relative;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  flex: none;
+}
+.pdf-page canvas {
+  display: block;
+}
+.pdf-page__num {
+  position: absolute;
+  right: 0.25rem;
+  bottom: 0.25rem;
+  font-size: 0.75rem;
+  color: var(--text-mention-grey);
+}
+.pdf-mark {
+  position: absolute;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-bottom: 2px solid var(--cat-autre);
+  background: rgba(255, 196, 0, 0.18);
+  cursor: pointer;
+  mix-blend-mode: multiply;
+}
+.pdf-mark.is-optional {
+  border-bottom-style: dotted;
+  background: rgba(0, 0, 145, 0.06);
+}
+.pdf-mark.is-decided {
+  background: rgba(24, 117, 60, 0.22);
+}
+.pdf-mark.is-selected {
+  outline: 2px solid var(--border-active-blue-france);
+  outline-offset: 1px;
+}
+.pdf-mark:focus-visible {
+  outline: 3px solid var(--border-active-blue-france);
+  outline-offset: 2px;
+}
+.pdf-mark-orthographe { border-bottom-color: var(--cat-orthographe); }
+.pdf-mark-grammaire { border-bottom-color: var(--cat-grammaire); border-bottom-style: double; border-bottom-width: 3px; }
+.pdf-mark-conjugaison { border-bottom-color: var(--cat-conjugaison); border-bottom-style: dashed; }
+.pdf-mark-typographie { border-bottom-color: var(--cat-typographie); border-bottom-style: dotted; border-bottom-width: 3px; }
+.pdf-mark-style { border-bottom-color: var(--cat-style); border-bottom-style: dotted; }
+.pdf-mark-terminologie { border-bottom-color: var(--cat-terminologie); }

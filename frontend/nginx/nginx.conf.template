@@ -8,6 +8,9 @@ events { worker_connections 1024; }
 
 http {
   include /etc/nginx/mime.types;
+  # Modules JavaScript (travailleur de PDF.js) :
+  # le navigateur refuse un module servi sous un autre type.
+  types { text/javascript mjs; }
   default_type application/octet-stream;
   server_tokens off;
   sendfile on;
