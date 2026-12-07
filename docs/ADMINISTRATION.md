@@ -183,6 +183,46 @@ lexique construit à partir du Wiktionnaire francophone (licence CC BY-SA 4.0, v
 Le fichier est monté en lecture seule ; `GET /api/v1/config` indique `"lexique": true`. La
 source et la licence sont affichées sous chaque résultat, comme l'exige la licence.
 
+### Relecture par modèle de langue (facultative, expérimentale)
+
+Le service `ia` (llama.cpp, image `correcteur/ia` incluse dans le paquet) exécute un modèle
+de langue sur le serveur. Il propose des corrections complémentaires, présentées à part et
+validées une à une, et place en tête la suggestion des moteurs qu'il confirme. Mesures,
+garde-fous et choix du modèle : `docs/adr/0008-ia-locale.md` et `docs/BENCHMARKS.md`.
+
+Aucun modèle n'est inclus ni téléchargé par l'application. Modèle évalué et recommandé
+(licence Apache-2.0) :
+
+| Fichier | Source | Taille | SHA-256 |
+|---|---|---|---|
+| `Qwen3-4B-Q4_K_M.gguf` | https://huggingface.co/Qwen/Qwen3-4B-GGUF | 2,5 Go | `7485fe6f11af29433bc51cab58009521f205840f5b4ae3a32fa7f92e8534fdf5` |
+
+1. sur un poste connecté, télécharger le fichier, puis vérifier son empreinte :
+
+       sha256sum Qwen3-4B-Q4_K_M.gguf
+
+2. le copier sur le serveur dans un répertoire dédié, puis renseigner `deploy/.env` :
+
+       COMPOSE_COMPLEMENTS=ia
+       IA_MODELE_DIR=/chemin/vers/modeles
+       IA_MODELE_FICHIER=Qwen3-4B-Q4_K_M.gguf
+
+3. `docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.ia.yml --env-file deploy/.env up -d`
+
+`GET /api/v1/config` indique alors `"relecture_ia": true` et le panneau « Relecture par
+modèle de langue » apparaît sous l'éditeur.
+
+Ressources : le modèle tourne sur le processeur, `IA_CPUS` cœurs (4 par défaut) et
+`IA_MEMOIRE` (6 Go par défaut ; environ 3 Go utilisés avec le modèle recommandé). Une seule
+relecture à la fois : une demande simultanée reçoit « service occupé » (429). Compter
+quelques secondes par phrase sur 4 cœurs ; `IA_MAX_CARACTERES` (3 000) limite la taille d'une
+demande et `IA_TIMEOUT_S` (180) sa durée. Prévoir ces cœurs en plus de ceux des moteurs.
+
+Isolement : le service n'est relié qu'au réseau interne `ia`, partagé avec la seule `api` ;
+il ne peut joindre ni Internet ni les moteurs. Système de fichiers en lecture seule,
+utilisateur non privilégié, aucune capacité. Le texte n'est pas journalisé (le journal de
+llama.cpp ne contient que des durées et des nombres de jetons).
+
 ## Authentification des utilisateurs (facultative)
 
 Par défaut, l'application est ouverte aux utilisateurs du réseau interne. Elle peut exiger une

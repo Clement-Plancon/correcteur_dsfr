@@ -100,7 +100,12 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
   Une session reste valable jusqu'à son échéance même si le compte est désactivé (pas de
   liste de révocation) ; la déconnexion n'est pas propagée au fournisseur OIDC. SAML et
   Kerberos ne sont pas pris en charge.
-- Aucune IA locale (reformulation par modèle de langue) en 1.0.0.
+- Relecture par modèle de langue (facultative, expérimentale) : le modèle n'est pas fourni
+  (l'administrateur le télécharge et le monte) ; plusieurs secondes par phrase sur processeur,
+  une seule relecture à la fois par instance, 3 000 caractères par demande. Le modèle peut se
+  tromper : chaque proposition est soumise à l'utilisateur. Les modifications touchant un
+  nombre, un nom propre probable ou la seule typographie sont écartées, ce qui peut masquer
+  une correction légitime. Pas de relecture des documents importés (texte saisi seulement).
 - Les préférences et le dictionnaire personnel sont conservés dans le navigateur
   (stockage local) : ils ne suivent pas l'utilisateur d'un poste à l'autre.
 - Test de charge réalisé sur une seule machine (voir `docs/ADMINISTRATION.md`) :

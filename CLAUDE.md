@@ -24,12 +24,17 @@ décision structurante.
   (`PW_CHROMIUM_PATH=/opt/pw-browsers/chromium` si le navigateur de Playwright est absent ;
   `E2E_BASE_URL=http://127.0.0.1:8080` pour tester la pile Docker)
 - Déploiement : `docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d`
+  ; fonctions facultatives par fichiers complémentaires `deploy/docker-compose.<nom>.yml`
+  (`auth`, `ia`, `lexique`, `ngrams`, `ocr-best`), listés dans `COMPOSE_COMPLEMENTS` pour les scripts
+- Banc du modèle de langue : `cd backend && uv run python ../evaluation/benchmark.py --split dev
+  --signalements S.json` puis `uv run python ../evaluation/llm_benchmark.py --signalements S.json
+  --modele NOM --cache C.jsonl` (serveur llama.cpp sur `--url`, voir ADR 0008)
 - Vérification d'une installation : `scripts/verify-airgap.sh` ; paquet hors ligne :
   `scripts/build.sh && scripts/export-airgap.sh` (voir `docs/AIRGAP.md`)
 
 ## Organisation
 - `backend/correcteur/` : API (FastAPI), `orchestrator/`, `engines/`, `documents/`, `jobs/`, `storage/`
-- `services/` : images LanguageTool et Grammalecte
+- `services/` : images LanguageTool, Grammalecte, convertisseur et ia (llama.cpp)
 - `frontend/` : React + Vite + react-dsfr + CodeMirror
 - `evaluation/` : corpus, banc d'évaluation, résultats
 - `deploy/`, `scripts/` : Docker Compose, bundle airgap
