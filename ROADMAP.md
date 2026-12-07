@@ -69,4 +69,7 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - 🔶 Version 1.0.0 : périmètre rouvert par l'audit du 2026-12-07 (`docs/RELEASE_CRITERIA.md`, section 7)
 
 ## Phase 8 — IA locale optionnelle
-- ⬜ Étude des modèles, benchmark, intégration facultative
+- ✅ Service facultatif `ia` (llama.cpp), relecture des fautes validée une à une (ADR 0008)
+- ✅ Banc d'évaluation et mesure de trois modèles (Qwen3-4B recommandé, Lucie-7B, Mistral-7B)
+- ✅ Reclassement des suggestions des moteurs par le modèle (1ʳᵉ suggestion 0,817 → 0,889)
+- ✅ Relecture du style par modèle de langue étudiée : mesurée nuisible, non livrée

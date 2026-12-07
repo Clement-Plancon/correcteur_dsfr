@@ -308,22 +308,23 @@ async def suggest(body: dict, state: AppState = Depends(get_state)) -> dict:  # 
 
 @router.post("/relecture", tags=["correction"], summary="Relecture par modèle de langue local (facultative)",
              description="Propose des corrections complémentaires calculées par un modèle de langue local "
-             "(service « ia »). mode : « grammaire » (fautes, défaut) ou « style » (pléonasmes, anglicismes, "
-             "tours critiqués). Positions en unités UTF-16. Chaque proposition doit être validée par "
+             "(service « ia »), fautes seulement (orthographe, grammaire, accords). Positions en unités UTF-16. Chaque proposition doit être validée par "
              "l'utilisateur ; voir docs/adr/0008-ia-locale.md pour les garde-fous et la mesure de qualité.")
 async def relecture_ia(body: dict, request: Request, state: AppState = Depends(get_state)) -> dict:  # noqa: B008
     import asyncio
 
-    from ..relecture import MODES, RelectureError, review
+    from ..relecture import RelectureError, review
     from ..textutil import Utf16Mapper
 
     s = state.settings
     text = body.get("text")
     if not isinstance(text, str) or not text.strip():
         raise HTTPException(400, "Indiquez un texte.")
+    # Seul le mode « grammaire » est servi : le mode « style » dégrade les textes corrects avec les
+    # modèles évalués (ADR 0008) et n'existe que dans le banc d'évaluation.
     mode = body.get("mode", "grammaire")
-    if not isinstance(mode, str) or mode not in MODES:
-        raise HTTPException(400, "Mode de relecture inconnu (grammaire ou style).")
+    if mode != "grammaire":
+        raise HTTPException(400, "Mode de relecture non proposé (seul « grammaire » est disponible).")
     if not s.ia_url:
         raise HTTPException(404, "La relecture par modèle de langue n’est pas installée sur cette instance.")
     if len(text) > s.ia_max_chars:

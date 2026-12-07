@@ -13,8 +13,9 @@ le détail technique reste dans `WORKLOG.md`.
   Documents : D1–D5 terminés (aperçus PDF.js, grille des classeurs, correction directe
   des PDF, objets PowerPoint, EPUB et EML). OCR : O1–O3 terminés (prétraitement, PDF
   hybrides, images des documents), O4 (comparaison de modèles, ADR 0015) terminés.
-  P2 : F1 (authentification OIDC/LDAP) et F2 (définitions, antonymes) terminés ; restent F3
-  (modèles de langue locaux), F4 (correction contextuelle et stylistique), puis clôture.
+  P2 : F1 à F4 terminés (F4 : reclassement contextuel livré ; style par modèle de langue
+  mesuré nuisible, non livré, ADR 0008). Reste la clôture Z1 (audit, installation vierge,
+  paquet final, demande de fusion).
 
 ## Preuves
 
@@ -275,3 +276,14 @@ Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-
   annotation dans l'image, correction directe du natif) ; PDF déjà océrisé non relu ; photo
   ignorée ; DOCX avec image de texte, photo et petite image (seule la première lue, correction
   refusée avec motif, image intacte).
+
+### F3/F4 — Modèles de langue locaux (2026-12-07)
+- Service `ia` (llama.cpp 0.3.38, image construite hors ligne depuis une archive vérifiée),
+  `POST /api/v1/relecture`, panneau dans l'interface, reclassement des suggestions.
+- Banc `evaluation/llm_benchmark.py` ; résultats `evaluation/results/llm-dev-*.json` :
+  Qwen3-4B sur 959 éléments (reclassement 1ʳᵉ suggestion 0,817 → 0,889) ; Qwen3-4B, Lucie-7B,
+  Mistral-7B sur 240 éléments ; mode style mesuré sur 157 éléments pour les trois.
+- Décision : Qwen3-4B recommandé ; mode style retiré de l'API et de l'interface (ADR 0008).
+- Revue de sécurité indépendante de l'authentification et de la relecture : 1 défaut moyen
+  (adresse client falsifiable → limitation des tentatives contournable) et 10 mineurs,
+  corrigés et testés (`WORKLOG.md`).

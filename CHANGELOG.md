@@ -9,6 +9,12 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- Relecture facultative par modèle de langue local (service `ia`, llama.cpp,
+  `deploy/docker-compose.ia.yml`) : propositions de correction des fautes présentées à part et
+  validées une à une, suggestion des moteurs retenue par le modèle placée en tête ; garde-fous
+  (réécriture, nombres, noms propres, typographie) ; banc `evaluation/llm_benchmark.py` et
+  mesures de trois modèles (ADR 0008). Relecture du style étudiée et non livrée (mesurée
+  nuisible).
 - OCR : comparaison mesurée des modèles (`evaluation/ocr_benchmark.py`, `evaluation/results/ocr.json`) ;
   modèle Tesseract « best » proposé en option (`deploy/docker-compose.ocr-best.yml`, ADR 0015).
 - Authentification facultative des utilisateurs (`AUTH_MODE=oidc` ou `ldap`, fichier

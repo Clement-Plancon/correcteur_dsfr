@@ -62,6 +62,7 @@ def test_api_relecture(tmp_path):
         assert route.call_count == 2  # un appel par paragraphe
         assert c.post("/api/v1/relecture", json={"text": "x" * 201}).status_code == 413
         assert c.post("/api/v1/relecture", json={"text": "Bonjour.", "mode": ["style"]}).status_code == 400
+        assert c.post("/api/v1/relecture", json={"text": "Bonjour.", "mode": "style"}).status_code == 400
         mock.post(f"{IA}/v1/chat/completions").mock(return_value=httpx.Response(500))
         r = c.post("/api/v1/relecture", json={"text": "Il faut qu’il vient."})
         assert r.status_code == 503 and "vient" not in r.text

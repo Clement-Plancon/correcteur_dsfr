@@ -105,8 +105,12 @@ consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
 ### P2 — Fonctions avancées
 - [x] F1 — Authentification OIDC / LDAP facultative (ADR 0014, `tests/test_auth.py`).
 - [x] F2 — Définitions et antonymes à partir de ressources libres (Wiktionnaire, ADR 0013, `tests/test_lexique.py`).
-- [ ] F3 — Modèles linguistiques locaux évalués, intégration facultative.
-- [ ] F4 — Correction contextuelle et stylistique améliorée.
+- [x] F3 — Modèles linguistiques locaux évalués, intégration facultative (ADR 0008, trois
+  modèles mesurés, `evaluation/results/llm-dev-*.json`, service `ia`, `tests/test_relecture.py`).
+- [x] F4 — Correction contextuelle améliorée : reclassement des suggestions par le modèle
+  (1ʳᵉ suggestion exacte 0,817 → 0,889 sur `dev`). Volet stylistique par modèle de langue :
+  étudié et mesuré sur trois modèles, tous moins bons que les moteurs et modifiant des phrases
+  correctes ; non livré, impossibilité documentée (ADR 0008, `docs/LIMITATIONS.md`).
 
 ### Clôture
 - [ ] Z1 — Audit indépendant complet, paquet de distribution final, demande de

@@ -108,7 +108,8 @@ def paragraphs(text: str) -> list[tuple[int, str]]:
 async def review(client: httpx.AsyncClient, url: str, text: str, timeout: float, mode: str = "grammaire") -> dict:
     """Relit ``text`` paragraphe par paragraphe ; renvoie les modifications proposées.
 
-    ``mode`` : « grammaire » (fautes seulement) ou « style » (pléonasmes, anglicismes, tours critiqués).
+    ``mode`` : « grammaire » (fautes seulement) ; « style » n'est utilisé que par le banc
+    d'évaluation (mesuré nuisible, ADR 0008).
     """
     if not url:
         raise RelectureError("La relecture par modèle de langue n’est pas installée sur cette instance.")

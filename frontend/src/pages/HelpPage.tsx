@@ -107,8 +107,9 @@ export function HelpPage() {
             <p>
               Sur cette instance, un modèle de langue installé sur le serveur de l’organisation peut relire un texte
               ou une sélection (au plus {(config.limits.relecture_ia_max_chars ?? 3000).toLocaleString("fr-FR")}{" "}
-              caractères), en complément des moteurs : mode « Fautes » ou mode « Style » (pléonasmes, anglicismes,
-              tours critiqués). Aucun texte ne quitte le réseau.
+              caractères), en complément des moteurs, pour les fautes d’orthographe, de grammaire et d’accord. Il
+              place aussi en tête, parmi les suggestions des moteurs, celle qu’il retient. Aucun texte ne quitte le
+              réseau. Le style n’est pas relu par le modèle : les essais l’ont montré moins fiable que les moteurs.
             </p>
             <p>
               Ses propositions sont présentées à part et peuvent être fausses : chacune doit être vérifiée avant

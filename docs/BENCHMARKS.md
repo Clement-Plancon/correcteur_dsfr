@@ -201,6 +201,36 @@ Lecture :
   ni tableau complexe, ni vraie numérisation. Ces chiffres ne remplacent pas une mesure sur
   les documents de l'organisation.
 
+## Relecture par modèle de langue (facultative)
+
+Banc : `evaluation/llm_benchmark.py`. Il relit chaque élément du corpus `dev` avec un serveur
+llama.cpp local (température 0, mêmes invite et garde-fous que l'API :
+`backend/correcteur/relecture.py`), puis compare cinq configurations aux annotations :
+moteurs seuls, modèle seul, union, moteurs filtrés (signalement conservé si le modèle le
+corrige aussi) et moteurs reclassés (suggestion retenue par le modèle placée en tête). Les
+signalements des moteurs proviennent de `benchmark.py --signalements`. Les réponses sont mises
+en cache par modèle, version d'invite et texte.
+
+```bash
+cd backend && uv run python ../evaluation/benchmark.py --split dev --signalements S.json
+uv run python ../evaluation/llm_benchmark.py --signalements S.json --modele Qwen3-4B-Q4_K_M --cache C.jsonl --output R.json
+```
+
+Résultats (2026-12-07) : `evaluation/results/llm-dev-qwen3-4b.json` (959 éléments),
+`llm-dev-{qwen3-4b,lucie-7b,mistral-7b}-ech4.json` (un élément sur quatre, 240 éléments) et
+`llm-dev-*-style.json` (mode style). Tableaux et décision : `docs/adr/0008-ia-locale.md`.
+
+En bref, avec Qwen3-4B sur tout le corpus `dev` :
+- reclassement : 1ʳᵉ suggestion exacte 0,817 → 0,889, précision et rappel inchangés ;
+- union : rappel 0,885 → 0,943, précision 0,910 → 0,891, éléments corrects signalés à tort
+  10 → 20 ; d'où des propositions présentées à part et validées une à une ;
+- modèle seul : précision 0,957, rappel 0,686 ;
+- style : aucun des trois modèles ne fait mieux que les moteurs, et tous modifient des
+  phrases sans erreur (de 30 à 160 modifications) ; mode non proposé.
+
+Limites : 959 éléments (240 pour la comparaison des modèles) ; durées mesurées sur une machine
+partagée, indicatives ; modèles quantifiés en 4 bits ; un seul jeu d'invites par mode.
+
 ## Limites de l'évaluation
 
 - Le corpus **réel** provient d'une seule source (corrections de Wikipédia,

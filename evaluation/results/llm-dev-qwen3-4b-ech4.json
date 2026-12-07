@@ -1,0 +1,274 @@
+{
+ "split": "dev",
+ "date": "2026-12-07",
+ "modele": "Qwen3-4B-Q4_K_M",
+ "mode": "grammaire",
+ "invite": "1",
+ "echantillon": 4,
+ "elements": 240,
+ "reponses_rejetees_reecriture": 1,
+ "secondes_par_element": {
+  "mediane": 3.25,
+  "p95": 13.56
+ },
+ "jetons_par_seconde": 6.3,
+ "configs": {
+  "moteurs": {
+   "tp": 180,
+   "fp": 19,
+   "fn": 36,
+   "precision": 0.9045,
+   "recall": 0.8333,
+   "f1": 0.8675,
+   "f05": 0.8893,
+   "fp_per_1000_words": 7.17,
+   "top1_accuracy": 0.8056,
+   "correction_accuracy": 0.9222,
+   "correct_items_with_fp": 2,
+   "par_origine": {
+    "reel": {
+     "tp": 40,
+     "fp": 9,
+     "fn": 15,
+     "precision": 0.8163,
+     "recall": 0.7273,
+     "f05": 0.7968
+    },
+    "synthetique": {
+     "tp": 140,
+     "fp": 10,
+     "fn": 21,
+     "precision": 0.9333,
+     "recall": 0.8696,
+     "f05": 0.9198
+    }
+   }
+  },
+  "llm": {
+   "tp": 152,
+   "fp": 10,
+   "fn": 64,
+   "precision": 0.9383,
+   "recall": 0.7037,
+   "f1": 0.8042,
+   "f05": 0.8796,
+   "fp_per_1000_words": 3.78,
+   "top1_accuracy": 0.875,
+   "correction_accuracy": 0.875,
+   "correct_items_with_fp": 5,
+   "par_origine": {
+    "reel": {
+     "tp": 32,
+     "fp": 0,
+     "fn": 23,
+     "precision": 1.0,
+     "recall": 0.5818,
+     "f05": 0.8743
+    },
+    "synthetique": {
+     "tp": 120,
+     "fp": 10,
+     "fn": 41,
+     "precision": 0.9231,
+     "recall": 0.7453,
+     "f05": 0.8811
+    }
+   },
+   "exemples_faux_positifs": [
+    {
+     "id": "dc-029",
+     "original": "aviez",
+     "propositions": [
+      "avez"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "dg2-068",
+     "original": "décidé",
+     "propositions": [
+      "déciders"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "dg2-264",
+     "original": "rendu",
+     "propositions": [
+      "rendue"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "dg2-280",
+     "original": "convié",
+     "propositions": [
+      "invité"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "dg2-288",
+     "original": "laissé",
+     "propositions": [
+      "laissée"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "de-004",
+     "original": "dans la matinée",
+     "propositions": [
+      "matin"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "de-160",
+     "original": "",
+     "propositions": [
+      ","
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "de-288",
+     "original": "céda",
+     "propositions": [
+      "cédait"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "de-304",
+     "original": "téléphoné",
+     "propositions": [
+      "téléphonées"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "de-304",
+     "original": "donné",
+     "propositions": [
+      "données"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    }
+   ]
+  },
+  "union": {
+   "tp": 195,
+   "fp": 29,
+   "fn": 21,
+   "precision": 0.8705,
+   "recall": 0.9028,
+   "f1": 0.8864,
+   "f05": 0.8768,
+   "fp_per_1000_words": 10.95,
+   "top1_accuracy": 0.8051,
+   "correction_accuracy": 0.9128,
+   "correct_items_with_fp": 7,
+   "par_origine": {
+    "reel": {
+     "tp": 44,
+     "fp": 9,
+     "fn": 11,
+     "precision": 0.8302,
+     "recall": 0.8,
+     "f05": 0.824
+    },
+    "synthetique": {
+     "tp": 151,
+     "fp": 20,
+     "fn": 10,
+     "precision": 0.883,
+     "recall": 0.9379,
+     "f05": 0.8935
+    }
+   }
+  },
+  "filtre": {
+   "tp": 137,
+   "fp": 0,
+   "fn": 79,
+   "precision": 1.0,
+   "recall": 0.6343,
+   "f1": 0.7762,
+   "f05": 0.8966,
+   "fp_per_1000_words": 0.0,
+   "top1_accuracy": 0.8029,
+   "correction_accuracy": 0.9343,
+   "correct_items_with_fp": 0,
+   "par_origine": {
+    "reel": {
+     "tp": 28,
+     "fp": 0,
+     "fn": 27,
+     "precision": 1.0,
+     "recall": 0.5091,
+     "f05": 0.8383
+    },
+    "synthetique": {
+     "tp": 109,
+     "fp": 0,
+     "fn": 52,
+     "precision": 1.0,
+     "recall": 0.677,
+     "f05": 0.9129
+    }
+   }
+  },
+  "reclassement": {
+   "tp": 180,
+   "fp": 19,
+   "fn": 36,
+   "precision": 0.9045,
+   "recall": 0.8333,
+   "f1": 0.8675,
+   "f05": 0.8893,
+   "fp_per_1000_words": 7.17,
+   "top1_accuracy": 0.8889,
+   "correction_accuracy": 0.9222,
+   "correct_items_with_fp": 2,
+   "par_origine": {
+    "reel": {
+     "tp": 40,
+     "fp": 9,
+     "fn": 15,
+     "precision": 0.8163,
+     "recall": 0.7273,
+     "f05": 0.7968
+    },
+    "synthetique": {
+     "tp": 140,
+     "fp": 10,
+     "fn": 21,
+     "precision": 0.9333,
+     "recall": 0.8696,
+     "f05": 0.9198
+    }
+   }
+  }
+ }
+}

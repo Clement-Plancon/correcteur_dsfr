@@ -107,6 +107,9 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
   tromper : chaque proposition est soumise à l'utilisateur. Les modifications touchant un
   nombre, un nom propre probable ou la seule typographie sont écartées, ce qui peut masquer
   une correction légitime. Pas de relecture des documents importés (texte saisi seulement).
+- Pas de relecture du style par modèle de langue : avec les trois modèles locaux évalués
+  (Qwen3-4B, Lucie-7B, Mistral-7B), elle trouvait moins de tours critiqués que les règles des
+  moteurs et modifiait des phrases correctes (ADR 0008). Le style reste traité par les règles.
 - Les préférences et le dictionnaire personnel sont conservés dans le navigateur
   (stockage local) : ils ne suivent pas l'utilisateur d'un poste à l'autre.
 - Test de charge réalisé sur une seule machine (voir `docs/ADMINISTRATION.md`) :

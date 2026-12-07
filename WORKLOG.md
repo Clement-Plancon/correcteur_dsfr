@@ -270,3 +270,14 @@
   tâche concurrente. Requête abandonnée à 2 s → 499, la suivante obtient 200 (et non 429).
 - Journal de llama.cpp vérifié sur 959 requêtes : aucun texte, seulement durées et jetons.
 - Tests ajoutés (`test_auth.py`, `test_relecture.py`) ; 214 tests passent.
+
+## 2026-12-07 — F3/F4 : comparaison des modèles et décision
+- Lucie-7B-Instruct v1.1 et Mistral-7B-Instruct v0.3 (Q4_K_M) sur un élément sur quatre du
+  corpus `dev` (240) ; Qwen3-4B recalculé sur le même échantillon depuis le cache.
+- Modèle seul : Qwen P 0,938 / R 0,704 ; Lucie 0,863 / 0,847 ; Mistral 0,727 / 0,787.
+  Reclassement (1ʳᵉ suggestion, moteurs 0,806) : Qwen 0,889 ; Lucie 0,917 ; Mistral 0,894.
+- Style (157 éléments) : moteurs 18 corrections exactes et 3 modifications de phrases sans
+  erreur ; Qwen 14 et 72 ; Lucie 8 et 30 ; Mistral 4 et 160 → mode style retiré de l'API
+  (400) et de l'interface ; conservé dans le banc pour la reproductibilité.
+- Qwen3-4B recommandé (meilleure précision propre, plus petit, plus rapide). ADR 0008 réécrit,
+  BENCHMARKS, ADMINISTRATION, LIMITATIONS, licences, critères F3/F4.

@@ -13,7 +13,7 @@ test("relecture par modèle de langue : proposition appliquée ou ignorée", asy
     cfg.limits.relecture_ia_max_chars = 3000;
     await route.fulfill({ response: r, json: cfg });
   });
-  let mode = "";
+  let mode: string | undefined = "";
   await page.route("**/api/v1/relecture", async (route) => {
     const body = route.request().postDataJSON();
     mode = body.mode;
@@ -27,10 +27,9 @@ test("relecture par modèle de langue : proposition appliquée ou ignorée", asy
   await page.goto("/");
   await typeInEditor(page, "Les dossier sont prêts. Il faut qu’il vient demain.");
   const panel = page.getByRole("region", { name: /Relecture par modèle de langue/ });
-  await panel.getByText("Style").click();
   await panel.getByRole("button", { name: "Relire le texte ou la sélection" }).click();
   await expect(panel.getByText("2 propositions en 1,2 s.")).toBeVisible();
-  expect(mode).toBe("style");
+  expect(mode).toBeUndefined();
 
   await panel.getByRole("button", { name: "Appliquer : remplacer « dossier » par « dossiers »" }).click();
   await expect(page.locator(".cm-content")).toContainText("Les dossiers sont prêts.");
