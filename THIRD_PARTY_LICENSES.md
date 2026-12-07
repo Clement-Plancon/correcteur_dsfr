@@ -18,6 +18,12 @@ du fichier de verrouillage au moment de la rédaction).
 L'API (EUPL-1.2) n'importe aucun code de Grammalecte : les deux programmes
 communiquent par le réseau, comme deux œuvres distinctes.
 
+## Données facultatives (non incluses dans les images)
+
+| Donnée | Licence | Remarque |
+|---|---|---|
+| Wiktionnaire francophone (extraction wiktextract, kaikki.org) | CC BY-SA 4.0 | Lexique des définitions et antonymes, construit et monté par l'administrateur (`scripts/construire-lexique.py`, ADR 0013) ; source et licence affichées sous chaque résultat |
+
 ## Environnement d'exécution
 
 | Composant | Licence | Conteneur |
@@ -45,11 +51,13 @@ communiquent par le réseau, comme deux œuvres distinctes.
 | httpx | 0.29.0 | BSD-3-Clause |
 | idna | 3.20 | BSD-3-Clause |
 | olefile | 0.47 | BSD-2-Clause |
+| ldap3 | 2.9.1 | LGPL-3.0 (authentification LDAP facultative, bibliothèque utilisée sans modification) |
 | lxml | 6.2.1 | BSD-3-Clause |
 | opentelemetry-api | 1.45.3 | Apache-2.0 |
 | packaging | 26.4 | Apache-2.0 OR BSD-2-Clause |
 | pikepdf | 10.18.3 | MPL-2.0 |
 | pillow | 13.0.0 | MIT-CMU |
+| pyasn1 | 0.6.5 | BSD-2-Clause |
 | pydantic | 2.14.4 | MIT |
 | pydantic_core | 2.50.5 | MIT |
 | pypdfium2 | 5.15.2 | BSD-3-Clause, Apache-2.0, dependency licenses |
