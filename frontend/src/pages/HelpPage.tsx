@@ -102,6 +102,21 @@ export function HelpPage() {
             d’installation.
           </p>
         </Accordion>
+        {config?.features.relecture_ia && (
+          <Accordion label="Relecture par modèle de langue (expérimental)">
+            <p>
+              Sur cette instance, un modèle de langue installé sur le serveur de l’organisation peut relire un texte
+              ou une sélection (au plus {(config.limits.relecture_ia_max_chars ?? 3000).toLocaleString("fr-FR")}{" "}
+              caractères), en complément des moteurs : mode « Fautes » ou mode « Style » (pléonasmes, anglicismes,
+              tours critiqués). Aucun texte ne quitte le réseau.
+            </p>
+            <p>
+              Ses propositions sont présentées à part et peuvent être fausses : chacune doit être vérifiée avant
+              d’être appliquée. Les nombres et les noms propres ne sont jamais modifiés, et une réponse qui
+              réécrirait le texte est écartée. La relecture prend quelques secondes par phrase.
+            </p>
+          </Accordion>
+        )}
         <Accordion label="Confidentialité">
           <ul>
             <li>Les textes sont analysés en mémoire et ne sont ni enregistrés ni journalisés.</li>

@@ -29,6 +29,15 @@ SYSTEM = (
     "Si le texte est correct, recopie-le à l’identique. Réponds uniquement par le texte corrigé, "
     "sans guillemets ni commentaire."
 )
+SYSTEM_STYLE = (
+    "Tu es un réviseur du français. Améliore uniquement le style du texte fourni : supprime les "
+    "pléonasmes, remplace les anglicismes et les tours critiqués par l’équivalent français correct, "
+    "et corrige les fautes. Ne change pas le sens, ne reformule pas ce qui est correct, ne change ni "
+    "les noms propres ni les nombres. Si rien n’est à améliorer, recopie le texte à l’identique. "
+    "Réponds uniquement par le texte révisé, sans guillemets ni commentaire."
+)
+# Mode : (version de l'invite, invite). La version entre dans la clé du cache du banc d'évaluation.
+MODES = {"grammaire": (PROMPT_VERSION, SYSTEM), "style": ("s1", SYSTEM_STYLE)}
 TOKEN = re.compile(r"\w+|\s+|[^\w\s]")
 TYPO = str.maketrans({"’": "'", "‘": "'", "«": '"', "»": '"', "“": '"', "”": '"', " ": " ",
                       " ": " ", " ": " ", "…": "...", "–": "-", "—": "-"})
@@ -82,8 +91,8 @@ def clean(content: str, text: str = "") -> str:
     return content
 
 
-def request_body(text: str) -> dict:
-    return {"messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": text}],
+def request_body(text: str, mode: str = "grammaire") -> dict:
+    return {"messages": [{"role": "system", "content": MODES[mode][1]}, {"role": "user", "content": text}],
             "temperature": 0, "max_tokens": len(text) // 2 + 64, "cache_prompt": True,
             "chat_template_kwargs": {"enable_thinking": False}}
 
@@ -92,8 +101,11 @@ def paragraphs(text: str) -> list[tuple[int, str]]:
     return [(m.start(), m.group()) for m in re.finditer(r"[^\n]+", text) if m.group().strip()]
 
 
-async def review(client: httpx.AsyncClient, url: str, text: str, timeout: float) -> dict:
-    """Relit ``text`` paragraphe par paragraphe ; renvoie les modifications proposées."""
+async def review(client: httpx.AsyncClient, url: str, text: str, timeout: float, mode: str = "grammaire") -> dict:
+    """Relit ``text`` paragraphe par paragraphe ; renvoie les modifications proposées.
+
+    ``mode`` : « grammaire » (fautes seulement) ou « style » (pléonasmes, anglicismes, tours critiqués).
+    """
     if not url:
         raise RelectureError("La relecture par modèle de langue n’est pas installée sur cette instance.")
     t0 = time.monotonic()
@@ -103,7 +115,7 @@ async def review(client: httpx.AsyncClient, url: str, text: str, timeout: float)
         if remaining <= 0:
             raise RelectureError("La relecture a dépassé le délai autorisé : essayez un texte plus court.")
         try:
-            r = await client.post(f"{url}/v1/chat/completions", json=request_body(para), timeout=remaining)
+            r = await client.post(f"{url}/v1/chat/completions", json=request_body(para, mode), timeout=remaining)
             r.raise_for_status()
             d = r.json()
             output = clean(d["choices"][0]["message"]["content"] or "", para)

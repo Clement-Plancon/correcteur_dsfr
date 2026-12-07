@@ -1,9 +1,10 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import { Alert } from "@codegouvfr/react-dsfr/Alert";
 import { Button } from "@codegouvfr/react-dsfr/Button";
+import { RadioButtons } from "@codegouvfr/react-dsfr/RadioButtons";
 import type { EditorView } from "@codemirror/view";
 import { useRef, useState } from "react";
-import { relecture } from "../api";
+import { relecture, type RelectureMode } from "../api";
 import { visibleSpaces } from "../editor/suggestions";
 
 interface Item {
@@ -34,6 +35,7 @@ export function RelectureIA({ view, maxChars, say }: { view: () => EditorView | 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [note, setNote] = useState("");
+  const [mode, setMode] = useState<RelectureMode>("grammaire");
   const abort = useRef<AbortController | null>(null);
 
   const run = async () => {
@@ -58,7 +60,7 @@ export function RelectureIA({ view, maxChars, say }: { view: () => EditorView | 
     setItems(null);
     say("Relecture en cours.");
     try {
-      const res = await relecture(text, abort.current.signal);
+      const res = await relecture(text, mode, abort.current.signal);
       const list = res.modifications.map((m, id) => ({ ...m, id, start: m.start + from, end: m.end + from }));
       setItems(list);
       setNote(
@@ -109,6 +111,24 @@ export function RelectureIA({ view, maxChars, say }: { view: () => EditorView | 
         Propositions complémentaires d’un modèle exécuté sur le serveur de l’organisation, sans service extérieur. Elles
         peuvent être fausses : vérifiez chacune avant de l’appliquer. Sans sélection, tout le texte est relu.
       </p>
+      <RadioButtons
+        legend="Type de relecture"
+        small
+        name="relecture-mode"
+        disabled={busy}
+        options={[
+          {
+            label: "Fautes",
+            hintText: "orthographe, grammaire, accords",
+            nativeInputProps: { checked: mode === "grammaire", onChange: () => setMode("grammaire") },
+          },
+          {
+            label: "Style",
+            hintText: "pléonasmes, anglicismes, tours critiqués",
+            nativeInputProps: { checked: mode === "style", onChange: () => setMode("style") },
+          },
+        ]}
+      />
       {busy ? (
         <Button size="small" priority="secondary" onClick={() => abort.current?.abort()}>
           Interrompre la relecture

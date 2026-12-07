@@ -66,8 +66,10 @@ export interface RelectureResult {
   secondes: number;
 }
 
-export function relecture(text: string, signal?: AbortSignal) {
-  return api<RelectureResult>("/relecture", { method: "POST", body: JSON.stringify({ text }), signal });
+export type RelectureMode = "grammaire" | "style";
+
+export function relecture(text: string, mode: RelectureMode, signal?: AbortSignal) {
+  return api<RelectureResult>("/relecture", { method: "POST", body: JSON.stringify({ text, mode }), signal });
 }
 
 export function getConfig() {

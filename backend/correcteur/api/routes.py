@@ -308,18 +308,22 @@ async def suggest(body: dict, state: AppState = Depends(get_state)) -> dict:  # 
 
 @router.post("/relecture", tags=["correction"], summary="Relecture par modèle de langue local (facultative)",
              description="Propose des corrections complémentaires calculées par un modèle de langue local "
-             "(service « ia »). Positions en unités UTF-16. Chaque proposition doit être validée par "
+             "(service « ia »). mode : « grammaire » (fautes, défaut) ou « style » (pléonasmes, anglicismes, "
+             "tours critiqués). Positions en unités UTF-16. Chaque proposition doit être validée par "
              "l'utilisateur ; voir docs/adr/0008-ia-locale.md pour les garde-fous et la mesure de qualité.")
 async def relecture_ia(body: dict, state: AppState = Depends(get_state)) -> dict:  # noqa: B008
     import asyncio
 
-    from ..relecture import RelectureError, review
+    from ..relecture import MODES, RelectureError, review
     from ..textutil import Utf16Mapper
 
     s = state.settings
     text = body.get("text")
     if not isinstance(text, str) or not text.strip():
         raise HTTPException(400, "Indiquez un texte.")
+    mode = body.get("mode", "grammaire")
+    if mode not in MODES:
+        raise HTTPException(400, "Mode de relecture inconnu (grammaire ou style).")
     if not s.ia_url:
         raise HTTPException(404, "La relecture par modèle de langue n’est pas installée sur cette instance.")
     if len(text) > s.ia_max_chars:
@@ -332,7 +336,7 @@ async def relecture_ia(body: dict, state: AppState = Depends(get_state)) -> dict
         raise HTTPException(429, "Une relecture est déjà en cours sur cette instance : réessayez dans un instant.")
     async with lock:
         try:
-            res = await review(state.client, s.ia_url, text, s.ia_timeout_s)
+            res = await review(state.client, s.ia_url, text, s.ia_timeout_s, mode)
         except RelectureError as e:
             raise HTTPException(503, str(e)) from e
     m = Utf16Mapper(text)

@@ -45,7 +45,7 @@ from benchmark import _correct, _overlaps, evaluate
 from corpus_format import load_split
 
 from correcteur import relecture
-from correcteur.relecture import MIN_SIMILARITY, PROMPT_VERSION
+from correcteur.relecture import MIN_SIMILARITY
 
 
 def edits(text: str, output: str) -> list[dict]:
@@ -55,11 +55,30 @@ def edits(text: str, output: str) -> list[dict]:
             for e in relecture.edits(text, output)]
 
 
-def ask(client: httpx.Client, url: str, text: str) -> tuple[str, dict]:
-    r = client.post(f"{url}/v1/chat/completions", json=relecture.request_body(text), timeout=600)
+def ask(client: httpx.Client, url: str, text: str, mode: str = "grammaire") -> tuple[str, dict]:
+    r = client.post(f"{url}/v1/chat/completions", json=relecture.request_body(text, mode), timeout=600)
     r.raise_for_status()
     d = r.json()
     return relecture.clean(d["choices"][0]["message"]["content"] or "", text), d.get("timings", {})
+
+
+def style_scores(items, results: dict, only_style: bool) -> dict:
+    """Annotations de style trouvées et corrigées ; modifications hors de toute annotation."""
+    gold = found = fixed = outside = outside_correct = 0
+    for it in items:
+        sugg = [x for x in results[it.id] if not only_style or x.get("category") == "style"]
+        for g in (g for g in it.errors if g.category == "style"):
+            gold += 1
+            hits = [x for x in sugg if _overlaps(x["start"], x["end"], g.start, g.end)]
+            found += bool(hits)
+            fixed += any(_correct(it.text, x["start"], x["end"], r, g.start, g.end, g.corrections)
+                         for x in hits for r in x["replacements"][:1])
+        for x in sugg:
+            if not any(_overlaps(x["start"], x["end"], g.start, g.end) for g in it.errors):
+                outside += 1
+                outside_correct += not it.errors
+    return {"annotations_style": gold, "trouvees": found, "corrigees_premiere_proposition": fixed,
+            "modifications_hors_annotation": outside, "dont_phrases_correctes": outside_correct}
 
 
 def combine(items, engines: dict, llm: dict) -> dict[str, dict]:
@@ -97,11 +116,15 @@ def main() -> None:
     ap.add_argument("--modele", required=True, help="nom du modèle (consigné dans le rapport et le cache)")
     ap.add_argument("--cache", type=Path, help="réponses déjà obtenues (JSONL), complété au fil de l'eau")
     ap.add_argument("--echantillon", type=int, default=1, help="un élément sur N (sous-échantillon stable)")
+    ap.add_argument("--mode", default="grammaire", choices=list(relecture.MODES))
     ap.add_argument("--output", type=Path)
     args = ap.parse_args()
+    version = relecture.MODES[args.mode][0]
 
     dump = json.loads(args.signalements.read_text(encoding="utf-8"))
     items = load_split(HERE / "corpus", dump["split"])[:: args.echantillon]
+    if args.mode == "style":  # éléments annotés en style et phrases sans faute (fausses alertes)
+        items = [it for it in items if not it.errors or any(g.category == "style" for g in it.errors)]
     engines = {it.id: dump["configs"][args.config_moteurs][it.id] for it in items}
     cache: dict[str, dict] = {}
     if args.cache and args.cache.exists():
@@ -111,10 +134,10 @@ def main() -> None:
     outputs, seconds, speeds = {}, [], []
     with httpx.Client(trust_env=False) as client:
         for n, it in enumerate(items, 1):
-            key = hashlib.sha256(f"{args.modele}|{PROMPT_VERSION}|{it.text}".encode()).hexdigest()
+            key = hashlib.sha256(f"{args.modele}|{version}|{it.text}".encode()).hexdigest()
             if key not in cache:
                 t0 = time.perf_counter()
-                out, timings = ask(client, args.url, it.text)
+                out, timings = ask(client, args.url, it.text, args.mode)
                 cache[key] = {"cle": key, "sortie": out, "secondes": round(time.perf_counter() - t0, 2),
                               "jetons_par_seconde": timings.get("predicted_per_second")}
                 if args.cache:
@@ -130,12 +153,21 @@ def main() -> None:
     rejected = sum(1 for it in items if outputs[it.id] != it.text
                    and difflib.SequenceMatcher(None, it.text, outputs[it.id], autojunk=False).ratio() < MIN_SIMILARITY)
     report = {"split": dump["split"], "date": time.strftime("%Y-%m-%d"), "modele": args.modele,
-              "invite": PROMPT_VERSION, "echantillon": args.echantillon, "elements": len(items),
+              "mode": args.mode, "invite": version, "echantillon": args.echantillon, "elements": len(items),
               "reponses_rejetees_reecriture": rejected,
               "secondes_par_element": {"mediane": round(statistics.median(seconds), 2),
                                        "p95": round(sorted(seconds)[int(0.95 * (len(seconds) - 1))], 2)},
               "jetons_par_seconde": round(statistics.median(speeds), 1) if speeds else None,
               "configs": {}}
+    if args.mode == "style":
+        report["style"] = {"moteurs": style_scores(items, engines, True), "llm": style_scores(items, llm, False)}
+        for k, v in report["style"].items():
+            print(k, v)
+        report["exemples"] = [{"id": it.id, "texte": it.text, "sortie": outputs[it.id]} for it in items
+                              if outputs[it.id] != it.text][:40]
+        if args.output:
+            args.output.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+        return
     for name, results in combine(items, engines, llm).items():
         m = evaluate(items, results)
         keep = ("tp", "fp", "fn", "precision", "recall", "f1", "f05", "fp_per_1000_words", "top1_accuracy",
