@@ -5,29 +5,42 @@ et proviennent des fichiers `evaluation/results/dev.json` et `evaluation/results
 les tableaux sont produits par `evaluation/tableaux.py` à partir de ces fichiers.
 Aucune valeur n'a été estimée ou recopiée d'une source externe.
 
+## Objectifs et état
+
+Objectifs fixés pour la configuration retenue : **précision 0,95** et **rappel 0,90**
+sur le corpus de test. **Ils ne sont pas atteints** : précision 0,865 et rappel 0,840
+sur l'ensemble du test du 2026-12-07 (0,794 et 0,810 sur les erreurs humaines réelles,
+0,915 et 0,859 sur les textes synthétiques). Voir « Lecture des résultats ».
+
 ## Protocole
 
-- **Corpus** : `evaluation/corpus/`, phrases et paragraphes synthétiques rédigés pour le
-  projet (licence CC0-1.0), annotés en ligne (positions, corrections acceptables,
-  catégorie). Format décrit dans `evaluation/corpus_format.py`. **1 332 erreurs
-  objectives** au total : 659 en développement, 673 en test.
-- **Séparation** : le corpus de **développement** (`dev`) sert à concevoir
-  l'orchestrateur et sa politique. Le corpus de **test** n'a servi qu'à l'évaluation :
-  première partie versionnée au commit `42192dc`, extension (`ext_*.txt`) relue de façon
-  indépendante puis versionnée au commit `58d5a3b`, **avant toute mesure** ; aucune règle
-  ni annotation n'a été modifiée après la mesure du 2026-12-05.
-- **Rédaction** : les extensions de 2026-12-05 ont été rédigées par des agents
-  d'écriture distincts, sans accès aux moteurs ni aux résultats ; l'extension de test a
-  été relue par un second agent (annotations erronées, variantes acceptables, erreurs
-  non annotées). La relecture de l'extension de développement s'est appuyée sur les
-  signalements des moteurs (deux annotations de typographie au passage mal délimité).
+- **Deux origines de textes**, chacune partagée en développement (`dev`) et test :
+  - **erreurs humaines réelles** (`corpus/{dev,test}/reel_wicopaco.txt`, étiquette
+    `humain`) : phrases de Wikipédia avant correction par un contributeur, tirées de
+    façon reproductible du corpus WiCoPaCo (Max et Wisniewski, LREC 2010 ; CC BY-SA),
+    relues et complétées (toutes les fautes de la phrase sont annotées, pas seulement
+    celle corrigée par le contributeur). Procédure, éléments écartés et motifs :
+    `evaluation/corpus/reel/LISEZMOI.md`. 156 éléments en dev, 296 en test ;
+  - **textes synthétiques** rédigés pour le projet (CC0-1.0) : 803 éléments en dev,
+    429 en test.
+- **Indépendance du test** : le corpus de test réel a été construit, relu et **gelé
+  avant toute mesure** (empreinte SHA-256 dans `corpus/reel/LISEZMOI.md`), puis
+  mesuré **une seule fois**, le 2026-12-07, après le gel de la politique et des règles.
+  Le partage dev / test est fixé par l'empreinte de chaque phrase ; une phrase de dev
+  trop proche d'une phrase de test est écartée. Le corpus de test synthétique est
+  inchangé depuis sa mesure du 2026-12-05 ; aucune règle n'a été ajustée d'après lui.
+- **Développement** : la politique (`orchestrator/policy.py`, P1 à P6) et les règles
+  complémentaires (`orchestrator/regles.py`, R1 à R11) ont été conçues d'après les
+  erreurs et faux positifs du seul corpus de développement.
 - **Moteurs** : LanguageTool 6.6 (serveur HTTP, `pipelineCaching=true`, sans n-grammes),
   Grammalecte 2.3.0 (service du projet), dans leurs conteneurs de production (limites
   de ressources par défaut). Profil `standard`.
 - **Détection** : une erreur de référence est détectée si un signalement de nature
   « erreur » recouvre son passage. Un signalement « erreur » ne recouvrant aucune erreur
   de référence est un **faux positif** (y compris un signalement « en cascade » sur le
-  mot voisin d'une vraie erreur). Les suggestions de style sont comptées à part.
+  mot voisin d'une vraie erreur). Les suggestions « à vérifier » (noms propres
+  inconnus, recommandations facultatives) ne sont pas des erreurs : elles ne comptent
+  ni comme détection ni comme faux positif. Les suggestions de style sont comptées à part.
 - **F0.5** privilégie la précision : un correcteur qui signale à tort des passages
   corrects érode la confiance plus vite qu'un oubli.
 - **Machine** : 4 vCPU (Xeon 2,3 GHz), sans GPU, 16 Go.
@@ -39,90 +52,138 @@ evaluation/benchmark-docker.sh --split test --perf --output /out/test.json
 python3 evaluation/tableaux.py evaluation/results/test.json
 ```
 
-(Hors conteneur, moteurs locaux : `cd backend && uv run python ../evaluation/benchmark.py --split test`.)
+(Hors conteneur, moteurs locaux : `cd backend && uv run python ../evaluation/benchmark.py --split test`.
+Option `--sous-corpus reel|synthetique` pour une seule origine.)
 
 ## Résultats sur le corpus de test (évaluation finale)
 
-Corpus `test` : 429 éléments, 9168 mots, 673 erreurs objectives, 97 éléments sans erreur ; mesure du 2026-12-05.
+Corpus `test` : 725 éléments, 17031 mots, 1100 erreurs objectives, 97 éléments sans erreur ; mesure du 2026-12-07.
 
 | Configuration | Précision | Rappel | F1 | F0.5 | Faux positifs | Manqués | FP / 1000 mots | Éléments corrects signalés à tort | 1ʳᵉ suggestion exacte | Une suggestion exacte | Latence médiane |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| LanguageTool seul | 0,936 | 0,787 | 0,856 | **0,902** | 36 | 143 | 3,93 | 9 | 0,802 | 0,924 | 51,9 ms |
-| Grammalecte seul | 0,852 | 0,767 | 0,807 | **0,833** | 90 | 157 | 9,82 | 11 | 0,872 | 0,952 | 48,0 ms |
-| Juxtaposition (sans fusion) | 0,827 | 0,893 | 0,859 | **0,839** | 126 | 72 | 13,74 | 16 | 0,812 | 0,922 | 55,6 ms |
-| Fusion orchestrée | 0,863 | 0,891 | 0,877 | **0,869** | 95 | 73 | 10,36 | 16 | 0,852 | 0,947 | 55,5 ms |
-| Fusion + politique P1/P2 | 0,912 | 0,859 | 0,884 | **0,901** | 56 | 95 | 6,11 | 11 | 0,850 | 0,945 | 52,3 ms |
+| LanguageTool seul | 0,805 | 0,790 | 0,798 | **0,802** | 210 | 231 | 12,33 | 9 | 0,774 | 0,927 | 54,3 ms |
+| Grammalecte seul | 0,711 | 0,772 | 0,740 | **0,722** | 345 | 251 | 20,26 | 11 | 0,826 | 0,936 | 56,2 ms |
+| Juxtaposition (sans fusion) | 0,634 | 0,875 | 0,735 | **0,671** | 555 | 138 | 32,59 | 16 | 0,789 | 0,928 | 64,1 ms |
+| Fusion orchestrée | 0,712 | 0,874 | 0,785 | **0,740** | 388 | 139 | 22,78 | 16 | 0,815 | 0,939 | 64,2 ms |
+| Configuration retenue (politique et règles) | 0,865 | 0,840 | 0,852 | **0,860** | 144 | 176 | 8,46 | 11 | 0,819 | 0,946 | 64,1 ms |
+
+Par origine des textes (erreurs humaines réelles, textes synthétiques) :
+
+| Configuration | Origine | Éléments | Précision | Rappel | F1 | Faux positifs | Manqués |
+|---|---|---|---|---|---|---|---|
+| LanguageTool seul | reel | 296 | 0,661 | 0,794 | 0,721 | 174 | 88 |
+| LanguageTool seul | synthetique | 429 | 0,936 | 0,787 | 0,856 | 36 | 143 |
+| Grammalecte seul | reel | 296 | 0,566 | 0,780 | 0,656 | 255 | 94 |
+| Grammalecte seul | synthetique | 429 | 0,852 | 0,767 | 0,807 | 90 | 157 |
+| Juxtaposition (sans fusion) | reel | 296 | 0,457 | 0,845 | 0,593 | 429 | 66 |
+| Juxtaposition (sans fusion) | synthetique | 429 | 0,827 | 0,893 | 0,859 | 126 | 72 |
+| Fusion orchestrée | reel | 296 | 0,552 | 0,845 | 0,668 | 293 | 66 |
+| Fusion orchestrée | synthetique | 429 | 0,863 | 0,891 | 0,877 | 95 | 73 |
+| Configuration retenue (politique et règles) | reel | 296 | 0,794 | 0,810 | 0,802 | 90 | 81 |
+| Configuration retenue (politique et règles) | synthetique | 429 | 0,915 | 0,859 | 0,886 | 54 | 95 |
 
 Répartition par catégorie :
 
-| Catégorie | Erreurs | Détectées (LanguageTool seul) | Détectées (Grammalecte seul) | Détectées (Juxtaposition (sans fusion)) | Détectées (Fusion orchestrée) | Détectées (Fusion + politique P1/P2) |
+| Catégorie | Erreurs | Détectées (LanguageTool seul) | Détectées (Grammalecte seul) | Détectées (Juxtaposition (sans fusion)) | Détectées (Fusion orchestrée) | Détectées (Configuration retenue (politique et règles)) |
 |---|---|---|---|---|---|---|
-| conjugaison | 118 | 91 (0,77) | 94 (0,80) | 108 (0,92) | 108 (0,92) | 100 (0,85) |
-| grammaire | 294 | 220 (0,75) | 205 (0,70) | 251 (0,85) | 250 (0,85) | 236 (0,80) |
-| orthographe | 221 | 202 (0,91) | 183 (0,83) | 205 (0,93) | 205 (0,93) | 205 (0,93) |
-| typographie | 40 | 17 (0,42) | 34 (0,85) | 37 (0,93) | 37 (0,93) | 37 (0,93) |
+| conjugaison | 135 | 103 (0,76) | 106 (0,79) | 122 (0,90) | 122 (0,90) | 113 (0,84) |
+| grammaire | 406 | 279 (0,69) | 256 (0,63) | 320 (0,79) | 319 (0,79) | 301 (0,74) |
+| orthographe | 505 | 464 (0,92) | 444 (0,88) | 472 (0,93) | 472 (0,93) | 464 (0,92) |
+| typographie | 54 | 23 (0,43) | 43 (0,80) | 48 (0,89) | 48 (0,89) | 46 (0,85) |
 
-Style (facultatif), configuration retenue : 7 des 9 problèmes annotés couverts, 34 suggestions au total.
+Style (facultatif), configuration retenue : 7 des 9 problèmes annotés couverts, 246 suggestions au total.
 
 ## Résultats sur le corpus de développement
 
-Corpus `dev` : 803 éléments, 6348 mots, 659 erreurs objectives, 123 éléments sans erreur ; mesure du 2026-12-05.
+Corpus `dev` : 959 éléments, 10501 mots, 878 erreurs objectives, 124 éléments sans erreur ; mesure du 2026-12-07.
 
 | Configuration | Précision | Rappel | F1 | F0.5 | Faux positifs | Manqués | FP / 1000 mots | Éléments corrects signalés à tort | 1ʳᵉ suggestion exacte | Une suggestion exacte | Latence médiane |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| LanguageTool seul | 0,922 | 0,774 | 0,842 | **0,888** | 43 | 149 | 6,77 | 13 | 0,784 | 0,902 | 52,1 ms |
-| Grammalecte seul | 0,904 | 0,774 | 0,834 | **0,875** | 54 | 149 | 8,51 | 5 | 0,802 | 0,910 | 44,2 ms |
-| Juxtaposition (sans fusion) | 0,857 | 0,879 | 0,867 | **0,861** | 97 | 80 | 15,28 | 15 | 0,779 | 0,889 | 52,0 ms |
-| Fusion orchestrée | 0,885 | 0,879 | 0,882 | **0,884** | 75 | 80 | 11,81 | 15 | 0,807 | 0,907 | 52,0 ms |
-| Fusion + politique P1/P2 | 0,928 | 0,876 | 0,901 | **0,917** | 45 | 82 | 7,09 | 11 | 0,806 | 0,906 | 51,9 ms |
+| LanguageTool seul | 0,806 | 0,782 | 0,794 | **0,801** | 165 | 191 | 15,71 | 13 | 0,786 | 0,911 | 55,7 ms |
+| Grammalecte seul | 0,762 | 0,782 | 0,772 | **0,766** | 215 | 191 | 20,47 | 6 | 0,795 | 0,908 | 48,2 ms |
+| Juxtaposition (sans fusion) | 0,668 | 0,870 | 0,756 | **0,700** | 380 | 114 | 36,19 | 16 | 0,783 | 0,900 | 56,1 ms |
+| Fusion orchestrée | 0,748 | 0,870 | 0,805 | **0,770** | 257 | 114 | 24,47 | 16 | 0,804 | 0,907 | 56,3 ms |
+| Configuration retenue (politique et règles) | 0,910 | 0,885 | 0,897 | **0,905** | 77 | 101 | 7,33 | 10 | 0,817 | 0,918 | 56,2 ms |
+
+Par origine des textes (erreurs humaines réelles, textes synthétiques) :
+
+| Configuration | Origine | Éléments | Précision | Rappel | F1 | Faux positifs | Manqués |
+|---|---|---|---|---|---|---|---|
+| LanguageTool seul | reel | 156 | 0,592 | 0,804 | 0,682 | 122 | 43 |
+| LanguageTool seul | synthetique | 803 | 0,922 | 0,775 | 0,842 | 43 | 148 |
+| Grammalecte seul | reel | 156 | 0,527 | 0,809 | 0,638 | 160 | 42 |
+| Grammalecte seul | synthetique | 803 | 0,902 | 0,774 | 0,833 | 55 | 149 |
+| Juxtaposition (sans fusion) | reel | 156 | 0,397 | 0,846 | 0,541 | 282 | 34 |
+| Juxtaposition (sans fusion) | synthetique | 803 | 0,855 | 0,878 | 0,867 | 98 | 80 |
+| Fusion orchestrée | reel | 156 | 0,507 | 0,846 | 0,634 | 181 | 34 |
+| Fusion orchestrée | synthetique | 803 | 0,884 | 0,878 | 0,881 | 76 | 80 |
+| Configuration retenue (politique et règles) | reel | 156 | 0,841 | 0,818 | 0,830 | 34 | 40 |
+| Configuration retenue (politique et règles) | synthetique | 803 | 0,933 | 0,907 | 0,920 | 43 | 61 |
 
 ## Lecture des résultats
 
-1. **Combiner les deux moteurs augmente nettement le rappel** : 0,859 pour la
-   configuration retenue contre 0,787 (LanguageTool) et 0,767 (Grammalecte) sur le test,
-   soit 48 erreurs de plus détectées sur 673. Les deux moteurs sont complémentaires :
-   Grammalecte couvre la typographie, LanguageTool l'orthographe lexicale.
-2. **La juxtaposition brute n'est pas acceptable** : 126 faux positifs sur le test.
-   La fusion (modification minimale, doublons) en retire 31, la politique P1/P2 39 de plus.
-3. **À F0.5 égal, le système combiné ne dépasse pas LanguageTool seul sur le test**
-   (0,901 contre 0,902) : il échange de la précision (0,912 contre 0,936) contre du
-   rappel. La première mesure sur 82 erreurs (résultats du commit `883ef6a` : 0,961
-   contre 0,943) n'est **pas confirmée** par le corpus élargi ; elle reposait sur trop
-   peu d'erreurs.
-4. **La politique P2** (écarter les signalements isolés d'un moteur près d'une erreur
-   signalée par les deux) retire des faux positifs mais aussi des détections justes
-   sur le test (rappel 0,891 → 0,859). Elle reste active : à rappel comparable, la
-   précision est le critère retenu (F0.5), et elle est meilleure sur le développement.
-   Un réglage plus fin est possible sur le corpus de développement élargi ;
-   il ne doit pas être évalué sur ce même corpus de test.
-5. **Faux positifs restants** (développement) : surtout des signalements en cascade
-   autour d'une vraie erreur (accord d'un participe après un sujet fautif) et des
-   règles d'accord de LanguageTool (`ETRE_VPPA_OU_ADJ`) sur des participes de verbes
-   pronominaux invariables (« elles se sont parlé »).
+1. **Les objectifs (précision 0,95, rappel 0,90) ne sont pas atteints.** Sur le test,
+   la configuration retenue obtient 0,865 et 0,840. L'écart est le plus grand sur les
+   erreurs humaines réelles (0,794 et 0,810).
+2. **Sur des textes réels, aucun moteur seul n'est fiable** : LanguageTool seul a une
+   précision de 0,661 sur le test réel (174 faux positifs pour 296 phrases),
+   Grammalecte seul 0,566. Les faux positifs portent surtout sur des noms propres,
+   des sigles et des mots étrangers inconnus des dictionnaires.
+3. **La politique est l'apport principal** sur les textes réels : de la fusion à la
+   configuration retenue, les faux positifs du test réel passent de 293 à 90, pour un
+   rappel de 0,845 à 0,810 (15 erreurs de moins détectées sur 427). Les mots inconnus
+   à majuscule restent signalés, comme suggestions « à vérifier ».
+4. **Les règles complémentaires R1 à R11 ne se généralisent pas** : elles ajoutent
+   21 détections sur le développement (rappel 0,861 → 0,885 mesuré avant/après sur dev)
+   mais aucune de plus sur le test synthétique : 95 erreurs manquées, autant que le
+   2026-12-05 avec la seule politique P1/P2. Elles visent des tournures précises relevées dans
+   le développement ; leur gain mesuré sur dev est donc optimiste. Elles sont
+   conservées : aucun faux positif ne leur est imputable, ni en développement ni en test
+   (champ `false_positives` des fichiers de résultats).
+5. **Écart dev / test** : précision 0,910 et rappel 0,885 sur le développement contre
+   0,865 et 0,840 sur le test. Cet écart mesure la part d'ajustement au développement ;
+   seuls les chiffres du test décrivent le comportement attendu.
+6. **Erreurs manquées** : surtout des homophones grammaticaux (et/est, ou/où, ces/ses,
+   a/à en contexte ambigu), des accords à distance et des fautes de mots existants
+   (« tache » pour « tâche ») ; les moteurs à règles ne les repèrent que dans des
+   contextes typiques. Les données n-grammes de LanguageTool n'en ont détecté aucune de
+   plus sur le développement (ADR 0006).
 
 ## Performances
 
-Temps d'analyse complet (deux moteurs, fusion), texte français concaténé :
+Temps d'analyse complet (deux moteurs, fusion, politique et règles), texte du corpus de
+test concaténé (mesure du 2026-12-07) :
 
 | Caractères | Durée |
 |---|---|
-| 1000 | 0,133 s |
-| 10000 | 0,685 s |
-| 50000 | 1,810 s |
-| 200000 | 9,534 s |
+| 1000 | 0,168 s |
+| 10000 | 1,054 s |
+| 50000 | 2,305 s |
+| 200000 | 19,173 s |
+
+Le texte concaténé comprend désormais les phrases encyclopédiques du corpus réel : il
+n'est pas comparable à celui de la mesure du 2026-12-05 (9,5 s pour 200 000 caractères).
+Un profilage de l'analyse de 200 000 caractères (`cProfile`) attribue moins de 0,5 s au
+traitement de l'API (fusion, politique, règles) ; le reste est le temps de réponse des
+moteurs.
 
 Charge multi-utilisateur et dimensionnement : voir
 [ADMINISTRATION.md](ADMINISTRATION.md#mesure-de-charge) (`evaluation/results/charge.json`).
 
 ## Limites de l'évaluation
 
-- Corpus **synthétique**, rédigé pour le projet : il ne reflète pas la distribution
-  réelle des fautes d'un service. Aucun corpus libre de fautes réelles en français n'a
-  été intégré à ce jour.
-- Les rédacteurs et le relecteur du corpus sont des modèles de langage : des erreurs
+- Le corpus **réel** provient d'une seule source (corrections de Wikipédia,
+  WiCoPaCo) : registre encyclopédique, riche en noms propres et en mots étrangers ;
+  une seule erreur annotée par phrase au départ, complétée à la relecture. Il ne
+  représente ni le courrier administratif ni les fautes de saisie rapide.
+- Le corpus **synthétique** a été rédigé pour le projet : il ne reflète pas la
+  distribution réelle des fautes d'un service.
+- Les rédacteurs et relecteurs des corpus sont des modèles de langage : des erreurs
   d'annotation subsistent probablement (une erreur d'annotation compte comme un faux
   positif ou un oubli).
-- Non encore mesuré : données n-grammes (ADR 0006), IA locale (ADR 0008).
+- Données n-grammes : mesurées sur le corpus de développement (ADR 0006,
+  `evaluation/results/dev_ngrams.json`), non retenues par défaut. Versions plus récentes
+  de LanguageTool : ADR 0011 (`dev_lt69.json`). IA locale : ADR 0008.
 
 ## Orthographe traditionnelle et rectifiée
 

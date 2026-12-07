@@ -103,7 +103,7 @@ _R2 = re.compile(r"\b([Aa]ucun(e?)s) (" + W + r"+?)(s|x)\b")
 def r2(text: str) -> Iterator[tuple[int, int, list[str], str]]:
     for m in _R2.finditer(text):
         noun = m.group(3) + m.group(4)
-        if noun.lower() in _PLURALIA or len(m.group(3)) < 3 or re.search(r"\b[dD]" + APOS + r"$", text[:m.start()]):
+        if noun.lower() in _PLURALIA or len(m.group(3)) < 3 or re.search(r"\b[dD]" + APOS + r"$", text[max(0, m.start() - 3):m.start()]):
             continue
         repl = f"{m.group(1)[:-1]} {m.group(3)}"
         yield m.start(), m.end(), [repl], (
@@ -141,7 +141,7 @@ _R4_YA = re.compile(r"\b([Ii]l) (y a|y avait|y aura|y aurait) " + _NEG + r"\b")
 def r4(text: str) -> Iterator[tuple[int, int, list[str], str]]:
     msg = "À l'écrit, la négation comporte deux éléments : « ne » (ou « n’ ») et « pas », « jamais », « plus »…"
     for m in _R4_ON.finditer(text):
-        if re.search(r"\b(ne|n" + APOS + r")\s*$", text[:m.start()]) or (m.group(3) == "plus"
+        if re.search(r"\b(ne|n" + APOS + r")\s*$", text[max(0, m.start() - 12):m.start()]) or (m.group(3) == "plus"
                                                                           and re.match(r"\s+(de|que|d’)", text[m.end():])):
             continue
         v = m.group(2)

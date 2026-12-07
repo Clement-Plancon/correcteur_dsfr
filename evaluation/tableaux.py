@@ -5,7 +5,7 @@ import json
 import sys
 
 NOMS = {"lt": "LanguageTool seul", "gl": "Grammalecte seul", "union": "Juxtaposition (sans fusion)",
-        "fusion": "Fusion orchestrée", "optimisee": "Fusion + politique P1/P2"}
+        "fusion": "Fusion orchestrée", "optimisee": "Configuration retenue (politique et règles)"}
 
 
 def f(x, n=3):
@@ -25,6 +25,14 @@ def main(path):
         print(f"| {NOMS.get(k, k)} | {f(c['precision'])} | {f(c['recall'])} | {f(c['f1'])} | **{f(c['f05'])}** "
               f"| {c['fp']} | {c['fn']} | {f(c['fp_per_1000_words'], 2)} | {c['correct_items_with_fp']} "
               f"| {f(c['top1_accuracy'])} | {f(c['correction_accuracy'])} | {f(c['latency_ms']['median'], 1)} ms |")
+    if "par_origine" in c0:
+        print("\nPar origine des textes (erreurs humaines réelles, textes synthétiques) :\n")
+        print("| Configuration | Origine | Éléments | Précision | Rappel | F1 | Faux positifs | Manqués |")
+        print("|---" * 8 + "|")
+        for k, c in d["configs"].items():
+            for orig, m in c["par_origine"].items():
+                print(f"| {NOMS.get(k, k)} | {orig} | {m['items']} | {f(m['precision'])} | {f(m['recall'])} "
+                      f"| {f(m['f1'])} | {m['fp']} | {m['fn']} |")
     print("\nRépartition par catégorie :\n")
     print("| Catégorie | Erreurs | " + " | ".join(f"Détectées ({NOMS[k]})" for k in d["configs"]) + " |")
     print("|---|---|" + "---|" * len(d["configs"]))

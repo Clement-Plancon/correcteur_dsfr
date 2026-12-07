@@ -66,7 +66,7 @@ _UPPER = re.compile(r"^[A-ZÀ-ÖØ-Þ]{2,10}s?$")
 
 
 def _sentence_start(text: str, pos: int) -> bool:
-    before = text[:pos].rstrip("   «“\"(")
+    before = text[max(0, pos - 200):pos].rstrip("   «“\"(")
     return not before or before[-1] in ".!?…\n:"
 
 
