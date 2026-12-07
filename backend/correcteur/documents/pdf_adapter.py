@@ -425,16 +425,24 @@ class PdfAdapter(Adapter):
         try:
             lay = layout(doc, cfg, cache)
             save()
+            # Zones de chaque paragraphe sur la page (aperçu PDF.js, voir zones.py).
+            from .zones import BoxSource, para_zones
+
+            src = BoxSource(doc, lay)
+            try:
+                zones = para_zones(lay, src)
+            finally:
+                src.close()
         finally:
             doc.close()
         warnings: list[Warning_] = []
         segs = []
-        for para, (sid, k) in zip(lay.paras, _ids(lay.paras), strict=True):
+        for para, (sid, k), z in zip(lay.paras, _ids(lay.paras), zones, strict=True):
             title = lay.body_size and para.size > lay.body_size * 1.2 and len(para.text) < 200
             segs.append(Segment(
                 id=sid, text=para.text, label=f"Page {para.page}, paragraphe {k}",
                 group=f"page-{para.page}", group_label=f"Page {para.page}", page=para.page,
-                kind="titre" if title else "paragraphe",
+                kind="titre" if title else "paragraphe", boxes=z,
             ))
         ocr_ok = cfg.enabled and ocr.available(cfg.lang)
         if lay.ocr_pages:

@@ -1,9 +1,11 @@
 """Service de conversion des formats bureautiques historiques (LibreOffice sans interface).
 
-Rôle unique : convertir un document DOC, XLS, PPT ou RTF reçu dans le corps de la requête en
-DOCX, XLSX ou PPTX, sans jamais conserver ni journaliser son contenu.
+Rôle unique : convertir un document reçu dans le corps de la requête, sans jamais conserver
+ni journaliser son contenu :
+- DOC, XLS, PPT ou RTF en DOCX, XLSX ou PPTX (analyse des formats historiques) ;
+- tout document bureautique en PDF (aperçu fidèle de la mise en page dans l'interface).
 
-  POST /convert?vers=docx|xlsx|pptx   corps : octets du document  → octets du document converti
+  POST /convert?vers=docx|xlsx|pptx|pdf   corps : octets du document  → octets du document converti
   GET  /health
 
 Chaque conversion s'exécute dans un répertoire et un profil LibreOffice temporaires, supprimés
@@ -36,6 +38,8 @@ TARGETS = {
     "docx": "docx:MS Word 2007 XML",
     "xlsx": "xlsx:Calc MS Excel 2007 XML",
     "pptx": "pptx:Impress MS PowerPoint 2007 XML",
+    # Filtre d'export PDF choisi par LibreOffice selon le type du document (Writer, Calc, Impress).
+    "pdf": "pdf",
 }
 # Profil minimal : macros désactivées, pas de mise à jour des liaisons, pas de récupération.
 REGISTRY = """<?xml version="1.0" encoding="UTF-8"?>

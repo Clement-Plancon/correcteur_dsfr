@@ -49,9 +49,9 @@ async def convert(url: str, src: Path, dest: Path, target: str, timeout: float) 
             r = await client.post(f"{url.rstrip('/')}/convert", params={"vers": target}, content=src.read_bytes(),
                                   headers={"Content-Type": "application/octet-stream"})
     except httpx.HTTPError as exc:
-        raise DocumentError("Le service de conversion des anciens formats est indisponible.") from exc
+        raise DocumentError("Le service de conversion (LibreOffice) est indisponible.") from exc
     if r.status_code == 422:
         raise DocumentError("Le document n’a pas pu être converti (fichier endommagé ou protégé par mot de passe).")
     if r.status_code != 200 or not r.content:
-        raise DocumentError("Le service de conversion des anciens formats a échoué.")
+        raise DocumentError("Le service de conversion (LibreOffice) a échoué.")
     dest.write_bytes(r.content)

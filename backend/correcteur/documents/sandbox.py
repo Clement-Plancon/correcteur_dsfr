@@ -9,6 +9,7 @@ répertoire de la tâche, aucune connexion TCP, aucun signal vers l'extérieur.
 Usage :
   python -m correcteur.documents.sandbox extract <format> <entrée> <sortie.json>
   python -m correcteur.documents.sandbox apply <format> <entrée> <segments.json> <edits.json> <sortie> <rapport.json>
+  python -m correcteur.documents.sandbox zones <format> <aperçu.pdf> <segments.json> <sortie.json>
 """
 
 from __future__ import annotations
@@ -45,6 +46,19 @@ def main(argv: list[str]) -> int:
     from .registry import get_adapter
 
     cmd, fmt = argv[0], argv[1]
+    if cmd == "zones":  # aperçu : segments du document retrouvés dans son rendu PDF
+        from .zones import preview_zones
+
+        try:
+            segs = json.loads(Path(argv[3]).read_text(encoding="utf-8"))["segments"]
+            _write_json(argv[4], preview_zones(Path(argv[2]), segs))
+        except DocumentError as exc:
+            print(json.dumps({"error": str(exc)}, ensure_ascii=False), file=sys.stderr)
+            return 4
+        except Exception as exc:  # noqa: BLE001
+            print(json.dumps({"error": f"Aperçu illisible ({type(exc).__name__})."}), file=sys.stderr)
+            return 6
+        return 0
     adapter = get_adapter(fmt)
     if adapter is None:
         print(json.dumps({"error": "Format non pris en charge."}), file=sys.stderr)

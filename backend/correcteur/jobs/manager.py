@@ -97,6 +97,7 @@ class JobManager:
         self.queue: asyncio.Queue[str] = asyncio.Queue()
         self.workers: list[asyncio.Task] = []
         self.cleaner: asyncio.Task | None = None
+        self._preview_locks: dict[str, asyncio.Lock] = {}
 
     # ------------------------------------------------------------- cycle de vie
     async def start(self) -> None:
@@ -227,6 +228,7 @@ class JobManager:
             job.task = None
 
     def _purge_files(self, job: Job) -> None:
+        self._preview_locks.pop(job.id, None)
         shutil.rmtree(job.dir, ignore_errors=True)
 
     async def _process(self, job: Job) -> None:
@@ -246,7 +248,52 @@ class JobManager:
         job.warnings = pre + data.get("warnings", [])
         job.not_analyzed = data.get("not_analyzed", [])
         job.meta = data.get("meta", {})
+        job.meta["apercu"] = self.preview_kind(job)
         await self.analyze(job, data)
+
+    # ------------------------------------------------------------------ aperçu
+    LAYOUT_FORMATS = frozenset({"docx", "pptx", "xlsx", "odt", "odp", "ods"})
+
+    def preview_kind(self, job: Job) -> str | None:
+        """« pdf » : le document est un PDF ; « rendu » : aperçu produit par LibreOffice ; None : aucun."""
+        if job.format == "pdf":
+            return "pdf"
+        if job.format in self.LAYOUT_FORMATS and self.settings.converter_enabled:
+            return "rendu"
+        return None
+
+    async def preview(self, job: Job, version: str) -> tuple[Path, dict | None]:
+        """Fichier PDF d'aperçu (original ou corrigé) et, pour l'original, zones des segments.
+
+        Le rendu est produit à la demande par le convertisseur puis conservé dans le répertoire de
+        la tâche (supprimé avec elle). Les zones sont calculées dans le sous-processus confiné."""
+        kind = self.preview_kind(job)
+        if kind is None:
+            raise DocumentError("Aucun aperçu de mise en page n’est disponible pour ce format.")
+        lock = self._preview_locks.setdefault(job.id, asyncio.Lock())
+        async with lock:
+            if version == "corrige":
+                info = job.exports.get("document")
+                if not info:
+                    raise DocumentError("Produisez d’abord le fichier corrigé pour en afficher l’aperçu.")
+                src = job.dir / info["file"]
+                if kind == "pdf":
+                    return src, None
+                out = job.dir / "apercu-corrige.pdf"
+                if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
+                    await convert(self.settings.converter_url, src, out, "pdf", self.settings.converter_timeout_s)
+                return out, None
+            if kind == "pdf":
+                data = json.loads((job.dir / "extraction.json").read_text(encoding="utf-8"))
+                zones = {s["id"]: s["boxes"] for s in data["segments"] if s.get("boxes")}
+                return job.dir / "original", {"zones": zones, "found": len(zones), "total": len(data["segments"])}
+            out, zfile = job.dir / "apercu-original.pdf", job.dir / "zones-original.json"
+            if not out.exists():
+                await convert(self.settings.converter_url, job.dir / "original", out, "pdf",
+                              self.settings.converter_timeout_s)
+            if not zfile.exists():
+                await self.run_sandbox(job, ["zones", job.format, out.name, "extraction.json", zfile.name])
+            return out, json.loads(zfile.read_text(encoding="utf-8"))
 
     async def analyze(self, job: Job, data: dict | None = None) -> None:
         """Analyse linguistique des segments, par lots respectant les groupes (pages, diapositives…)."""

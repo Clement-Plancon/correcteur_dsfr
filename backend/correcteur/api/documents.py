@@ -258,3 +258,37 @@ async def original(jid: str, token: str | None = None, x_document_token: str | N
     job = job_or_404(state, jid, x_document_token or token)
     return FileResponse(job.dir / "original", media_type="application/octet-stream", filename=job.filename,
                         headers={"Cache-Control": "no-store", "Content-Security-Policy": "sandbox"})
+
+
+@router.get("/{jid}/apercu/zones", summary="Aperçu de mise en page : zones des segments")
+async def preview_zones(jid: str, x_document_token: str | None = Header(None),
+                        state: AppState = Depends(get_state)) -> dict:  # noqa: B008
+    """Produit si besoin le rendu PDF de l'original (LibreOffice) et renvoie l'emplacement de chaque
+    segment : ``{zones: {segment: [[début, fin, page, x0, y0, x1, y1], …]}, found, total}``
+    (positions UTF-16, page à partir de 0, rectangle en points, origine en bas à gauche)."""
+    job = job_or_404(state, jid, x_document_token)
+    if job.status != "pret":
+        raise HTTPException(409, "L’analyse n’est pas terminée.")
+    try:
+        _, zones = await state.jobs.preview(job, "original")
+    except DocumentError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return zones or {"zones": {}, "found": 0, "total": 0}
+
+
+@router.get("/{jid}/apercu.pdf", summary="Aperçu de mise en page (PDF de l’original ou du fichier corrigé)")
+async def preview_pdf(jid: str, version: str = "original", token: str | None = None,
+                      x_document_token: str | None = Header(None),
+                      state: AppState = Depends(get_state)) -> FileResponse:  # noqa: B008
+    job = job_or_404(state, jid, x_document_token or token)
+    if version not in {"original", "corrige"}:
+        raise HTTPException(400, "Version inconnue.")
+    if job.status != "pret":
+        raise HTTPException(409, "L’analyse n’est pas terminée.")
+    try:
+        path, _ = await state.jobs.preview(job, version)
+    except DocumentError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    return FileResponse(path, media_type="application/pdf",
+                        headers={"Cache-Control": "no-store", "Content-Security-Policy": "sandbox",
+                                 "X-Content-Type-Options": "nosniff"})

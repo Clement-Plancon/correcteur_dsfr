@@ -9,7 +9,7 @@ const COMPONENTS: [string, string, string][] = [
   ["lxml, defusedxml", "BSD / PSF", "Traitement sûr des documents XML"],
   ["pypdfium2, pikepdf", "Apache-2.0 / BSD / MPL-2.0", "Lecture et annotation des PDF"],
   ["Tesseract", "Apache-2.0", "Reconnaissance de caractères locale"],
-  ["LibreOffice", "MPL-2.0", "Conversion des anciens formats (service facultatif)"],
+  ["LibreOffice", "MPL-2.0", "Conversion des anciens formats et aperçus de mise en page (service facultatif)"],
   ["Pillow, olefile", "MIT-CMU / BSD", "Lecture des images et des anciens formats"],
   ["Swagger UI", "Apache-2.0", "Documentation de l’API"],
   ["React, React Router", "MIT", "Interface"],
