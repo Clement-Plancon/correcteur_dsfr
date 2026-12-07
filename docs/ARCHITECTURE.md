@@ -15,7 +15,7 @@ modèle de données. Les décisions structurantes sont détaillées dans les
 | **Grammalecte** | GPL-3.0 | 2.3.0 | Maintenu par un auteur unique, publications espacées | Bibliothèque Python pure, moteur à règles et graphe de tokens, dictionnaires Dicollecte (classique, réforme 1990, toutes variantes), conjugueur, thésaurus | Très bon en accords, participes, modes verbaux et typographie française ; 0,3 s de chargement ; quelques dizaines de Mo de mémoire ; serveur fourni à état global (cookies) inadapté au multi-utilisateur |
 | **Hunspell** | MPL/LGPL/GPL | 1.7 | Stable | Correcteur orthographique seul | Redondant : LanguageTool et Grammalecte embarquent déjà les dictionnaires Dicollecte |
 | **Dicollecte** (dictionnaires) | MPL-2.0 | 7.7 | Stable | Dictionnaires français classique/réforme 1990 | Déjà intégrés dans les deux moteurs ; variantes exploitées via Grammalecte |
-| **Données n-grammes LanguageTool** | Données Google Books (CC BY 3.0) | 2015 | Figées | 1,8 Go compressés | Améliorent la détection des confusions ; évaluation prévue (ADR 0006) |
+| **Données n-grammes LanguageTool** | Données Google Books (CC BY 3.0) | 2015 | Figées | 1,8 Go compressés | Améliorent peu la détection des confusions : +1 détection sur 878 erreurs du corpus `dev` ; facultatives (ADR 0006) |
 | **LLM locaux** (Mistral, Lucie, Qwen…) | Apache-2.0 selon les modèles | — | — | Génératif | Optionnels, séparés, phase 8 (ADR 0008) |
 
 **Essai reproductible.** Les deux moteurs ont été exécutés localement sur un corpus

@@ -331,3 +331,26 @@
   `test_rendu_apres_correction` (LibreOffice de la CI : « Service des \r\nressources », retour à
   la ligne du rendu dans une zone étroite ; le texte corrigé est juste) → blancs normalisés
   avant la comparaison. Une erreur ruff plus ancienne (c182380) était déjà corrigée.
+
+## 2026-12-07 (second audit : consolidation)
+
+- GitHub Actions supprimé ; protection de branche vérifiée (branche non protégée, aucun
+  ensemble de règles, aucun statut exigé). `scripts/validate.sh` à trois modes : la validation
+  porte sur un instantané du commit poussé (`git archive`), jamais sur l'arbre de travail ;
+  cache des résultats réutilisé seulement si l'arbre, `deploy/.env`, le démon Docker, les images
+  de base et les outils sont identiques. Tests lents marqués `lent` (rapide : 177 tests en 6,5 s).
+  Mode complet : tout test ignoré fait échouer la validation.
+- Interruption : bash diffère les pièges tant qu'une commande au premier plan tourne →
+  commandes lancées en arrière-plan suivies de `wait`, descendants tués dans le piège. Vérifié :
+  interruption pendant le démarrage de la pile → 0 conteneur, volume, réseau ou image de test
+  restant ; conteneur de développement voisin intact.
+- Démon isolé : `unshare --net` + `dockerd` à racine, socket et cgroup propres ; `grep` sur
+  `/proc/mounts` sous `set -e` interrompait le nettoyage → protégé. Installation vierge du
+  paquet 1.0.0 réussie hors ligne dans ce démon.
+- Audit OSV : Python et npm sans vulnérabilité corrigeable ; image LanguageTool : 61
+  corrigeables (Java de LT 6.6, OpenSSL) → critère S5 ajouté. Les anciens SBOM ne portaient pas
+  le paquet source Debian (OpenSSL sous-compté) → propriété ajoutée à `sbom_images.py`.
+- Validation complète sur `caf151b` : 19 réussis, 1 facultatif non exécuté (shellcheck), 401 s.
+- Documentation réconciliée : ancien état archivé dans `docs/historique/`, nouvel
+  `AUTONOMOUS_STATE.md`, backlog (tâches 20-26 faites, 27-47 ajoutées), limites et critères
+  alignés sur `test.json`, `publiccode.yml` complété (aucun contact inventé).

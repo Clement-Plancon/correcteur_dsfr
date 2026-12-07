@@ -15,9 +15,9 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ Orchestration : fusion, divergences, chevauchements, mode dégradé
 - ✅ Benchmarks reproductibles (`docs/BENCHMARKS.md`)
 - ✅ Politique P1–P6 de réduction des faux positifs ; règles complémentaires R1–R11
-- ✅ Mesure des données n-grammes (ADR 0006 : sans gain, facultatives)
+- ✅ Mesure des données n-grammes (ADR 0006 : +1 détection sur 878 erreurs du `dev`, facultatives)
 - ✅ Versions récentes des moteurs évaluées (ADR 0011)
-- ✅ Corpus d'évaluation élargi : 1 332 erreurs (dev 659, test 673), mesure publiée
+- ✅ Corpus d'évaluation élargi : 1 332 erreurs (dev 659, test 673), mesure publiée (historique ; test actuel : 1 100 erreurs dont 296 phrases réelles)
 - ✅ Erreurs humaines réelles (WiCoPaCo, CC BY-SA) : nouveau test gelé, mesuré une fois le 2026-12-07
 - 🔶 Objectif précision 0,95 / rappel 0,90 : **non atteint** (0,865 / 0,840 sur le test)
 - ✅ Variantes orthographiques : mesure classique / rectifiée (30 paires)
@@ -75,3 +75,24 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ Banc d'évaluation et mesure de trois modèles (Qwen3-4B recommandé, Lucie-7B, Mistral-7B)
 - ✅ Reclassement des suggestions des moteurs par le modèle (1ʳᵉ suggestion 0,817 → 0,889)
 - ✅ Relecture du style par modèle de langue étudiée : mesurée nuisible, non livrée
+
+## Phase 9 — Consolidation et finalisation (second audit du 2026-12-07)
+- ✅ GitHub Actions supprimé ; validation locale obligatoire : `scripts/validate.sh`
+  (`--quick`, `--full`, `--release`), hooks Git versionnés, `scripts/setup-dev.sh`, `AGENTS.md`
+- ✅ Essais Docker sans risque pour un hôte partagé : pile de test dédiée (projet, réseaux,
+  volumes, port, images `validation.local/…`), installation vierge dans un démon Docker isolé
+  sans réseau, nettoyage vérifié en cas d'échec et d'interruption
+- ✅ Audit des vulnérabilités des images (paquets Debian, bibliothèques Java) par la base OSV ;
+  inventaire des licences ; contrôles des versions et de la documentation
+- 🔶 Réconciliation de la documentation avec l'état réel (backlog, limites, critères, état)
+- ⬜ Vulnérabilités des images : bibliothèques Java de LanguageTool 6.6, OpenSSL (critère S5)
+- ⬜ Qualité linguistique : taxonomie des erreurs, approches générales (analyse morphologique et
+  syntaxique, modèles non génératifs, classement contextuel), fiabilité par règle et par moteur,
+  niveaux de confiance calibrés, protocole d'évaluation enrichi (nouveau test indépendant)
+- ⬜ IA locale : vérification ciblée, documents importés (asynchrone, progression, annulation)
+- ⬜ Style : suggestions localisées et facultatives (répétitions, pléonasmes, phrases longues…)
+- ⬜ Documents : modifications suivies DOCX, débordements PPTX par polices réelles, grande
+  grille Excel, OpenDocument, EPUB, EML, PDF ; fidélité sur documents volumineux
+- ⬜ Revue UX/UI et accessibilité (RGAA), authentification (révocation, préférences synchronisées)
+- ⬜ Sécurité (confinement sur Debian 13, documents malveillants), performances (4 vCPU, 8 Go)
+- ⬜ Profils de déploiement, licences et publication, audit final, `docs/RELEASE_REPORT_1.0.0.md`

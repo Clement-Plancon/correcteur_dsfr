@@ -9,6 +9,15 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- Validation locale sans CI distante : `scripts/validate.sh` (`--quick` avant chaque commit,
+  `--full` avant chaque poussée, `--release` avant une publication) avec rapport Markdown et
+  JSON (commandes, durées, contrôles réussis, en échec ou non exécutés avec leur raison, commit
+  et configuration testés) ; hooks `.githooks/`, `scripts/setup-dev.sh`, `AGENTS.md`.
+- Audit des vulnérabilités par la base OSV à partir des SBOM (Python, npm, Java, Debian par
+  paquet source), inventaire des licences, détection de secrets, contrôles des versions, des
+  configurations et de la documentation.
+- Démon Docker privé, vide et sans réseau pour l'installation vierge et la production du paquet
+  (`scripts/lib-demon-isole.sh`).
 - Relecture facultative par modèle de langue local (service `ia`, llama.cpp,
   `deploy/docker-compose.ia.yml`) : propositions de correction des fautes présentées à part et
   validées une à une, suggestion des moteurs retenue par le modèle placée en tête ; garde-fous
@@ -104,6 +113,9 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 - Mesure des options d'orthographe classique / rectifiée (`evaluation/variantes.py`).
 
 ### Corrigé
+- `scripts/test-installation-vierge.sh` arrêtait la pile de développement et supprimait des
+  images de force sur l'hôte → essai dans un démon isolé, sans rien toucher sur l'hôte,
+  nettoyage garanti en cas d'échec ou d'interruption ; refus (code 77) si les prérequis manquent.
 - Audit final : garde-fou des noms propres de la relecture renforcé (un mot à majuscule hors
   début de phrase n'est plus passé en minuscule ; mesures recalculées) ; fichiers texte
   réécrits dans leur encodage exact (UTF-16 gros-boutiste, octets sans caractère en cp1252) ;
@@ -148,5 +160,7 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
   de chaque format affichées.
 
 ### Retiré
+- Intégration continue GitHub Actions (`.github/workflows/ci.yml`) : remplacée par la
+  validation locale ; GitHub ne sert plus qu'au versionnage et à la distribution.
 - Réglages `LLM_ENABLED` / `LLM_URL` et indicateur `features.llm` de l'API : aucune
   fonction d'IA locale n'existe en 1.0.0, l'option ne doit pas pouvoir l'annoncer.

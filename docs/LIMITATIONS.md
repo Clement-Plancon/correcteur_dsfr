@@ -5,19 +5,24 @@ partiellement. Il est mis à jour à chaque lot de travail.
 
 ## Qualité linguistique
 
-- Les scores publiés (`docs/BENCHMARKS.md`) proviennent d'un corpus **synthétique**
-  rédigé pour le projet (1 332 erreurs annotées, dont 673 en test) : ils indiquent
-  une tendance, pas une garantie.
-- Sur le corpus de test, la configuration retenue (F0.5 0,901) **ne fait pas mieux
-  que LanguageTool seul** (0,902) : elle détecte davantage d'erreurs (rappel 0,859
-  contre 0,787) au prix d'une précision plus faible (0,912 contre 0,936).
+- **Objectif de qualité non atteint** (précision 0,95, rappel 0,90). Mesure du 2026-12-07 sur
+  le corpus `test` (725 éléments, 1 100 erreurs : 429 éléments synthétiques et 296 phrases
+  réelles WiCoPaCo ; `evaluation/results/test.json`) : précision 0,865, rappel 0,840, F0.5 0,860,
+  144 faux positifs, 176 erreurs manquées. Sur les erreurs humaines réelles seules : précision
+  0,794, rappel 0,810. Rappel par catégorie : orthographe 0,919, typographie 0,852, conjugaison
+  0,837, **grammaire 0,741** (accords à distance, homophones grammaticaux, participes passés).
+- Ces scores indiquent une tendance sur un corpus annoté pour le projet, pas une garantie sur
+  tous les textes ; le corpus `test` a été mesuré une fois et n'a servi à ajuster aucune règle.
+  Les anciens résultats (corpus synthétique seul, 673 erreurs en test) sont conservés à titre
+  historique dans `evaluation/results/historique/`.
 - Aucun score de confiance n'est affiché : les moteurs n'en fournissent pas de
   calibré, et un chiffre non calibré tromperait l'utilisateur.
-- Les données n-grammes de LanguageTool (confusions de mots) ne sont pas installées ;
-  leur apport n'a pas encore été mesuré (ADR 0006).
-- Le style (répétitions, phrases longues, tournures) reste limité aux règles des
-  deux moteurs ; aucune reformulation n'est proposée sans IA locale (phase 8, non
-  disponible).
+- Données n-grammes de LanguageTool (confusions de mots) : facultatives ; mesurées sur le corpus
+  `dev`, elles n'ajoutent qu'une détection sur 878 erreurs (`evaluation/results/dev_ngrams.json`,
+  ADR 0006).
+- Le style (répétitions, phrases longues, tournures) reste limité aux règles des deux moteurs.
+  La relecture du style par un modèle de langue local a été évaluée et écartée : les trois
+  modèles mesurés modifiaient des phrases correctes (ADR 0008).
 - Variantes orthographiques (mesure sur 30 paires, `docs/BENCHMARKS.md`) : l'option
   « toutes » n'en signale aucune ; « classique » signale 22 formes rectifiées sur 30 et
   « rectifiée » 26 formes traditionnelles sur 30. Seul Grammalecte applique cette option

@@ -4,6 +4,7 @@ name: Correcteur
 url: https://github.com/Clement-Plancon/correcteur_dsfr
 landingURL: https://github.com/Clement-Plancon/correcteur_dsfr
 softwareVersion: 1.0.0
+# Date de préparation de la version (non publiée : voir docs/RELEASE_CRITERIA.md).
 releaseDate: "2026-12-05"
 developmentStatus: beta
 softwareType: standalone/web
@@ -19,6 +20,7 @@ legal:
   license: EUPL-1.2
 maintenance:
   type: community
+  # Aucun contact publié : à renseigner par le mainteneur.
   contacts: []
 localisation:
   localisationReady: false
@@ -57,10 +59,14 @@ description:
       performances linguistiques sont mesurées sur un corpus annoté avec
       séparation stricte entre développement et test, et publiées.
     features:
-      - Correction orthographique, grammaticale, typographique et stylistique
+      - Correction orthographique, grammaticale et typographique ; suggestions de style facultatives
       - Fusion de deux moteurs libres avec provenance des signalements
-      - Correction de documents DOCX, PPTX, XLSX, ODT, ODP, ODS, HTML, Markdown, CSV et TXT par réécriture ciblée du seul texte corrigé (limites documentées)
-      - PDF en copie annotée ; images et PDF numérisés par OCR local
-      - Dictionnaires personnels et d'instance
+      - Correction de documents DOCX, PPTX, XLSX, ODT, ODP, ODS, EPUB, EML, HTML, Markdown, CSV et TXT par réécriture ciblée du seul texte corrigé (limites documentées)
+      - Formats DOC, XLS, PPT et RTF par conversion locale (LibreOffice, profil facultatif)
+      - PDF en copie annotée, en texte, en rapport ou par correction directe lorsque c'est fiable
+      - Images et PDF numérisés par OCR local (texte en lecture seule)
+      - Dictionnaires personnels et d'instance ; définitions et antonymes (lexique facultatif)
+      - Authentification facultative OpenID Connect ou LDAP
+      - Relecture facultative par modèle de langue local (sans accès externe)
       - Fonctionnement entièrement hors ligne, sans télémétrie
       - Interface conforme au DSFR

@@ -11,7 +11,7 @@ de fichiers de résultats versionnés.
 - [x] C2 — Documents : chaque format déclaré dans `docs/FORMAT_SUPPORT.md` a un
   adaptateur, des tests automatisés et un parcours vérifié sur la pile Docker.
 - [x] C3 — Aucun bouton ni lien inopérant : audit de l'interface consigné
-  (`docs/AUTONOMOUS_STATE.md`, section « Audit de l'interface »).
+  (`docs/historique/etat-autonome-2026-12-07.md`, section « Audit de l'interface »).
 - [x] C4 — Éléments 🔶 de la phase 3 de `ROADMAP.md` terminés ou explicitement
   reportés après 1.0 avec justification.
 
@@ -30,6 +30,10 @@ de fichiers de résultats versionnés.
 - [x] S3 — SBOM CycloneDX des composants Python et npm (et des images) produit par
   `scripts/build.sh` et inclus dans le paquet hors ligne.
 - [x] S4 — `scripts/verify-airgap.sh` réussi sur la pile construite.
+- [ ] S5 — Audit des images livrées (paquets Debian, bibliothèques Java de LanguageTool) sans
+  vulnérabilité corrigeable non traitée ou non justifiée (`scripts/audit-vulnerabilites.py`,
+  base OSV ; 2026-12-07 : 61 vulnérabilités corrigeables relevées dans l'image LanguageTool —
+  bibliothèques Java livrées avec LanguageTool 6.6 et OpenSSL — en cours de traitement).
 
 ## 4. Accessibilité
 - [x] A1 — Analyse axe sans violation sur toutes les pages, y compris l'espace de
@@ -42,8 +46,13 @@ de fichiers de résultats versionnés.
   `install-airgap.sh` (images rechargées), vérifié.
 - [x] E2 — Test de charge reproductible (script versionné) et résultats mesurés
   publiés ; dimensionnement de `docs/ADMINISTRATION.md` fondé sur ces mesures.
-- [x] E3 — Intégration continue (GitHub Actions) : lint, tests API, tests et
-  construction du frontend.
+- [x] E3 — Validation locale obligatoire, sans intégration continue distante (GitHub Actions
+  supprimé le 2026-12-07) : `scripts/validate.sh --quick` (hook pre-commit) et `--full` (hook
+  pre-push, sur les commits poussés) : lint, tests API et interface, construction, pile Docker de
+  test indépendante, isolation, Playwright, axe, non-régression linguistique ; voir `AGENTS.md`.
+- [ ] E4 — `scripts/validate.sh --release` réussi sur le commit publié (paquet, SBOM, licences,
+  audit des images, installation vierge dans un démon isolé, mises à jour, restauration),
+  rapport consigné dans `docs/RELEASE_REPORT_1.0.0.md`.
 
 ## 6. Publication
 - [x] P1 — Version 1.0.0 dans `pyproject.toml`, `package.json`, `publiccode.yml`,
@@ -74,8 +83,8 @@ consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
   optimisations ; corpus d'erreurs humaines réelles sous licence compatible
   (WiCoPaCo, CC BY-SA : 296 éléments en test, 156 en dev, gelés, empreinte dans
   `evaluation/corpus/reel/LISEZMOI.md`).
-- [x] L2 — Données n-grammes françaises de LanguageTool évaluées (ADR 0006 :
-  aucun gain mesuré, facultatives, `deploy/docker-compose.ngrams.yml`).
+- [x] L2 — Données n-grammes françaises de LanguageTool évaluées (ADR 0006 : +1 détection
+  sur 878 erreurs du corpus `dev`, facultatives, `deploy/docker-compose.ngrams.yml`).
 - [x] L3 — Versions récentes des moteurs évaluées (ADR 0011 : LanguageTool
   6.9-SNAPSHOT sans gain, Grammalecte 2.3.0 est la dernière version).
 - [x] L4 — Orchestrateur : classement des suggestions, réduction des faux positifs
