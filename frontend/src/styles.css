@@ -280,8 +280,10 @@
   color: var(--text-mention-grey);
 }
 .sugg-list {
-  /* Le DSFR numérote les listes par variable (--ol-type) : numéros tronqués sans retrait. */
+  /* Le DSFR numérote les listes ordonnées (ol > li::marker, contenu --ol-content) : sans retrait,
+     les numéros seraient tronqués. */
   --ol-type: none;
+  --ol-content: none;
   --ul-type: none;
   list-style: none !important;
   padding-left: 0 !important;
@@ -290,6 +292,9 @@
 }
 .sugg-list li {
   padding: 0;
+}
+.sugg-list > li::marker {
+  content: none;
 }
 .sugg-item {
   display: flex;

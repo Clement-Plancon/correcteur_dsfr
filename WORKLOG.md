@@ -281,3 +281,13 @@
   (400) et de l'interface ; conservé dans le banc pour la reproductibilité.
 - Qwen3-4B recommandé (meilleure précision propre, plus petit, plus rapide). ADR 0008 réécrit,
   BENCHMARKS, ADMINISTRATION, LIMITATIONS, licences, critères F3/F4.
+
+## 2026-12-07 — Z1 : vérification sur la pile
+- Images `api`, `web`, `ia` reconstruites ; pile démarrée avec `docker-compose.ia.yml` et
+  Qwen3-4B : `POST /relecture` → 2 propositions en 4,9 s ; mode `style` → 400 ; `/slots` du
+  service `ia` → 501 ; journal du service sans texte. Playwright : 38 tests réussis.
+- Contrôle visuel : numéros des listes de signalements et de propositions tronqués à gauche
+  (le DSFR écrit `ol > li::marker { content: var(--ol-content) }`, la correction précédente ne
+  neutralisait que `--ol-type`) → `--ol-content: none` et marqueur vidé ; vérifié à l'écran.
+- Exemple réel de proposition fausse du modèle : « qu'il vient » → « qu'ils viennent » (les
+  moteurs proposent « vienne ») ; elle reste à part et non reclassée, comme prévu.
