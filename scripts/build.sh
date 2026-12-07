@@ -19,7 +19,9 @@ fi
 # Service facultatif de relecture par modèle de langue (image sans modèle) ; IA=0 pour s'en passer.
 if [ "${IA:-1}" = 1 ] && [ -z "${PLATFORMS:-}" ]; then
   info "Construction de l'image facultative $(optional_images)"
-  docker build --build-arg BASE_IMAGE="${BASE_IMAGE:-debian:trixie-slim}" -t "$(optional_images)" "$ROOT/services/ia"
+  # Même image de base que les autres services (deploy/.env : miroir interne éventuel).
+  base="${BASE_IMAGE:-$( [ -f "$ENV_FILE" ] && sed -n 's/^BASE_IMAGE=//p' "$ENV_FILE" | tail -n 1 | tr -d "\"'" || true )}"
+  docker build --build-arg BASE_IMAGE="${base:-debian:trixie-slim}" -t "$(optional_images)" "$ROOT/services/ia"
 fi
 ok "Images construites :"; images
 # Nomenclatures logicielles (CycloneDX) des dépendances et des images ; SBOM=0 pour s'en passer.

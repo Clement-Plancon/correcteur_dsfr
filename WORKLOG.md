@@ -291,3 +291,6 @@
   neutralisait que `--ol-type`) → `--ol-content: none` et marqueur vidé ; vérifié à l'écran.
 - Exemple réel de proposition fausse du modèle : « qu'il vient » → « qu'ils viennent » (les
   moteurs proposent « vienne ») ; elle reste à part et non reclassée, comme prévu.
+- Rejeu de `scripts/build.sh` : l'image facultative `ia` était construite avec
+  `debian:trixie-slim` du Docker Hub au lieu du `BASE_IMAGE` de `deploy/.env` (refus 429 du
+  registre public) → valeur lue dans `deploy/.env`, comme pour les autres images.
