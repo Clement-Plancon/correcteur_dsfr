@@ -67,6 +67,8 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
   licences tierces, publiccode.yml, modèles de tickets)
 - ✅ SBOM CycloneDX (Python, npm, images) produit par `build.sh`, inclus dans le paquet hors ligne
 - 🔶 Version 1.0.0 : périmètre rouvert par l'audit du 2026-12-07 (`docs/RELEASE_CRITERIA.md`, section 7)
+- ✅ Périmètre rouvert traité (P0, P1 documents et OCR, P2, clôture Z1 : audit, paquet final,
+  installation vierge) ; reste l'objectif chiffré de qualité linguistique, bloquant pour la 1.0.0
 
 ## Phase 8 — IA locale optionnelle
 - ✅ Service facultatif `ia` (llama.cpp), relecture des fautes validée une à une (ADR 0008)
