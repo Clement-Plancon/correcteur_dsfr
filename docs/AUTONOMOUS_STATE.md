@@ -51,8 +51,9 @@ OpenSSL Debian) ; 108 vulnérabilités Debian sans correctif publié, listées �
 
 ## Prochaine tâche exacte
 
-Tâche 32 : accords sujet-verbe à distance par analyse en dépendances (sujet réel du verbe,
-modèle local), mesurée comme l'ADR 0016 (moitiés A/B du `dev`, `test` une seule fois). Taxonomie
+Tâche 33 : fiabilité par règle et par moteur dans l'orchestrateur (faux positifs du `dev`
+concentrés sur l'orthographe des textes réels : noms propres, mots rares), niveaux de confiance
+calibrés sur une partie de validation distincte. Accords par dépendances : non retenu (ADR 0017). Taxonomie
 du `dev` (2026-12-07) : manques concentrés sur les erreurs humaines réelles (40/220), les
 homophones (29/111) et les accords à distance (6/10). Modèle masqué : gain +0,8 point de rappel
 sur le `test`, non intégré (ADR 0016). Vulnérabilités des images : corrigées (S5 à confirmer en

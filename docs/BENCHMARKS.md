@@ -252,6 +252,12 @@ flexions, nuisible) : `mlm-dev-toutes-variantes.json` ; coût : `mlm-cout.json` 
 14 minutes pour 200 000 caractères sur 4 vCPU en mode restreint, extrapolé). Gain réel mais
 faible, coût trop élevé : non intégré.
 
+## Accord sujet-verbe par analyse en dépendances (étudié, non retenu)
+
+ADR 0017 : sur la moitié B du `dev` (validation), +3 détections justes et +4 faux positifs
+(précision 0,923 → 0,915) ; méthode écartée, `test` non mesuré
+(`evaluation/results/accords-dev.json`).
+
 ## Limites de l'évaluation
 
 - Le corpus **réel** provient d'une seule source (corrections de Wikipédia,

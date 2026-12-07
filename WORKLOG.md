@@ -373,3 +373,5 @@
   de longueur de la pseudo-vraisemblance) ; restreint aux homophones et déterminants de même
   nombre de segments : +7 TP / 0 FP (moitié A), +9 / +1 (moitié B), +9 / +2 sur le `test`
   (R 0,840 → 0,848). Filtre sans effet utile. Coût ~14 min pour 200 000 caractères : non intégré.
+- Accords sujet-verbe par dépendances (spaCy, ADR 0017) : moitié A +5 TP / 0 FP après
+  abstentions, moitié B +3 TP / +4 FP → non retenu, `test` non mesuré.
