@@ -103,8 +103,8 @@ consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
 - [ ] O4 — Évaluation comparative des modèles OCR.
 
 ### P2 — Fonctions avancées
-- [ ] F1 — Authentification OIDC / LDAP facultative.
-- [ ] F2 — Définitions et antonymes à partir de ressources libres.
+- [x] F1 — Authentification OIDC / LDAP facultative (ADR 0014, `tests/test_auth.py`).
+- [x] F2 — Définitions et antonymes à partir de ressources libres (Wiktionnaire, ADR 0013, `tests/test_lexique.py`).
 - [ ] F3 — Modèles linguistiques locaux évalués, intégration facultative.
 - [ ] F4 — Correction contextuelle et stylistique améliorée.
 

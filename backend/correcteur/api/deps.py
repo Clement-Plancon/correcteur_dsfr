@@ -19,6 +19,15 @@ class AppState:
     orchestrator: Orchestrator
     _terms_cache: dict[str, tuple[int, list[Term]]] = field(default_factory=dict)
     jobs: object | None = None
+    _lexique: object | None = None
+
+    @property
+    def lexique(self):
+        if self._lexique is None:
+            from ..lexique import Lexique
+
+            self._lexique = Lexique(self.settings.lexique_path)
+        return self._lexique
 
     def instance_terms(self, profile_id: str) -> list[Term]:
         cached = self._terms_cache.get(profile_id)
@@ -35,6 +44,9 @@ def get_state(request: Request) -> AppState:
 
 
 def require_admin(request: Request, state: AppState = Depends(get_state)) -> None:  # noqa: B008
+    user = getattr(request.state, "user", None)
+    if user is not None and user.admin:
+        return  # membre du groupe d'administration (authentification OIDC ou LDAP)
     token = state.settings.admin_token
     if not token:
         raise HTTPException(status.HTTP_403_FORBIDDEN,

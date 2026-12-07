@@ -27,8 +27,11 @@ partiellement. Il est mis à jour à chaque lot de travail.
 
 ## Outils linguistiques
 
-- Définitions et antonymes : **non disponibles** (aucune ressource libre intégrée à
-  ce jour). L'interface ne propose pas ces fonctions.
+- Définitions et antonymes : **facultatifs**, à partir du Wiktionnaire (CC BY-SA 4.0),
+  converti par l'administrateur (`scripts/construire-lexique.py`, voir ADR 0013) ; sans
+  lexique monté, l'interface ne propose pas ces onglets. La couverture et la qualité sont
+  celles du Wiktionnaire : sens parfois trop rares ou trop techniques, antonymes souvent absents,
+  pas de distinction automatique du sens d'après le contexte.
 - Synonymes : thésaurus de Grammalecte uniquement.
 
 ## Documents
@@ -92,9 +95,11 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
 
 ## Exploitation
 
-- Pas d'authentification des utilisateurs (OIDC/LDAP non disponible en 1.0.0) :
-  l'application est prévue pour un réseau interne, derrière le mandataire de
-  l'organisation ; l'administration est protégée par un jeton.
+- L'authentification des utilisateurs (OIDC ou LDAP) est facultative ; sans elle,
+  l'application est prévue pour un réseau interne, derrière le mandataire de l'organisation.
+  Une session reste valable jusqu'à son échéance même si le compte est désactivé (pas de
+  liste de révocation) ; la déconnexion n'est pas propagée au fournisseur OIDC. SAML et
+  Kerberos ne sont pas pris en charge.
 - Aucune IA locale (reformulation par modèle de langue) en 1.0.0.
 - Les préférences et le dictionnaire personnel sont conservés dans le navigateur
   (stockage local) : ils ne suivent pas l'utilisateur d'un poste à l'autre.

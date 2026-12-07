@@ -9,6 +9,13 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- Authentification facultative des utilisateurs (`AUTH_MODE=oidc` ou `ldap`, fichier
+  `deploy/docker-compose.auth.yml`) : OpenID Connect (code + PKCE) ou annuaire LDAP (LDAPS ou
+  StartTLS), session par cookie signé sans état, groupe d'administration donnant accès à
+  l'administration sans jeton, groupe autorisé facultatif, tentatives limitées (ADR 0014).
+- Définitions et antonymes (onglets des outils linguistiques), à partir d'un lexique facultatif
+  construit depuis le Wiktionnaire (CC BY-SA 4.0, `scripts/construire-lexique.py`, ADR 0013),
+  avec la source et la licence affichées sous chaque résultat.
 - OCR : prétraitement des numérisations (orientation par quart de tour, redressement jusqu'à
   8°, contraste, fond irrégulier), positions ramenées sur l'image d'origine ; images des
   pages à texte natif des PDF lues (texte déjà océrisé écarté) ; texte des images des

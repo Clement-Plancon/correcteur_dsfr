@@ -5,6 +5,8 @@ import { headerFooterDisplayItem } from "@codegouvfr/react-dsfr/Display";
 import { SkipLinks } from "@codegouvfr/react-dsfr/SkipLinks";
 import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
+import { api } from "./api";
+import { AuthProvider, useAuth } from "./lib/auth";
 import { ConfigProvider, useConfig } from "./lib/config";
 import { AboutPage } from "./pages/AboutPage";
 import { AccessibilityPage } from "./pages/AccessibilityPage";
@@ -12,6 +14,7 @@ import { AdminPage } from "./pages/AdminPage";
 import { DictionariesPage } from "./pages/DictionariesPage";
 import { DocumentsPage } from "./pages/DocumentsPage";
 import { HelpPage } from "./pages/HelpPage";
+import { LoginPage } from "./pages/LoginPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { SettingsPage } from "./pages/SettingsPage";
 import { TextPage } from "./pages/TextPage";
@@ -40,7 +43,14 @@ const TITLES: Record<string, string> = {
 
 function Layout() {
   const { config } = useConfig();
+  const { session, reload } = useAuth();
   const loc = useLocation();
+  const mustLogin = session !== null && session.mode !== "aucune" && !session.connecte;
+  const logout = async () => {
+    const r = await api<{ fin_de_session: string | null }>("/auth/deconnexion", { method: "POST" });
+    if (r.fin_de_session) window.location.assign(r.fin_de_session);
+    else await reload();
+  };
   const name = config?.instance_name || "Correcteur";
   const neutral = config?.theme === "neutre";
 
@@ -76,28 +86,41 @@ function Layout() {
         serviceTagline="Correction orthographique, grammaticale et typographique, sur votre réseau"
         homeLinkProps={{ to: "/", title: `Accueil — ${name}` }}
         classes={neutral ? { logo: "logo-neutre" } : undefined}
-        navigation={navigation}
+        navigation={mustLogin ? undefined : navigation}
         quickAccessItems={[
           headerFooterDisplayItem,
-          ...(config?.features.admin
+          ...(config?.features.admin && !mustLogin
             ? [{ iconId: "fr-icon-settings-5-line" as const, text: "Administration", linkProps: { to: "/administration" } }]
+            : []),
+          ...(session && session.mode !== "aucune" && session.connecte
+            ? [
+                {
+                  iconId: "fr-icon-logout-box-r-line" as const,
+                  text: `Se déconnecter${session.nom ? ` (${session.nom})` : ""}`,
+                  buttonProps: { onClick: () => void logout() },
+                },
+              ]
             : []),
         ]}
       />
       <main id="contenu" tabIndex={-1} className={fr.cx("fr-pb-6w")}>
-        <Routes>
-          <Route path="/" element={<TextPage />} />
-          <Route path="/documents" element={<DocumentsPage />} />
-          <Route path="/outils" element={<ToolsPage />} />
-          <Route path="/dictionnaires" element={<DictionariesPage />} />
-          <Route path="/parametres" element={<SettingsPage />} />
-          <Route path="/aide" element={<HelpPage />} />
-          <Route path="/administration" element={<AdminPage />} />
-          <Route path="/a-propos" element={<AboutPage />} />
-          <Route path="/licences" element={<Navigate to="/a-propos" replace />} />
-          <Route path="/accessibilite" element={<AccessibilityPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
+        {mustLogin ? (
+          <LoginPage />
+        ) : (
+          <Routes>
+            <Route path="/" element={<TextPage />} />
+            <Route path="/documents" element={<DocumentsPage />} />
+            <Route path="/outils" element={<ToolsPage />} />
+            <Route path="/dictionnaires" element={<DictionariesPage />} />
+            <Route path="/parametres" element={<SettingsPage />} />
+            <Route path="/aide" element={<HelpPage />} />
+            <Route path="/administration" element={<AdminPage />} />
+            <Route path="/a-propos" element={<AboutPage />} />
+            <Route path="/licences" element={<Navigate to="/a-propos" replace />} />
+            <Route path="/accessibilite" element={<AccessibilityPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        )}
       </main>
       <Footer
         id="pied-de-page"
@@ -137,7 +160,9 @@ function Layout() {
 export function App() {
   return (
     <ConfigProvider>
-      <Layout />
+      <AuthProvider>
+        <Layout />
+      </AuthProvider>
     </ConfigProvider>
   );
 }

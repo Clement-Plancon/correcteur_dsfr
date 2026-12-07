@@ -1,0 +1,8 @@
+# Lexique facultatif (définitions et antonymes, Wiktionnaire, CC BY-SA 4.0) :
+#   python3 scripts/construire-lexique.py raw-wiktextract-data.jsonl.gz /chemin/lexique/lexique-fr.sqlite
+#   LEXIQUE_DIR=/chemin/lexique docker compose -f deploy/docker-compose.yml \
+#     -f deploy/docker-compose.lexique.yml --env-file deploy/.env up -d
+# LEXIQUE_DIR contient « lexique-fr.sqlite ». Voir docs/adr/0013-lexique-wiktionnaire.md.
+services:
+  api:
+    volumes: ["${LEXIQUE_DIR:?Répertoire du lexique non défini}:/lexique:ro"]

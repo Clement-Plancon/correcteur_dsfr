@@ -143,6 +143,65 @@ activer :
 
 Le journal du service `languagetool` indique « données n-grammes activées ».
 
+### Définitions et antonymes (lexique facultatif)
+
+Les onglets « Définitions » et « Antonymes » des outils linguistiques s'appuient sur un
+lexique construit à partir du Wiktionnaire francophone (licence CC BY-SA 4.0, voir
+`docs/adr/0013-lexique-wiktionnaire.md`). Il n'est pas inclus dans les images. Pour l'activer :
+
+1. sur un poste connecté, télécharger `raw-wiktextract-data.jsonl.gz` (environ 740 Mo) depuis
+   https://kaikki.org/frwiktionary/rawdata.html, puis construire le lexique (Python 3 seul,
+   une quinzaine de minutes) :
+
+       python3 scripts/construire-lexique.py raw-wiktextract-data.jsonl.gz lexique-fr.sqlite
+
+2. transférer `lexique-fr.sqlite` sur le serveur dans un répertoire dédié, puis démarrer la
+   pile avec le fichier complémentaire :
+
+       LEXIQUE_DIR=/chemin/vers/lexique docker compose -f deploy/docker-compose.yml \
+         -f deploy/docker-compose.lexique.yml --env-file deploy/.env up -d
+
+Le fichier est monté en lecture seule ; `GET /api/v1/config` indique `"lexique": true`. La
+source et la licence sont affichées sous chaque résultat, comme l'exige la licence.
+
+## Authentification des utilisateurs (facultative)
+
+Par défaut, l'application est ouverte aux utilisateurs du réseau interne. Elle peut exiger une
+connexion par OpenID Connect ou par annuaire LDAP (voir [ADR 0014](adr/0014-authentification.md)) :
+
+1. `scripts/init-secrets.sh` crée la clé de signature `deploy/secrets/session_secret`.
+2. Le secret du client OIDC, ou le mot de passe du compte de service LDAP, s'écrit dans
+   `deploy/secrets/auth_secret`.
+3. Les variables `AUTH_*`, `OIDC_*` ou `LDAP_*` se renseignent dans `deploy/.env` (exemples
+   commentés dans `.env.example`).
+4. Démarrer avec le fichier complémentaire :
+
+       docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.auth.yml \
+         --env-file deploy/.env up -d
+
+| Variable | Rôle |
+|---|---|
+| `AUTH_MODE` | `oidc` ou `ldap` |
+| `AUTH_GROUPE_ADMIN` | Groupe donnant accès à l'administration (sans jeton) |
+| `AUTH_GROUPE_AUTORISE` | Si renseigné, seuls ses membres peuvent se connecter |
+| `SESSION_HEURES` | Durée d'une session (10 h par défaut) |
+| `COOKIE_SECURE` | `true` par défaut : le site doit être servi en HTTPS |
+| `OIDC_EMETTEUR` | Adresse `https://` de l'émetteur (découverte `/.well-known/openid-configuration`) |
+| `OIDC_CLIENT_ID` | Identifiant du client (client confidentiel) |
+| `OIDC_URL_RETOUR` | `https://<site>/api/v1/auth/retour`, à déclarer chez le fournisseur |
+| `OIDC_PORTEES`, `OIDC_ATTRIBUT_GROUPES` | Portées demandées (`openid profile email`) ; revendication des groupes (`groups`) |
+| `LDAP_URL` | `ldaps://…` (ou `ldap://` avec `LDAP_STARTTLS=true`) |
+| `LDAP_MODELE_DN` | Liaison directe, par exemple `uid={identifiant},ou=agents,dc=…` |
+| `LDAP_COMPTE_SERVICE`, `LDAP_BASE`, `LDAP_FILTRE` | Ou recherche du DN par un compte de service ; filtre par défaut `(uid={identifiant})` |
+| `AUTH_CA_FILE` | Autorité de certification interne, si le certificat de l'émetteur n'est pas public. Le fichier est monté dans `/run/auth-ca.pem` ; indiquer aussi `AUTH_CA_CONTENEUR=/run/auth-ca.pem` |
+
+Si un réglage manque, l'API refuse de démarrer et le journal nomme la variable en cause.
+
+Le service `api` reçoit alors un réseau sortant (`identite`). Le pare-feu de l'hôte doit
+limiter ses sorties au fournisseur d'identité ou à l'annuaire. Le jeton d'administration
+reste utilisable par les scripts. Pour fermer toutes les sessions ouvertes, remplacer
+`session_secret`, puis redémarrer `api`.
+
 ## Journaux et supervision
 
 ```bash

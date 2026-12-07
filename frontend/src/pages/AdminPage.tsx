@@ -7,7 +7,8 @@ import { Input } from "@codegouvfr/react-dsfr/Input";
 import { Select } from "@codegouvfr/react-dsfr/Select";
 import { ToggleSwitch } from "@codegouvfr/react-dsfr/ToggleSwitch";
 import { type FormEvent, useCallback, useEffect, useState } from "react";
-import { ApiError, adminHeaders, api } from "../api";
+import { ApiError, SESSION_ADMIN, adminHeaders, api } from "../api";
+import { useAuth } from "../lib/auth";
 import { useConfig } from "../lib/config";
 import type { DictionaryInfo } from "../types";
 
@@ -188,7 +189,11 @@ function DictionaryAdmin({ token, profiles }: { token: string; profiles: { id: s
 
 export function AdminPage() {
   const { config, reload } = useConfig();
-  const [token, setToken] = useState(() => sessionStorage.getItem(TOKEN_KEY) ?? "");
+  const { session } = useAuth();
+  const [token, setToken] = useState(() => (session?.admin ? SESSION_ADMIN : (sessionStorage.getItem(TOKEN_KEY) ?? "")));
+  useEffect(() => {
+    if (session?.admin && !token) setToken(SESSION_ADMIN);
+  }, [session, token]);
   const [input, setInput] = useState("");
   const [status, setStatus] = useState<Status | null>(null);
   const [err, setErr] = useState<string | null>(null);

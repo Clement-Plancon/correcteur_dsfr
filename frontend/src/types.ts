@@ -81,7 +81,7 @@ export interface InstanceConfig {
   instance_name: string;
   theme: "dsfr" | "neutre";
   limits: { max_text_chars: number; max_upload_mb: number };
-  features: { documents: boolean; ocr: boolean; admin: boolean };
+  features: { documents: boolean; ocr: boolean; admin: boolean; lexique?: boolean };
   engines: Record<string, { ok: boolean; enabled: boolean }>;
   categories: Category[];
   profiles: Profile[];

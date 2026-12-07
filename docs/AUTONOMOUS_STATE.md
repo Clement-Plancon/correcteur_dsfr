@@ -12,7 +12,9 @@ le détail technique reste dans `WORKLOG.md`.
 - Qualité linguistique (L1–L4) terminée et mesurée ; objectif chiffré non atteint.
   Documents : D1–D5 terminés (aperçus PDF.js, grille des classeurs, correction directe
   des PDF, objets PowerPoint, EPUB et EML). OCR : O1–O3 terminés (prétraitement, PDF
-  hybrides, images des documents) ; en cours : O4 (comparaison de modèles), puis P2, clôture.
+  hybrides, images des documents) ; O4 (comparaison de modèles) en cours de mesure.
+  P2 : F1 (authentification OIDC/LDAP) et F2 (définitions, antonymes) terminés ; restent F3
+  (modèles de langue locaux), F4 (correction contextuelle et stylistique), puis clôture.
 
 ## Preuves
 

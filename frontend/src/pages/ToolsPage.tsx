@@ -6,6 +6,7 @@ import { Input } from "@codegouvfr/react-dsfr/Input";
 import { Tabs } from "@codegouvfr/react-dsfr/Tabs";
 import { type FormEvent, useState } from "react";
 import { api } from "../api";
+import { useConfig } from "../lib/config";
 import { StatsTable } from "../components/StatsPanel";
 
 interface ConjResult {
@@ -259,7 +260,141 @@ function Readability() {
   );
 }
 
+interface LexSource {
+  nom: string;
+  licence: string;
+  date: string;
+}
+
+function LexiqueSource({ source }: { source: LexSource }) {
+  return (
+    <p className={fr.cx("fr-text--xs", "fr-mt-2w")}>
+      Source : {source.nom}
+      {source.date ? ` (extraction du ${source.date})` : ""}, licence {source.licence} — contenu collaboratif, à
+      vérifier pour un usage officiel.
+    </p>
+  );
+}
+
+function useLookup<T>(path: string) {
+  const [word, setWord] = useState("");
+  const [res, setRes] = useState<T | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const submit = async (e?: FormEvent, w = word) => {
+    e?.preventDefault();
+    if (!w.trim()) return;
+    setErr(null);
+    setWord(w);
+    try {
+      setRes(await api<T>(path, { method: "POST", body: JSON.stringify({ word: w }) }));
+    } catch (x) {
+      setErr((x as Error).message);
+    }
+  };
+  return { word, setWord, res, err, submit };
+}
+
+function Definitions() {
+  const { word, setWord, res, err, submit } = useLookup<{
+    mot: string;
+    lemmes: string[];
+    entrees: { mot: string; nature: string; sens: { definition: string; domaines: string[] }[] }[];
+    source: LexSource;
+  }>("/tools/definitions");
+  return (
+    <>
+      <form onSubmit={submit} className="tool-form">
+        <Input label="Mot" nativeInputProps={{ value: word, onChange: (e) => setWord(e.target.value), autoComplete: "off", spellCheck: false, lang: "fr" }} />
+        <Button type="submit" disabled={!word.trim()}>
+          Chercher les définitions
+        </Button>
+      </form>
+      {err && <Alert severity="error" small description={err} className="fr-mt-2w" />}
+      {res && (
+        <section className="fr-mt-3w" aria-live="polite">
+          {res.entrees.length === 0 ? (
+            <p>Aucune définition trouvée pour « {res.mot} ».</p>
+          ) : (
+            res.entrees.map((e, i) => (
+              <div key={i} className="fr-mb-3w" lang="fr">
+                <h2 className={fr.cx("fr-h6", "fr-mb-1w")}>
+                  {e.mot} <span className={fr.cx("fr-text--sm")}>{e.nature}</span>
+                </h2>
+                <ol>
+                  {e.sens.map((s, k) => (
+                    <li key={k}>
+                      {s.domaines.length > 0 && <em>({s.domaines.join(", ")}) </em>}
+                      {s.definition}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))
+          )}
+          {res.lemmes.length > 0 && (
+            <p>
+              Forme fléchie de :{" "}
+              {res.lemmes.map((l) => (
+                <button key={l} type="button" className={fr.cx("fr-tag", "fr-tag--sm", "fr-mr-1w")} onClick={() => void submit(undefined, l)}>
+                  {l}
+                </button>
+              ))}
+            </p>
+          )}
+          <LexiqueSource source={res.source} />
+        </section>
+      )}
+    </>
+  );
+}
+
+function Antonyms() {
+  const { word, setWord, res, err, submit } = useLookup<{
+    mot: string;
+    groupes: { mot: string; nature: string; antonymes: string[] }[];
+    source: LexSource;
+  }>("/tools/antonyms");
+  return (
+    <>
+      <form onSubmit={submit} className="tool-form">
+        <Input label="Mot" nativeInputProps={{ value: word, onChange: (e) => setWord(e.target.value), autoComplete: "off", spellCheck: false, lang: "fr" }} />
+        <Button type="submit" disabled={!word.trim()}>
+          Chercher des antonymes
+        </Button>
+      </form>
+      {err && <Alert severity="error" small description={err} className="fr-mt-2w" />}
+      {res && (
+        <section className="fr-mt-3w" aria-live="polite">
+          {res.groupes.length === 0 ? (
+            <p>Aucun antonyme trouvé pour « {res.mot} ».</p>
+          ) : (
+            res.groupes.map((g, i) => (
+              <div key={i} className="fr-mb-2w">
+                <h2 className={fr.cx("fr-h6", "fr-mb-1w")}>
+                  {g.mot} <span className={fr.cx("fr-text--sm")}>{g.nature}</span>
+                </h2>
+                <ul className="tag-list">
+                  {g.antonymes.map((w) => (
+                    <li key={w}>
+                      <button type="button" className={fr.cx("fr-tag", "fr-tag--sm")} onClick={() => void submit(undefined, w)} title={`Antonymes de « ${w} »`}>
+                        {w}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          )}
+          <LexiqueSource source={res.source} />
+        </section>
+      )}
+    </>
+  );
+}
+
 export function ToolsPage() {
+  const { config } = useConfig();
+  const lexique = config?.features.lexique === true;
   return (
     <div className={fr.cx("fr-container", "fr-pt-3w")}>
       <h1 className={fr.cx("fr-h3")}>Outils linguistiques</h1>
@@ -268,6 +403,12 @@ export function ToolsPage() {
         tabs={[
           { label: "Conjugaison", iconId: "fr-icon-time-line", content: <Conjugation />, isDefault: true },
           { label: "Synonymes", iconId: "fr-icon-chat-3-line", content: <Synonyms /> },
+          ...(lexique
+            ? [
+                { label: "Définitions", iconId: "fr-icon-book-2-line" as const, content: <Definitions /> },
+                { label: "Antonymes", iconId: "fr-icon-arrow-left-right-line" as const, content: <Antonyms /> },
+              ]
+            : []),
           { label: "Informations grammaticales", iconId: "fr-icon-search-line", content: <WordInfo /> },
           { label: "Lisibilité", iconId: "fr-icon-line-chart-line", content: <Readability /> },
         ]}

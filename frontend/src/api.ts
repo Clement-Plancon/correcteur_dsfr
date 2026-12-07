@@ -32,6 +32,10 @@ export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {
     credentials: "same-origin",
     cache: "no-store",
   });
+  if (r.status === 401 && !path.startsWith("/auth/") && !path.startsWith("/admin")) {
+    // Session expirée (authentification activée) : l'application affiche la page de connexion.
+    window.dispatchEvent(new Event("correcteur:connexion-requise"));
+  }
   if (!r.ok) throw await parseError(r);
   if (r.status === 204) return undefined as T;
   return (await r.json()) as T;
@@ -55,6 +59,9 @@ export function getConfig() {
   return api<InstanceConfig>("/config");
 }
 
+/** Valeur de « jeton » signifiant : administrateur par sa session (groupe d'administration). */
+export const SESSION_ADMIN = "session";
+
 export function adminHeaders(token: string): HeadersInit {
-  return { Authorization: `Bearer ${token}` };
+  return token === SESSION_ADMIN ? {} : { Authorization: `Bearer ${token}` };
 }

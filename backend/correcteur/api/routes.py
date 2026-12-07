@@ -34,8 +34,9 @@ async def public_config(state: AppState = Depends(get_state)) -> dict:  # noqa: 
         "instance_name": s.instance_name,
         "theme": s.theme,
         "limits": {"max_text_chars": s.max_text_chars, "max_upload_mb": s.max_upload_mb},
-        "features": {"documents": True, "ocr": s.ocr_active,
-                     "admin": bool(s.admin_token)},
+        "features": {"documents": True, "ocr": s.ocr_active, "lexique": state.lexique.available,
+                     "admin": bool(s.admin_token) or bool(s.auth.enabled and s.auth.admin_group)},
+        "auth": {"mode": s.auth.mode if s.auth.enabled else "aucune"},
         "engines": {k: {"ok": v["ok"], "enabled": v["enabled"]} for k, v in eng.items()},
         "categories": [c.value for c in Category],
         "profiles": [p.as_dict() for p in PROFILES.values()],
@@ -263,6 +264,31 @@ async def conjugate(body: dict, state: AppState = Depends(get_state)) -> dict:  
 async def synonyms(body: dict, state: AppState = Depends(get_state)) -> dict:  # noqa: B008
     word = str(body.get("word", "")).strip()[:60]
     return await _call(_grammalecte(state).synonyms(word))
+
+
+def _lexique(state: AppState, body: dict) -> tuple[str, object]:
+    word = str(body.get("word", "")).strip()[:80]
+    if not word:
+        raise HTTPException(400, "Indiquez un mot.")
+    if not state.lexique.available:
+        raise HTTPException(404, "Les définitions et antonymes ne sont pas installés sur cette instance.")
+    return word, state.lexique
+
+
+@tools.post("/definitions", summary="Définitions (Wiktionnaire, CC BY-SA 4.0 ; lexique facultatif)")
+async def definitions(body: dict, state: AppState = Depends(get_state)) -> dict:  # noqa: B008
+    word, lex = _lexique(state, body)
+    res = lex.lookup(word)
+    return {**res, "entrees": [{k: e[k] for k in ("mot", "nature", "sens")} for e in res["entrees"] if e["sens"]]}
+
+
+@tools.post("/antonyms", summary="Antonymes (Wiktionnaire, CC BY-SA 4.0 ; lexique facultatif)")
+async def antonyms(body: dict, state: AppState = Depends(get_state)) -> dict:  # noqa: B008
+    word, lex = _lexique(state, body)
+    res = lex.lookup(word)
+    groups = [{"mot": e["mot"], "nature": e["nature"], "antonymes": e["antonymes"]}
+              for e in res["entrees"] if e["antonymes"]]
+    return {"mot": word, "groupes": groups, "lemmes": res["lemmes"], "source": res["source"]}
 
 
 @tools.post("/analyze", summary="Informations grammaticales sur un mot")

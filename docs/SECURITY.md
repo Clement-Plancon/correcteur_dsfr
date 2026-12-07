@@ -85,9 +85,11 @@ unique puis vérifie qu'il n'apparaît dans les journaux d'aucun conteneur.
 
 L'application est prévue derrière le mandataire inverse HTTPS de l'organisation,
 qui porte le certificat et, le cas échéant, l'authentification (SSO). Le service
-`web` n'écoute par défaut que sur `127.0.0.1`. Aucune authentification
-native (OIDC/LDAP) n'est disponible en version 1.0.0 ; elle est envisagée pour une
-version ultérieure.
+`web` n'écoute par défaut que sur `127.0.0.1`. Une authentification
+native facultative (OpenID Connect ou LDAP) peut aussi être activée : cookie de session signé
+(HMAC-SHA-256, `HttpOnly`, `Secure`, `SameSite=Lax`), PKCE pour OIDC, LDAPS ou StartTLS
+obligatoires, tentatives limitées, aucun mot de passe conservé (voir ADMINISTRATION.md et
+l'ADR 0014).
 
 ## 6. Chaîne d'approvisionnement
 

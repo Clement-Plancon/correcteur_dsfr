@@ -27,7 +27,7 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ Dictionnaire personnel (navigateur) et dictionnaires d'instance
 - ✅ Profils de correction
 - ✅ Outils linguistiques (conjugaison, synonymes, informations grammaticales, lisibilité ;
-  définitions et antonymes non disponibles faute de source libre, voir `docs/LIMITATIONS.md`)
+  définitions et antonymes facultatifs depuis le Wiktionnaire, ADR 0013)
 - ✅ Thème neutre complet (`UI_THEME=neutre` : ni Marianne ni bloc-marque)
 
 ## Phase 4 — Documents Office
@@ -57,7 +57,7 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ Test de charge reproductible (`scripts/charge.py`, résultats dans `docs/ADMINISTRATION.md`)
 - ✅ Accessibilité : axe sur toutes les pages (thèmes clair et sombre), parcours clavier testés
 - ✅ Tests de sécurité (XXE, archives piégées, macros, chiffrement, HTML actif, confidentialité)
-- ⬜ Authentification OIDC / LDAP facultative
+- ✅ Authentification OIDC / LDAP facultative (ADR 0014)
 
 ## Phase 7 — Distribution
 - ✅ Docker Compose durci, compatible Portainer

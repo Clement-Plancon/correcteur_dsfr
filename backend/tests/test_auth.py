@@ -1,0 +1,167 @@
+"""Authentification facultative : OIDC (fournisseur simulé) et LDAP (annuaire simulé par ldap3)."""
+
+import base64
+import json
+import time
+from urllib.parse import parse_qs, urlparse
+
+import httpx
+import ldap3
+import pytest
+import respx
+from fastapi.testclient import TestClient
+
+from correcteur import auth
+from correcteur.auth import AuthError, AuthSettings, ldap_login, sign, unsign
+from correcteur.config import Settings
+from correcteur.main import create_app
+
+SECRET = "s" * 40
+ISS = "https://idp.exemple.fr/realms/agents"
+
+
+def _client(tmp_path, cfg: AuthSettings, **kw) -> TestClient:
+    s = Settings(languagetool_enabled=False, grammalecte_enabled=False, data_dir=tmp_path / "data",
+                 work_dir=tmp_path / "work", auth=cfg, **kw)
+    s.data_dir.mkdir(parents=True, exist_ok=True)
+    return TestClient(create_app(s))
+
+
+def test_jetons_signes():
+    t = sign({"sub": "a", "exp": time.time() + 60}, SECRET)
+    assert unsign(t, SECRET)["sub"] == "a"
+    assert unsign(t, "x" * 40) is None and unsign(t[:-2] + "AA", SECRET) is None
+    assert unsign(sign({"sub": "a", "exp": time.time() - 1}, SECRET), SECRET) is None
+
+
+def test_configuration_incomplete_refusee(tmp_path):
+    with pytest.raises(RuntimeError, match="SESSION_SECRET"):
+        _client(tmp_path, AuthSettings(mode="oidc"))
+    with pytest.raises(RuntimeError, match="ldaps"):
+        _client(tmp_path, AuthSettings(mode="ldap", session_secret=SECRET, ldap_url="ldap://annuaire",
+                                       ldap_dn_template="uid={identifiant},dc=ex"))
+
+
+# ----------------------------------------------------------------------------- LDAP
+def _directory() -> ldap3.Server:
+    server = ldap3.Server("annuaire-simule")
+    server._test_strategy = ldap3.MOCK_SYNC
+    c = ldap3.Connection(server, client_strategy=ldap3.MOCK_SYNC)
+    c.strategy.add_entry("cn=service,ou=comptes,dc=ex", {"userPassword": "svc-pw", "objectClass": "person"})
+    c.strategy.add_entry("uid=marie,ou=agents,dc=ex", {
+        "uid": "marie", "userPassword": "bon-mot", "displayName": "Marie Curie", "objectClass": "person",
+        "memberOf": ["cn=correcteur-admin,ou=groupes,dc=ex", "cn=agents,ou=groupes,dc=ex"]})
+    c.strategy.add_entry("uid=paul,ou=agents,dc=ex", {
+        "uid": "paul", "userPassword": "autre", "displayName": "Paul", "objectClass": "person",
+        "memberOf": "cn=agents,ou=groupes,dc=ex"})
+    return server
+
+
+LDAP_CFG = {"mode": "ldap", "session_secret": SECRET, "ldap_url": "ldaps://annuaire", "cookie_secure": False,
+                "ldap_bind_dn": "cn=service,ou=comptes,dc=ex", "ldap_bind_password": "svc-pw",
+                "ldap_search_base": "ou=agents,dc=ex", "admin_group": "cn=correcteur-admin,ou=groupes,dc=ex"}
+
+
+def test_ldap_recherche_et_modele():
+    server = _directory()
+    cfg = AuthSettings(**LDAP_CFG)
+    u = ldap_login("marie", "bon-mot", cfg, server)
+    assert (u.sub, u.name, u.admin) == ("marie", "Marie Curie", True)
+    assert ldap_login("paul", "autre", cfg, server).admin is False
+    for user, pw in (("marie", "faux"), ("inconnu", "x"), ("*", "bon-mot"), ("marie)(uid=*", "bon-mot")):
+        with pytest.raises(AuthError, match="incorrect"):
+            ldap_login(user, pw, cfg, server)
+    tpl = AuthSettings(mode="ldap", session_secret=SECRET, ldap_url="ldaps://annuaire",
+                       ldap_dn_template="uid={identifiant},ou=agents,dc=ex",
+                       allowed_group="cn=correcteur-admin,ou=groupes,dc=ex")
+    assert ldap_login("marie", "bon-mot", tpl, server).name == "Marie Curie"
+    with pytest.raises(AuthError, match="pas autorisé"):
+        ldap_login("paul", "autre", tpl, server)
+
+
+def test_ldap_api_session(tmp_path, monkeypatch):
+    server = _directory()
+    import correcteur.api.auth as auth_api
+
+    monkeypatch.setattr(auth_api, "ldap_login", lambda u, p, cfg: ldap_login(u, p, cfg, server))
+    monkeypatch.setattr(auth_api, "_throttle", auth.LoginThrottle(limit=5))
+    with _client(tmp_path, AuthSettings(**LDAP_CFG)) as c:
+        assert c.get("/api/v1/config").json()["auth"] == {"mode": "ldap"}
+        assert c.get("/api/v1/auth/session").json()["connecte"] is False
+        assert c.post("/api/v1/check", json={"text": "Bonjour."}).status_code == 401
+        assert c.get("/api/v1/admin/status").status_code == 401
+        r = c.post("/api/v1/auth/ldap", json={"identifiant": "paul", "mot_de_passe": "faux"})
+        assert r.status_code == 401 and "incorrect" in r.json()["detail"]
+        r = c.post("/api/v1/auth/ldap", json={"identifiant": "paul", "mot_de_passe": "autre"})
+        assert r.status_code == 200 and "httponly" in r.headers["set-cookie"].lower()
+        assert "samesite=lax" in r.headers["set-cookie"].lower()
+        assert c.get("/api/v1/auth/session").json() == {"mode": "ldap", "connecte": True, "nom": "Paul", "admin": False}
+        assert c.post("/api/v1/check", json={"text": "Bonjour."}).status_code != 401
+        assert c.get("/api/v1/admin/status").status_code in (401, 403)  # pas administrateur
+        c.post("/api/v1/auth/ldap", json={"identifiant": "marie", "mot_de_passe": "bon-mot"})
+        assert c.get("/api/v1/admin/status").status_code == 200
+        c.post("/api/v1/auth/deconnexion")
+        assert c.post("/api/v1/check", json={"text": "Bonjour."}).status_code == 401
+        codes = [c.post("/api/v1/auth/ldap", json={"identifiant": "paul", "mot_de_passe": "x"}).status_code
+                 for _ in range(3)]
+        assert codes[-1] == 429  # 5 tentatives par fenêtre
+
+
+# ----------------------------------------------------------------------------- OIDC
+def _jwt(claims: dict) -> str:
+    enc = lambda d: base64.urlsafe_b64encode(json.dumps(d).encode()).decode().rstrip("=")
+    return f"{enc({'alg': 'RS256'})}.{enc(claims)}.signature"
+
+
+OIDC_CFG = {"mode": "oidc", "session_secret": SECRET, "oidc_issuer": ISS, "oidc_client_id": "correcteur",
+                "oidc_client_secret": "secret-client", "oidc_redirect_uri": "https://correcteur.exemple.fr/api/v1/auth/retour",
+                "admin_group": "admins", "cookie_secure": False}
+
+
+def _provider(router: respx.MockRouter, claims_fn):
+    router.get(f"{ISS}/.well-known/openid-configuration").mock(return_value=httpx.Response(200, json={
+        "issuer": ISS, "authorization_endpoint": f"{ISS}/auth", "token_endpoint": f"{ISS}/token",
+        "end_session_endpoint": f"{ISS}/logout"}))
+    seen = {}
+
+    def token(request: httpx.Request):
+        form = parse_qs(request.content.decode())
+        seen.update(form)
+        return httpx.Response(200, json={"access_token": "a", "id_token": _jwt(claims_fn())})
+
+    router.post(f"{ISS}/token").mock(side_effect=token)
+    return seen
+
+
+@pytest.mark.parametrize(("change", "ok"), [({}, True), ({"aud": "autre"}, False), ({"iss": "https://x"}, False),
+                                            ({"nonce": "rejoue"}, False), ({"exp": 1}, False)])
+def test_oidc_flux_complet(tmp_path, change, ok):
+    nonce = {}
+    with respx.mock(assert_all_called=False) as router, _client(tmp_path, AuthSettings(**OIDC_CFG)) as c:
+        seen = _provider(router, lambda: {"iss": ISS, "aud": "correcteur", "sub": "u-42", "name": "Agent Test",
+                                          "nonce": nonce["v"], "exp": time.time() + 300, "groups": ["admins"],
+                                          **change})
+        r = c.get("/api/v1/auth/oidc", follow_redirects=False)
+        assert r.status_code == 302
+        q = parse_qs(urlparse(r.headers["location"]).query)
+        assert q["code_challenge_method"] == ["S256"] and q["client_id"] == ["correcteur"]
+        nonce["v"] = q["nonce"][0]
+        # Un état différent de celui du cookie est refusé (CSRF de connexion).
+        bad = c.get("/api/v1/auth/retour", params={"code": "c", "state": "autre"}, follow_redirects=False)
+        assert "connexion=refusee" in bad.headers["location"]
+        r = c.get("/api/v1/auth/retour", params={"code": "c0de", "state": q["state"][0]}, follow_redirects=False)
+        me = c.get("/api/v1/auth/session").json()
+        if ok:
+            assert r.headers["location"] == "/" and me == {"mode": "oidc", "connecte": True, "nom": "Agent Test",
+                                                           "admin": True}
+            assert seen["code"] == ["c0de"] and seen["code_verifier"]
+            assert c.post("/api/v1/auth/deconnexion").json()["fin_de_session"] == f"{ISS}/logout"
+        else:
+            assert "connexion=refusee" in r.headers["location"] and me["connecte"] is False
+
+
+def test_sans_authentification_inchange(tmp_path):
+    with _client(tmp_path, AuthSettings()) as c:
+        assert c.get("/api/v1/auth/session").json() == {"mode": "aucune", "connecte": True, "nom": None,
+                                                        "admin": False}
+        assert c.post("/api/v1/auth/ldap", json={"identifiant": "a", "mot_de_passe": "b"}).status_code == 404

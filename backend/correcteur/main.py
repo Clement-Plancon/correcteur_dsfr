@@ -48,8 +48,14 @@ def build_state(settings: Settings, client: httpx.AsyncClient) -> AppState:
     return AppState(settings=settings, db=db, orchestrator=orch)
 
 
+# Accessibles sans session lorsque l'authentification est activée.
+PUBLIC_PATHS = ("/api/v1/health", "/api/v1/config", "/api/v1/auth/")
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
+    if problems := settings.auth.problems():
+        raise RuntimeError("Authentification mal configurée : " + " ; ".join(problems))
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
@@ -85,13 +91,27 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.middleware("http")
     async def secure(request: Request, call_next):
         t0 = time.monotonic()
-        response = await call_next(request)
+        response = await _gate(request, call_next)
         for k, v in SECURITY_HEADERS.items():
             response.headers.setdefault(k, v)
         # Journal technique : méthode, chemin sans paramètres, statut, durée. Jamais de contenu.
         LOG.info("%s %s %s %dms", request.method, request.url.path, response.status_code,
                  int((time.monotonic() - t0) * 1000))
         return response
+
+    async def _gate(request: Request, call_next):
+        """Authentification facultative : session exigée pour l'API (sauf chemins publics)."""
+        from .auth import SESSION_COOKIE, read_session
+
+        cfg = settings.auth
+        request.state.user = read_session(request.cookies.get(SESSION_COOKIE), cfg) if cfg.enabled else None
+        path = request.url.path
+        # Le jeton d'administration reste accepté pour l'administration (scripts d'exploitation).
+        admin_token = path.startswith("/api/v1/admin") and request.headers.get("Authorization", "").startswith("Bearer ")
+        if (cfg.enabled and request.state.user is None and path.startswith("/api/")
+                and not path.startswith(PUBLIC_PATHS) and path != "/api/openapi.json" and not admin_token):
+            return JSONResponse({"detail": "Connexion requise."}, status_code=401)
+        return await call_next(request)
 
     @app.exception_handler(RequestValidationError)
     async def validation_handler(request: Request, exc: RequestValidationError):
@@ -100,6 +120,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return JSONResponse({"detail": "Requête invalide.", "errors": errors}, status_code=422)
 
     app.include_router(routes.router)
+    from .api import auth as auth_api
+    app.include_router(auth_api.router)
     app.include_router(routes.admin)
     app.include_router(routes.tools)
     app.include_router(admin_api.router)

@@ -219,3 +219,25 @@
 - Images des documents : segments `editable=False` (motif affiché), corrections refusées
   à l'export par le sous-processus avec leur motif. Défaut trouvé en test : appeler
   `sandbox.main` dans le processus de test y applique Landlock → appel en sous-processus.
+
+## 2026-12-07 — F1, F2 : authentification facultative, définitions et antonymes
+- Lexique : extraction wiktextract du Wiktionnaire francophone (`raw-wiktextract-data.jsonl.gz`,
+  CC BY-SA 4.0) convertie en SQLite : 2 111 987 entrées, 464 Mo, ouverte en lecture seule
+  (`immutable=1`), recherche ≈ 0,02 ms. Une forme fléchie renvoie à son lemme. Le fichier
+  n'est pas intégré aux images (taille, licence de partage à l'identique) : l'administrateur
+  le construit et le monte (`deploy/docker-compose.lexique.yml`).
+- Authentification : cookie signé (HMAC-SHA-256) sans stockage serveur ; OIDC par code + PKCE,
+  jeton d'identité reçu par TLS du point « token » (signature non vérifiée, conformément à
+  OIDC Core § 3.1.3.7 point 6) ; LDAP par `ldap3` (LGPL-3.0), DN échappé (RFC 4514) et filtre
+  échappé (RFC 4515). Configuration incomplète → l'API refuse de démarrer. 10 tests
+  (`tests/test_auth.py`), dont un annuaire simulé (`ldap3` MOCK_SYNC) et un fournisseur OIDC
+  simulé.
+- Déploiement : les réseaux du service `api` sont tous internes ; le fichier complémentaire
+  ajoute le réseau `identite` et les secrets `session_secret` (créé par `init-secrets.sh`) et
+  `auth_secret`.
+- Vérification sur la pile Docker (mode LDAP, annuaire injoignable) : `GET /config` →
+  `auth.mode = ldap` ; `POST /check` sans session → 401 ; la page de connexion affiche
+  « L'annuaire n'est pas joignable pour le moment. » Avec une session : onglets Définitions
+  (« aimable » : 3 sens et le prénom) et Antonymes (« grand » : 10 antonymes), source et
+  licence affichées.
+
