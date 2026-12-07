@@ -34,6 +34,22 @@ def test_jetons_signes():
     assert unsign(sign({"sub": "a", "exp": time.time() - 1}, SECRET), SECRET) is None
 
 
+def test_jetons_types_et_nom_borne():
+    cfg = AuthSettings(mode="ldap", session_secret=SECRET)
+    user = auth.make_user("u", "N" * 5000, [], cfg)
+    assert len(user.name) == 120
+    session = auth.session_token(user, cfg)
+    assert auth.read_session(session, cfg).sub == "u"
+    # Un jeton signé d'un autre type (flux OIDC, ou sans type) n'ouvre pas de session.
+    assert auth.read_session(sign({"typ": "oidc", "sub": "u", "exp": time.time() + 60}, SECRET), cfg) is None
+    assert auth.read_session(sign({"sub": "u", "exp": time.time() + 60}, SECRET), cfg) is None
+    t = auth.LoginThrottle(limit=2)
+    assert [t.allow("a") for _ in range(3)] == [True, True, False]
+    for i in range(10005):
+        t.allow(f"k{i}")
+    assert len(t.hits) <= 10000 and "k10004" in t.hits and "k0" not in t.hits  # plus anciennes clés évincées
+
+
 def test_configuration_incomplete_refusee(tmp_path):
     with pytest.raises(RuntimeError, match="SESSION_SECRET"):
         _client(tmp_path, AuthSettings(mode="oidc"))
@@ -100,6 +116,12 @@ def test_ldap_api_session(tmp_path, monkeypatch):
         assert c.get("/api/v1/admin/status").status_code in (401, 403)  # pas administrateur
         c.post("/api/v1/auth/ldap", json={"identifiant": "marie", "mot_de_passe": "bon-mot"})
         assert c.get("/api/v1/admin/status").status_code == 200
+        # Requête modifiante d'un autre site avec le cookie de session : refusée (CSRF).
+        for h in ({"Sec-Fetch-Site": "cross-site"}, {"Sec-Fetch-Site": "same-site"},
+                  {"Origin": "https://autre.exemple.fr"}):
+            assert c.post("/api/v1/check", json={"text": "Bonjour."}, headers=h).status_code == 403
+        assert c.post("/api/v1/check", json={"text": "Bonjour."},
+                      headers={"Sec-Fetch-Site": "same-origin"}).status_code == 200
         c.post("/api/v1/auth/deconnexion")
         assert c.post("/api/v1/check", json={"text": "Bonjour."}).status_code == 401
         codes = [c.post("/api/v1/auth/ldap", json={"identifiant": "paul", "mot_de_passe": "x"}).status_code

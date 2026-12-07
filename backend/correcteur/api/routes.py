@@ -7,7 +7,7 @@ import io
 import json
 import re
 
-from fastapi import APIRouter, Depends, HTTPException, Query, UploadFile
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, UploadFile
 from fastapi.responses import Response
 from pydantic import BaseModel, Field, ValidationError
 
@@ -258,7 +258,7 @@ async def conjugate(body: dict, state: AppState = Depends(get_state)) -> dict:  
                                                    "feminine")}
     res = await _call(_grammalecte(state).conjugate(verb, **flags))
     if not res:
-        raise HTTPException(404, f"« {verb} » n’est pas reconnu comme un verbe à l’infinitif.")
+        raise HTTPException(404, "Ce mot n’est pas reconnu comme un verbe à l’infinitif.")
     return res
 
 
@@ -311,7 +311,7 @@ async def suggest(body: dict, state: AppState = Depends(get_state)) -> dict:  # 
              "(service « ia »). mode : « grammaire » (fautes, défaut) ou « style » (pléonasmes, anglicismes, "
              "tours critiqués). Positions en unités UTF-16. Chaque proposition doit être validée par "
              "l'utilisateur ; voir docs/adr/0008-ia-locale.md pour les garde-fous et la mesure de qualité.")
-async def relecture_ia(body: dict, state: AppState = Depends(get_state)) -> dict:  # noqa: B008
+async def relecture_ia(body: dict, request: Request, state: AppState = Depends(get_state)) -> dict:  # noqa: B008
     import asyncio
 
     from ..relecture import MODES, RelectureError, review
@@ -322,7 +322,7 @@ async def relecture_ia(body: dict, state: AppState = Depends(get_state)) -> dict
     if not isinstance(text, str) or not text.strip():
         raise HTTPException(400, "Indiquez un texte.")
     mode = body.get("mode", "grammaire")
-    if mode not in MODES:
+    if not isinstance(mode, str) or mode not in MODES:
         raise HTTPException(400, "Mode de relecture inconnu (grammaire ou style).")
     if not s.ia_url:
         raise HTTPException(404, "La relecture par modèle de langue n’est pas installée sur cette instance.")
@@ -335,10 +335,20 @@ async def relecture_ia(body: dict, state: AppState = Depends(get_state)) -> dict
     if lock.locked():
         raise HTTPException(429, "Une relecture est déjà en cours sur cette instance : réessayez dans un instant.")
     async with lock:
+        # La relecture est abandonnée (et le verrou libéré) si le client se déconnecte ou interrompt.
+        task = asyncio.ensure_future(review(state.client, s.ia_url, text, s.ia_timeout_s, mode))
         try:
-            res = await review(state.client, s.ia_url, text, s.ia_timeout_s, mode)
+            while not task.done():
+                await asyncio.wait({task}, timeout=1)
+                if not task.done() and await request.is_disconnected():
+                    task.cancel()
+                    raise HTTPException(499, "Relecture interrompue.")
+            res = task.result()
         except RelectureError as e:
             raise HTTPException(503, str(e)) from e
+        finally:
+            if not task.done():
+                task.cancel()
     m = Utf16Mapper(text)
     for e in res["modifications"]:
         e["start"], e["end"] = m.to_utf16(e["start"]), m.to_utf16(e["end"])

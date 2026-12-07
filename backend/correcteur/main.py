@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import time
 from contextlib import asynccontextmanager
+from urllib.parse import urlsplit
 
 import httpx
 from fastapi import FastAPI, Request
@@ -111,7 +112,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if (cfg.enabled and request.state.user is None and path.startswith("/api/")
                 and not path.startswith(PUBLIC_PATHS) and path != "/api/openapi.json" and not admin_token):
             return JSONResponse({"detail": "Connexion requise."}, status_code=401)
+        if request.state.user is not None and request.method not in ("GET", "HEAD", "OPTIONS") \
+                and not _same_origin(request):
+            # Requête modifiante authentifiée par cookie mais émise par un autre site (CSRF).
+            return JSONResponse({"detail": "Requête d’une autre origine refusée."}, status_code=403)
         return await call_next(request)
+
+    def _same_origin(request: Request) -> bool:
+        site = request.headers.get("Sec-Fetch-Site")
+        if site is not None:
+            return site in ("same-origin", "none")
+        origin = request.headers.get("Origin")
+        if origin is None:
+            return True  # client hors navigateur (pas d'en-tête d'origine) : pas de risque CSRF
+        return urlsplit(origin).netloc == request.headers.get("Host", "")
 
     @app.exception_handler(RequestValidationError)
     async def validation_handler(request: Request, exc: RequestValidationError):

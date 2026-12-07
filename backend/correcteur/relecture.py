@@ -15,6 +15,7 @@ Le même code est utilisé par le banc d'évaluation (``evaluation/llm_benchmark
 
 from __future__ import annotations
 
+import asyncio
 import difflib
 import re
 import time
@@ -57,9 +58,12 @@ def similar(text: str, output: str) -> bool:
     return difflib.SequenceMatcher(None, text, output, autojunk=False).ratio() >= MIN_SIMILARITY
 
 
-def edits(text: str, output: str) -> list[dict]:
-    """Modifications (positions en points de code) entre ``text`` et la réponse du modèle."""
-    if not similar(text, output):
+def edits(text: str, output: str, checked: bool = False) -> list[dict]:
+    """Modifications (positions en points de code) entre ``text`` et la réponse du modèle.
+
+    ``checked`` : similarité déjà vérifiée par l'appelant.
+    """
+    if not checked and not similar(text, output):
         return []
     a = list(TOKEN.finditer(text))
     b = [m.group() for m in TOKEN.finditer(output)]
@@ -124,10 +128,11 @@ async def review(client: httpx.AsyncClient, url: str, text: str, timeout: float,
             raise RelectureError("La relecture a dépassé le délai autorisé : essayez un texte plus court.") from e
         except (httpx.HTTPError, KeyError, IndexError, TypeError, ValueError) as e:
             raise RelectureError("Le service de relecture ne répond pas correctement.") from e
-        if not similar(para, output):
+        # Calcul de différences (processeur) hors de la boucle d'événements.
+        if not await asyncio.to_thread(similar, para, output):
             ignored += 1
             continue
-        for e in edits(para, output):
+        for e in await asyncio.to_thread(edits, para, output, True):
             found.append({**e, "start": e["start"] + offset, "end": e["end"] + offset})
     return {"modifications": found, "paragraphes_ignores": ignored, "modele": model,
             "secondes": round(time.monotonic() - t0, 1)}

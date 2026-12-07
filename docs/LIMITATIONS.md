@@ -98,8 +98,9 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
 - L'authentification des utilisateurs (OIDC ou LDAP) est facultative ; sans elle,
   l'application est prévue pour un réseau interne, derrière le mandataire de l'organisation.
   Une session reste valable jusqu'à son échéance même si le compte est désactivé (pas de
-  liste de révocation) ; la déconnexion n'est pas propagée au fournisseur OIDC. SAML et
-  Kerberos ne sont pas pris en charge.
+  liste de révocation), et un retrait du groupe d'administration ne prend effet qu'à cette
+  échéance ; la déconnexion n'est pas propagée au fournisseur OIDC. SAML et Kerberos ne sont
+  pas pris en charge.
 - Relecture par modèle de langue (facultative, expérimentale) : le modèle n'est pas fourni
   (l'administrateur le télécharge et le monte) ; plusieurs secondes par phrase sur processeur,
   une seule relecture à la fois par instance, 3 000 caractères par demande. Le modèle peut se

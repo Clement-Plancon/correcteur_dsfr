@@ -19,7 +19,8 @@ from ..auth import (
 from .deps import AppState, get_state
 
 router = APIRouter(prefix="/api/v1/auth", tags=["authentification"])
-_throttle = LoginThrottle()
+_throttle = LoginThrottle()  # par adresse : 10 tentatives par 5 minutes
+_throttle_id = LoginThrottle(limit=20)  # par identifiant, quelle que soit l'adresse
 _oidc: dict[int, Oidc] = {}
 
 
@@ -55,7 +56,8 @@ async def login_ldap(body: LdapLogin, request: Request, response: Response,
     import asyncio
 
     cfg = _cfg(state, "ldap")
-    if not _throttle.allow(request.client.host if request.client else "?"):
+    if not (_throttle.allow(request.client.host if request.client else "?")
+            and _throttle_id.allow(body.identifiant.strip().lower())):
         raise HTTPException(429, "Trop de tentatives : réessayez dans quelques minutes.")
     try:
         user = await asyncio.to_thread(ldap_login, body.identifiant, body.mot_de_passe, cfg)

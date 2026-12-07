@@ -146,11 +146,12 @@ def unsign(token: str, secret: str) -> dict | None:
 def make_user(sub: str, name: str, groups: list[str], cfg: AuthSettings) -> User:
     if cfg.allowed_group and cfg.allowed_group not in groups:
         raise AuthError("Votre compte n’est pas autorisé à utiliser cette application.")
-    return User(sub=sub, name=name or sub, groups=groups, admin=bool(cfg.admin_group and cfg.admin_group in groups))
+    # Nom borné : il est porté par le cookie de session (4 Ko au plus dans les navigateurs).
+    return User(sub=sub[:256], name=(name or sub)[:120], groups=groups, admin=bool(cfg.admin_group and cfg.admin_group in groups))
 
 
 def session_token(user: User, cfg: AuthSettings) -> str:
-    return sign({"sub": user.sub, "name": user.name, "admin": user.admin,
+    return sign({"typ": "session", "sub": user.sub, "name": user.name, "admin": user.admin,
                  "exp": int(time.time()) + cfg.session_hours * 3600}, cfg.session_secret)
 
 
@@ -158,7 +159,7 @@ def read_session(token: str | None, cfg: AuthSettings) -> User | None:
     if not token or not cfg.enabled:
         return None
     p = unsign(token, cfg.session_secret)
-    if p is None or "sub" not in p:
+    if p is None or p.get("typ") != "session" or "sub" not in p:
         return None
     return User(sub=p["sub"], name=p.get("name", ""), groups=[], admin=bool(p.get("admin")))
 
@@ -195,13 +196,13 @@ class Oidc:
             "response_type": "code", "client_id": self.cfg.oidc_client_id, "redirect_uri": self.cfg.oidc_redirect_uri,
             "scope": self.cfg.oidc_scopes, "state": state, "nonce": nonce,
             "code_challenge": challenge, "code_challenge_method": "S256"})
-        flow = sign({"state": state, "nonce": nonce, "verifier": verifier, "exp": int(time.time()) + FLOW_TTL},
+        flow = sign({"typ": "oidc", "state": state, "nonce": nonce, "verifier": verifier, "exp": int(time.time()) + FLOW_TTL},
                     self.cfg.session_secret)
         return url, flow
 
     async def finish(self, code: str, state: str, flow_cookie: str | None) -> User:
         flow = unsign(flow_cookie or "", self.cfg.session_secret)
-        if flow is None or not hmac.compare_digest(flow.get("state", ""), state or ""):
+        if flow is None or flow.get("typ") != "oidc" or not hmac.compare_digest(str(flow.get("state", "")), state or ""):
             raise AuthError("La connexion a expiré ou n’a pas été demandée par ce navigateur. Recommencez.")
         d = await self.discovery()
         async with self._client() as c:
@@ -273,12 +274,14 @@ def ldap_login(username: str, password: str, cfg: AuthSettings, server=None) -> 
                               get_info=ldap3.NONE, connect_timeout=10)
     attrs = [cfg.ldap_name_attr, "memberOf"]
     strategy = getattr(server, "_test_strategy", ldap3.SYNC)
+    opened: list = []  # connexions à fermer quoi qu'il arrive (échec de liaison compris)
     try:
         if cfg.ldap_dn_template:
             dn = cfg.ldap_dn_template.replace("{identifiant}", _escape_dn(username))
         else:
             svc = ldap3.Connection(server, cfg.ldap_bind_dn, cfg.ldap_bind_password, client_strategy=strategy,
                                    raise_exceptions=False, receive_timeout=10)
+            opened.append(svc)
             if cfg.ldap_starttls:
                 svc.start_tls()
             if not svc.bind():
@@ -286,12 +289,12 @@ def ldap_login(username: str, password: str, cfg: AuthSettings, server=None) -> 
             svc.search(cfg.ldap_search_base, cfg.ldap_search_filter.replace("{identifiant}", _escape_filter(username)),
                        attributes=["cn"], size_limit=2)
             found = list(svc.entries)
-            svc.unbind()
             if len(found) != 1:
                 raise AuthError("Identifiant ou mot de passe incorrect.")
             dn = found[0].entry_dn
         conn = ldap3.Connection(server, dn, password, client_strategy=strategy, raise_exceptions=False,
                                 receive_timeout=10)
+        opened.append(conn)
         if cfg.ldap_starttls:
             conn.start_tls()
         if not conn.bind():
@@ -304,14 +307,19 @@ def ldap_login(username: str, password: str, cfg: AuthSettings, server=None) -> 
         if entry is not None and "memberOf" in entry and entry["memberOf"].value:
             v = entry["memberOf"].value
             groups = [str(g) for g in (v if isinstance(v, list) else [v])]
-        conn.unbind()
     except LDAPException as exc:
         raise AuthError("L’annuaire n’est pas joignable pour le moment.") from exc
+    finally:
+        for c in opened:
+            try:
+                c.unbind()
+            except Exception:  # noqa: BLE001, S110 - fermeture au mieux
+                pass
     return make_user(username, name, groups, cfg)
 
 
 class LoginThrottle:
-    """Limite les tentatives de connexion par adresse (10 par 5 minutes)."""
+    """Limite les tentatives de connexion par clé (adresse ou identifiant) sur une fenêtre glissante."""
 
     def __init__(self, limit: int = 10, window: int = 300):
         self.limit, self.window = limit, window
@@ -319,9 +327,11 @@ class LoginThrottle:
 
     def allow(self, key: str) -> bool:
         now = time.time()
-        hits = [t for t in self.hits.get(key, []) if now - t < self.window]
-        if len(self.hits) > 10000:
-            self.hits.clear()
+        hits = [t for t in self.hits.pop(key, []) if now - t < self.window]
+        if len(self.hits) >= 10000:
+            # Éviction des clés les plus anciennes (ordre d'insertion), jamais de remise à zéro générale.
+            for k in list(self.hits)[:1000]:
+                del self.hits[k]
         self.hits[key] = hits
         if len(hits) >= self.limit:
             return False

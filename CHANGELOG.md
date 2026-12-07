@@ -98,6 +98,15 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 - Mesure des options d'orthographe classique / rectifiée (`evaluation/variantes.py`).
 
 ### Corrigé
+- Sécurité (revue de l'authentification et de la relecture) : `web` remplace l'en-tête
+  `X-Forwarded-For` reçu au lieu de le prolonger (contournement de la limitation des
+  tentatives de connexion) ; tentatives aussi limitées par identifiant ; éviction des plus
+  anciennes entrées au lieu d'une remise à zéro ; requêtes modifiantes d'un autre site
+  refusées avec un cookie de session (CSRF) ; jetons signés typés ; nom affiché borné ;
+  connexions LDAP fermées en cas d'échec ; relecture abandonnée et verrou libéré si le client
+  se déconnecte ; calcul des différences hors de la boucle d'événements ; point `/slots` de
+  llama.cpp désactivé ; répertoire des secrets en 0700 dès sa création ; verbe soumis retiré
+  du message d'erreur de la conjugaison.
 - XLSX : corriger une cellule dont le texte figurait dans d'autres cellules modifiait
   aussi ces cellules ; ODS : même défaut pour les cellules répétées.
 - Corrections incompatibles (recouvrements, insertions au même endroit, positions hors

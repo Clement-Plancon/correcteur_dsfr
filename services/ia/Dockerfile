@@ -35,5 +35,6 @@ EXPOSE 8090
 ENV IA_MODELE=/modele/modele.gguf IA_THREADS=4 IA_CONTEXTE=4096
 HEALTHCHECK --interval=30s --timeout=5s --start-period=120s --retries=3 \
   CMD curl -sf http://127.0.0.1:8090/health || exit 1
-# Pas d'interface web, pas d'accès aux fichiers ni aux outils : seule l'API de complétion est exposée.
-CMD ["sh", "-c", "exec /opt/llama/llama-server -m \"$IA_MODELE\" --host 0.0.0.0 --port 8090 --jinja --no-webui -c \"$IA_CONTEXTE\" -t \"$IA_THREADS\" --parallel 1"]
+# Pas d'interface web, pas de point /slots (il exposerait le texte en cours), pas d'accès aux fichiers
+# ni aux outils : seule l'API de complétion est exposée.
+CMD ["sh", "-c", "exec /opt/llama/llama-server -m \"$IA_MODELE\" --host 0.0.0.0 --port 8090 --jinja --no-webui --no-slots -c \"$IA_CONTEXTE\" -t \"$IA_THREADS\" --parallel 1"]

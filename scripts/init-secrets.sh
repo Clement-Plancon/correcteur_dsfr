@@ -2,8 +2,9 @@
 # Crée le jeton d'administration (deploy/secrets/admin_token) s'il n'existe pas.
 source "$(dirname "$0")/lib.sh"
 f="$ROOT/deploy/secrets/admin_token"
-mkdir -p "$(dirname "$f")"
 umask 077
+mkdir -p "$(dirname "$f")"
+chmod 0700 "$(dirname "$f")"
 if [ -s "$f" ]; then ok "Jeton existant conservé : $f"
 else
   head -c 32 /dev/urandom | base64 | tr -d '/+=\n' > "$f"
@@ -19,5 +20,5 @@ if [ ! -s "$s" ]; then
 fi
 # Secret du client OIDC ou mot de passe du compte de service LDAP : à renseigner si besoin.
 a="$ROOT/deploy/secrets/auth_secret"
-[ -e "$a" ] || { : > "$a"; chmod 0444 "$a"; }
+[ -e "$a" ] || { : > "$a"; chmod 0644 "$a"; }
 chmod 0700 "$(dirname "$f")"

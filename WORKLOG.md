@@ -253,3 +253,16 @@
 - `deploy/docker-compose.ocr-best.yml` vérifié sur la pile : `tesseract --list-langs` lit
   `/tessdata`, 21 formats sur 21 analysés (`scripts/verifier-formats.py`).
 
+
+## 2026-12-07 — Revue de sécurité de l'authentification et de la relecture
+- Revue indépendante (lecture seule) des modules `auth`, `api/auth`, `_gate`, `relecture` et
+  du service `ia`. Défaut principal confirmé dans le code d'uvicorn et la configuration nginx :
+  `forwarded_allow_ips="*"` + `$proxy_add_x_forwarded_for` → l'adresse retenue est la plus à
+  gauche, fournie par le client ; la limite de 10 tentatives LDAP était contournable.
+  Corrigé côté nginx (`$remote_addr`, déjà résolu par `real_ip` si `TRUSTED_PROXIES`).
+- Autres corrections : CSRF depuis un sous-domaine voisin (`Sec-Fetch-Site`/`Origin` vérifiés
+  pour les requêtes modifiantes avec cookie), type des jetons, nom tronqué, `unbind` LDAP en
+  `finally`, annulation de la relecture à la déconnexion, `mode` non textuel → 400,
+  `--no-slots`, permissions de `init-secrets.sh`, verbe retiré d'un message d'erreur.
+- Journal de llama.cpp vérifié sur 959 requêtes : aucun texte, seulement durées et jetons.
+- Tests ajoutés (`test_auth.py`, `test_relecture.py`) ; 214 tests passent.
