@@ -40,8 +40,8 @@ Preuves : `docs/AUTONOMOUS_STATE.md` (état courant) et `docs/historique/etat-au
 | 28 | P0 | Essais Docker sûrs sur hôte partagé : pile de test dédiée, installation vierge en démon isolé | R6, E4 | ✅ |
 | 29 | P0 | Réconciliation de la documentation (backlog, limites, critères, état, publiccode) | P2 | ✅ |
 | 30 | P0 | Vulnérabilités des images (bibliothèques Java de LanguageTool, OpenSSL) | S5 | 🔶 (à confirmer en release) |
-| 31 | P0 | Qualité : taxonomie des erreurs du `dev`, homophones grammaticaux, accords | Q (objectif) | ⬜ |
-| 32 | P0 | Qualité : approches générales évaluées (morphologie, dépendances, modèles masqués, classifieur) | Q (objectif) | ⬜ |
+| 31 | P0 | Qualité : taxonomie des erreurs du `dev`, homophones grammaticaux, accords | Q (objectif) | 🔶 (taxonomie faite) |
+| 32 | P0 | Qualité : approches générales évaluées (morphologie, dépendances, modèles masqués, classifieur) | Q (objectif) | 🔶 (modèle masqué : ADR 0016, non intégré) |
 | 33 | P1 | Orchestrateur : fiabilité par règle/moteur, niveaux (étayée, à vérifier, style), confiance calibrée | Q | ⬜ |
 | 34 | P1 | Protocole : appariement individuel, exactitude des remplacements, intervalles de confiance, validation séparée | Q | ⬜ |
 | 35 | P1 | IA locale : vérification ciblée, documents importés (asynchrone, progression, annulation) | F3 | ⬜ |

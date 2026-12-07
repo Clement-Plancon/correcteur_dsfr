@@ -1,0 +1,57 @@
+{
+ "split": "test",
+ "seuils": {
+  "ajout": 4.0,
+  "filtre": 1000.0
+ },
+ "moteurs": {
+  "precision": 0.8652,
+  "recall": 0.84,
+  "f05": 0.86,
+  "tp": 924,
+  "fp": 144,
+  "fn": 176,
+  "top1_accuracy": 0.8193,
+  "correct_items_with_fp": 11
+ },
+ "reclassement": {
+  "precision": 0.8652,
+  "recall": 0.84,
+  "f05": 0.86,
+  "tp": 924,
+  "fp": 144,
+  "fn": 176,
+  "top1_accuracy": 0.8214,
+  "correct_items_with_fp": 11
+ },
+ "filtre": {
+  "precision": 0.8652,
+  "recall": 0.84,
+  "f05": 0.86,
+  "tp": 924,
+  "fp": 144,
+  "fn": 176,
+  "top1_accuracy": 0.8193,
+  "correct_items_with_fp": 11
+ },
+ "ajout": {
+  "precision": 0.8647,
+  "recall": 0.8482,
+  "f05": 0.8613,
+  "tp": 933,
+  "fp": 146,
+  "fn": 167,
+  "top1_accuracy": 0.821,
+  "correct_items_with_fp": 11
+ },
+ "ajout+filtre+reclassement": {
+  "precision": 0.8647,
+  "recall": 0.8482,
+  "f05": 0.8613,
+  "tp": 933,
+  "fp": 146,
+  "fn": 167,
+  "top1_accuracy": 0.8232,
+  "correct_items_with_fp": 11
+ }
+}

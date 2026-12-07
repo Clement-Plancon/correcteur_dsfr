@@ -234,6 +234,24 @@ En bref, avec Qwen3-4B sur tout le corpus `dev` :
 Limites : 959 éléments (240 pour la comparaison des modèles) ; durées mesurées sur une machine
 partagée, indicatives ; modèles quantifiés en 4 bits ; un seul jeu d'invites par mode.
 
+## Classement des variantes par modèle masqué (étudié, non intégré)
+
+Expérience du 2026-12-07 (ADR 0016) : CamemBERT juge en contexte les homophones grammaticaux
+et les déterminants (`evaluation/mlm_candidats.py`, `evaluation/mlm_benchmark.py`). Seuil choisi
+sur une moitié du `dev`, vérifié sur l'autre, puis `test` mesuré une seule fois.
+
+| Corpus | Signalements | P | R | TP | FP | Exactitude top 1 |
+|---|---|---|---|---|---|---|
+| dev, moitié B (validation) | moteurs | 0,923 | 0,867 | — | 32 | 0,793 |
+| dev, moitié B (validation) | + ajout, reclassement | 0,925 | 0,885 | — | 32 | 0,802 |
+| test | moteurs | 0,865 | 0,840 | 924 | 144 | 0,819 |
+| test | + ajout | 0,865 | 0,848 | 933 | 146 | 0,821 |
+
+Sources : `evaluation/results/mlm-dev.json`, `mlm-test.json` ; version écartée (toutes les
+flexions, nuisible) : `mlm-dev-toutes-variantes.json` ; coût : `mlm-cout.json` (de l'ordre de
+14 minutes pour 200 000 caractères sur 4 vCPU en mode restreint, extrapolé). Gain réel mais
+faible, coût trop élevé : non intégré.
+
 ## Limites de l'évaluation
 
 - Le corpus **réel** provient d'une seule source (corrections de Wikipédia,

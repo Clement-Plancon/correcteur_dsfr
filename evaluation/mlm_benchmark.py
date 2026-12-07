@@ -26,28 +26,13 @@ import argparse
 import copy
 import hashlib
 import json
-import re
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from benchmark import evaluate
 from corpus_format import load_split
-from mlm_candidats import DETERMINANTS, HOMOPHONES
-
-ENSEMBLES = HOMOPHONES + DETERMINANTS
-
-
-def meme_ensemble(a: str, b: str) -> bool:
-    """Variante d'un ensemble fermé (homophones, déterminants) : seules variantes utilisées pour
-    ajouter un signalement. Les flexions issues du lexique sont écartées de l'ajout : la
-    pseudo-vraisemblance favorise les formes de moins de sous-mots (biais mesuré, voir ADR 0016)."""
-    a, b = a.lower().replace("’", "'"), b.lower().replace("’", "'")
-    # Même nombre de segments (apostrophe, espace) : sinon le biais de longueur décide seul
-    # (« qu'elle » / « quelle », « s'y » / « si » : faux positifs mesurés sur la moitié A).
-    if len(re.split(r"['\s]", a)) != len(re.split(r"['\s]", b)):
-        return False
-    return any(a in e and b in e for e in ENSEMBLES)
+from mlm_candidats import meme_ensemble
 
 GRILLE = [0.5, 1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0]
 

@@ -364,3 +364,12 @@
   de chaque image. Image d'essai : 61 → 0 vulnérabilité corrigeable (150 sans correctif publié).
   Reconstruction complète bloquée pour l'instant : Docker Hub répond 429 à la résolution de
   `debian:trixie-slim` (essai fait sur une image dérivée de l'image locale).
+- Qualité, taxonomie du `dev` (étiquettes du corpus) : manques sur erreurs humaines réelles
+  (40/220), homophones (29/111, rappel 0,74), accords sujet-verbe (14/61) dont à distance (6/10)
+  et collectifs (3/5) ; faux positifs surtout sur les textes encyclopédiques réels (34 sur 77 :
+  noms propres, mots rares). Cascade observée : verbe accordé au nom le plus proche, puis
+  participe signalé à tort.
+- Modèle masqué (CamemBERT base, ADR 0016) : ajout depuis toutes les flexions nuisible (biais
+  de longueur de la pseudo-vraisemblance) ; restreint aux homophones et déterminants de même
+  nombre de segments : +7 TP / 0 FP (moitié A), +9 / +1 (moitié B), +9 / +2 sur le `test`
+  (R 0,840 → 0,848). Filtre sans effet utile. Coût ~14 min pour 200 000 caractères : non intégré.

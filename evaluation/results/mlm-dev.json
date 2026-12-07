@@ -1,0 +1,111 @@
+{
+ "split": "dev",
+ "seuils_choisis_sur_A": {
+  "ajout": 4.0,
+  "filtre": 12.0
+ },
+ "A": {
+  "moteurs": {
+   "precision": 0.8968,
+   "recall": 0.903,
+   "f05": 0.898,
+   "tp": 391,
+   "fp": 45,
+   "fn": 42,
+   "top1_accuracy": 0.8414,
+   "correct_items_with_fp": 5
+  },
+  "reclassement": {
+   "precision": 0.8968,
+   "recall": 0.903,
+   "f05": 0.898,
+   "tp": 391,
+   "fp": 45,
+   "fn": 42,
+   "top1_accuracy": 0.8517,
+   "correct_items_with_fp": 5
+  },
+  "filtre": {
+   "precision": 0.9,
+   "recall": 0.8938,
+   "f05": 0.8987,
+   "tp": 387,
+   "fp": 43,
+   "fn": 46,
+   "top1_accuracy": 0.845,
+   "correct_items_with_fp": 4
+  },
+  "ajout": {
+   "precision": 0.8984,
+   "recall": 0.9192,
+   "f05": 0.9025,
+   "tp": 398,
+   "fp": 45,
+   "fn": 35,
+   "top1_accuracy": 0.8442,
+   "correct_items_with_fp": 5
+  },
+  "ajout+filtre+reclassement": {
+   "precision": 0.9016,
+   "recall": 0.9099,
+   "f05": 0.9033,
+   "tp": 394,
+   "fp": 43,
+   "fn": 39,
+   "top1_accuracy": 0.8579,
+   "correct_items_with_fp": 4
+  }
+ },
+ "B": {
+  "moteurs": {
+   "precision": 0.9234,
+   "recall": 0.8674,
+   "f05": 0.9117,
+   "tp": 386,
+   "fp": 32,
+   "fn": 59,
+   "top1_accuracy": 0.7927,
+   "correct_items_with_fp": 5
+  },
+  "reclassement": {
+   "precision": 0.9234,
+   "recall": 0.8674,
+   "f05": 0.9117,
+   "tp": 386,
+   "fp": 32,
+   "fn": 59,
+   "top1_accuracy": 0.7953,
+   "correct_items_with_fp": 5
+  },
+  "filtre": {
+   "precision": 0.9253,
+   "recall": 0.8629,
+   "f05": 0.9121,
+   "tp": 384,
+   "fp": 31,
+   "fn": 61,
+   "top1_accuracy": 0.7943,
+   "correct_items_with_fp": 5
+  },
+  "ajout": {
+   "precision": 0.9229,
+   "recall": 0.8876,
+   "f05": 0.9156,
+   "tp": 395,
+   "fp": 33,
+   "fn": 50,
+   "top1_accuracy": 0.7975,
+   "correct_items_with_fp": 5
+  },
+  "ajout+filtre+reclassement": {
+   "precision": 0.9249,
+   "recall": 0.8854,
+   "f05": 0.9167,
+   "tp": 394,
+   "fp": 32,
+   "fn": 51,
+   "top1_accuracy": 0.802,
+   "correct_items_with_fp": 5
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "date": "2026-12-07",
+ "machine": "4 vCPU, 15 Go, sans GPU (conteneur de développement)",
+ "modele": "almanach/camembert-base (110 M paramètres, MIT), PyTorch 2.15 CPU, 4 fils",
+ "toutes_variantes_test": {
+  "elements": 725,
+  "secondes": 2063,
+  "rss_max_mo": 1560
+ },
+ "ensembles_fermes_test_200_premiers": {
+  "elements": 200,
+  "caracteres": 17679,
+  "mots": 2834,
+  "secondes": 73,
+  "rss_max_mo": 1132
+ },
+ "source": "journaux de evaluation/mlm_candidats.py (durée totale et ru_maxrss)"
+}

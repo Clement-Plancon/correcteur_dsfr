@@ -92,6 +92,21 @@ def charger_lexique(path: Path) -> dict[str, set[str]]:
         out[f] = v - {f}
     return out
 
+ENSEMBLES = HOMOPHONES + DETERMINANTS
+
+
+def meme_ensemble(a: str, b: str) -> bool:
+    """Variante d'un ensemble fermé (homophones, déterminants) : seules variantes utilisées pour
+    ajouter un signalement. Les flexions issues du lexique sont écartées de l'ajout : la
+    pseudo-vraisemblance favorise les formes de moins de sous-mots (biais mesuré, voir ADR 0016)."""
+    a, b = a.lower().replace("’", "'"), b.lower().replace("’", "'")
+    # Même nombre de segments (apostrophe, espace) : sinon le biais de longueur décide seul
+    # (« qu'elle » / « quelle », « s'y » / « si » : faux positifs mesurés sur la moitié A).
+    if len(re.split(r"['\s]", a)) != len(re.split(r"['\s]", b)):
+        return False
+    return any(a in e and b in e for e in ENSEMBLES)
+
+
 
 def variantes(mot: str, flexions: dict[str, set[str]]) -> set[str]:
     bas = mot.lower().replace("’", "'")
@@ -159,6 +174,9 @@ def main() -> None:
     ap.add_argument("--modele", required=True)
     ap.add_argument("--lexique", type=Path, required=True)
     ap.add_argument("--sortie", type=Path, required=True)
+    ap.add_argument("--ensembles-fermes", action="store_true",
+                    help="seulement les variantes utilisées pour l'ajout (mesure du coût d'un mode restreint)")
+    ap.add_argument("--limite", type=int, help="nombre maximal d'éléments (mesure du coût)")
     args = ap.parse_args()
     items = load_split(Path(__file__).resolve().parent / "corpus", args.split)
     flexions = charger_lexique(args.lexique)
@@ -168,12 +186,14 @@ def main() -> None:
         faits = {json.loads(line)["id"] for line in args.sortie.open(encoding="utf-8")}
     t0, n = time.perf_counter(), 0
     with args.sortie.open("a", encoding="utf-8") as out:
-        for it in items:
+        for it in items[:args.limite]:
             if it.id in faits:
                 continue
             positions = []
             for m in MOT.finditer(it.text):
                 v = sorted(variantes(m.group(), flexions))
+                if args.ensembles_fermes:
+                    v = [x for x in v if meme_ensemble(m.group(), x)]
                 if not v:
                     continue
                 formes = [m.group(), *v]
