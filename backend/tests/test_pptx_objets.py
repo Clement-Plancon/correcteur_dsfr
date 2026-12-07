@@ -117,6 +117,7 @@ def test_rendu_apres_correction(tmp_path):
 
     doc = pdfium.PdfDocument(str(tmp_path / "c.pdf"))
     text = " ".join(doc[i].get_textpage().get_text_range() for i in range(len(doc)))
+    text = " ".join(text.split())  # retours à la ligne du rendu (largeur des zones) neutralisés
     for word in ("annuel", "dépenses", "Février", "Service des ressources", "confidentiel"):
         assert word in text, word
     assert "Févier" not in text and "Servise" not in text

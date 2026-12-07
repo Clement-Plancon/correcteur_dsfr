@@ -82,9 +82,11 @@ consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
   (politique P1–P6), accords complexes (règles R1–R11) ; gains mesurés sur `dev`,
   mesurés une seule fois sur le nouveau `test` le 2026-12-07.
 - [ ] **Objectif chiffré non atteint** : précision 0,865 et rappel 0,840 sur le test
-  (`evaluation/results/test.json`, `docs/BENCHMARKS.md`). Pistes restantes : modèles
-  linguistiques locaux (F3), homophones grammaticaux ; toute nouvelle règle doit être
-  évaluée sur un nouveau corpus de test, le test actuel ayant été mesuré.
+  (`evaluation/results/test.json`, `docs/BENCHMARKS.md`). Les modèles de langue locaux
+  (F3) ont été évalués sur `dev` : ils n'atteignent pas l'objectif non plus (union : rappel
+  0,941 mais précision 0,891 ; modèle seul : précision 0,956, rappel 0,673). Piste restante :
+  homophones grammaticaux. Toute nouvelle règle doit être évaluée sur un nouveau corpus de
+  test, le test actuel ayant été mesuré. **Bloquant pour la publication de la 1.0.0.**
 
 ### P1 — Documents
 - [x] D1 — PDF.js intégré : affichage du PDF avec sa mise en page, corrections

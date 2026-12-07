@@ -327,3 +327,7 @@
   `benchmark.py --sans-regles`) R 0,861, 756 détections contre 777 : le « 0,861 → 0,885,
   21 détections » de BENCHMARKS est confirmé et désormais sourcé. ADR 0006 et 0011 mis à jour.
   Mesure du test du 2026-12-05 restaurée depuis git (`results/historique/`) pour l'ADR 0001.
+- Intégration continue : le travail `api` échouait depuis le matin sur
+  `test_rendu_apres_correction` (LibreOffice de la CI : « Service des \r\nressources », retour à
+  la ligne du rendu dans une zone étroite ; le texte corrigé est juste) → blancs normalisés
+  avant la comparaison. Une erreur ruff plus ancienne (c182380) était déjà corrigée.
