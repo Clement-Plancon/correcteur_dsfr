@@ -34,7 +34,8 @@ P1c — Mot à majuscule inconnu en début de phrase (P1 ne s'y applique pas) do
 
 P5 — Mot en minuscules, sans accent, que seul Grammalecte ne connaît pas alors que
      LanguageTool a analysé le texte : mot étranger ou technique probable (« of »,
-     « spoken »). Présenté comme suggestion « à vérifier ». Mesure sur dev : 6 faux
+     « spoken »), sauf terminaison française (« faisez »). Présenté comme suggestion
+     « à vérifier ». Mesure sur dev : 6 faux
      positifs réels en moins pour 2 erreurs synthétiques non signalées comme fautes.
 
 P3 — Recommandations typographiques facultatives présentées comme suggestions :
@@ -142,23 +143,35 @@ def optional_typography(text: str, c: Candidate) -> bool:
     return False
 
 
+_FRENCH_ENDINGS = ("ez", "er", "ent", "ait", "ais", "ons", "ions", "tion", "ment", "eur", "euse", "ique",
+                   "isme", "iste", "able", "ible", "ité", "age", "oir", "ir")
+
+
+def _reclassify_unknown(text: str, c: Candidate, multi: bool) -> None:
+    """P1, P1b, P1c, P5 : mots inconnus présentés comme suggestions « à vérifier »."""
+    w = c.original
+    proper = w[:1].isupper() and not _sentence_start(text, c.start)
+    if (_UPPER.match(w) or proper) and not (
+            ENABLED["P1b"] and not _UPPER.match(w) and c.replacements
+            and near_certain_variant(w, c.replacements[0])) or ENABLED["P1c"] and w[:1].isupper() and len(w) >= 4 and distant_suggestions(w, c.replacements):
+        c.cls = Classification(Category.ORTHOGRAPHE, "Sigle ou nom propre inconnu", Kind.SUGGESTION,
+                               Severity.INFORMATION)
+    elif (ENABLED["P5"] and multi and c.engines == {"grammalecte"} and w.isascii() and w.islower()
+          and not w.endswith(_FRENCH_ENDINGS)):
+        c.cls = Classification(Category.ORTHOGRAPHE, "Mot inconnu (un seul moteur)", Kind.SUGGESTION,
+                               Severity.INFORMATION)
+
+
 def apply_policy(text: str, cands: list[Candidate], active_engines: set[str]) -> list[Candidate]:
     out: list[Candidate] = []
     multi = len(active_engines & {"languagetool", "grammalecte"}) > 1
+    if ENABLED["P1"]:
+        for c in cands:
+            if c.cls.subcategory == "Mot inconnu":
+                _reclassify_unknown(text, c, multi)
+    # Ancres de P2 : erreurs unanimes restant des fautes après P1 (pas les noms propres).
     anchors = [c for c in cands if c.agreement == Agreement.UNANIME and c.cls.kind == Kind.ERREUR]
     for c in cands:
-        if ENABLED["P1"] and c.cls.subcategory == "Mot inconnu":
-            w = c.original
-            proper = w[:1].isupper() and not _sentence_start(text, c.start)
-            if (_UPPER.match(w) or proper) and not (
-                    ENABLED["P1b"] and not _UPPER.match(w) and c.replacements
-                    and near_certain_variant(w, c.replacements[0])) or (ENABLED["P1c"] and w[:1].isupper() and len(w) >= 4
-                  and distant_suggestions(w, c.replacements)):
-                c.cls = Classification(Category.ORTHOGRAPHE, "Sigle ou nom propre inconnu", Kind.SUGGESTION,
-                                       Severity.INFORMATION)
-            elif (ENABLED["P5"] and multi and c.engines == {"grammalecte"} and w.isascii() and w.islower()):
-                c.cls = Classification(Category.ORTHOGRAPHE, "Mot inconnu (un seul moteur)", Kind.SUGGESTION,
-                                       Severity.INFORMATION)
         if (ENABLED["P2"] and multi and c.agreement == Agreement.UNIQUE
                 and c.cls.category in {Category.GRAMMAIRE, Category.CONJUGAISON}
                 and c.cls.subcategory != "Mot inconnu"):
