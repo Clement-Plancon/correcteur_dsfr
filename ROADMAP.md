@@ -60,7 +60,7 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ Fichiers de publication (README fr/en, CONTRIBUTING, code de conduite, NOTICE,
   licences tierces, publiccode.yml, modèles de tickets)
 - ✅ SBOM CycloneDX (Python, npm, images) produit par `build.sh`, inclus dans le paquet hors ligne
-- ✅ Version 1.0.0 publiée le 2026-12-05 (critères : `docs/RELEASE_CRITERIA.md`)
+- 🔶 Version 1.0.0 : périmètre rouvert par l'audit du 2026-12-07 (`docs/RELEASE_CRITERIA.md`, section 7)
 
 ## Phase 8 — IA locale optionnelle
 - ⬜ Étude des modèles, benchmark, intégration facultative

@@ -52,9 +52,9 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
   plusieurs mises en forme prend celle du début du passage (avertissement).
 - PowerPoint : masques et dispositions non analysés ; débordement d'une zone de
   texte après correction non vérifié.
-- Excel : seules les cellules de texte sont analysées ; une correction s'applique à
-  toutes les cellules contenant exactement le même texte ; commentaires, formes et
-  graphiques non analysés.
+- Excel : seules les cellules de texte sont analysées ; chaque cellule est corrigée
+  séparément, même si son texte figure dans d'autres cellules ; commentaires, formes
+  et graphiques non analysés.
 - OpenDocument : un paragraphe contenant des espaces non normalisés dans le fichier
   est analysé mais non modifiable ; les espaces multiples codés ne sont jamais
   modifiés ; index générés et commentaires non analysés.

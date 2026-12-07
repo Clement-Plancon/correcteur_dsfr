@@ -34,14 +34,57 @@ def test_detection_et_extraction(tmp_path):
     ex = A.extract(src)
     seg = {s.text: s for s in ex.segments}
     # Ordre de lecture ; ni sigle, ni nombre, ni formule, ni chaîne inutilisée, ni phonétique.
-    assert list(seg) == ["Libellé", "Les agent ont travailler. ", "Un texte en ligne avec un eror.", "Raport final",
-                         "Feuille cachée avec une faute: oui"]
+    assert [s.text for s in ex.segments] == [
+        "Libellé", "Les agent ont travailler. ", "Un texte en ligne avec un eror.", "Raport final",
+        "Les agent ont travailler. ", "Feuille cachée avec une faute: oui"]
     assert seg["Libellé"].label == "Feuille « Synthèse », cellule A1"
-    assert seg["Les agent ont travailler. "].label == "Feuille « Synthèse », cellule A2 (et 1 autre cellule)"
+    # Chaîne partagée par A2 et B3 : une cellule, un segment.
+    partages = [s for s in ex.segments if s.text == "Les agent ont travailler. "]
+    assert [s.meta["cell"] for s in partages] == ["A2", "B3"] and all(s.meta["shared"] for s in partages)
+    assert len({s.id for s in ex.segments}) == len(ex.segments)
     assert seg["Feuille cachée avec une faute: oui"].group_label == "Feuille « Archives » (masquée)"
     codes = {w.code for w in ex.warnings}
     assert {"masquees", "protection", "partage"} <= codes
     assert "formules et leurs résultats" in ex.not_analyzed
+
+
+def _cells(out):
+    """Texte de chaque cellule (référence de feuille#cellule -> texte) du fichier produit."""
+    return {s.id: s.text for s in A.extract(out).segments}
+
+
+def test_correction_d_une_cellule_a_chaine_partagee_ne_touche_qu_elle(tmp_path):
+    src = make_xlsx(tmp_path / "c.xlsx")
+    ex = A.extract(src)
+    a2 = next(s for s in ex.segments if s.meta["cell"] == "A2")
+    out = tmp_path / "out.xlsx"
+    rep = A.apply(src, {a2.id: [Edit(4, 9, "agents", "x")]}, out,
+                  {s.id: {"text": s.text, "meta": s.meta} for s in ex.segments})
+    A.verify(out)
+    assert rep.applied == ["x"]
+    cells = _cells(out)
+    assert cells["xl/worksheets/sheet1.xml#A2"] == "Les agents ont travailler. "
+    assert cells["xl/worksheets/sheet1.xml#B3"] == "Les agent ont travailler. "  # inchangée
+    with zipfile.ZipFile(out) as z:
+        sst = z.read("xl/sharedStrings.xml").decode()
+        s1 = z.read("xl/worksheets/sheet1.xml").decode()
+    assert 'uniqueCount="7"' in sst
+    assert '<c r="A2" t="s"><v>6</v></c>' in s1 and '<c r="B3" t="s"><v>1</v></c>' in s1
+
+
+def test_corrections_differentes_sur_deux_cellules_partagees(tmp_path):
+    src = make_xlsx(tmp_path / "c.xlsx")
+    ex = A.extract(src)
+    a2, b3 = (next(s for s in ex.segments if s.meta["cell"] == c) for c in ("A2", "B3"))
+    out = tmp_path / "out.xlsx"
+    rep = A.apply(src, {a2.id: [Edit(4, 9, "agents", "a")], b3.id: [Edit(14, 24, "travaillé", "b")]}, out,
+                  {s.id: {"text": s.text, "meta": s.meta} for s in ex.segments})
+    assert sorted(rep.applied) == ["a", "b"]
+    cells = _cells(out)
+    assert cells["xl/worksheets/sheet1.xml#A2"] == "Les agents ont travailler. "
+    assert cells["xl/worksheets/sheet1.xml#B3"] == "Les agent ont travaillé. "
+    with zipfile.ZipFile(out) as z:  # la formule B2 garde son résultat calculé d'origine
+        assert '<f>A2&amp;"x"</f><v>Les agent x</v>' in z.read("xl/worksheets/sheet1.xml").decode()
 
 
 def test_corrections_partagees_enrichies_et_en_ligne(tmp_path):
@@ -55,6 +98,7 @@ def test_corrections_partagees_enrichies_et_en_ligne(tmp_path):
     assert not any(w.code == "mise_en_forme" for w in rep.warnings)
     texts = [s.text for s in A.extract(out).segments]
     assert "Les agents ont travaillé. " in texts and "Rapport final" in texts
+    assert "Les agent ont travailler. " in texts  # B3 non corrigée : elle n'était pas visée
     assert "Un texte en ligne avec un erreur." in texts
     with zipfile.ZipFile(src) as a, zipfile.ZipFile(out) as b:
         assert a.namelist() == b.namelist()
@@ -63,6 +107,7 @@ def test_corrections_partagees_enrichies_et_en_ligne(tmp_path):
         s1 = b.read("xl/worksheets/sheet1.xml").decode()
         assert "<f>A2&amp;\"x\"</f><v>Les agent x</v>" in s1
         sst = b.read("xl/sharedStrings.xml").decode()
+    assert 'xml:space="preserve">Les agent ont travailler. </t>' in sst
     assert 'xml:space="preserve">Les agents ont travaillé. </t>' in sst
     assert "<rPh" in sst and "ラポ" in sst
 

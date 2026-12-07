@@ -16,7 +16,22 @@ P2 après 1.0. Statut : ⬜ à faire · 🔶 en cours · ✅ fait (preuve dans `
 | 9 | P0 | Passage en 1.0.0, CHANGELOG, relecture de la documentation | P1, P2 | ✅ |
 | 10 | P1 | Tests de fidélité par rendu visuel avant/après (LibreOffice → PNG) | C2 | ✅ |
 | 11 | P1 | Mesure orthographe classique / rectifiée | — | ✅ |
-| 12 | P2 | Visualisation PDF.js avec repérage des suggestions | — | ⬜ |
-| 13 | P2 | OCR : orientation et redressement (`tesseract-ocr-osd`) | — | ⬜ |
-| 14 | P2 | IA locale facultative (ADR 0008) | — | ⬜ |
-| 15 | P2 | OIDC / LDAP facultatifs | — | ⬜ |
+
+## Lot rouvert par l'audit du 2026-12-07
+
+Les anciennes lignes 12 à 15 (P2 « après 1.0 ») sont intégrées ci-dessous : elles font
+partie de 1.0.0 (`docs/RELEASE_CRITERIA.md`, section 7).
+
+| # | Priorité | Tâche | Critère | Statut |
+|---|---|---|---|---|
+| 16 | P0 | XLSX : chaînes partagées, correction limitée à la cellule visée | R1 | 🔶 |
+| 17 | P0 | Chevauchements et insertions dans tous les adaptateurs | R2 | ⬜ |
+| 18 | P0 | Isolation réseau (web compris), processus documentaires, fichiers temporaires | R3–R5 | ⬜ |
+| 19 | P0 | Installation vierge avec le paquet courant | R6 | ⬜ |
+| 20 | P1 | Nouveau corpus de test indépendant + erreurs humaines réelles | L1 | ⬜ |
+| 21 | P1 | n-grammes, moteurs récents, orchestrateur (classement, faux positifs, accords) | L2–L4 | ⬜ |
+| 22 | P1 | PDF.js, aperçus Office/ODF, aperçu Excel par cellule | D1, D2 | ⬜ |
+| 23 | P1 | Correction directe PDF, PPTX (graphiques, masques), débordements, EPUB/EML | D3–D5 | ⬜ |
+| 24 | P1 | OCR : orientation, redressement, contraste, PDF hybrides, images Office, modèles | O1–O4 | ⬜ |
+| 25 | P2 | OIDC/LDAP, définitions/antonymes, modèles locaux, style | F1–F4 | ⬜ |
+| 26 | — | Audit indépendant, paquet final, demande de fusion | Z1 | ⬜ |

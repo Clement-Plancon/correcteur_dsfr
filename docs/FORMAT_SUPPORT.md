@@ -107,9 +107,12 @@ Non analysé (signalé) : commentaires et notes de cellules, formes et zones de
 texte, graphiques, tableaux croisés dynamiques, objets incorporés.
 
 Limites :
-- Excel range un texte répété une seule fois : **une correction s'applique à toutes
-  les cellules qui contiennent exactement ce texte** (le libellé du segment indique
-  le nombre de cellules concernées et un avertissement est affiché) ;
+- Excel range un texte répété une seule fois (table des chaînes partagées) ; chaque
+  cellule est néanmoins analysée et corrigée **séparément** : avant de corriger une
+  cellule dont la chaîne est partagée, la chaîne est dupliquée et seule la cellule
+  visée pointe vers la copie corrigée ;
+- le résultat mémorisé d'une formule qui reprend une cellule corrigée n'est pas
+  recalculé dans le fichier (le tableur le recalcule à l'ouverture) ;
 - une cellule dont le texte contient des caractères échappés par Excel
   (`_x000D_`…) est analysée mais ces caractères ne sont jamais modifiés ;
 - les caches de tableaux croisés dynamiques ne sont pas mis à jour (actualiser le
@@ -141,8 +144,10 @@ Limites :
   ces espaces ; il est signalé ;
 - une correction qui introduirait des espaces multiples ou une tabulation n'est pas
   appliquée ; une correction qui toucherait des espaces multiples codés non plus ;
-- ODS : une cellule répétée (même contenu sur plusieurs cellules contiguës) est
-  corrigée partout (signalé) ;
+- ODS : une suite de cellules identiques est codée par un seul élément répété ; ces
+  cellules sont dépliées (une cellule, un élément, affichage inchangé) pour être
+  analysées et corrigées séparément. Au-delà de 1 000 cellules dépliées par
+  document, les répétitions restantes sont analysées mais non modifiables (signalé) ;
 - documents chiffrés : refusés ; documents signés : signature invalidée (signalé) ;
 - mêmes règles de mise en forme que pour Word.
 

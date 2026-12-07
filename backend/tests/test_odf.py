@@ -9,7 +9,7 @@ from correcteur.documents.detect import sniff
 from correcteur.documents.odf_adapter import OdpAdapter, OdsAdapter, OdtAdapter
 from correcteur.documents.registry import get_adapter
 
-from .office_fixtures import ODP_CONTENT, ODS_CONTENT, ODT_CONTENT, ODT_STYLES, make_odf
+from .office_fixtures import ODP_CONTENT, ODS_CONTENT, ODT_CONTENT, ODT_STYLES, _odf_doc, make_odf
 
 
 def _odt(tmp_path):
@@ -89,16 +89,39 @@ def test_odt_corrections(tmp_path):
 def test_ods(tmp_path):
     src = make_odf(tmp_path / "c.ods", "ods", ODS_CONTENT)
     ex = OdsAdapter().extract(src)
+    # Ni nombre, ni sigle, ni formule ; la cellule répétée 2 × 2 donne quatre cellules distinctes.
+    assert [s.text for s in ex.segments] == ["Libellé"] + ["Les agent sont satisfait"] * 4 + \
+        ["Ligne une", "Ligne deuxx"]
+    rep_cells = [s for s in ex.segments if s.text == "Les agent sont satisfait"]
+    assert [s.label for s in rep_cells] == [f"Feuille « Synthèse », cellule {c}" for c in ("A2", "B2", "A3", "B3")]
+    assert all(s.editable for s in rep_cells)
     seg = {s.text: s for s in ex.segments}
-    # Ni nombre, ni sigle, ni formule.
-    assert list(seg) == ["Libellé", "Les agent sont satisfait", "Ligne une", "Ligne deuxx"]
-    assert seg["Les agent sont satisfait"].label == "Feuille « Synthèse », cellule A2 (répétée sur 4 cellules)"
     assert seg["Ligne deuxx"].label == "Feuille « Synthèse », cellule C4"
-    out, rep = _apply(OdsAdapter(), tmp_path, src, {
-        "Les agent sont satisfait": [("agent", "agents")], "Ligne deuxx": [("deuxx", "deux")]}, "ods")
-    assert len(rep.applied) == 2
+    a2 = rep_cells[0]
+    out = tmp_path / "out.ods"
+    rep = OdsAdapter().apply(src, {a2.id: [Edit(4, 9, "agents", "a")],
+                                   seg["Ligne deuxx"].id: [Edit(6, 11, "deux", "b")]}, out,
+                             {s.id: {"text": s.text, "meta": s.meta} for s in ex.segments})
+    OdsAdapter().verify(out)
+    assert sorted(rep.applied) == ["a", "b"]
+    after = OdsAdapter().extract(out).segments
+    # Seule A2 est corrigée ; B2, A3 et B3 gardent leur texte.
+    assert [s.text for s in after if "satisfait" in s.text] == ["Les agents sont satisfait"] + \
+        ["Les agent sont satisfait"] * 3
     content = zipfile.ZipFile(out).read("content.xml").decode()
-    assert "Les agents sont satisfait" in content and "Ligne deux<" in content and "Libellé erreurr" in content
+    assert "Ligne deux<" in content and "Libellé erreurr" in content
+    assert "number-columns-repeated" not in content and "number-rows-repeated" not in content
+
+
+def test_ods_repetition_massive_non_modifiable(tmp_path):
+    body = ('<office:spreadsheet><table:table table:name="F"><table:table-row table:number-rows-repeated="5000">'
+            '<table:table-cell office:value-type="string"><text:p>Texte répété</text:p></table:table-cell>'
+            '</table:table-row></table:table></office:spreadsheet>')
+    src = make_odf(tmp_path / "r.ods", "ods", _odf_doc(body))
+    ex = OdsAdapter().extract(src)
+    assert len(ex.segments) == 1 and not ex.segments[0].editable
+    assert "répétée sur 5000 cellules" in ex.segments[0].label
+    assert any(w.code == "partage" for w in ex.warnings)
 
 
 def test_odp(tmp_path):

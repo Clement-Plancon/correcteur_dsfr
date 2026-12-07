@@ -51,8 +51,55 @@ de fichiers de résultats versionnés.
 - [x] P2 — Documentation cohérente (README fr/en, FORMAT_SUPPORT, LIMITATIONS,
   ADMINISTRATION, AIRGAP, SECURITY) ; limites restantes listées.
 
-## Hors périmètre de 1.0.0 (reporté, justifié)
-- IA générative locale (ADR 0008, facultative dans le cahier des charges).
-- Authentification OIDC/LDAP (déploiement derrière le mandataire de l'organisation).
-- Données n-grammes de LanguageTool (1,8 Go compressés, ~8 Go décompressés, ADR 0006).
-- Visualisation PDF.js, redressement des numérisations, correction directe des PDF.
+## 7. Périmètre rouvert par l'audit du 2026-12-07
+
+Les sections 1 à 6 ont été cochées le 2026-12-05 après qu'une partie du cahier des
+charges eut été déplacée « hors périmètre ». L'audit du 2026-12-07 refuse ce report :
+les éléments ci-dessous font partie de la version 1.0.0. Un élément ne peut être
+écarté que par une **impossibilité technique démontrée** (essai, mesure, preuve
+consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
+
+### P0 — Sécurité et intégrité
+- [ ] R1 — XLSX : une correction individuelle ne modifie jamais plusieurs cellules
+  partageant une chaîne (`sharedStrings.xml`).
+- [ ] R2 — Décisions qui se chevauchent (insertions comprises) : rejet explicite ou
+  application exacte, tests pour chaque adaptateur.
+- [ ] R3 — Isolation réseau de tous les conteneurs, `web` compris.
+- [ ] R4 — Isolation renforcée des processus documentaires.
+- [ ] R5 — Fichiers temporaires : emplacement, droits et suppression vérifiés par test.
+- [ ] R6 — Installation vierge réalisée avec le paquet de la version publiée.
+
+### P1 — Qualité linguistique (objectif : précision 0,95, rappel 0,90)
+- [ ] L1 — Nouveau corpus de test indépendant, constitué **avant** toute mesure des
+  optimisations ; corpus d'erreurs humaines réelles sous licence compatible.
+- [ ] L2 — Données n-grammes françaises de LanguageTool évaluées.
+- [ ] L3 — Versions récentes des moteurs évaluées.
+- [ ] L4 — Orchestrateur : classement des suggestions, réduction des faux positifs,
+  accords complexes ; gains mesurés sur `dev`, confirmés une seule fois sur le
+  nouveau `test`.
+
+### P1 — Documents
+- [ ] D1 — PDF.js intégré : affichage du PDF avec sa mise en page, corrections
+  synchronisées avec les zones du document.
+- [ ] D2 — Aperçus Word, PowerPoint, OpenDocument (rendu fidèle) ; aperçu Excel par
+  feuille et cellule.
+- [ ] D3 — Correction directe des PDF lorsque techniquement fiable.
+- [ ] D4 — PowerPoint : graphiques, masques, objets textuels ; détection des
+  débordements de texte ; fidélité des exports.
+- [ ] D5 — EPUB et EML étudiés (intégrés ou impossibilité démontrée).
+
+### P1 — OCR
+- [ ] O1 — Orientation automatique, redressement, amélioration du contraste.
+- [ ] O2 — PDF hybrides (texte natif + pages ou zones numérisées).
+- [ ] O3 — OCR des images intégrées aux documents Office.
+- [ ] O4 — Évaluation comparative des modèles OCR.
+
+### P2 — Fonctions avancées
+- [ ] F1 — Authentification OIDC / LDAP facultative.
+- [ ] F2 — Définitions et antonymes à partir de ressources libres.
+- [ ] F3 — Modèles linguistiques locaux évalués, intégration facultative.
+- [ ] F4 — Correction contextuelle et stylistique améliorée.
+
+### Clôture
+- [ ] Z1 — Audit indépendant complet, paquet de distribution final, demande de
+  fusion vers `main`.

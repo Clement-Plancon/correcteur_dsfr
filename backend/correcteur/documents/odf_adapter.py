@@ -11,6 +11,7 @@ la ligne, tabulations ou espaces multiples non codés est affiché mais non modi
 
 from __future__ import annotations
 
+import copy
 import re
 from pathlib import Path
 
@@ -171,6 +172,9 @@ class OdfAdapter(Adapter):
     def accept_text(self, text: str, loc: dict) -> bool:
         return bool(text.strip())
 
+    def prepare(self, part: str, root: etree._Element) -> None:
+        """Normalisation préalable de l'arbre (déterministe : appliquée à l'extraction et à la réinjection)."""
+
     # -- commun --------------------------------------------------------------------------------
     def _check(self, pkg: Package) -> None:
         if pkg.has("META-INF/manifest.xml") and b"encryption-data" in pkg.read("META-INF/manifest.xml"):
@@ -187,6 +191,7 @@ class OdfAdapter(Adapter):
             if not pkg.has(part):
                 continue
             root = pkg.xml(part).getroot()
+            self.prepare(part, root)
             for idx, p in enumerate(el for el in root.iter(TP, TH)):
                 if _excluded(p):
                     continue
@@ -388,9 +393,53 @@ class OdsAdapter(OdfAdapter):
     parts = ("content.xml",)
     limitations = (
         "Seules les cellules de texte sont analysées : formules, nombres, dates, sigles et codes ne le sont pas.",
-        "Une cellule répétée (même contenu sur plusieurs cellules contiguës) est corrigée partout.",
+        "Une cellule répétée sur plus de 1 000 cellules contiguës est analysée mais non corrigée (signalé).",
         "Les commentaires, formes, graphiques et noms de feuilles ne sont pas analysés.",
     )
+
+    # Au-delà, une cellule répétée n'est pas dépliée : elle reste analysée mais non modifiable.
+    MAX_UNFOLD = 1000
+
+    @staticmethod
+    def _has_text(cell: etree._Element) -> bool:
+        return cell.get(q("office", "value-type"), "string") == "string" and \
+            cell.get(q("table", "formula")) is None and \
+            any("".join(p.itertext()).strip() for p in cell.iter(TP, TH))
+
+    def prepare(self, part: str, root: etree._Element) -> None:
+        """Déplie les cellules et lignes répétées qui portent du texte.
+
+        ODS code une suite de cellules identiques par un seul élément (``number-columns-repeated``,
+        ``number-rows-repeated``) : corriger cet élément corrigerait toutes les cellules qu'il
+        représente. Chaque cellule de texte répétée devient donc un élément distinct ; le contenu
+        affiché est inchangé et chaque cellule est analysée et corrigée séparément.
+        """
+        if part != "content.xml":
+            return
+        cols, rows = q("table", "number-columns-repeated"), q("table", "number-rows-repeated")
+        cell_tag = q("table", "table-cell")
+        budget = self.MAX_UNFOLD
+        for row in list(root.iter(q("table", "table-row"))):
+            m = _repeat(row, "number-rows-repeated")
+            if m > 1 and any(self._has_text(c) for c in row.iter(cell_tag)):
+                width = sum(_repeat(c, "number-columns-repeated") for c in row)
+                if (m - 1) * width > budget:
+                    continue
+                budget -= (m - 1) * width
+                del row.attrib[rows]
+                parent, at = row.getparent(), row.getparent().index(row)
+                for k in range(1, m):
+                    parent.insert(at + k, copy.deepcopy(row))
+        for cell in list(root.iter(cell_tag)):
+            n = _repeat(cell, "number-columns-repeated")
+            if n > 1 and self._has_text(cell) and _repeat(cell.getparent(), "number-rows-repeated") == 1:
+                if n - 1 > budget:
+                    continue
+                budget -= n - 1
+                del cell.attrib[cols]
+                parent, at = cell.getparent(), cell.getparent().index(cell)
+                for k in range(1, n):
+                    parent.insert(at + k, copy.deepcopy(cell))
 
     def locate(self, part: str, p: etree._Element, ctx: dict) -> dict | None:
         cell = _ancestor(p, {q("table", "table-cell"), q("table", "covered-table-cell")})
@@ -408,7 +457,7 @@ class OdsAdapter(OdfAdapter):
         r, c, rr, rc = cell_position(cell)
         label = f"Feuille « {sheet} », cellule {col_name(c)}{r}"
         if rr * rc > 1:
-            label += f" (répétée sur {rr * rc} cellules)"
+            label += f" (répétée sur {rr * rc} cellules, non modifiable)"
         return {"label": label, "group": f"feuille-{sheets[sheet]}", "group_label": f"Feuille « {sheet} »",
                 "kind": "cellule", "extra": {"cell": f"{col_name(c)}{r}", "cells": rr * rc}}
 
@@ -419,6 +468,14 @@ class OdsAdapter(OdfAdapter):
         warnings, not_analyzed = self._common_inspect(pkg, segs)
         not_analyzed = ["formules et leurs résultats", "noms des feuilles", *not_analyzed]
         if any(s.meta.get("cells", 1) > 1 for s in segs):
-            warnings.append(Warning_("partage", "Certaines cellules sont répétées : une correction s’applique à "
-                                     "toutes les cellules répétées.", "information"))
+            warnings.append(Warning_("partage", "Certaines cellules sont répétées sur un très grand nombre de "
+                                     "cellules : elles sont analysées mais ne peuvent pas être corrigées.",
+                                     "information"))
         return warnings, not_analyzed
+
+    def _segments(self, pkg: Package) -> tuple[list[Segment], dict[str, tuple[str, etree._Element]]]:
+        segs, elements = super()._segments(pkg)
+        for sg in segs:
+            if sg.meta.get("cells", 1) > 1:  # répétition non dépliée : corriger toucherait plusieurs cellules
+                sg.editable = False
+        return segs, elements

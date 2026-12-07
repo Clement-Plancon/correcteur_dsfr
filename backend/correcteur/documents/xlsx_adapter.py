@@ -1,9 +1,11 @@
 """Adaptateur Excel (XLSX) : texte des cellules, jamais les formules, nombres, dates ni codes.
 
 Excel range le texte des cellules dans une table partagée (``xl/sharedStrings.xml``) : une même
-chaîne peut figurer dans plusieurs cellules. Un segment correspond donc à une chaîne partagée,
-localisée par sa première cellule ; la corriger corrige toutes les cellules qui l'utilisent (même
-texte). Les cellules à texte en ligne (``inlineStr``) forment chacune un segment.
+chaîne peut figurer dans plusieurs cellules. Chaque cellule forme néanmoins **son propre segment**
+(identifiant : partie de la feuille et référence de la cellule). Pour corriger une cellule dont la
+chaîne est partagée, la chaîne est d'abord dupliquée dans la table et la cellule pointe vers la
+copie : une correction ne modifie jamais que la cellule visée. Les cellules à texte en ligne
+(``inlineStr``) sont modifiées sur place.
 
 Ne sont jamais analysés : cellules contenant une formule (et leur résultat), nombres, dates,
 booléens, sigles et identifiants, noms de feuilles. Seuls les nœuds ``t`` concernés sont réécrits.
@@ -11,6 +13,7 @@ booléens, sigles et identifiants, noms de feuilles. Seuls les nœuds ``t`` conc
 
 from __future__ import annotations
 
+import copy
 import posixpath
 import re
 from pathlib import Path
@@ -102,24 +105,22 @@ class XlsxAdapter(Adapter):
     reinjection = True
     limitations = (
         "Seules les cellules de texte sont analysées : formules, nombres, dates, sigles et codes ne le sont pas.",
-        "Un texte présent dans plusieurs cellules est corrigé dans toutes ces cellules.",
         "Les commentaires, formes, graphiques, noms de feuilles et en-têtes d’impression ne sont pas analysés.",
     )
 
     def detect(self, path: Path, head: bytes) -> bool:  # pragma: no cover
         return False
 
-    def _segments(self, pkg: Package) -> tuple[list[Segment], dict[str, tuple[str, etree._Element]]]:
+    def _segments(self, pkg: Package) -> tuple[list[Segment], dict[str, tuple]]:
+        """Un segment par cellule de texte. ``elements[id]`` = (partie de la feuille, cellule, index
+        de chaîne partagée ou None, élément ``si``/``is`` portant le texte)."""
         _main, sheets, shared = workbook(pkg)
         sst = list(pkg.xml(shared).getroot().iter(SSI)) if shared else []
-        uses: dict[int, list[tuple[dict, str]]] = {}
-        order: list[tuple[str, int | tuple[dict, str, etree._Element]]] = []
+        uses: dict[int, int] = {}
+        cells: list[tuple[dict, str, etree._Element, int | None, etree._Element]] = []
         for sh in sheets:
             for c in pkg.xml(sh["part"]).getroot().iter(SC):
-                if c.find(SF) is not None:
-                    continue  # formule : ni la formule ni son résultat ne sont modifiés
                 t = c.get("t")
-                ref = c.get("r", "")
                 if t == "s":
                     v = c.find(SV)
                     try:
@@ -127,40 +128,44 @@ class XlsxAdapter(Adapter):
                     except ValueError:
                         continue
                     if 0 <= idx < len(sst):
-                        if idx not in uses:
-                            order.append(("s", idx))
-                        uses.setdefault(idx, []).append((sh, ref))
-                elif t == "inlineStr" and c.find(SIS) is not None:
-                    order.append(("i", (sh, ref, c.find(SIS))))
+                        uses[idx] = uses.get(idx, 0) + 1
+                        if c.find(SF) is None:
+                            cells.append((sh, c.get("r", ""), c, idx, sst[idx]))
+                elif t == "inlineStr" and c.find(SIS) is not None and c.find(SF) is None:
+                    cells.append((sh, c.get("r", ""), c, None, c.find(SIS)))
         segs: list[Segment] = []
-        elements: dict[str, tuple[str, etree._Element]] = {}
-        for kind, val in order:
-            if kind == "s":
-                idx = val  # type: ignore[assignment]
-                el, part, sid = sst[idx], shared, f"sst#{idx}"  # type: ignore[index]
-                cells = uses[idx]  # type: ignore[index]
-                sh, ref = cells[0]
-                others = len(cells) - 1
-            else:
-                sh, ref, el = val  # type: ignore[misc]
-                part, sid, others = sh["part"], f"{sh['part']}#{ref}", 0
+        elements: dict[str, tuple] = {}
+        for sh, ref, c, idx, el in cells:
             para = make_para(el)
             text = para.text
             if not is_textual_cell(text):
                 continue
-            label = f"Feuille « {sh['name']} », cellule {ref}"
-            if others:
-                label += f" (et {others} autre{'s' if others > 1 else ''} cellule{'s' if others > 1 else ''})"
+            sid = f"{sh['part']}#{ref}"
+            if sid in elements:  # référence en double (fichier anormal) : seule la première est retenue
+                continue
             hidden = sh["state"] != "visible"
-            elements[sid] = (part, el)  # type: ignore[assignment]
+            elements[sid] = (sh["part"], c, idx, el)
             segs.append(Segment(
-                id=sid, text=text, label=label, group=f"feuille-{sh['n']}",
+                id=sid, text=text, label=f"Feuille « {sh['name']} », cellule {ref}", group=f"feuille-{sh['n']}",
                 group_label=f"Feuille « {sh['name']} »" + (" (masquée)" if hidden else ""),
                 editable=any(p.kind == "text" and not p.protected for p in para.pieces), kind="cellule",
-                meta={"part": part, "cell": ref, "column": col_letters(ref), "cells": others + 1,
+                meta={"part": sh["part"], "cell": ref, "column": col_letters(ref),
+                      "shared": idx is not None and uses.get(idx, 0) > 1,
                       "protected": para.protected_ranges()},
             ))
         return segs, elements
+
+    @staticmethod
+    def _detach(pkg: Package, shared: str, cell: etree._Element, el: etree._Element) -> etree._Element:
+        """Copie la chaîne partagée en fin de table et fait pointer la cellule vers la copie."""
+        root = pkg.xml(shared).getroot()
+        clone = copy.deepcopy(el)
+        root.append(clone)
+        n = sum(1 for _ in root.iter(SSI))
+        if root.get("uniqueCount") is not None:
+            root.set("uniqueCount", str(n))
+        cell.find(SV).text = str(n - 1)
+        return clone
 
     def _inspect(self, pkg: Package) -> tuple[list[Warning_], list[str]]:
         warnings: list[Warning_] = []
@@ -197,9 +202,9 @@ class XlsxAdapter(Adapter):
         with Package(path) as pkg:
             segs, _ = self._segments(pkg)
             warnings, not_analyzed = self._inspect(pkg)
-            if any(seg.meta["cells"] > 1 for seg in segs):
-                warnings.append(Warning_("partage", "Certains textes figurent dans plusieurs cellules : une "
-                                         "correction s’applique à toutes ces cellules.", "information"))
+            if any(seg.meta["shared"] for seg in segs):
+                warnings.append(Warning_("partage", "Certains textes figurent dans plusieurs cellules : chaque "
+                                         "cellule est analysée et corrigée séparément.", "information"))
             return Extraction(segments=segs, warnings=warnings, not_analyzed=not_analyzed,
                               meta={"sheets": len(workbook(pkg)[1])})
 
@@ -207,8 +212,25 @@ class XlsxAdapter(Adapter):
         rep = ApplyReport(output_mime=self.mime)
         with Package(path) as pkg:
             segs, elements = self._segments(pkg)
+            _main, _sheets, shared = workbook(pkg)
             current = {sg.id: sg for sg in segs}
             modified: dict[str, etree._ElementTree] = {}
+            # Nombre de cellules qui pointent encore vers chaque chaîne partagée.
+            shared_uses: dict[int, int] = {}
+            for _part, _c, i, _el in elements.values():
+                if i is not None:
+                    shared_uses[i] = 0
+            for sh in _sheets:
+                for c in pkg.xml(sh["part"]).getroot().iter(SC):
+                    v = c.find(SV)
+                    if c.get("t") == "s" and v is not None and (v.text or "").strip().isdigit():
+                        i = int(v.text.strip())
+                        if i in shared_uses:
+                            shared_uses[i] += 1
+
+            def uses_left(i: int) -> int:
+                return shared_uses.get(i, 0)
+
             fmt_warn = 0
             for sid, lst in edits.items():
                 seg = current.get(sid)
@@ -216,7 +238,13 @@ class XlsxAdapter(Adapter):
                     rep.skipped += [{"suggestion_id": e.suggestion_id, "reason": "cellule introuvable ou modifiée"}
                                     for e in lst]
                     continue
-                part, el = elements[sid]
+                sheet_part, cell, idx, el = elements[sid]
+                part = shared if idx is not None else sheet_part
+                detached = False
+                if idx is not None and uses_left(idx) > 1:
+                    el = self._detach(pkg, shared, cell, el)
+                    shared_uses[idx] -= 1
+                    detached = True
                 para = make_para(el)
                 last = len(seg.text) + 1
                 for e in sorted(lst, key=lambda e: (e.start, e.end), reverse=True):
@@ -235,6 +263,8 @@ class XlsxAdapter(Adapter):
                     rep.applied.append(e.suggestion_id)
                     fmt_warn += bool(res.warning)
                 modified[part] = pkg.xml(part)
+                if detached:
+                    modified[sheet_part] = pkg.xml(sheet_part)
             if fmt_warn:
                 rep.warnings.append(Warning_("mise_en_forme", f"{fmt_warn} correction(s) portent sur un passage dont "
                                              "la mise en forme varie : la mise en forme du début du passage a été "

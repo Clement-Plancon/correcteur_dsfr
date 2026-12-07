@@ -3,11 +3,10 @@
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) ; versions
 selon le [versionnage sémantique](https://semver.org/lang/fr/).
 
-## [Non publié]
+## [Non publié] — 1.0.0 en préparation
 
-## [1.0.0] — 2026-12-05
-
-Première version publiée.
+La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périmètre
+(voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
 - Service Grammalecte 2.3.0 sans état (conteneur dédié, GPL) et service LanguageTool 6.6.

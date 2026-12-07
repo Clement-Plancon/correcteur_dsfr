@@ -5,7 +5,7 @@ url: https://github.com/Clement-Plancon/correcteur_dsfr
 landingURL: https://github.com/Clement-Plancon/correcteur_dsfr
 softwareVersion: 1.0.0
 releaseDate: "2026-12-05"
-developmentStatus: stable
+developmentStatus: beta
 softwareType: standalone/web
 platforms:
   - web

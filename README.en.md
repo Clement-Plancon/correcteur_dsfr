@@ -15,7 +15,7 @@ to an online service.
 - **French government design system (DSFR)** interface, with a neutral theme for
   organisations outside the French State.
 
-> Status: version 1.0.0, released on 5 December 2026. See [ROADMAP.md](ROADMAP.md)
+> Status: version 1.0.0 in preparation (not released). See [ROADMAP.md](ROADMAP.md)
 > and [known limitations](docs/LIMITATIONS.md) (in French).
 
 ## Features

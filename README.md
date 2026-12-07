@@ -15,7 +15,7 @@ peuvent pas envoyer leurs textes à un service en ligne.
 - **Interface conforme au DSFR** (thème neutre disponible pour les organismes qui
   ne relèvent pas de l'État).
 
-> État : version 1.0.0 publiée le 5 décembre 2026. Voir [ROADMAP.md](ROADMAP.md)
+> État : version 1.0.0 en préparation (non publiée). Voir [ROADMAP.md](ROADMAP.md)
 > et les [limites connues](docs/LIMITATIONS.md).
 
 ## Fonctionnalités
