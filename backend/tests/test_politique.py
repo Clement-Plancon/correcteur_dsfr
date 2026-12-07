@@ -58,3 +58,11 @@ def test_recommandations_typographiques_facultatives():
     t3 = "Il part car il pleut."
     assert kind_of(t3, cand(t3, " car", [", car"], engines=("languagetool",), cls=typo,
                             rule="PLACE_DE_LA_VIRGULE")) == Kind.SUGGESTION
+
+
+def test_participe_invariable_des_pronominaux():
+    accord = _cls(Category.CONJUGAISON, "Participes passés")
+    t = "Elles se sont parlé hier."
+    assert apply_policy(t, [cand(t, "parlé", ["parlées"], engines=("languagetool",), cls=accord)], BOTH) == []
+    t2 = "Elles ont parlé hier."
+    assert len(apply_policy(t2, [cand(t2, "parlé", ["parlées"], engines=("languagetool",), cls=accord)], BOTH)) == 1

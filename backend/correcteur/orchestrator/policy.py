@@ -43,6 +43,10 @@ P3 — Recommandations typographiques facultatives présentées comme suggestion
      exposant (« XIXe » → « XIXᵉ », « 1er » → « 1ᵉʳ ») ; virgule
      conseillée avant « car » ou « mais », ou déconseillée avant « et ». Ces
      propositions restent affichées, sans être comptées comme des fautes.
+
+P6 — Participe passé d'un verbe pronominal à complément indirect (« ils se sont
+     parlé », « elles se sont téléphoné ») : invariable. Une proposition d'accord
+     faite par un moteur est retirée (règle grammaticale, voir regles.py, R8).
 """
 
 from __future__ import annotations
@@ -53,8 +57,9 @@ import unicodedata
 from ..models import Agreement, Category, Kind, Severity
 from .categories import Classification
 from .merge import Candidate
+from .regles import invariable_participle
 
-ENABLED = {"P1": True, "P1b": True, "P1c": True, "P2": True, "P3": True, "P5": True}
+ENABLED = {"P1": True, "P1b": True, "P1c": True, "P2": True, "P3": True, "P5": True, "P6": True}
 CASCADE_WINDOW = 25
 _SENT_END = re.compile(r"[.!?…]\s")
 _UPPER = re.compile(r"^[A-ZÀ-ÖØ-Þ]{2,10}s?$")
@@ -174,7 +179,7 @@ def apply_policy(text: str, cands: list[Candidate], active_engines: set[str]) ->
     for c in cands:
         if (ENABLED["P2"] and multi and c.agreement == Agreement.UNIQUE
                 and c.cls.category in {Category.GRAMMAIRE, Category.CONJUGAISON}
-                and c.cls.subcategory != "Mot inconnu"):
+                and c.cls.subcategory != "Mot inconnu" and "regles" not in c.engines):
             near = any(
                 a is not c and not (a.start == c.start and a.end == c.end)
                 and min(abs(a.start - c.end), abs(c.start - a.end)) <= CASCADE_WINDOW
@@ -183,6 +188,9 @@ def apply_policy(text: str, cands: list[Candidate], active_engines: set[str]) ->
             )
             if near:
                 continue
+        if ENABLED["P6"] and "regles" not in c.engines and invariable_participle(text, c.start, c.end,
+                                                                                 c.replacements):
+            continue
         if ENABLED["P3"] and c.cls.kind == Kind.ERREUR and optional_typography(text, c):
             c.cls = Classification(Category.TYPOGRAPHIE, "Recommandation typographique", Kind.SUGGESTION,
                                    Severity.INFORMATION)

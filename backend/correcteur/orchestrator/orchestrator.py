@@ -236,6 +236,9 @@ class Orchestrator:
         cands = [c for m in raw if (c := self._to_candidate(text, m)) is not None]
         if opts.engines is None or "dictionnaires" in opts.engines:
             cands += terms.scan(text)
+        if opts.merge_strategy == "optimisee":
+            from . import regles
+            cands += regles.scan(text)
         cands = [c for c in cands if self._keep(text, c, profile, opts, terms, protected, ignored_words,
                                                     disabled_rules)]
         # Un terme déconseillé par un dictionnaire remplace le signalement « mot inconnu » au même endroit.
