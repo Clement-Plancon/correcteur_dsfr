@@ -294,3 +294,11 @@
 - Rejeu de `scripts/build.sh` : l'image facultative `ia` était construite avec
   `debian:trixie-slim` du Docker Hub au lieu du `BASE_IMAGE` de `deploy/.env` (refus 429 du
   registre public) → valeur lue dans `deploy/.env`, comme pour les autres images.
+- Paquet final reconstruit (`build.sh`, `export-airgap.sh`) et installation vierge rejouée
+  (`E2E=1 FORMATS=1 scripts/test-installation-vierge.sh`) : installation et vérification
+  réussies, 38 tests Playwright réussis, 21 formats sur 21 analysés.
+- Défauts trouvés au rejeu : la nomenclature (SBOM) omettait l'image facultative `ia` →
+  ajoutée, avec llama.cpp (version, empreinte, source) ; `correcteur-X.Y.Z.tar.sha256`
+  contenait le chemin absolu du poste de construction, donc `sha256sum -c` échouait sur le
+  serveur après transfert (défaut antérieur) → nom relatif, et contrôle ajouté à
+  `test-installation-vierge.sh` (empreinte vérifiée dans un autre répertoire).

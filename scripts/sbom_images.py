@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ENGINES = {
     "correcteur-languagetool": ("services/languagetool/Dockerfile", "LT", "LanguageTool", "LGPL-2.1-or-later"),
     "correcteur-grammalecte": ("services/grammalecte/Dockerfile", "GRAMMALECTE", "Grammalecte", "GPL-3.0-or-later"),
+    "correcteur-ia": ("services/ia/Dockerfile", "LLAMA", "llama.cpp (sources de llama-cpp-python)", "MIT"),
 }
 
 
@@ -108,12 +109,15 @@ def image_sbom(image: str) -> dict:
         dockerfile, prefix, label, licence = ENGINES[title]
         a = dockerfile_args(ROOT / dockerfile)
         version = a.get(f"{prefix}_VERSION", "")
+        if not version and (m := re.search(r"-([\d.]+)\.tar\.gz$", a.get(f"{prefix}_SDIST", ""))):
+            version = m.group(1)
+        url = a.get(f"{prefix}_URL", "").replace(f"${{{prefix}_VERSION}}", version)
+        url = url.replace(f"${{{prefix}_SDIST}}", a.get(f"{prefix}_SDIST", ""))
         components.append({
             "type": "application", "name": label, "version": version, "bom-ref": f"engine:{label}@{version}",
             "licenses": [{"license": {"id": licence}}],
             "hashes": [{"alg": "SHA-256", "content": a[f"{prefix}_SHA256"]}] if f"{prefix}_SHA256" in a else [],
-            "externalReferences": [{"type": "distribution",
-                                    "url": a.get(f"{prefix}_URL", "").replace(f"${{{prefix}_VERSION}}", version)}],
+            "externalReferences": [{"type": "distribution", "url": url}],
         })
     if title == "correcteur-languagetool":
         components += jar_components(image, "/opt/languagetool")

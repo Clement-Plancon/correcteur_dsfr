@@ -20,6 +20,12 @@ BUNDLE="$(cd "$(dirname "${1:?Chemin du paquet .tar attendu}")" && pwd)/$(basena
 [ -f "$BUNDLE" ] || die "Paquet introuvable : $BUNDLE"
 PROJET="${PROJET:-correcteur-vierge}"
 
+info "Vérification de l'empreinte du paquet, comme sur le serveur après transfert"
+[ -f "$BUNDLE.sha256" ] || die "Empreinte absente : $BUNDLE.sha256"
+T="$(mktemp -d)"; ln -s "$BUNDLE" "$T/$(basename "$BUNDLE")"; cp "$BUNDLE.sha256" "$T/"
+(cd "$T" && sha256sum --quiet -c "$(basename "$BUNDLE").sha256") || die "Empreinte du paquet invalide hors du poste de construction."
+rm -rf "$T"
+
 info "Arrêt de la pile de développement"
 compose down >/dev/null 2>&1 || true
 

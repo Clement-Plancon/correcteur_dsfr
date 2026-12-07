@@ -19,7 +19,7 @@ if command -v npm >/dev/null 2>&1; then
 else
   warn "npm absent : nomenclature npm non produite (les paquets figurent dans package-lock.json)."
 fi
-mapfile -t imgs < <(images)
+mapfile -t imgs < <(images; optional_images)
 present=()
 for i in "${imgs[@]}"; do docker image inspect "$i" >/dev/null 2>&1 && present+=("$i") || warn "Image absente : $i"; done
 [ ${#present[@]} -gt 0 ] && python3 "$ROOT/scripts/sbom_images.py" "$OUT" "${present[@]}"

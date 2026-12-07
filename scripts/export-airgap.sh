@@ -33,6 +33,6 @@ mkdir -p "$OUT/sources"
 cp "$ROOT"/services/grammalecte/vendor/*.zip "$ROOT"/services/grammalecte/server.py "$OUT/sources/" 2>/dev/null || warn "Archive Grammalecte absente de vendor/ : ajoutez-la à sources/."
 (cd "$OUT" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
 tar -C "$(dirname "$OUT")" -cf "$OUT.tar" "$(basename "$OUT")"
-sha256sum "$OUT.tar" > "$OUT.tar.sha256"
+(cd "$(dirname "$OUT")" && sha256sum "$(basename "$OUT").tar" > "$(basename "$OUT").tar.sha256")
 ok "Paquet prêt : $OUT.tar ($(du -h "$OUT.tar" | cut -f1))"
 ok "Empreinte : $(cut -d' ' -f1 "$OUT.tar.sha256")"
