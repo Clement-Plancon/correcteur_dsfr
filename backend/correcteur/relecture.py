@@ -79,9 +79,8 @@ def edits(text: str, output: str, checked: bool = False) -> list[dict]:
             continue  # typographie seule
         if re.sub(r"\D", "", orig) != re.sub(r"\D", "", repl):
             continue  # nombres protégés
-        if orig[:1].isupper() and repl[:1].isupper() and not _SENTENCE_START.search(text[:start]) \
-                and orig.lower() != repl.lower():
-            continue  # nom propre probable
+        if orig[:1].isupper() and not _SENTENCE_START.search(text[:start]):
+            continue  # nom propre probable (majuscule hors début de phrase) : jamais modifié
         out.append({"start": start, "end": end, "original": orig, "replacement": repl})
     return out
 

@@ -23,7 +23,7 @@ services:
       options: { max-size: "10m", max-file: "3" }
     environment:
       IA_MODELE: /modele/${IA_MODELE_FICHIER:?Fichier du modèle (GGUF) non défini}
-      IA_THREADS: ${IA_THREADS:-4}
+      IA_THREADS: ${IA_THREADS:-${IA_CPUS:-4}}
       IA_CONTEXTE: ${IA_CONTEXTE:-4096}
     volumes: ["${IA_MODELE_DIR:?Répertoire du modèle non défini}:/modele:ro"]
     tmpfs: ["/tmp:size=16m,mode=1777"]

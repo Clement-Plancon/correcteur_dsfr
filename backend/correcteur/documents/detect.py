@@ -7,6 +7,7 @@ sert uniquement à départager des formats texte (TXT, Markdown, CSV).
 
 from __future__ import annotations
 
+import codecs
 import zipfile
 from pathlib import Path, PurePosixPath
 
@@ -148,15 +149,63 @@ def sniff(path: Path, filename: str) -> str:
     return "txt"
 
 
+# Octets sans caractère en cp1252 (0x81, 0x8D, 0x8F, 0x90, 0x9D) : lus comme les caractères de
+# contrôle C1 de même valeur et réécrits à l'identique, pour que le fichier ressorte inchangé.
+_CP1252_UNDEFINED = {0x81, 0x8D, 0x8F, 0x90, 0x9D}
+
+
+def _cp1252_decode(exc: UnicodeDecodeError):
+    b = exc.object[exc.start]
+    if b in _CP1252_UNDEFINED:
+        return chr(b), exc.start + 1
+    raise exc
+
+
+def _cp1252_encode(exc: UnicodeEncodeError, xml: bool = False):
+    out = b""
+    for ch in exc.object[exc.start:exc.end]:
+        if ord(ch) in _CP1252_UNDEFINED:
+            out += bytes([ord(ch)])
+        elif xml:
+            out += f"&#{ord(ch)};".encode("ascii")
+        else:
+            raise exc
+    return out, exc.end
+
+
+codecs.register_error("correcteur-cp1252", _cp1252_decode)
+codecs.register_error("correcteur-cp1252-enc", _cp1252_encode)
+codecs.register_error("correcteur-cp1252-xml", lambda e: _cp1252_encode(e, xml=True))
+
+# Encodages renvoyés par read_text_file : nom → (codec, marque d'ordre des octets).
+_BOMS = {"utf-8-sig": ("utf-8", b"\xef\xbb\xbf"), "utf-16-le-bom": ("utf-16-le", b"\xff\xfe"),
+         "utf-16-be-bom": ("utf-16-be", b"\xfe\xff")}
+
+
 def read_text_file(path: Path) -> tuple[str, str]:
-    """Lit un fichier texte et renvoie (texte, encodage). Les fins de ligne sont normalisées."""
+    """Lit un fichier texte et renvoie (texte, encodage). Fins de ligne et marque d'ordre des
+    octets (BOM) sont conservées : ``encode_text`` réécrit le fichier dans le même encodage."""
     raw = path.read_bytes()
-    for enc in ("utf-8-sig", "utf-16") if raw.startswith((b"\xff\xfe", b"\xfe\xff", b"\xef\xbb\xbf")) else ("utf-8",):
-        try:
-            return raw.decode(enc), enc
-        except UnicodeDecodeError:
-            continue
+    for name, (codec, bom) in _BOMS.items():
+        if raw.startswith(bom):
+            try:
+                return raw[len(bom):].decode(codec), name
+            except UnicodeDecodeError:
+                break
     try:
         return raw.decode("utf-8"), "utf-8"
     except UnicodeDecodeError:
-        return raw.decode("cp1252", errors="replace"), "cp1252"
+        return raw.decode("cp1252", errors="correcteur-cp1252"), "cp1252"
+
+
+def encode_text(text: str, enc: str, xml: bool = False) -> bytes:
+    """Encode ``text`` dans l'encodage renvoyé par ``read_text_file`` (BOM compris).
+
+    ``xml`` : caractère non représentable écrit en référence numérique (HTML) au lieu d'une erreur.
+    """
+    if enc in _BOMS:
+        codec, bom = _BOMS[enc]
+        return bom + text.encode(codec, "xmlcharrefreplace" if xml else "strict")
+    if enc == "cp1252":
+        return text.encode("cp1252", "correcteur-cp1252-xml" if xml else "correcteur-cp1252-enc")
+    return text.encode(enc, "xmlcharrefreplace" if xml else "strict")

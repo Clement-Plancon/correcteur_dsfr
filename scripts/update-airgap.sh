@@ -12,10 +12,12 @@ sha256sum --quiet -c SHA256SUMS || die "Paquet altéré ou incomplet."
 info "Sauvegarde préalable"
 ENV_FILE="$CUR/deploy/.env" COMPOSE_FILE="$CUR/deploy/docker-compose.yml" "$CUR/scripts/backup.sh"
 for f in images/*.tar; do docker load -i "$f" >/dev/null; done
+# Installation sur registre interne : les nouvelles images y sont poussées, comme à l'installation.
+ENV_FILE="$CUR/deploy/.env" push_registry images/liste.txt
 NEWVER="$(sed -n 's/.*correcteur\/api:\(.*\)/\1/p' images/liste.txt)"
 cp deploy/docker-compose*.yml "$CUR/deploy/"
 sed -i "s/^VERSION=.*/VERSION=$NEWVER/" "$CUR/deploy/.env"
 cp -r scripts docs "$CUR/"
-ENV_FILE="$CUR/deploy/.env" COMPOSE_FILE="$CUR/deploy/docker-compose.yml" compose up -d --no-build --remove-orphans
+ENV_FILE="$CUR/deploy/.env" COMPOSE_FILE="$CUR/deploy/docker-compose.yml" compose up -d --no-build --pull never --remove-orphans
 ENV_FILE="$CUR/deploy/.env" COMPOSE_FILE="$CUR/deploy/docker-compose.yml" "$CUR/scripts/verify-airgap.sh"
 ok "Mise à jour vers $NEWVER terminée. Retour arrière : VERSION précédente dans deploy/.env puis « docker compose up -d »."

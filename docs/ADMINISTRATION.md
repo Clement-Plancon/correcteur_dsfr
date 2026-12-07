@@ -74,7 +74,7 @@ l'image `api` avec le paquet `tesseract-ocr-eng`, sinon l'OCR est désactivé),
 (`true` : orientation, redressement et contraste corrigés avant la lecture, environ une
 seconde de plus par page), `OCR_IMAGES` (`true` : images des PDF à texte natif et images
 des documents bureautiques lues aussi ; chaque image compte dans `OCR_MAX_PAGES`). Modèle
-Tesseract « best », plus juste et plus lent : `deploy/docker-compose.ocr-best.yml` (ADR 0015) ;
+Tesseract « best », plus juste et plus lent : `deploy/docker-compose.ocr-best.yml`, répertoire du modèle dans `TESSDATA_DIR` (ADR 0015) ;
 `CONVERTER_TIMEOUT_S` (240), `CHUNK_CHARS` (20000, découpage des longs textes),
 `LANGUAGETOOL_ENABLED` / `GRAMMALECTE_ENABLED` (`true` ; `false` retire le moteur de l'instance) ;
 `SANDBOX_MEMORY_MB` (1536) et `SANDBOX_CPU_S` (= `JOB_TIMEOUT_S`) pour le
@@ -212,8 +212,12 @@ Aucun modèle n'est inclus ni téléchargé par l'application. Modèle évalué 
 `GET /api/v1/config` indique alors `"relecture_ia": true` et le panneau « Relecture par
 modèle de langue » apparaît sous l'éditeur.
 
+Autres réglages : `IA_THREADS` (fils de calcul, par défaut égal à `IA_CPUS`), `IA_CONTEXTE`
+(fenêtre du modèle en jetons, 4096), `IA_VERSION` (étiquette de l'image, `0.3.38`).
+
 Ressources : le modèle tourne sur le processeur, `IA_CPUS` cœurs (4 par défaut) et
-`IA_MEMOIRE` (6 Go par défaut ; environ 3 Go utilisés avec le modèle recommandé). Une seule
+`IA_MEMOIRE` (6 Go par défaut ; le modèle recommandé, un fichier de 2,5 Go, est chargé en
+mémoire). Une seule
 relecture à la fois : une demande simultanée reçoit « service occupé » (429). Compter
 quelques secondes par phrase sur 4 cœurs ; `IA_MAX_CARACTERES` (3 000) limite la taille d'une
 demande et `IA_TIMEOUT_S` (180) sa durée. Prévoir ces cœurs en plus de ceux des moteurs.
@@ -252,6 +256,8 @@ connexion par OpenID Connect ou par annuaire LDAP (voir [ADR 0014](adr/0014-auth
 | `LDAP_URL` | `ldaps://…` (ou `ldap://` avec `LDAP_STARTTLS=true`) |
 | `LDAP_MODELE_DN` | Liaison directe, par exemple `uid={identifiant},ou=agents,dc=…` |
 | `LDAP_COMPTE_SERVICE`, `LDAP_BASE`, `LDAP_FILTRE` | Ou recherche du DN par un compte de service ; filtre par défaut `(uid={identifiant})` |
+| `LDAP_ATTRIBUT_NOM` | Attribut du nom affiché (`displayName`) |
+| `SESSION_SECRET_PATH`, `AUTH_SECRET_PATH` | Emplacement des fichiers de secrets sur l'hôte (`deploy/secrets/session_secret`, `deploy/secrets/auth_secret`) |
 | `AUTH_CA_FILE` | Autorité de certification interne, si le certificat de l'émetteur n'est pas public. Le fichier est monté dans `/run/auth-ca.pem` ; indiquer aussi `AUTH_CA_CONTENEUR=/run/auth-ca.pem` |
 
 Si un réglage manque, l'API refuse de démarrer et le journal nomme la variable en cause.

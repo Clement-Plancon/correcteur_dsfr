@@ -64,7 +64,7 @@ class Package:
             try:
                 self._raw[name] = self.zip.read(name)
             except KeyError as exc:
-                raise DocumentError(f"Partie manquante dans le document : {name}") from exc
+                raise DocumentError("Le document est incomplet : une partie attendue est absente.") from exc
         return self._raw[name]
 
     def xml(self, name: str) -> etree._ElementTree:

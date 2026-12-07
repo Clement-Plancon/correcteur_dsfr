@@ -19,6 +19,12 @@ compose run --rm --no-deps -T --entrypoint sh api -c \
   'cat > /data/restauration.tmp && rm -f /data/correcteur.sqlite3-wal /data/correcteur.sqlite3-shm \
    && mv /data/restauration.tmp /data/correcteur.sqlite3 && chmod 0600 /data/correcteur.sqlite3' < "$tmp/correcteur.sqlite3"
 [ -f "$tmp/env" ] && [ ! -f "$ENV_FILE" ] && cp "$tmp/env" "$ENV_FILE"
-[ -f "$tmp/admin_token" ] && [ ! -f "$ROOT/deploy/secrets/admin_token" ] && install -m 0444 "$tmp/admin_token" "$ROOT/deploy/secrets/admin_token"
+# Secrets restaurés s'ils manquent ou sont vides (jamais écrasés s'ils existent déjà).
+(umask 077; mkdir -p "$ROOT/deploy/secrets")
+for s in admin_token session_secret auth_secret; do
+  if [ -s "$tmp/$s" ] && [ ! -s "$ROOT/deploy/secrets/$s" ]; then
+    rm -f "$ROOT/deploy/secrets/$s"; install -m 0444 "$tmp/$s" "$ROOT/deploy/secrets/$s"
+  fi
+done
 compose start api
 ok "Restauration terminée."

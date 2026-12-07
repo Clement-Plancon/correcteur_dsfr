@@ -9,13 +9,7 @@ info "Vérification des sommes de contrôle"
 sha256sum --quiet -c SHA256SUMS || die "Paquet altéré ou incomplet."
 ok "Paquet intègre"
 for f in images/*.tar; do info "Chargement de $(basename "$f")"; docker load -i "$f" >/dev/null; done
-if [ -n "${REGISTRY:-}" ]; then
-  while read -r img; do
-    target="${REGISTRY%/}/${img}"
-    docker tag "$img" "$target" && docker push "$target"
-  done < images/liste.txt
-  ok "Images poussées vers $REGISTRY (renseigner REGISTRY=${REGISTRY%/}/ dans deploy/.env pour les utiliser)"
-fi
+push_registry images/liste.txt
 [ -f deploy/.env ] || { cp deploy/.env.example deploy/.env; warn "deploy/.env créé depuis l'exemple : à relire."; }
 "$ROOT/scripts/init-secrets.sh"
 info "Démarrage"

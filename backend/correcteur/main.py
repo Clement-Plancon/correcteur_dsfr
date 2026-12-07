@@ -125,7 +125,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         origin = request.headers.get("Origin")
         if origin is None:
             return True  # client hors navigateur (pas d'en-tête d'origine) : pas de risque CSRF
-        return urlsplit(origin).netloc == request.headers.get("Host", "")
+        # Nom d'hôte seul : le mandataire transmet « Host » sans le port publié.
+        return urlsplit(origin).hostname == urlsplit("//" + request.headers.get("Host", "")).hostname
 
     @app.exception_handler(RequestValidationError)
     async def validation_handler(request: Request, exc: RequestValidationError):

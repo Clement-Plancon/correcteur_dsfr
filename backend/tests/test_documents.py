@@ -21,6 +21,24 @@ def test_txt_roundtrip_preserves_bytes(tmp_path):
     assert out.read_bytes() == raw.replace(b"fote", b"faute")
 
 
+@pytest.mark.parametrize("encode", [
+    lambda t: b"\xfe\xff" + t.encode("utf-16-be"),
+    lambda t: b"\xff\xfe" + t.encode("utf-16-le"),
+    lambda t: b"\xef\xbb\xbf" + t.encode("utf-8"),
+    lambda t: t.encode("cp1252") + b"\x81\x9d",  # octets sans caractère en cp1252
+])
+def test_txt_encodage_conserve(tmp_path, encode):
+    src = tmp_path / "a.txt"
+    src.write_bytes(encode("Une fote accentuée.\n"))
+    ad = TxtAdapter()
+    ex = ad.extract(src)
+    seg = ex.segments[0]
+    i = seg.text.index("fote")
+    out = tmp_path / "b.txt"
+    ad.apply(src, {seg.id: [Edit(i, i + 4, "faute", "x")]}, out, {s.id: s.__dict__ for s in ex.segments})
+    assert out.read_bytes() == encode("Une faute accentuée.\n")
+
+
 def test_markdown_skips_code_and_protects_links(tmp_path):
     src = tmp_path / "a.md"
     src.write_text("---\ntitre: x\n---\n# Un titre\n\nTexte avec `code` et [lien](http://a.b/c).\n\n"

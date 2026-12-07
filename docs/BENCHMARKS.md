@@ -193,7 +193,8 @@ Lecture :
 - Le modèle `best` lit mieux les mots (WER 0,023 contre 0,031) pour un CER équivalent, au prix
   de 24 % de temps en plus. Il est proposé en option (`deploy/docker-compose.ocr-best.yml`).
 - Les modèles OnnxTR ne font pas mieux que Tesseract : leur alphabet ne contient ni « ’ », ni
-  « « » », ni « œ ». Ils sont aussi 2 à 10 fois plus lents et pèsent 40 à 150 fois plus lourd.
+  « « » », ni « œ ». Par rapport au modèle par défaut
+  (`fast`), ils sont aussi 2 à 11 fois plus lents et 150 à 180 fois plus lourds.
   Ils ne sont pas retenus (ADR 0015).
 - Les durées sont indicatives : elles ont été mesurées sur une machine virtuelle à 4 vCPU
   partagés, pendant que d'autres calculs tournaient. Seul leur ordre de grandeur est significatif.
@@ -222,11 +223,11 @@ Résultats (2026-12-07) : `evaluation/results/llm-dev-qwen3-4b.json` (959 élém
 
 En bref, avec Qwen3-4B sur tout le corpus `dev` :
 - reclassement : 1ʳᵉ suggestion exacte 0,817 → 0,889, précision et rappel inchangés ;
-- union : rappel 0,885 → 0,943, précision 0,910 → 0,891, éléments corrects signalés à tort
+- union : rappel 0,885 → 0,941, précision 0,910 → 0,891, éléments corrects signalés à tort
   10 → 20 ; d'où des propositions présentées à part et validées une à une ;
-- modèle seul : précision 0,957, rappel 0,686 ;
+- modèle seul : précision 0,956, rappel 0,673 ;
 - style : aucun des trois modèles ne fait mieux que les moteurs, et tous modifient des
-  phrases sans erreur (de 30 à 160 modifications) ; mode non proposé.
+  phrases sans erreur (de 30 à 159 modifications) ; mode non proposé.
 
 Limites : 959 éléments (240 pour la comparaison des modèles) ; durées mesurées sur une machine
 partagée, indicatives ; modèles quantifiés en 4 bits ; un seul jeu d'invites par mode.

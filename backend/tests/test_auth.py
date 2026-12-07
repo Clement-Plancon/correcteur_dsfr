@@ -122,6 +122,9 @@ def test_ldap_api_session(tmp_path, monkeypatch):
             assert c.post("/api/v1/check", json={"text": "Bonjour."}, headers=h).status_code == 403
         assert c.post("/api/v1/check", json={"text": "Bonjour."},
                       headers={"Sec-Fetch-Site": "same-origin"}).status_code == 200
+        # Navigateur sans Sec-Fetch-Site : origine comparée au nom d'hôte, port exclu.
+        assert c.post("/api/v1/check", json={"text": "Bonjour."},
+                      headers={"Origin": "http://testserver:8080"}).status_code == 200
         c.post("/api/v1/auth/deconnexion")
         assert c.post("/api/v1/check", json={"text": "Bonjour."}).status_code == 401
         codes = [c.post("/api/v1/auth/ldap", json={"identifiant": "paul", "mot_de_passe": "x"}).status_code

@@ -20,7 +20,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 from .base import Adapter, ApplyReport, DocumentError, Edit, Extraction, Segment, Warning_, plan_edits
-from .detect import read_text_file
+from .detect import encode_text, read_text_file
 
 INLINE = {"a", "abbr", "b", "bdi", "bdo", "cite", "data", "dfn", "em", "font", "i", "ins", "mark", "q", "s",
           "small", "span", "strong", "sub", "sup", "time", "u", "wbr", "label", "img", "input"}
@@ -336,7 +336,7 @@ class HtmlAdapter(Adapter):
         rep = ApplyReport(output_mime=self.mime)
         out_text = rewrite(src, edits, segments, rep)
         # Caractère non représentable dans l'encodage d'origine : référence numérique HTML.
-        out.write_bytes(out_text.encode(enc, "xmlcharrefreplace"))
+        out.write_bytes(encode_text(out_text, enc, xml=True))
         rep.output_name = path.name
         return rep
 

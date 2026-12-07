@@ -26,7 +26,8 @@ projet.
    - le texte est une donnée : une réponse trop éloignée du paragraphe (similarité < 0,75),
      par exemple une réponse qui suivrait une instruction cachée dans le texte, est écartée ;
    - modification écartée si elle touche un nombre, ne change que la typographie (domaine des
-     moteurs) ou porte sur un nom propre probable (majuscule hors début de phrase) ;
+     moteurs) ou porte sur un mot à majuscule hors début de phrase (nom propre probable),
+     même pour le passer en minuscule ;
    - aucun outil ni accès aux fichiers ; aucun texte journalisé (vérifié sur le journal de
      llama.cpp) ; une relecture à la fois, abandonnée si l'utilisateur l'interrompt ;
      3 000 caractères et 180 s au plus par demande.
@@ -46,9 +47,9 @@ Qwen3-4B sur les 959 éléments :
 | Configuration | Précision | Rappel | F0.5 | Faux positifs | Éléments corrects signalés à tort | 1ʳᵉ suggestion exacte |
 |---|---|---|---|---|---|---|
 | Moteurs | 0,910 | 0,885 | 0,905 | 77 | 10 | 0,817 |
-| Modèle seul | 0,957 | 0,686 | 0,887 | 27 | 11 | 0,910 |
-| Union (moteurs + modèle) | 0,891 | 0,943 | 0,901 | 101 | 20 | 0,825 |
-| Moteurs filtrés par le modèle | 0,996 | 0,629 | 0,892 | 2 | 1 | 0,812 |
+| Modèle seul | 0,956 | 0,673 | 0,882 | 27 | 11 | 0,909 |
+| Union (moteurs + modèle) | 0,891 | 0,941 | 0,901 | 101 | 20 | 0,825 |
+| Moteurs filtrés par le modèle | 0,996 | 0,619 | 0,888 | 2 | 1 | 0,808 |
 | Moteurs reclassés par le modèle | 0,910 | 0,885 | 0,905 | 77 | 10 | **0,889** |
 
 Comparaison des trois modèles sur le même échantillon (un élément sur quatre, 240 éléments) :
@@ -66,7 +67,7 @@ Relecture du style (157 éléments : ceux qui portent une annotation de style et
 | Moteurs | 20 / 33 | 18 | 3 |
 | Qwen3-4B | 22 / 33 | 14 | 72 |
 | Lucie-7B | 12 / 33 | 8 | 30 |
-| Mistral-7B | 17 / 33 | 4 | 160 |
+| Mistral-7B | 17 / 33 | 4 | 159 |
 
 Durées mesurées sur 4 cœurs partagés avec d'autres travaux : indicatives.
 
@@ -75,15 +76,16 @@ Durées mesurées sur 4 cœurs partagés avec d'autres travaux : indicatives.
 - **Reclassement** : seul usage qui améliore une mesure sans en dégrader aucune
   (1ʳᵉ suggestion exacte +7,2 points avec Qwen3-4B sur tout le corpus `dev`). C'est
   l'amélioration contextuelle retenue pour F4.
-- **Propositions du modèle** : utiles en complément (rappel de l'union +5,8 points), mais au
+- **Propositions du modèle** : utiles en complément (rappel de l'union +5,6 points), mais au
   prix de faux positifs (éléments corrects signalés à tort : 10 → 20). Elles restent donc à
   part et soumises à validation, jamais fusionnées aux signalements des moteurs.
-- **Choix de Qwen3-4B** : la meilleure précision propre (0,957), donc le moins de propositions
+- **Choix de Qwen3-4B** : la meilleure précision propre (0,956), donc le moins de propositions
   fausses présentées, pour un modèle deux fois plus petit et le plus rapide. Lucie-7B reclasse
-  un peu mieux (0,917 contre 0,889 sur 240 éléments, soit environ 7 signalements d'écart) mais
+  un peu mieux (0,917 contre 0,889 sur l'échantillon, soit 165 contre 160 signalements bien
+  classés sur 180, 5 d'écart) mais
   propose plus de corrections fausses (précision 0,863).
 - **Style** : aucun modèle ne fait mieux que les moteurs à règles ; tous modifient des phrases
-  sans erreur (de 30 à 160 modifications). Livrer ce mode irait contre la priorité de qualité.
+  sans erreur (de 30 à 159 modifications). Livrer ce mode irait contre la priorité de qualité.
   L'amélioration stylistique par un modèle de langue local de cette taille est donc démontrée
   non atteignable à ce jour ; le style reste traité par les règles des moteurs.
 

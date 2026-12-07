@@ -27,6 +27,23 @@ compose() {
 optional_images() {
   echo "correcteur/ia:$(sed -n 's/.*IA_VERSION:-\([^}]*\)}.*/\1/p' "$ROOT/deploy/docker-compose.ia.yml")"
 }
+# Registre interne : REGISTRY de l'environnement, sinon celui de deploy/.env (vide : images locales).
+registry() {
+  local r="${REGISTRY:-}"
+  [ -z "$r" ] && [ -f "$ENV_FILE" ] && r="$(sed -n 's/^REGISTRY=//p' "$ENV_FILE" | tail -n 1 | tr -d "\"'")"
+  echo "$r"
+}
+# Étiquette les images chargées depuis images/liste.txt avec le préfixe du registre et les y pousse.
+push_registry() {
+  local r img target
+  r="$(registry)"
+  [ -n "$r" ] || return 0
+  while read -r img; do
+    target="${r%/}/${img}"
+    docker tag "$img" "$target" && docker push "$target"
+  done < "$1"
+  ok "Images poussées vers ${r%/}/ (REGISTRY=${r%/}/ dans deploy/.env pour les utiliser)"
+}
 # Liste des images (nom:étiquette) déclarées dans le fichier Compose, après interpolation.
 images() { compose config --images | sort -u; }
 need() { command -v "$1" >/dev/null 2>&1 || die "Commande requise introuvable : $1"; }

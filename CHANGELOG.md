@@ -104,6 +104,12 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 - Mesure des options d'orthographe classique / rectifiée (`evaluation/variantes.py`).
 
 ### Corrigé
+- Audit final : garde-fou des noms propres de la relecture renforcé (un mot à majuscule hors
+  début de phrase n'est plus passé en minuscule ; mesures recalculées) ; fichiers texte
+  réécrits dans leur encodage exact (UTF-16 gros-boutiste, octets sans caractère en cp1252) ;
+  mise à jour hors ligne avec registre interne (images poussées comme à l'installation) ;
+  sauvegarde et restauration des secrets d'authentification ; contrôle d'origine sans le port ;
+  message d'erreur sans nom de partie du document ; `IA_THREADS` aligné sur `IA_CPUS`.
 - Sécurité (revue de l'authentification et de la relecture) : `web` remplace l'en-tête
   `X-Forwarded-For` reçu au lieu de le prolonger (contournement de la limitation des
   tentatives de connexion) ; tentatives aussi limitées par identifiant ; éviction des plus

@@ -277,7 +277,7 @@
 - Modèle seul : Qwen P 0,938 / R 0,704 ; Lucie 0,863 / 0,847 ; Mistral 0,727 / 0,787.
   Reclassement (1ʳᵉ suggestion, moteurs 0,806) : Qwen 0,889 ; Lucie 0,917 ; Mistral 0,894.
 - Style (157 éléments) : moteurs 18 corrections exactes et 3 modifications de phrases sans
-  erreur ; Qwen 14 et 72 ; Lucie 8 et 30 ; Mistral 4 et 160 → mode style retiré de l'API
+  erreur ; Qwen 14 et 72 ; Lucie 8 et 30 ; Mistral 4 et 159 → mode style retiré de l'API
   (400) et de l'interface ; conservé dans le banc pour la reproductibilité.
 - Qwen3-4B recommandé (meilleure précision propre, plus petit, plus rapide). ADR 0008 réécrit,
   BENCHMARKS, ADMINISTRATION, LIMITATIONS, licences, critères F3/F4.
@@ -302,3 +302,21 @@
   contenait le chemin absolu du poste de construction, donc `sha256sum -c` échouait sur le
   serveur après transfert (défaut antérieur) → nom relatif, et contrôle ajouté à
   `test-installation-vierge.sh` (empreinte vérifiée dans un autre répertoire).
+
+## 2026-12-07 — Audit indépendant final
+- Revue en lecture seule (chiffres, formats, règles de CLAUDE.md, cohérence de la
+  documentation, code récent) : 9 défauts confirmés, tous traités.
+- Relecture : le garde-fou « nom propre » laissait passer « Paris » → « paris » (seul le cas
+  majuscule → majuscule était filtré) → tout mot à majuscule hors début de phrase est protégé.
+  Mesures recalculées depuis le cache des réponses (aucun nouvel appel au modèle) : Qwen3-4B
+  seul P 0,956 / R 0,673 (au lieu de 0,957 / 0,686), union R 0,941 ; reclassement inchangé
+  (0,889) ; Mistral style 159 au lieu de 160. ADR 0008 et BENCHMARKS mis à jour ; écart Lucie
+  / Qwen recompté (5 signalements sur 180, et non « environ 7 »).
+- TXT : UTF-16 gros-boutiste réécrit petit-boutiste, et octets 0x81/0x8D/0x8F/0x90/0x9D en
+  cp1252 lus en « � » (tout export échouait) → encodages exacts (`encode_text`), 4 tests.
+- `update-airgap.sh` sans poussée vers le registre interne (`REGISTRY`) → fonction commune
+  `push_registry` ; `--pull never`. Sauvegarde : `session_secret` et `auth_secret` ajoutés.
+- Contrôle d'origine (CSRF) sans `Sec-Fetch-Site` : comparait `Origin` (avec port) à `Host`
+  (sans port, `$host` de nginx) → noms d'hôte comparés.
+- OCR : rapports de vitesse et de taille ramenés au seul modèle par défaut (2,2 à 11,3 fois
+  plus lents, 149 à 180 fois plus lourds, `ocr.json`). Variables non documentées ajoutées.

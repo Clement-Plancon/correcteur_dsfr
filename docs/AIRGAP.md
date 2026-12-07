@@ -97,11 +97,13 @@ scripts/update-airgap.sh /chemin/installation/actuelle
 Une sauvegarde est faite d'abord ; les données (volume `donnees`), `deploy/.env` et
 le jeton sont conservés ; les nouvelles images sont chargées et les services
 redémarrés, puis vérifiés. Les fichiers complémentaires listés dans `COMPOSE_COMPLEMENTS` (authentification,
-relecture par modèle de langue, lexique…) sont mis à jour et restent appliqués.
+relecture par modèle de langue, lexique…) sont mis à jour et restent appliqués. Avec un
+registre interne (`REGISTRY` dans `deploy/.env`), les nouvelles images y sont poussées
+avant le redémarrage, comme à l'installation.
 
 ## 5. Sauvegarder et restaurer
 
-Seuls les dictionnaires d'instance, les réglages, `deploy/.env` et le jeton sont
+Seuls les dictionnaires d'instance, les réglages, `deploy/.env` et les secrets sont
 sauvegardés : les textes et documents des utilisateurs ne sont jamais conservés.
 
 ```bash
@@ -113,7 +115,9 @@ scripts/restore.sh /chemin/sauvegardes/correcteur-AAAAMMJJ-HHMMSS.tar.gz
 ```
 
 La restauration demande confirmation, arrête l'API, remplace la base puis
-redémarre. Les archives de sauvegarde contiennent le jeton d'administration :
+redémarre ; les secrets absents ou vides sont restaurés, jamais ceux qui existent. Les
+archives de sauvegarde contiennent les secrets (jeton d'administration, clé de session,
+secret OIDC ou mot de passe du compte LDAP) :
 les conserver avec des droits restreints (créées en mode 600).
 
 ## 6. Licences et sources

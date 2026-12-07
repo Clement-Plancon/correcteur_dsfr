@@ -19,13 +19,13 @@ from .base import (
     apply_edits_to_string,
     plan_edits,
 )
-from .detect import read_text_file
+from .detect import encode_text, read_text_file
 
 _PARA = re.compile(r"(?:[^\S\n]*\S[^\n]*(?:\n|$))+")
 
 
 def _encode(text: str, enc: str) -> bytes:
-    return text.encode(enc)
+    return encode_text(text, enc)
 
 
 # Contenu de cellule qui n'est pas du texte rédigé : nombres, dates, adresses, sigles et codes en
@@ -101,7 +101,7 @@ class TxtAdapter(_RangeAdapter):
     format_id = "txt"
     label = "Texte brut (TXT)"
     extensions = (".txt",)
-    mime = "text/plain; charset=utf-8"
+    mime = "text/plain"  # encodage d'origine conservé (UTF-8, UTF-16 ou cp1252)
 
     def detect(self, path: Path, head: bytes) -> bool:
         return True
@@ -114,7 +114,7 @@ class MarkdownAdapter(_RangeAdapter):
     format_id = "md"
     label = "Markdown"
     extensions = (".md", ".markdown")
-    mime = "text/markdown; charset=utf-8"
+    mime = "text/markdown"
     limitations = ("Les blocs de code, l’en-tête YAML et le HTML brut ne sont pas analysés.",
                    "Le code en ligne, les adresses des liens et des images sont protégés.")
 
@@ -193,7 +193,7 @@ class CsvAdapter(_RangeAdapter):
     format_id = "csv"
     label = "CSV"
     extensions = (".csv", ".tsv")
-    mime = "text/csv; charset=utf-8"
+    mime = "text/csv"
     limitations = ("Les cellules numériques, les dates, les identifiants et les adresses ne sont pas analysés.",)
 
     def _delimiter(self, text: str) -> str:
