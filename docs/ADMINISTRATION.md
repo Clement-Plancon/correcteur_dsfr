@@ -122,6 +122,24 @@ Lecture :
 - Ces chiffres valent pour cette machine ; refaire la mesure sur le serveur cible
   (`TRUSTED_PROXIES` doit couvrir le réseau Docker pendant le test, voir le script).
 
+### Données n-grammes de LanguageTool (facultatives)
+
+Les données n-grammes françaises de LanguageTool permettent de détecter quelques confusions
+entre mots existants (« un vers d'eau » → « verre »). Leur apport mesuré sur le corpus de
+développement est faible : une erreur de plus sur 959 éléments (voir
+`docs/adr/0006-donnees-ngrammes.md`). Elles sont donc désactivées par défaut. Pour les
+activer :
+
+1. récupérer `ngrams-fr-20150913.zip` (1,8 Go, sur languagetool.org) sur un poste connecté,
+   puis le transférer et le décompresser sur le serveur (4,9 Go) : le répertoire obtenu
+   contient `fr/1grams`, `fr/2grams` et `fr/3grams` ;
+2. démarrer la pile avec le fichier complémentaire :
+
+       NGRAMS_DIR=/chemin/vers/ngrams docker compose -f deploy/docker-compose.yml \
+         -f deploy/docker-compose.ngrams.yml --env-file deploy/.env up -d
+
+Le journal du service `languagetool` indique « données n-grammes activées ».
+
 ## Journaux et supervision
 
 ```bash

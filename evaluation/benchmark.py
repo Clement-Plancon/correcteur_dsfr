@@ -206,11 +206,11 @@ async def main() -> None:
         lt = LanguageToolEngine(lt_url, client)
         gl = GrammalecteEngine(gl_url, client)
         orch = Orchestrator([lt, gl])
-        health = await orch.health()
-        report["engines"] = {k: v.get("version") for k, v in health.items()}
-        # Préchauffage (JIT Java, caches).
+        # Préchauffage (JIT Java, caches). La version de LanguageTool n'est connue qu'après une analyse.
         for it in items[:20]:
             await orch.check(it.text, CheckOptions())
+        health = await orch.health()
+        report["engines"] = {k: v.get("version") for k, v in health.items()}
         for name in args.configs.split(","):
             cfg = CONFIGS[name]
             results, lat = await run_config(orch, items, cfg, args.profile)
