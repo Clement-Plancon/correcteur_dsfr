@@ -36,3 +36,19 @@ def rm(engine, text, word, repl, rule="R", cat="", typ="", occurrence=0, start=N
 @pytest.fixture
 def fake_engine():
     return FakeEngine
+
+
+# Tests lents (OCR, rendu ou ouverture par LibreOffice) : exclus de la validation rapide
+# (scripts/validate.sh --quick, sauf s'ils concernent les fichiers modifiés), toujours exécutés
+# par la validation complète.
+_MODULES_LENTS = {"test_ocr", "test_ocr_pretraitement", "test_image_text", "test_rendu", "test_zones", "test_legacy"}
+
+
+def pytest_configure(config):
+    config.addinivalue_line("markers", "lent: test lent (OCR, LibreOffice), hors validation rapide")
+
+
+def pytest_collection_modifyitems(config, items):
+    for item in items:
+        if item.module.__name__.rsplit(".", 1)[-1] in _MODULES_LENTS or "libreoffice" in item.name:
+            item.add_marker(pytest.mark.lent)

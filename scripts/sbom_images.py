@@ -48,16 +48,19 @@ def dockerfile_args(path: Path) -> dict[str, str]:
 def deb_components(image: str) -> list[dict]:
     try:
         out = run("docker", "run", "--rm", "--network", "none", "--entrypoint", "dpkg-query", image,
-                  "-W", "-f", "${Package}\t${Version}\t${Architecture}\n")
+                  "-W", "-f", "${Package}\t${Version}\t${Architecture}\t${source:Package}\t${source:Version}\n")
     except subprocess.CalledProcessError:
         return []
     comps = []
     for line in out.splitlines():
-        name, version, arch = line.split("\t")
+        name, version, arch, src, src_version = line.split("\t")
         comps.append({
             "type": "library", "name": name, "version": version,
             "purl": f"pkg:deb/debian/{name}@{version}?arch={arch}&distro=debian-13",
             "bom-ref": f"deb:{name}@{version}",
+            # Paquet source : les avis de sécurité Debian (DSA, DLA) le désignent.
+            "properties": [{"name": "debian:source", "value": src},
+                           {"name": "debian:source_version", "value": src_version}],
         })
     return comps
 

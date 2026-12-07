@@ -178,7 +178,7 @@ def test_sous_processus_isole_borne_en_memoire(tmp_path):
 
 def test_messages_d_erreur_sans_contenu(tmp_path):
     """Un document invalide produit un message générique : rien du contenu n'y figure."""
-    secret = "Identifiant-confidentiel-8472"
+    secret = "Identifiant-confidentiel-8472"  # secret-factice (test)
     body = f'<w:p><w:r><w:t>{secret}</w:t></w:r></w:p><w:p>'  # XML mal formé
     path = make_docx(tmp_path / "x.docx", body)
     with pytest.raises(DocumentError) as exc:

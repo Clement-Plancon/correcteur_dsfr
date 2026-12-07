@@ -42,9 +42,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "backend"))
 sys.path.insert(0, str(ROOT / "evaluation"))
 
-from corpus_format import load_split  # noqa: E402
+from corpus_format import load_split
 
-from correcteur.documents import ocr  # noqa: E402
+from correcteur.documents import ocr
 
 DPI = 300
 A4 = (2480, 3508)

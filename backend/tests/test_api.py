@@ -13,8 +13,8 @@ from correcteur.orchestrator.orchestrator import Orchestrator
 
 from .conftest import FakeEngine, rm
 
-SECRET = "Projet-Confidentiel-Zebulon"
-TOKEN = "jeton-de-test-0123456789"
+SECRET = "Projet-Confidentiel-Zebulon"  # secret-factice (test)
+TOKEN = "jeton-de-test-0123456789"  # secret-factice (test)
 
 
 def _lt(text):

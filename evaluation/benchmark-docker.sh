@@ -7,7 +7,11 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 VERSION="${VERSION:-1.0.0}"
-docker run --rm --network correcteur_moteurs --read-only --tmpfs /tmp --user "$(id -u):$(id -g)" \
-  -v "$ROOT":/repo:ro -v "$ROOT/evaluation/results":/out \
+# PROJET : nom du projet Compose de la pile (réseau <projet>_moteurs) ; IMAGE : image de l'API.
+PROJET="${PROJET:-correcteur}"
+IMAGE="${IMAGE:-correcteur/api:$VERSION}"
+OUT="${OUT:-$ROOT/evaluation/results}"
+docker run --rm --network "${PROJET}_moteurs" --read-only --tmpfs /tmp --user "$(id -u):$(id -g)" \
+  -v "$ROOT":/repo:ro -v "$OUT":/out \
   -e LANGUAGETOOL_URL=http://languagetool:8010 -e GRAMMALECTE_URL=http://grammalecte:8080 \
-  --entrypoint python "correcteur/api:$VERSION" "/repo/evaluation/${SCRIPT:-benchmark.py}" "$@"
+  --entrypoint python "$IMAGE" "/repo/evaluation/${SCRIPT:-benchmark.py}" "$@"

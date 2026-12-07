@@ -23,7 +23,7 @@ interface Status {
   jobs: { total: number; par_statut: Record<string, number>; file_attente: number } | null;
 }
 
-const TOKEN_KEY = "correcteur.admin";
+const TOKEN_KEY = "correcteur.admin";  // nom de clé de stockage local (secret-factice)
 const LIMIT_LABELS: Record<string, string> = {
   max_text_chars: "Taille maximale d’un texte (caractères)",
   max_upload_mb: "Taille maximale d’un fichier (Mo)",
