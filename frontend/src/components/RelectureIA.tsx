@@ -157,10 +157,10 @@ export function RelectureIA({ view, maxChars, say }: { view: () => EditorView | 
                     </span>
                   </button>
                   <span className="relecture-item__actions">
-                    <Button size="small" priority="primary" onClick={() => apply(it)} title={`Remplacer « ${it.original} » par « ${it.replacement} »`}>
+                    <Button size="small" priority="primary" onClick={() => apply(it)} nativeButtonProps={{ "aria-label": `Appliquer : remplacer « ${it.original} » par « ${it.replacement} »` }}>
                       Appliquer
                     </Button>
-                    <Button size="small" priority="tertiary" onClick={() => setItems(items.filter((x) => x.id !== it.id))} title={`Ignorer la proposition sur « ${it.original} »`}>
+                    <Button size="small" priority="tertiary" onClick={() => setItems(items.filter((x) => x.id !== it.id))} nativeButtonProps={{ "aria-label": `Ignorer la proposition sur « ${it.original} »` }}>
                       Ignorer
                     </Button>
                   </span>
