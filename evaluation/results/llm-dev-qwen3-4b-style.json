@@ -1,0 +1,234 @@
+{
+ "split": "dev",
+ "date": "2026-12-07",
+ "modele": "Qwen3-4B-Q4_K_M",
+ "mode": "style",
+ "invite": "s1",
+ "echantillon": 1,
+ "elements": 157,
+ "reponses_rejetees_reecriture": 7,
+ "secondes_par_element": {
+  "mediane": 3.35,
+  "p95": 5.78
+ },
+ "jetons_par_seconde": 6.6,
+ "configs": {},
+ "style": {
+  "moteurs": {
+   "annotations_style": 33,
+   "trouvees": 20,
+   "corrigees_premiere_proposition": 18,
+   "modifications_hors_annotation": 3,
+   "dont_phrases_correctes": 3
+  },
+  "llm": {
+   "annotations_style": 33,
+   "trouvees": 22,
+   "corrigees_premiere_proposition": 14,
+   "modifications_hors_annotation": 81,
+   "dont_phrases_correctes": 72
+  }
+ },
+ "exemples": [
+  {
+   "id": "dk-001",
+   "texte": "Madame, Monsieur, j’ai l’honneur de vous informer que votre demande a été acceptée par la commission réunie le 12 mars dernier.",
+   "sortie": "Madame, Monsieur, j’ai l’honneur de vous informer que votre demande a été acceptée par la commission du 12 mars dernier."
+  },
+  {
+   "id": "dk-002",
+   "texte": "Conformément aux dispositions de l’article L. 212-1 du code des relations entre le public et l’administration, la présente décision est signée par son auteur.",
+   "sortie": "Conformément aux dispositions de l'article L. 212-1 du code des relations entre le public et l'administration, la présente décision est signée par son auteur."
+  },
+  {
+   "id": "dk-003",
+   "texte": "Les pièces justificatives devront être transmises au service instructeur avant le 30 juin 2025, délai de rigueur.",
+   "sortie": "Les pièces justificatives devront être transmises au service instructeur avant le 30 juin 2025, délai strict."
+  },
+  {
+   "id": "dk-005",
+   "texte": "La DINUM et l’ANSSI ont publié conjointement des recommandations relatives à la sécurité des systèmes d’information.",
+   "sortie": "La DINUM et l’ANSSI ont publié conjointement des recommandations sur la sécurité des systèmes d’information."
+  },
+  {
+   "id": "dk-006",
+   "texte": "Le comité de pilotage se réunira chaque trimestre afin d’évaluer l’avancement du programme.",
+   "sortie": "Le comité de pilotage se réunira chaque trimestre pour évaluer l'avancement du programme."
+  },
+  {
+   "id": "dk-007",
+   "texte": "Les agents à temps partiel bénéficient des mêmes droits à formation que les agents à temps complet.",
+   "sortie": "Les agents à temps partiel bénéficient des mêmes droits de formation que les agents à temps complet."
+  },
+  {
+   "id": "dk-010",
+   "texte": "L’analyse statistique a été réalisée à l’aide d’un test de Student, avec un seuil de significativité fixé à 5 %.",
+   "sortie": "L’analyse statistique a été réalisée à l’aide d’un test de Student, avec un seuil de significativité de 5 %."
+  },
+  {
+   "id": "dk-011",
+   "texte": "Les résultats obtenus confirment l’hypothèse selon laquelle la température influe sur la vitesse de réaction.",
+   "sortie": "Les résultats obtenus confirment l'hypothèse selon laquelle la température affecte la vitesse de réaction."
+  },
+  {
+   "id": "dk-012",
+   "texte": "La concentration en dioxyde de carbone a augmenté de manière continue au cours de la période étudiée.",
+   "sortie": "La concentration en dioxyde de carbone a augmenté de façon continue au cours de la période étudiée."
+  },
+  {
+   "id": "dk-015",
+   "texte": "Chaque requête est authentifiée au moyen d’un jeton dont la durée de validité est limitée.",
+   "sortie": "Chaque requête est authentifiée via un jeton dont la durée de validité est limitée."
+  },
+  {
+   "id": "dk-017",
+   "texte": "Les parties s’engagent à rechercher une solution amiable avant toute action contentieuse.",
+   "sortie": "Les parties s’engagent à rechercher une solution amiable avant toute action litigieuse."
+  },
+  {
+   "id": "dk-020",
+   "texte": "Elle s’est permis de faire une remarque.",
+   "sortie": "Elle a fait une remarque."
+  },
+  {
+   "id": "dk-021",
+   "texte": "Ils se sont lavé les mains avant le repas.",
+   "sortie": "Ils se sont lavés les mains avant le repas."
+  },
+  {
+   "id": "dk-022",
+   "texte": "Les efforts qu’il a fallu pour réussir ont été considérables.",
+   "sortie": "Les efforts nécessaires pour réussir ont été considérables."
+  },
+  {
+   "id": "dk-024",
+   "texte": "Quels que soient les obstacles, le projet sera mené à bien.",
+   "sortie": "Quels que soient les obstacles, le projet sera réalisé."
+  },
+  {
+   "id": "dk-026",
+   "texte": "Les fleurs qu’elle a vues éclore étaient magnifiques.",
+   "sortie": "Les fleurs qu’elle a vues naître étaient magnifiques."
+  },
+  {
+   "id": "dk-027",
+   "texte": "Les arbres qu’il a vu abattre étaient centenaires.",
+   "sortie": "Les arbres qu’il a vus abattre étaient centenaires."
+  },
+  {
+   "id": "dk-028",
+   "texte": "Il est parti sans qu’on le sache.",
+   "sortie": "Il est parti sans qu'on le sache."
+  },
+  {
+   "id": "dk-029",
+   "texte": "Après qu’il est parti, la réunion a continué.",
+   "sortie": "Après son départ, la réunion a continué."
+  },
+  {
+   "id": "dk-032",
+   "texte": "Les deux tiers des participants ont voté pour.",
+   "sortie": "Les deux tiers des participants ont voté."
+  },
+  {
+   "id": "dk-034",
+   "texte": "Nous espérons que cette nouvelle organisation répondra à vos attentes.",
+   "sortie": "Nous espérons que cette nouvelle organisation correspondra à vos attentes."
+  },
+  {
+   "id": "dk-035",
+   "texte": "Le printemps est arrivé plus tôt que prévu cette année.",
+   "sortie": "Le printemps est arrivé plus tôt que d'habitude cette année."
+  },
+  {
+   "id": "dk-039",
+   "texte": "Cet évènement aura lieu le weekend prochain.",
+   "sortie": "Cet événement aura lieu le weekend prochain."
+  },
+  {
+   "id": "dk-041",
+   "texte": "Les chiffres du chômage ont baissé au troisième trimestre.",
+   "sortie": "Les chiffres du chômage ont baissé en troisième trimestre."
+  },
+  {
+   "id": "dk-042",
+   "texte": "Nous avons visité un musée consacré à l’histoire de la photographie.",
+   "sortie": "Nous avons visité un musée dédié à l’histoire de la photographie."
+  },
+  {
+   "id": "dk-043",
+   "texte": "Le préfet a pris un arrêté portant restriction provisoire des usages de l’eau.",
+   "sortie": "Le préfet a pris un arrêté portant restriction provisoire des usages de l'eau."
+  },
+  {
+   "id": "dk-044",
+   "texte": "La séance est levée à dix-huit heures trente.",
+   "sortie": "La séance est levée à 18h30."
+  },
+  {
+   "id": "dk-045",
+   "texte": "L’ADN a été extrait selon le protocole décrit par Martin et al. (2019).",
+   "sortie": "L’ADN a été extrait selon le protocole de Martin et al. (2019)."
+  },
+  {
+   "id": "dk-046",
+   "texte": "L’API renvoie une réponse au format JSON contenant la liste des erreurs détectées.",
+   "sortie": "L’API renvoie une réponse au format JSON incluant la liste des erreurs détectées."
+  },
+  {
+   "id": "dk-050",
+   "texte": "Bien qu’il soit tard, nous poursuivons la discussion.",
+   "sortie": "Bien qu’il soit tard, nous continuons la discussion."
+  },
+  {
+   "id": "dg2-236",
+   "texte": "Prenez l’ascenseur pour monter en haut.",
+   "sortie": "Prenez l'ascenseur pour monter haut."
+  },
+  {
+   "id": "dg2-238",
+   "texte": "Cette panne risque d’impacter l’ensemble des services.",
+   "sortie": "Cette panne risque d'impacter l'ensemble des services."
+  },
+  {
+   "id": "dg2-239",
+   "texte": "La deadline est fixée à vendredi midi.",
+   "sortie": "La deadline est fixée vendredi midi."
+  },
+  {
+   "id": "dg2-240",
+   "texte": "Malgré qu’il pleuve, le marché aura lieu.",
+   "sortie": "Malgré la pluie, le marché aura lieu."
+  },
+  {
+   "id": "dg2-242",
+   "texte": "Les collègues doivent s’entraider mutuellement.",
+   "sortie": "Les collègues doivent s’entraider."
+  },
+  {
+   "id": "dg2-243",
+   "texte": "Le comité a reporté à plus tard sa décision.",
+   "sortie": "Le comité a reporté sa décision à plus tard."
+  },
+  {
+   "id": "dg2-244",
+   "texte": "Nous organiserons un meeting lundi avec l’éditeur.",
+   "sortie": "Nous organiserons un rendez-vous lundi avec l’éditeur."
+  },
+  {
+   "id": "dg2-245",
+   "texte": "Pouvez-vous me faire un reporting hebdomadaire ?",
+   "sortie": "Pouvez-vous m’envoyer un rapport hebdomadaire ?"
+  },
+  {
+   "id": "dg2-246",
+   "texte": "Ce remède n’est pas une panacée universelle.",
+   "sortie": "Ce remède n’est pas un panacée universelle."
+  },
+  {
+   "id": "dg2-247",
+   "texte": "Nous devons refuser, car en effet le délai est dépassé.",
+   "sortie": "Nous devons refuser, car le délai est dépassé."
+  }
+ ]
+}
