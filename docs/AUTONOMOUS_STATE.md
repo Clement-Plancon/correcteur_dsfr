@@ -9,8 +9,8 @@ le détail technique reste dans `WORKLOG.md`.
   n'est pas publiée (statut bêta).
 - Environnement : au redémarrage du poste, le démon Docker ne démarre pas seul
   (fichier `/var/run/docker.pid` périmé) : `rm -f /var/run/docker.pid; dockerd &`.
-- Prochaine tâche : qualité
-  linguistique (lignes 20–21).
+- Qualité linguistique (L1–L4) terminée et mesurée ; objectif chiffré non atteint.
+  Prochaine tâche : documents (D1–D5), puis OCR, P2, clôture.
 
 ## Preuves
 
@@ -225,3 +225,14 @@ Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-
   35 réussis ; 19/19 formats ; désinstallation (aucun conteneur ni volume restant).
 - À rejouer sur le paquet final (critère Z1).
 
+
+### L1–L4 — Qualité linguistique
+- Corpus réel gelé : `sha256sum evaluation/corpus/test/reel_wicopaco.txt` →
+  `72a82f06…72012` (identique au gel, vérifié avant la mesure).
+- Mesure unique du test (2026-12-07) : `evaluation/benchmark-docker.sh --split test
+  --perf --output /out/test.json` → configuration retenue P 0,865, R 0,840, F0.5 0,860 ;
+  réel P 0,794, R 0,810 ; synthétique P 0,915, R 0,859.
+- Aucun faux positif imputable aux règles R1–R11 en dev ni en test (`false_positives`).
+- Relance pour les temps seuls après correctifs de performance : métriques identiques
+  (comparaison programmatique des deux fichiers, latences exclues).
+- `uv run pytest -q` : 150 réussis ; `ruff check` : aucun défaut.

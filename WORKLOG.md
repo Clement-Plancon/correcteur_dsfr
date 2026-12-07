@@ -145,3 +145,17 @@
   `sys.path` et des préfixes Python.
 - Démon Docker arrêté après redémarrage du poste (`docker.pid` périmé) : relancé.
 
+
+- Qualité linguistique (P1, L1–L4). Corpus réel : WiCoPaCo, tirage stable par empreinte,
+  relecture ligne à ligne (test : 296 retenus, 114 écartés ; dev : 156 / 84), test gelé
+  (empreinte) avant toute mesure. Harmonisation des annotations (espaces insécables avant
+  unités abrégées, ordinaux en exposant acceptés) faite avant la mesure.
+- n-grammes LanguageTool (4,9 Go) : aucune détection de plus sur dev ; LanguageTool
+  6.9-SNAPSHOT : scores identiques à 6.6 ; les archives 6.7 et 6.8 renvoient 404.
+- Politique : faux positifs réels dominés par les noms propres et mots étrangers ;
+  P1b (variante quasi certaine), P1c, P5, P3. Défaut trouvé : P2 prenait des noms propres
+  rétrogradés comme ancres → ancres calculées après P1.
+- Règles R1–R11 et P6 : dev R 0,861 → 0,885. Mesure unique du test : P 0,865, R 0,840
+  (réel 0,794 / 0,810). Les règles n'apportent rien au test synthétique : ajustement au
+  dev, documenté. Performance : deux règles quadratiques (`text[:pos]`) bornées ;
+  métriques du test identiques avant et après, vérifiées.

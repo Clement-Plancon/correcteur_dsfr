@@ -70,13 +70,21 @@ consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
 - [x] R6 — Installation vierge réalisée avec le paquet de la version publiée.
 
 ### P1 — Qualité linguistique (objectif : précision 0,95, rappel 0,90)
-- [ ] L1 — Nouveau corpus de test indépendant, constitué **avant** toute mesure des
-  optimisations ; corpus d'erreurs humaines réelles sous licence compatible.
-- [ ] L2 — Données n-grammes françaises de LanguageTool évaluées.
-- [ ] L3 — Versions récentes des moteurs évaluées.
-- [ ] L4 — Orchestrateur : classement des suggestions, réduction des faux positifs,
-  accords complexes ; gains mesurés sur `dev`, confirmés une seule fois sur le
-  nouveau `test`.
+- [x] L1 — Nouveau corpus de test indépendant, constitué **avant** toute mesure des
+  optimisations ; corpus d'erreurs humaines réelles sous licence compatible
+  (WiCoPaCo, CC BY-SA : 296 éléments en test, 156 en dev, gelés, empreinte dans
+  `evaluation/corpus/reel/LISEZMOI.md`).
+- [x] L2 — Données n-grammes françaises de LanguageTool évaluées (ADR 0006 :
+  aucun gain mesuré, facultatives, `deploy/docker-compose.ngrams.yml`).
+- [x] L3 — Versions récentes des moteurs évaluées (ADR 0011 : LanguageTool
+  6.9-SNAPSHOT sans gain, Grammalecte 2.3.0 est la dernière version).
+- [x] L4 — Orchestrateur : classement des suggestions, réduction des faux positifs
+  (politique P1–P6), accords complexes (règles R1–R11) ; gains mesurés sur `dev`,
+  mesurés une seule fois sur le nouveau `test` le 2026-12-07.
+- [ ] **Objectif chiffré non atteint** : précision 0,865 et rappel 0,840 sur le test
+  (`evaluation/results/test.json`, `docs/BENCHMARKS.md`). Pistes restantes : modèles
+  linguistiques locaux (F3), homophones grammaticaux ; toute nouvelle règle doit être
+  évaluée sur un nouveau corpus de test, le test actuel ayant été mesuré.
 
 ### P1 — Documents
 - [ ] D1 — PDF.js intégré : affichage du PDF avec sa mise en page, corrections

@@ -9,6 +9,12 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- Corpus d'erreurs humaines réelles (WiCoPaCo, Wikipédia, CC BY-SA) : 156 éléments en
+  développement, 296 en test, relus ; extraction reproductible (`evaluation/wicopaco.py`).
+- Orchestrateur : règles complémentaires R1–R11 (noms composés, « aucuns », « pallier à »,
+  négation sans « ne », « quel que », pronominaux, que/dont…) ; politique P1b, P1c, P3, P5, P6.
+- Benchmark : résultats par origine des textes (`--sous-corpus`), version des moteurs consignée.
+- Données n-grammes de LanguageTool facultatives (`deploy/docker-compose.ngrams.yml`, ADR 0006).
 - Confinement Landlock du traitement des documents (fichiers de la tâche seuls, aucune
   connexion TCP, aucun signal vers l'API) ; état affiché dans l'administration.
 - Réseaux Docker cloisonnés par usage ; le service web n'a plus d'accès sortant.

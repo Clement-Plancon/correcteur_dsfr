@@ -14,10 +14,12 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ Normalisation, catégories unifiées, positions Unicode/UTF-16
 - ✅ Orchestration : fusion, divergences, chevauchements, mode dégradé
 - ✅ Benchmarks reproductibles (`docs/BENCHMARKS.md`)
-- ✅ Politique P1/P2 de réduction des faux positifs
-- ⬜ Mesure des données n-grammes (ADR 0006)
+- ✅ Politique P1–P6 de réduction des faux positifs ; règles complémentaires R1–R11
+- ✅ Mesure des données n-grammes (ADR 0006 : sans gain, facultatives)
+- ✅ Versions récentes des moteurs évaluées (ADR 0011)
 - ✅ Corpus d'évaluation élargi : 1 332 erreurs (dev 659, test 673), mesure publiée
-- ⬜ Textes réels sous licence libre dans le corpus
+- ✅ Erreurs humaines réelles (WiCoPaCo, CC BY-SA) : nouveau test gelé, mesuré une fois le 2026-12-07
+- 🔶 Objectif précision 0,95 / rappel 0,90 : **non atteint** (0,865 / 0,840 sur le test)
 - ✅ Variantes orthographiques : mesure classique / rectifiée (30 paires)
 
 ## Phase 3 — Application web
