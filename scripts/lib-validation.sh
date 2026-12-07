@@ -33,7 +33,9 @@ etape() {
   local log="$RAPPORT/journaux/$id.log" t0 t1 code
   printf '\033[1;34m»\033[0m %-58s ' "$libelle"
   t0=$(date +%s.%N)
-  ( cd "$dir" && "$@" ) > "$log" 2>&1 && code=0 || code=$?
+  # En arrière-plan puis « wait » : une interruption est traitée immédiatement (voir validate.sh).
+  ( cd "$dir" && "$@" ) > "$log" 2>&1 &
+  wait $! && code=0 || code=$?
   t1=$(date +%s.%N)
   local duree; duree=$(python3 -c "print(f'{$t1-$t0:.1f}')")
   if [ "$code" = 0 ]; then

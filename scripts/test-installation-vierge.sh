@@ -1,60 +1,156 @@
 #!/usr/bin/env bash
-# Essai d'installation vierge à partir d'un paquet hors ligne, sur le poste de construction.
+# Essai d'installation vierge à partir d'un paquet hors ligne, dans un environnement Docker
+# indépendant : un démon Docker privé, vide, sans aucune route réseau (scripts/lib-demon-isole.sh).
 #
 #   scripts/test-installation-vierge.sh airgap-bundle/correcteur-X.Y.Z.tar
 #
-# 1. arrête la pile de développement (volumes conservés) ;
-# 2. supprime toutes les images du correcteur présentes localement : elles ne peuvent
-#    provenir que du paquet ;
-# 3. extrait le paquet dans un répertoire vide et l'installe sous un autre nom de projet
-#    (aucun volume existant réutilisé) avec scripts/install-airgap.sh, qui vérifie
-#    l'installation (scripts/verify-airgap.sh) ;
-# 4. facultatif : E2E=1 lance les tests de bout en bout (Playwright) et FORMATS=1 le parcours
-#    de tous les formats (scripts/verifier-formats.py) sur l'installation ;
-# 5. désinstalle (volumes compris) et supprime le répertoire, sauf GARDER=1.
+# Rien n'est arrêté, supprimé ni modifié sur le démon Docker de l'hôte : ses instances, images,
+# volumes et réseaux sont intacts. Les images ne peuvent provenir que du paquet (le démon privé
+# démarre vide) et l'installation se fait sans Internet (aucune route dans son espace réseau).
 #
-# Les images restent chargées à la fin : la pile de développement peut être relancée.
+# Étapes :
+#   1. empreinte du paquet vérifiée hors du poste de construction (nom relatif) ;
+#   2. démon privé démarré ; refus documenté si ses prérequis manquent (root, dockerd, unshare,
+#      nsenter) : l'essai n'est jamais fait sur le démon partagé ;
+#   3. extraction dans un répertoire temporaire et scripts/install-airgap.sh (qui vérifie
+#      l'installation avec scripts/verify-airgap.sh) ;
+#   4. facultatif : E2E=1 (Playwright), FORMATS=1 (parcours de tous les formats),
+#      OPERATIONS=1 (redémarrage, sauvegarde, restauration, mise à jour, retour arrière,
+#      désinstallation) ; PAQUET_PRECEDENT=chemin.tar installe d'abord la version précédente,
+#      puis met à jour vers ce paquet et revient en arrière ;
+#   5. nettoyage complet (démon privé et répertoires), y compris en cas d'échec ou d'interruption,
+#      sauf GARDER=1.
+# Code 77 : essai impossible sans risque (prérequis manquants), rien n'a été fait.
 source "$(dirname "$0")/lib.sh"
-need docker; need tar
+source "$ROOT/scripts/lib-demon-isole.sh"
+need tar; need sha256sum; need curl
 BUNDLE="$(cd "$(dirname "${1:?Chemin du paquet .tar attendu}")" && pwd)/$(basename "$1")"
 [ -f "$BUNDLE" ] || die "Paquet introuvable : $BUNDLE"
-PROJET="${PROJET:-correcteur-vierge}"
+PROJET="correcteur-vierge"
 
+empreinte() {  # paquet.tar
+  [ -f "$1.sha256" ] || die "Empreinte absente : $1.sha256"
+  local t; t="$(mktemp -d)"
+  ln -s "$1" "$t/$(basename "$1")"; cp "$1.sha256" "$t/"
+  (cd "$t" && sha256sum --quiet -c "$(basename "$1").sha256") || { rm -rf "$t"; die "Empreinte invalide : $1"; }
+  rm -rf "$t"
+}
 info "Vérification de l'empreinte du paquet, comme sur le serveur après transfert"
-[ -f "$BUNDLE.sha256" ] || die "Empreinte absente : $BUNDLE.sha256"
-T="$(mktemp -d)"; ln -s "$BUNDLE" "$T/$(basename "$BUNDLE")"; cp "$BUNDLE.sha256" "$T/"
-(cd "$T" && sha256sum --quiet -c "$(basename "$BUNDLE").sha256") || die "Empreinte du paquet invalide hors du poste de construction."
-rm -rf "$T"
+empreinte "$BUNDLE"
+[ -n "${PAQUET_PRECEDENT:-}" ] && empreinte "$(cd "$(dirname "$PAQUET_PRECEDENT")" && pwd)/$(basename "$PAQUET_PRECEDENT")"
 
-info "Arrêt de la pile de développement"
-compose down >/dev/null 2>&1 || true
+TRAVAIL=""
+fin() {
+  local code=$?
+  set +e
+  if [ "${GARDER:-0}" = 1 ]; then
+    warn "GARDER=1 : démon isolé ($DOCKER_HOST) et répertoire $TRAVAIL conservés."
+  else
+    demon_isole_arreter
+    [ -n "$TRAVAIL" ] && rm -rf "$TRAVAIL"
+  fi
+  exit "$code"
+}
+trap fin EXIT
+trap 'warn "Interruption : arrêt des commandes en cours et nettoyage."; tuer_descendants $$; exit 130' INT TERM
 
-info "Suppression des images locales du correcteur"
-mapfile -t IMAGES < <(tar -xOf "$BUNDLE" --wildcards '*/images/liste.txt')
-[ "${#IMAGES[@]}" -gt 0 ] || die "Liste des images absente du paquet."
-for img in "${IMAGES[@]}"; do docker rmi -f "$img" >/dev/null 2>&1 || true; done
-for img in "${IMAGES[@]}"; do
-  docker image inspect "$img" >/dev/null 2>&1 && die "Image encore présente : $img"
-done
-ok "${#IMAGES[@]} images supprimées"
+info "Démarrage d'un démon Docker privé, vide et sans réseau"
+if ! raison="$(demon_isole_prerequis)"; then
+  warn "$raison"
+  warn "Prérequis : root, dockerd, unshare et nsenter (util-linux), python3 ; ou lancer l'essai sur une machine"
+  warn "ou une VM dédiée. L'essai n'est jamais fait sur le démon de l'hôte (instances partagées)."
+  echo "$raison"; exit 77
+fi
+demon_isole_demarrer || die "Démon isolé indisponible."
+ok "Démon isolé prêt : $(docker version --format '{{.Server.Version}}'), aucune image, aucune route réseau"
+TRAVAIL="$(mktemp -d /tmp/correcteur-vierge.XXXXXX)"
 
-DIR="$(mktemp -d)"
-trap '[ "${GARDER:-0}" = 1 ] || { (cd "$DIR"/correcteur-* 2>/dev/null && COMPOSE_PROJECT_NAME="$PROJET" \
-  docker compose -f deploy/docker-compose.yml --env-file deploy/.env down -v >/dev/null 2>&1); rm -rf "$DIR"; }' EXIT
-info "Extraction dans un répertoire vide : $DIR"
-tar -xf "$BUNDLE" -C "$DIR"
-cd "$DIR"/correcteur-*
-info "Installation (projet Compose « $PROJET »)"
-COMPOSE_PROJECT_NAME="$PROJET" scripts/install-airgap.sh
+extraire() {  # paquet.tar répertoire → chemin de l'installation
+  mkdir -p "$2"; tar -xf "$1" -C "$2"
+  echo "$2"/correcteur-*
+}
+# Commande dans une installation, dans l'espace réseau du démon isolé, pour le projet dédié.
+inst() {  # répertoire commande…
+  local dir="$1"; shift
+  interruptible dans_ns env COMPOSE_PROJECT_NAME="$PROJET" bash -c "cd '$dir' && source scripts/lib.sh && $*"
+}
 
-PORT="$(grep -E '^WEB_PORT=' deploy/.env | cut -d= -f2)"; PORT="${PORT:-8080}"
+PREMIER="$BUNDLE"; [ -n "${PAQUET_PRECEDENT:-}" ] && PREMIER="$PAQUET_PRECEDENT"
+INST="$(extraire "$PREMIER" "$TRAVAIL/installation")" || die "Extraction impossible."
+info "Installation de $(basename "$PREMIER") (projet « $PROJET », sans Internet)"
+interruptible dans_ns env COMPOSE_PROJECT_NAME="$PROJET" bash -c "cd '$INST' && scripts/install-airgap.sh" \
+  || die "Installation en échec."
+PORT="$(sed -n 's/^WEB_PORT=//p' "$INST/deploy/.env" | tail -n 1)"; PORT="${PORT:-8080}"
+BASE="http://127.0.0.1:$PORT"
+TOKEN="$(cat "$INST/deploy/secrets/admin_token")"
+api() {  # méthode chemin [données]
+  dans_ns curl -fsS -X "$1" -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+    ${3:+-d "$3"} "$BASE$2"
+}
+
+if [ -n "${PAQUET_PRECEDENT:-}" ] || [ "${OPERATIONS:-0}" = 1 ]; then
+  info "Données témoin : dictionnaire et entrée (aucun texte d'utilisateur)"
+  api POST /api/v1/admin/dictionaries '{"id":"essai-vierge","label":"Essai d’installation"}' >/dev/null
+  api POST /api/v1/admin/dictionaries/essai-vierge/entries '[{"term":"Zorglubien"}]' >/dev/null
+  temoin_present() { api GET "/api/v1/dictionaries/essai-vierge/entries" 2>/dev/null | grep -q Zorglubien; }
+  temoin_present || die "Donnée témoin non enregistrée."
+fi
+
+if [ -n "${PAQUET_PRECEDENT:-}" ]; then
+  VERSION_PRECEDENTE="$(sed -n 's/^VERSION=//p' "$INST/deploy/.env" | tail -n 1)"
+  NOUVEAU="$(extraire "$BUNDLE" "$TRAVAIL/mise-a-jour")"
+  info "Mise à jour $VERSION_PRECEDENTE → paquet courant"
+  interruptible dans_ns env COMPOSE_PROJECT_NAME="$PROJET" bash -c "cd '$NOUVEAU' && scripts/update-airgap.sh '$INST'" \
+    || die "Mise à jour en échec."
+  temoin_present || die "Données perdues pendant la mise à jour."
+  ok "Mise à jour réussie, données conservées"
+fi
+
 if [ "${E2E:-0}" = 1 ]; then
   info "Tests de bout en bout sur l'installation"
-  (cd "$ROOT/frontend" && E2E_BASE_URL="http://127.0.0.1:$PORT" E2E_ADMIN_TOKEN="$(cat "$DIR"/correcteur-*/deploy/secrets/admin_token)" \
-    PW_CHROMIUM_PATH="${PW_CHROMIUM_PATH:-/opt/pw-browsers/chromium}" npx playwright test --trace off --reporter=line)
+  (cd "$ROOT/frontend" && interruptible dans_ns env E2E_BASE_URL="$BASE" E2E_ADMIN_TOKEN="$TOKEN" \
+    PW_CHROMIUM_PATH="${PW_CHROMIUM_PATH:-/opt/pw-browsers/chromium}" npx playwright test --trace off --reporter=line) \
+    || die "Tests de bout en bout en échec."
 fi
 if [ "${FORMATS:-0}" = 1 ]; then
   info "Parcours de tous les formats sur l'installation"
-  (cd "$ROOT/backend" && uv run python ../scripts/verifier-formats.py --base "http://127.0.0.1:$PORT")
+  (cd "$ROOT/backend" && interruptible dans_ns .venv/bin/python ../scripts/verifier-formats.py --base "$BASE") \
+    || die "Parcours des formats en échec."
 fi
-ok "Installation vierge réussie à partir de $(basename "$BUNDLE")"
+
+if [ "${OPERATIONS:-0}" = 1 ]; then
+  info "Redémarrage complet"
+  inst "$INST" 'compose restart >/dev/null && scripts/verify-airgap.sh' >/dev/null || die "Redémarrage en échec."
+  temoin_present || die "Données perdues au redémarrage."
+  ok "Redémarrage : services sains, données conservées"
+
+  info "Sauvegarde puis restauration"
+  inst "$INST" "scripts/backup.sh '$TRAVAIL/sauvegardes'" >/dev/null || die "Sauvegarde en échec."
+  ARCH="$(ls "$TRAVAIL"/sauvegardes/correcteur-*.tar.gz | head -n 1)"
+  [ "$(stat -c %a "$TRAVAIL/sauvegardes")" = 700 ] || die "Répertoire de sauvegarde lisible par d'autres."
+  api DELETE /api/v1/admin/dictionaries/essai-vierge >/dev/null
+  temoin_present && die "Suppression témoin sans effet."
+  inst "$INST" "echo o | scripts/restore.sh '$ARCH'" >/dev/null || die "Restauration en échec."
+  inst "$INST" 'compose up -d --wait --wait-timeout 180 >/dev/null' || die "Redémarrage après restauration en échec."
+  temoin_present || die "Restauration sans effet."
+  ok "Sauvegarde et restauration : dictionnaire retrouvé"
+
+  if [ -n "${PAQUET_PRECEDENT:-}" ]; then
+    info "Retour arrière vers $VERSION_PRECEDENTE"
+    sed -i "s/^VERSION=.*/VERSION=$VERSION_PRECEDENTE/" "$INST/deploy/.env"
+    inst "$INST" 'compose up -d --no-build --pull never --wait --wait-timeout 300 >/dev/null && scripts/verify-airgap.sh' \
+      >/dev/null || die "Retour arrière en échec."
+    temoin_present || die "Données perdues au retour arrière."
+    ok "Retour arrière : version $VERSION_PRECEDENTE en service, données conservées"
+  else
+    warn "Retour arrière non essayé : aucun paquet de version précédente (PAQUET_PRECEDENT)."
+  fi
+
+  info "Désinstallation"
+  inst "$INST" 'compose --profile "*" down -v --remove-orphans >/dev/null'
+  [ -z "$(docker ps -aq --filter label=com.docker.compose.project=$PROJET)" ] || die "Conteneurs restants."
+  [ -z "$(docker volume ls -q --filter label=com.docker.compose.project=$PROJET)" ] || die "Volumes restants."
+  [ -z "$(docker network ls -q --filter label=com.docker.compose.project=$PROJET)" ] || die "Réseaux restants."
+  ok "Désinstallation : aucun conteneur, volume ni réseau restant"
+fi
+ok "Installation vierge réussie à partir de $(basename "$BUNDLE") (démon isolé, sans Internet)"

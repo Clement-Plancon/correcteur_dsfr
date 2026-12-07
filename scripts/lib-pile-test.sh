@@ -67,6 +67,80 @@ case "${1:-}" in
       "$ROOT/evaluation/benchmark-docker.sh" --split dev --configs optimisee --output /out/banc-dev.json
     python3 "$ROOT/evaluation/non_regression.py" "$VALIDATION_RAPPORT/banc-dev.json"
     ;;
+  bancs-finaux)
+    # Bancs de publication : corpus dev et test, toutes configurations, performances sur textes longs.
+    # Le corpus test sert uniquement à mesurer (jamais à ajuster les règles).
+    VERSION="$(sed -n 's/^VERSION=//p' "$ENV_FILE")"
+    for split in dev test; do
+      PROJET="$COMPOSE_PROJECT_NAME" IMAGE="${VALIDATION_PREFIXE}correcteur/api:$VERSION" OUT="$VALIDATION_RAPPORT" \
+        "$ROOT/evaluation/benchmark-docker.sh" --split "$split" --perf --output "/out/banc-$split-complet.json"
+    done
+    python3 "$ROOT/evaluation/non_regression.py" "$VALIDATION_RAPPORT/banc-dev-complet.json"
+    python3 "$ROOT/evaluation/non_regression.py" "$VALIDATION_RAPPORT/banc-test-complet.json" \
+      --reference "$ROOT/evaluation/results/test.json"
+    ;;
+  option)
+    # Essai d'une fonction facultative : la pile est relancée avec le fichier complémentaire,
+    # la fonction est vérifiée, puis la configuration standard est rétablie.
+    n="${2:?nom du complément}"
+    extra=()
+    manque() { echo "Données de la fonction « $n » absentes : $1"; exit 77; }
+    case "$n" in
+      auth) extra=(AUTH_MODE=ldap "LDAP_URL=ldap://annuaire.invalid:389"
+                   "LDAP_MODELE_DN=uid={identifiant},ou=personnes,dc=exemple,dc=fr" COOKIE_SECURE=false) ;;
+      lexique) [ -f "${VALIDATION_LEXIQUE_DIR:-/x}/lexique-fr.sqlite" ] || manque "VALIDATION_LEXIQUE_DIR (lexique-fr.sqlite)"
+               extra=("LEXIQUE_DIR=$VALIDATION_LEXIQUE_DIR") ;;
+      ocr-best) [ -f "${VALIDATION_TESSDATA_DIR:-/x}/fra.traineddata" ] || manque "VALIDATION_TESSDATA_DIR (fra.traineddata)"
+                extra=("TESSDATA_DIR=$VALIDATION_TESSDATA_DIR") ;;
+      ngrams) [ -d "${VALIDATION_NGRAMS_DIR:-/x}/fr" ] || manque "VALIDATION_NGRAMS_DIR (sous-répertoire fr)"
+              extra=("NGRAMS_DIR=$VALIDATION_NGRAMS_DIR") ;;
+      ia) [ -f "${VALIDATION_IA_MODELE:-/x}" ] || manque "VALIDATION_IA_MODELE (fichier GGUF)"
+          extra=("IA_MODELE_DIR=$(dirname "$VALIDATION_IA_MODELE")" "IA_MODELE_FICHIER=$(basename "$VALIDATION_IA_MODELE")") ;;
+      *) die "Complément inconnu : $n" ;;
+    esac
+    cp "$ENV_FILE" "$ENV_FILE.standard"
+    retablir() { mv "$ENV_FILE.standard" "$ENV_FILE"; compose up -d --no-build --pull never --remove-orphans --wait --wait-timeout 300 >/dev/null; }
+    trap retablir EXIT
+    sed -i '/^COMPOSE_COMPLEMENTS=/d' "$ENV_FILE"
+    { echo "COMPOSE_COMPLEMENTS=$n"; printf '%s\n' "${extra[@]}"; } >> "$ENV_FILE"
+    compose up -d --no-build --pull never --remove-orphans --wait --wait-timeout 600
+    PORT="$(sed -n 's/^WEB_PORT=//p' "$ENV_FILE" | tail -n 1)"; B="http://127.0.0.1:$PORT"
+    cfg="$(curl -fsS "$B/api/v1/config")"
+    j() { python3 -c "import json,sys; d=json.load(sys.stdin); print($1)"; }
+    case "$n" in
+      auth)
+        [ "$(echo "$cfg" | j 'd["auth"]["mode"]')" = ldap ] || die "Mode d'authentification non actif."
+        code="$(curl -s -o /dev/null -w '%{http_code}' -X POST "$B/api/v1/check" -H 'Content-Type: application/json' -d '{"text":"Essai."}')"
+        [ "$code" = 401 ] || die "Analyse accessible sans session (HTTP $code)."
+        code="$(curl -s -o /tmp/ldap.$$ -w '%{http_code}' -X POST "$B/api/v1/auth/ldap" -H 'Content-Type: application/json' \
+          -d '{"identifiant":"essai","mot_de_passe":"essai-incorrect"}')"
+        case "$code" in 401|503) ;; *) die "Échec de connexion LDAP mal géré (HTTP $code)." ;; esac
+        rm -f /tmp/ldap.$$
+        ok "auth : analyse refusée sans session (401), annuaire injoignable géré (HTTP $code)" ;;
+      lexique)
+        [ "$(echo "$cfg" | j 'd["features"]["lexique"]')" = True ] || die "Lexique non détecté."
+        curl -fsS -X POST "$B/api/v1/tools/definitions" -H 'Content-Type: application/json' -d '{"word":"maison"}' \
+          | j 'len(d["entrees"])' | grep -qv '^0$' || die "Aucune définition pour « maison »."
+        ok "lexique : définitions servies" ;;
+      ocr-best)
+        compose exec -T api sh -c 'test -r /tessdata/fra.traineddata && tesseract --list-langs 2>&1 | grep -qx fra' \
+          || die "Modèle tessdata_best non utilisé."
+        (cd "$ROOT/backend" && uv run --frozen python ../scripts/verifier-formats.py --base "$B" --sortie "$VALIDATION_RAPPORT/formats-ocr-best.json")
+        ok "ocr-best : modèle monté, parcours des formats réussi" ;;
+      ngrams)
+        compose exec -T languagetool sh -c 'test -d /ngrams/fr && grep -qx "languageModel=/ngrams" /tmp/lt-server.properties' \
+          || die "Données n-grammes non chargées par LanguageTool."
+        curl -fsS -X POST "$B/api/v1/check" -H 'Content-Type: application/json' -d '{"text":"Les enfant jouent.","options":{}}' \
+          | grep -q enfants || die "Analyse en échec avec les n-grammes."
+        ok "ngrams : données montées, analyse fonctionnelle" ;;
+      ia)
+        [ "$(echo "$cfg" | j 'd["features"]["relecture_ia"]')" = True ] || die "Relecture non annoncée."
+        r="$(curl -fsS -m 300 -X POST "$B/api/v1/relecture" -H 'Content-Type: application/json' -d '{"text":"Les enfant joue dans le jardin."}')"
+        echo "$r" | j 'd["modifications"]' | grep -q enfants || die "Relecture sans la correction attendue."
+        echo "$r" | j 'd["secondes"]'
+        ok "ia : relecture fonctionnelle, aucun accès réseau (réseau interne ia)" ;;
+    esac
+    ;;
   arreter)
     compose down -v --remove-orphans --timeout 20 || true
     reste="$(docker ps -aq --filter "label=com.docker.compose.project=$COMPOSE_PROJECT_NAME")"

@@ -47,3 +47,11 @@ push_registry() {
 # Liste des images (nom:étiquette) déclarées dans le fichier Compose, après interpolation.
 images() { compose config --images | sort -u; }
 need() { command -v "$1" >/dev/null 2>&1 || die "Commande requise introuvable : $1"; }
+# Arrêt de toute la descendance d'un processus (interruption d'un essai : rien ne doit survivre).
+tuer_descendants() {
+  local p
+  for p in $(pgrep -P "${1:-$$}" 2>/dev/null); do tuer_descendants "$p"; kill -TERM "$p" 2>/dev/null || true; done
+}
+# Exécute une commande longue de façon interruptible : bash ne traite un signal qu'après la fin
+# d'une commande au premier plan, mais interrompt immédiatement « wait ».
+interruptible() { "$@" & wait $!; }

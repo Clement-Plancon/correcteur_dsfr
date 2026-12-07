@@ -121,7 +121,13 @@ terminer() {
   exit "$code"
 }
 trap terminer EXIT
-trap 'echo "Interruption : nettoyage de la pile de test et de l’instantané."; exit 130' INT TERM
+interrompre() {
+  echo "Interruption : arrêt des contrôles en cours, nettoyage de la pile de test et de l’instantané."
+  local p; for p in $(pgrep -P $$); do pkill -TERM -P "$p" 2>/dev/null; kill -TERM "$p" 2>/dev/null; done
+  sleep 1
+  exit 130
+}
+trap interrompre INT TERM
 
 echo "Validation $MODE — source : $COMMIT"
 echo "Rapport : $RAPPORT"
