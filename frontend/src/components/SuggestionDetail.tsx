@@ -1,7 +1,7 @@
 import { fr } from "@codegouvfr/react-dsfr";
 import { Badge } from "@codegouvfr/react-dsfr/Badge";
 import { Button } from "@codegouvfr/react-dsfr/Button";
-import { AGREEMENT_LABEL, CATEGORIES, ENGINE_LABEL, kindLabel } from "../lib/categories";
+import { AGREEMENT_LABEL, CATEGORIES, CONFIANCE_LABEL, ENGINE_LABEL, kindLabel } from "../lib/categories";
 import { visibleSpaces } from "../editor/suggestions";
 import type { Suggestion } from "../types";
 
@@ -40,8 +40,8 @@ export function SuggestionDetail({
         <Badge small severity={sevSeverity(s)} noIcon={false}>
           {kindLabel(s)}
         </Badge>{" "}
-        <Badge small noIcon>
-          {s.agreement === "unanime" ? "Accord des moteurs" : s.agreement === "divergent" ? "Divergence" : "Un moteur"}
+        <Badge small noIcon severity={s.agreement === "unanime" ? "success" : undefined}>
+          {CONFIANCE_LABEL[s.agreement]}
         </Badge>
         {s.conflicts.length > 0 && (
           <>

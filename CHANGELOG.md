@@ -9,6 +9,9 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- Niveau de confiance de chaque signalement : « Étayé » (accord des moteurs, juste à 94 % sur le
+  corpus de test) ou « À vérifier » (un seul moteur ou désaccord) ; précision par niveau mesurée
+  par le banc (`evaluation/results/fiabilite-*.json`).
 - Validation locale sans CI distante : `scripts/validate.sh` (`--quick` avant chaque commit,
   `--full` avant chaque poussée, `--release` avant une publication) avec rapport Markdown et
   JSON (commandes, durées, contrôles réussis, en échec ou non exécutés avec leur raison, commit

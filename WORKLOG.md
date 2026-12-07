@@ -375,3 +375,7 @@
   (R 0,840 → 0,848). Filtre sans effet utile. Coût ~14 min pour 200 000 caractères : non intégré.
 - Accords sujet-verbe par dépendances (spaCy, ADR 0017) : moitié A +5 TP / 0 FP après
   abstentions, moitié B +3 TP / +4 FP → non retenu, `test` non mesuré.
+- Niveaux de confiance (§10) : précision par accord des moteurs stable entre les moitiés du
+  `dev` (deux moteurs 0,94 / 0,97 ; un moteur 0,81 / 0,83) ; mesure `dev`/`test` ajoutée au banc
+  (`precision_par_accord`, `fiabilite-*.json`) : unanime 0,944, unique 0,682 sur le `test`.
+  Badge « Étayé » / « À vérifier » dans la fiche d'un signalement ; rien n'est retiré ni déplacé.

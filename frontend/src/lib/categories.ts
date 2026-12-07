@@ -27,6 +27,14 @@ export const CATEGORY_ORDER: Category[] = [
   "autre",
 ];
 
+/** Niveau de confiance affiché : un signalement unanime est nettement plus souvent juste
+ * (mesure : evaluation/results/fiabilite-*.json, docs/BENCHMARKS.md). */
+export const CONFIANCE_LABEL: Record<Suggestion["agreement"], string> = {
+  unanime: "Étayé : accord des moteurs",
+  unique: "À vérifier : un seul moteur",
+  divergent: "À vérifier : moteurs en désaccord",
+};
+
 export const AGREEMENT_LABEL: Record<Suggestion["agreement"], string> = {
   unanime: "Signalé par tous les moteurs actifs",
   unique: "Signalé par un seul moteur",

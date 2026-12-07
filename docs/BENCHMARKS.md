@@ -234,6 +234,20 @@ En bref, avec Qwen3-4B sur tout le corpus `dev` :
 Limites : 959 éléments (240 pour la comparaison des modèles) ; durées mesurées sur une machine
 partagée, indicatives ; modèles quantifiés en 4 bits ; un seul jeu d'invites par mode.
 
+## Fiabilité par niveau d'accord des moteurs
+
+Part des signalements d'erreur qui couvrent une erreur attendue, selon l'accord des moteurs
+(configuration `optimisee`, 2026-12-07 ; `evaluation/results/fiabilite-dev.json` et
+`fiabilite-test.json`). L'interface affiche ce niveau sur chaque signalement : « Étayé » pour
+un accord des moteurs, « À vérifier » pour un seul moteur ou un désaccord. Aucun signalement
+n'est retiré ni déplacé : les mesures globales sont inchangées.
+
+| Niveau | dev : justes / faux | dev : précision | test : justes / faux | test : précision |
+|---|---|---|---|---|
+| unanime (« Étayé ») | 559 / 24 | 0,959 | 695 / 41 | 0,944 |
+| divergent (« À vérifier ») | 24 / 4 | 0,857 | 41 / 6 | 0,872 |
+| unique (« À vérifier ») | 223 / 49 | 0,820 | 208 / 97 | 0,682 |
+
 ## Classement des variantes par modèle masqué (étudié, non intégré)
 
 Expérience du 2026-12-07 (ADR 0016) : CamemBERT juge en contexte les homophones grammaticaux

@@ -78,6 +78,9 @@ def evaluate(items: list[Item], results: dict[str, list[dict]]) -> dict:
     fn_list = []
     fp_list = []
     per_cat = {c: {"gold": 0, "detected": 0, "top1": 0} for c in OBJECTIVE}
+    # Fiabilité par niveau d'accord des moteurs (unanime, divergent, unique) : un signalement est
+    # juste s'il couvre une erreur attendue (doublons compris).
+    par_accord: dict[str, dict[str, int]] = {}
     words = 0
     correct_items_with_fp = 0
     for it in items:
@@ -114,6 +117,9 @@ def evaluate(items: list[Item], results: dict[str, list[dict]]) -> dict:
             if ok and ok[0]:
                 corr_top += 1
                 per_cat[g.category]["top1"] += 1
+        for s in errs:
+            acc = par_accord.setdefault(s.get("agreement", "?"), {"justes": 0, "faux": 0})
+            acc["justes" if any(_overlaps(s["start"], s["end"], g.start, g.end) for g in it.errors) else "faux"] += 1
         item_fp = 0
         for k, s in enumerate(errs):
             if k in used:
@@ -149,6 +155,8 @@ def evaluate(items: list[Item], results: dict[str, list[dict]]) -> dict:
         "correction_accuracy": round(corr_any / max(1, tp), 4),
         "top1_accuracy": round(corr_top / max(1, tp), 4),
         "per_category": per_cat,
+        "precision_par_accord": {k: {**v, "precision": round(v["justes"] / max(1, v["justes"] + v["faux"]), 4)}
+                                 for k, v in sorted(par_accord.items())},
         "style": {"gold": style_gold, "detected": style_tp, "suggestions": style_pred},
         "fp_rules": dict(sorted(fp_rules.items(), key=lambda kv: -kv[1])),
         "rule_precision": {k: {"tp": tp_rules.get(k, 0), "fp": v} for k, v in fp_rules.items()},

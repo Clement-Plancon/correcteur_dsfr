@@ -42,7 +42,7 @@ Preuves : `docs/AUTONOMOUS_STATE.md` (état courant) et `docs/historique/etat-au
 | 30 | P0 | Vulnérabilités des images (bibliothèques Java de LanguageTool, OpenSSL) | S5 | 🔶 (à confirmer en release) |
 | 31 | P0 | Qualité : taxonomie des erreurs du `dev`, homophones grammaticaux, accords | Q (objectif) | 🔶 (taxonomie faite) |
 | 32 | P0 | Qualité : approches générales évaluées (morphologie, dépendances, modèles masqués, classifieur) | Q (objectif) | 🔶 (modèle masqué : ADR 0016, non intégré ; dépendances : ADR 0017, non retenu) |
-| 33 | P1 | Orchestrateur : fiabilité par règle/moteur, niveaux (étayée, à vérifier, style), confiance calibrée | Q | ⬜ |
+| 33 | P1 | Orchestrateur : fiabilité par règle/moteur, niveaux (étayée, à vérifier, style), confiance calibrée | Q | 🔶 (niveaux par accord des moteurs) |
 | 34 | P1 | Protocole : appariement individuel, exactitude des remplacements, intervalles de confiance, validation séparée | Q | ⬜ |
 | 35 | P1 | IA locale : vérification ciblée, documents importés (asynchrone, progression, annulation) | F3 | ⬜ |
 | 36 | P1 | Style : suggestions localisées et facultatives (répétitions, pléonasmes, phrases longues…) | F4 | ⬜ |
