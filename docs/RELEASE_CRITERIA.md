@@ -87,9 +87,9 @@ consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
   évaluée sur un nouveau corpus de test, le test actuel ayant été mesuré.
 
 ### P1 — Documents
-- [ ] D1 — PDF.js intégré : affichage du PDF avec sa mise en page, corrections
+- [x] D1 — PDF.js intégré : affichage du PDF avec sa mise en page, corrections
   synchronisées avec les zones du document.
-- [ ] D2 — Aperçus Word, PowerPoint, OpenDocument (rendu fidèle) ; aperçu Excel par
+- [x] D2 — Aperçus Word, PowerPoint, OpenDocument (rendu fidèle) ; aperçu Excel par
   feuille et cellule.
 - [ ] D3 — Correction directe des PDF lorsque techniquement fiable.
 - [ ] D4 — PowerPoint : graphiques, masques, objets textuels ; détection des

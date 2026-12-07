@@ -61,8 +61,13 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
 - Les corrections exportées ne sont pas enregistrées comme modifications suivies.
 - Un document signé numériquement perd la validité de sa signature après
   correction (avertissement affiché).
-- Aucun aperçu fidèle (rendu page par page) du document : l'interface présente le
-  texte extrait, organisé par emplacement.
+- Aperçu de mise en page : pour les formats bureautiques, il s'agit du rendu de
+  LibreOffice (service de conversion facultatif), qui peut différer de celui de
+  Microsoft Office ; les passages absents du rendu (texte masqué, notes, cellules hors
+  zone d'impression) ne sont pas localisés sur la page. Sans service de conversion,
+  seuls les PDF ont un aperçu de mise en page. La grille des classeurs affiche les
+  valeurs brutes (sans format de nombre) et au plus 500 lignes et 60 colonnes par
+  feuille.
 
 ## Accessibilité
 

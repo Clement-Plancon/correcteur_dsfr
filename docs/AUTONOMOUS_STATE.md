@@ -10,7 +10,8 @@ le détail technique reste dans `WORKLOG.md`.
 - Environnement : au redémarrage du poste, le démon Docker ne démarre pas seul
   (fichier `/var/run/docker.pid` périmé) : `rm -f /var/run/docker.pid; dockerd &`.
 - Qualité linguistique (L1–L4) terminée et mesurée ; objectif chiffré non atteint.
-  Prochaine tâche : documents (D1–D5), puis OCR, P2, clôture.
+  Documents : D1–D2 terminés (aperçus PDF.js, grille des classeurs) ; en cours : D3–D5,
+  puis OCR, P2, clôture.
 
 ## Preuves
 
@@ -236,3 +237,10 @@ Résultat : `npx playwright test` 25 tests réussis sur la pile Docker (2026-12-
 - Relance pour les temps seuls après correctifs de performance : métriques identiques
   (comparaison programmatique des deux fichiers, latences exclues).
 - `uv run pytest -q` : 150 réussis ; `ruff check` : aucun défaut.
+
+### D1–D2 — Aperçus de mise en page
+- `uv run pytest -q tests/test_zones.py tests/test_legacy.py` : zones du PDF natif, alignement
+  sur le rendu LibreOffice (docx, pptx, xlsx, odt), API d'aperçu avec et sans convertisseur.
+- `E2E_BASE_URL=http://127.0.0.1:8080 npx playwright test documents` : PDF (marque placée
+  sur le mot), Word, Excel (grille puis mise en page) ; axe sans défaut ; aucune requête
+  externe. Captures d'écran relues (PDF, DOCX, XLSX).

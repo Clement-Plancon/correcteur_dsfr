@@ -159,3 +159,14 @@
   (réel 0,794 / 0,810). Les règles n'apportent rien au test synthétique : ajustement au
   dev, documenté. Performance : deux règles quadratiques (`text[:pos]`) bornées ;
   métriques du test identiques avant et après, vérifiées.
+
+- Documents D1–D2 (aperçus). PDF.js 6.5 copié dans `public/pdfjs` à l'installation (polices
+  standard, cartes CMap, wasm) ; aucune ressource distante. Défauts trouvés : option
+  `isEvalSupported` supprimée en v6 ; worker `.mjs` servi en `application/octet-stream`
+  par nginx (PDF.js retombait sur un faux worker) → type MIME ajouté ; page plus large
+  que le panneau tronquée à gauche → ajustement à la largeur ; paquet principal à 1,3 Mo
+  → aperçu chargé à la demande. Alignement des segments sur le rendu LibreOffice :
+  cellule de tableau PPTX rendue lettre par lettre (« C e l l u l e ») → recherche sans
+  espaces en dernier recours. Grille des classeurs : valeurs brutes des cellules non
+  textuelles (XLSX : chaînes partagées, booléens, valeurs mémorisées ; ODS : texte
+  affiché), plafonnées.

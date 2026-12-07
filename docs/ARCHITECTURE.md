@@ -138,6 +138,13 @@ par lots respectant les groupes (pages, diapositives, feuilles) → décisions d
 l'utilisateur → réinjection isolée dans une copie → vérification de réouverture →
 téléchargement → suppression.
 
+Aperçu de mise en page : un PDF est affiché tel quel ; les autres formats sont
+convertis en PDF par le service LibreOffice (facultatif). Les zones des segments
+(`[début, fin, page, x0, y0, x1, y1]`, UTF-16, points PDF) sont calculées dans le
+sous-processus confiné (`documents/zones.py`) : à l'extraction pour un PDF, par
+alignement du texte des segments sur le rendu pour les autres formats. L'interface
+dessine les pages avec PDF.js (servi localement) et superpose les signalements.
+
 ### 2.3 Modèle de données
 
 * **Suggestion** (API) : `id`, `ignore_key`, `category`, `subcategory`, `kind`,

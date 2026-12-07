@@ -45,7 +45,8 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 ## Phase 5 — PDF et OCR
 - ✅ Extraction avec coordonnées (pypdfium2), paragraphes, en-têtes et pieds de page écartés
 - ✅ PDF annoté (surlignage et commentaires), rapport, texte corrigé (ADR 0010)
-- ⬜ Visualisation PDF.js avec repérage des suggestions
+- ✅ Visualisation PDF.js avec repérage des suggestions (PDF, et rendu LibreOffice des formats bureautiques)
+- ✅ Classeurs : vue en grille par feuille et par cellule
 - ✅ OCR local Tesseract : images (PNG, JPEG, TIFF, WebP) et pages de PDF numérisées
 - ⬜ Redressement et détection d'orientation des numérisations
 - ⬜ Correction directe lorsque fiable

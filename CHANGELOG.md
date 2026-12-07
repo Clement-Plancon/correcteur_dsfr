@@ -9,6 +9,10 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- Aperçu de mise en page (PDF.js, servi localement) : PDF d'origine, rendu LibreOffice
+  des documents Word, PowerPoint, Excel et OpenDocument ; signalements superposés à leur
+  emplacement, atteignables au clavier ; vue « après corrections ».
+- Classeurs XLSX et ODS : vue en grille par feuille et par cellule.
 - Corpus d'erreurs humaines réelles (WiCoPaCo, Wikipédia, CC BY-SA) : 156 éléments en
   développement, 296 en test, relus ; extraction reproductible (`evaluation/wicopaco.py`).
 - Orchestrateur : règles complémentaires R1–R11 (noms composés, « aucuns », « pallier à »,

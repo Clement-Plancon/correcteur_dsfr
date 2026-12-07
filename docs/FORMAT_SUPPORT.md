@@ -32,6 +32,33 @@ La liste exacte des formats acceptés par une instance est fournie par l'API
 - **Vérification après export** : le fichier produit est relu par l'adaptateur ; s'il
   est illisible, l'export échoue au lieu de fournir un fichier abîmé.
 
+## Aperçus de mise en page
+
+L'interface propose, pour les documents, trois vues des signalements :
+
+- **Mise en page** : le document est affiché page par page avec PDF.js (servi
+  localement, scripts des PDF jamais exécutés) ; chaque signalement est surligné à
+  l'emplacement de ses caractères et peut être sélectionné au clavier.
+  - PDF : rendu de l'original ; emplacements issus de l'extraction (texte natif) ou
+    de l'OCR.
+  - Word, PowerPoint, Excel, OpenDocument, anciens formats et RTF : rendu PDF produit
+    par le service de conversion LibreOffice (facultatif, `CONVERTER_ENABLED`). Les
+    segments sont retrouvés dans ce rendu dans l'ordre du document ; un segment
+    absent du rendu (texte masqué, notes de l'orateur, cellules hors zone
+    d'impression, commentaires) n'est pas localisé et reste consultable dans la vue
+    « Texte extrait » (nombre de passages non localisés indiqué). Le rendu de
+    LibreOffice peut différer de celui de Microsoft Office (polices de remplacement,
+    sauts de ligne et de page).
+  - « Après corrections » : rendu du fichier exporté (copie annotée pour un PDF).
+  - Sans service de conversion, la vue n'est proposée que pour les PDF.
+- **Grille** (XLSX, ODS) : chaque feuille est présentée en lignes et colonnes, les
+  cellules de texte analysées portent leurs signalements, les autres cellules
+  affichent leur valeur enregistrée (valeur brute : nombres non formatés, résultat
+  mémorisé des formules) ; affichage limité à 500 lignes et 60 colonnes par feuille,
+  et à 20 000 valeurs par classeur.
+- **Texte extrait** : les segments, organisés par emplacement (page, diapositive,
+  feuille, cellule…), disponible pour tous les formats.
+
 ## Tableau
 
 | Format | Analyse | Fichier corrigé | État |
