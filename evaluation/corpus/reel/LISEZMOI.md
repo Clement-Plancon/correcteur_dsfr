@@ -37,8 +37,9 @@ d'autres contributeurs. Elles complètent les données synthétiques rédigées 
      - les artefacts de tokenisation sont corrigés à la main (apostrophe perdue, espace parasite).
 
      Les corrections admettent plusieurs formes lorsque l'usage le permet (`abîme||abime`).
-     Les conventions discutables ne sont pas annotées : majuscules de prestige, NBSP devant
-     les unités. Un signalement sur ces points compte donc comme un faux positif.
+     Les conventions discutables ne sont pas annotées (majuscules de prestige, par exemple) :
+     un signalement sur ces points compte comme un faux positif. L'espace ordinaire entre
+     un nombre et son unité abrégée est annotée, comme dans le corpus synthétique.
 3. **Construction** : `evaluation/reel_construire.py` valide chaque annotation et écrit
    `corpus/{dev,test}/reel_wicopaco.txt` (domaine `encyclopedie`, étiquette `humain`,
    plus `multi` si la phrase contient plusieurs erreurs). Il vérifie aussi qu'aucune phrase
@@ -55,7 +56,14 @@ moteurs. Elle ne sert jamais à ajuster les règles ; seule la partie **dev** y 
 | test | 410 (n° 1 à 410) | 296 | 114 | 421 |
 | dev | 240 (n° 1 à 240) | 156 | 84 | 218 |
 
-Empreinte SHA-256 de `corpus/test/reel_wicopaco.txt` au gel : `4374cc71c009c364c04346ffef5e9dd55a4f423df112f1b5c673c83b04f5dca4`.
+Empreinte SHA-256 de `corpus/test/reel_wicopaco.txt` au gel : `72a82f06d24ec9fe6772f3bd2d55a51eb92d6a358511ac4801e0355816a72012`.
+
+**Harmonisation avant la première mesure du test (7 décembre 2026)** : deux conventions du corpus
+synthétique, constatées lors des réglages sur dev, ont été appliquées aux deux parties réelles.
+Le test n'avait alors jamais été mesuré.
+- L'espace ordinaire entre un nombre et son unité abrégée est une faute de typographie ;
+  l'insécable est attendue (« 5~km », « 30~% »). Six annotations au total.
+- L'ordinal en exposant est accepté au même titre que l'abréviation (« XVIIe » ou « XVIIᵉ »).
 
 ## Limites
 

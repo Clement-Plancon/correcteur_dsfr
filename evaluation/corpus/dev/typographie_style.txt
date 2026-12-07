@@ -13,7 +13,7 @@ dt-010 | general | typo-brute | Il reste 10[ =>~:typographie]km à parcourir.
 dt-011 | general | typo-brute | Voici la liste[ ;=> ;:typographie] elle est longue.
 dt-012 | general | typo-brute | Réunion à [14h30=>14~h~30:typographie] en salle B.
 dt-013 | general | typo-brute | Le chiffre d’affaires atteint [1500000=>1~500~000:typographie] euros.
-dt-014 | general | typo-brute | Le [1er=>1ᵉʳ:typographie] janvier, le service sera fermé.
+dt-014 | general | typo-brute | Le 1er janvier, le service sera fermé.
 ds-001 | general | pleonasme | Il faut [monter en haut=>monter:style] pour voir le paysage.
 ds-002 | general | pleonasme | [Au jour d’aujourd’hui=>Aujourd’hui:style], le service est ouvert.
 ds-003 | general | pleonasme | Nous devons [prévoir à l’avance=>prévoir:style] les besoins.

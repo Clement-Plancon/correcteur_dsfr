@@ -18,17 +18,42 @@ P2 — Erreurs en cascade. Lorsqu'un moteur seul signale un accord ou une
      un mot mal orthographié, choix d'un autre mot à modifier). Il est retiré ;
      une nouvelle analyse après correction de la première erreur le fera
      réapparaître s'il était fondé.
+
+P1b — Exception à P1 : un mot à majuscule inconnu reste une faute lorsque la
+     première proposition en est une variante quasi certaine : seule la capitale
+     initiale perd son accent (« Ecosse » → « Écosse »), ou une seule lettre
+     diffère (ajout, suppression, substitution ou inversion) dans un mot d'au
+     moins 7 lettres, ailleurs qu'en finale (« Student » → « Studente » : mot
+     étranger probable), hors accent seul et hors marque du pluriel (« Austrarlie »
+     → « Australie », « Bostwana » → « Botswana »). Mesuré sur les erreurs
+     humaines réelles du corpus dev (evaluation/corpus/dev/reel_wicopaco.txt).
+
+P1c — Mot à majuscule inconnu en début de phrase (P1 ne s'y applique pas) dont
+     aucune proposition n'est à moins de 3 modifications : nom propre probable
+     (« Powernext », « Azouz »), présenté comme suggestion « à vérifier ».
+
+P5 — Mot en minuscules, sans accent, que seul Grammalecte ne connaît pas alors que
+     LanguageTool a analysé le texte : mot étranger ou technique probable (« of »,
+     « spoken »). Présenté comme suggestion « à vérifier ». Mesure sur dev : 6 faux
+     positifs réels en moins pour 2 erreurs synthétiques non signalées comme fautes.
+
+P3 — Recommandations typographiques facultatives présentées comme suggestions :
+     abréviation d'ordinal déjà correcte que le moteur propose de mettre en
+     exposant (« XIXe » → « XIXᵉ », « 1er » → « 1ᵉʳ ») ; virgule
+     conseillée avant « car » ou « mais », ou déconseillée avant « et ». Ces
+     propositions restent affichées, sans être comptées comme des fautes.
 """
 
 from __future__ import annotations
 
 import re
+import unicodedata
 
 from ..models import Agreement, Category, Kind, Severity
 from .categories import Classification
 from .merge import Candidate
 
-ENABLED = {"P1": True, "P2": True}
+ENABLED = {"P1": True, "P1b": True, "P1c": True, "P2": True, "P3": True, "P5": True}
 CASCADE_WINDOW = 25
 _SENT_END = re.compile(r"[.!?…]\s")
 _UPPER = re.compile(r"^[A-ZÀ-ÖØ-Þ]{2,10}s?$")
@@ -44,6 +69,79 @@ def _same_sentence(text: str, a: int, b: int) -> bool:
     return not _SENT_END.search(text, lo, hi)
 
 
+def _sans_accents(s: str) -> str:
+    return "".join(ch for ch in unicodedata.normalize("NFD", s) if not unicodedata.combining(ch))
+
+
+_ORDINAL = re.compile(r"^(\d+|[IVXLCDM]+)(e|er|re|es|ers|res)$")
+_SUPERSCRIPT = str.maketrans("ᵉʳˢ", "ers")
+_COMMA_RULES = {"PLACE_DE_LA_VIRGULE", "PAS_DE_VIRGULE"}
+
+
+def _damerau1(a: str, b: str) -> bool:
+    """Vrai si a et b diffèrent d'une seule opération (insertion, suppression, substitution, inversion),
+    ailleurs qu'en dernière position."""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        diff = [i for i in range(len(a)) if a[i] != b[i]]
+        if diff and diff[-1] == len(a) - 1:
+            return False
+        return len(diff) == 1 or (len(diff) == 2 and diff[1] == diff[0] + 1
+                                  and a[diff[0]] == b[diff[1]] and a[diff[1]] == b[diff[0]])
+    short, long_ = sorted((a, b), key=len)
+    i = 0
+    while i < len(short) and short[i] == long_[i]:
+        i += 1
+    return i < len(short) and short[i:] == long_[i + 1:]
+
+
+def near_certain_variant(word: str, repl: str) -> bool:
+    """P1b : la proposition est une variante quasi certaine d'un mot à majuscule inconnu."""
+    if not repl or " " in repl:
+        return False
+    if len(word) >= 2 and word[0] in "EAIOU" and repl[0] in "ÉÈÊÀÂÎÔÛ" and word[1:] == repl[1:]:
+        return True
+    w, r = word.lower(), repl.lower()
+    if len(w) < 7 or _sans_accents(w) == _sans_accents(r):
+        return False  # accent seul : graphie étrangère probable (« Fernandez » / « Fernández »)
+    if w + "s" == r or r + "s" == w:
+        return False
+    return _damerau1(w, r)
+
+
+def _lev(a: str, b: str) -> int:
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def distant_suggestions(word: str, repls: list[str]) -> bool:
+    """P1c : aucune proposition n'est à moins de 3 modifications (casse et accents ignorés)."""
+    w = _sans_accents(word.lower())
+    return all(_lev(w, _sans_accents(r.lower())) >= 3 for r in repls[:3])
+
+
+def optional_typography(text: str, c: Candidate) -> bool:
+    """P3 : recommandation typographique facultative."""
+    rules = {s.rule_id for s in c.sources} | {c.rule_id}
+    orig = c.original
+    if c.replacements and _ORDINAL.match(orig) and \
+            all(r.translate(_SUPERSCRIPT) == orig for r in c.replacements if r):
+        return True
+    if rules & _COMMA_RULES:
+        return True
+    if any(r.startswith("g0__virg_virgules_manquantes") for r in rules):
+        nxt = text[c.end:c.end + 6].lstrip(", ").lower()
+        cur = orig.strip(", ").lower()
+        return cur in {"car", "mais"} or nxt.startswith(("car ", "mais "))
+    return False
+
+
 def apply_policy(text: str, cands: list[Candidate], active_engines: set[str]) -> list[Candidate]:
     out: list[Candidate] = []
     multi = len(active_engines & {"languagetool", "grammalecte"}) > 1
@@ -52,8 +150,14 @@ def apply_policy(text: str, cands: list[Candidate], active_engines: set[str]) ->
         if ENABLED["P1"] and c.cls.subcategory == "Mot inconnu":
             w = c.original
             proper = w[:1].isupper() and not _sentence_start(text, c.start)
-            if _UPPER.match(w) or proper:
+            if (_UPPER.match(w) or proper) and not (
+                    ENABLED["P1b"] and not _UPPER.match(w) and c.replacements
+                    and near_certain_variant(w, c.replacements[0])) or (ENABLED["P1c"] and w[:1].isupper() and len(w) >= 4
+                  and distant_suggestions(w, c.replacements)):
                 c.cls = Classification(Category.ORTHOGRAPHE, "Sigle ou nom propre inconnu", Kind.SUGGESTION,
+                                       Severity.INFORMATION)
+            elif (ENABLED["P5"] and multi and c.engines == {"grammalecte"} and w.isascii() and w.islower()):
+                c.cls = Classification(Category.ORTHOGRAPHE, "Mot inconnu (un seul moteur)", Kind.SUGGESTION,
                                        Severity.INFORMATION)
         if (ENABLED["P2"] and multi and c.agreement == Agreement.UNIQUE
                 and c.cls.category in {Category.GRAMMAIRE, Category.CONJUGAISON}
@@ -66,5 +170,8 @@ def apply_policy(text: str, cands: list[Candidate], active_engines: set[str]) ->
             )
             if near:
                 continue
+        if ENABLED["P3"] and c.cls.kind == Kind.ERREUR and optional_typography(text, c):
+            c.cls = Classification(Category.TYPOGRAPHIE, "Recommandation typographique", Kind.SUGGESTION,
+                                   Severity.INFORMATION)
         out.append(c)
     return out

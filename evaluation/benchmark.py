@@ -191,12 +191,15 @@ async def main() -> None:
     ap.add_argument("--perf", action="store_true", help="mesurer aussi les temps sur textes longs")
     ap.add_argument("--output", type=Path)
     ap.add_argument("--details", action="store_true", help="afficher faux positifs et erreurs manquées")
+    ap.add_argument("--sous-corpus", choices=["tout", "reel", "synthetique"], default="tout",
+                    help="reel : erreurs humaines réelles (étiquette « humain ») ; synthetique : le reste")
     args = ap.parse_args()
 
-    items = load_split(HERE / "corpus", args.split)
+    items = [it for it in load_split(HERE / "corpus", args.split)
+             if args.sous_corpus == "tout" or (("humain" in it.tags) == (args.sous_corpus == "reel"))]
     lt_url = os.environ.get("LANGUAGETOOL_URL", "http://127.0.0.1:8081")
     gl_url = os.environ.get("GRAMMALECTE_URL", "http://127.0.0.1:8082")
-    report = {"split": args.split, "profile": args.profile, "date": time.strftime("%Y-%m-%d"),
+    report = {"split": args.split, "sous_corpus": args.sous_corpus, "profile": args.profile, "date": time.strftime("%Y-%m-%d"),
               "machine": {"cpu": os.cpu_count(), "platform": platform.platform(), "python": platform.python_version()},
               "configs": {}}
     async with httpx.AsyncClient(trust_env=False) as client:
@@ -216,12 +219,24 @@ async def main() -> None:
                 "median": round(1000 * statistics.median(lat), 1),
                 "p95": round(1000 * sorted(lat)[int(0.95 * (len(lat) - 1))], 1),
             }
+            # Détail par origine des données (erreurs humaines réelles / données synthétiques).
+            metrics["par_origine"] = {}
+            for origine, sel in (("reel", [i for i in items if "humain" in i.tags]),
+                                 ("synthetique", [i for i in items if "humain" not in i.tags])):
+                if sel:
+                    m = evaluate(sel, results)
+                    metrics["par_origine"][origine] = {k: m[k] for k in (
+                        "items", "gold_objective", "tp", "fp", "fn", "precision", "recall", "f1",
+                        "top1_accuracy", "fp_per_1000_words")}
             report["configs"][name] = metrics
             print(f"{name:10s} P={metrics['precision']:.3f} R={metrics['recall']:.3f} F1={metrics['f1']:.3f} "
                   f"F0.5={metrics['f05']:.3f} FP={metrics['fp']:3d} FN={metrics['fn']:3d} "
                   f"top1={metrics['top1_accuracy']:.3f} corr={metrics['correction_accuracy']:.3f} "
                   f"style={metrics['style']['detected']}/{metrics['style']['gold']} "
                   f"lat_med={metrics['latency_ms']['median']}ms")
+            for origine, m in metrics["par_origine"].items():
+                print(f"   {origine:12s} P={m['precision']:.3f} R={m['recall']:.3f} F1={m['f1']:.3f} "
+                      f"FP={m['fp']:3d} FN={m['fn']:3d} top1={m['top1_accuracy']:.3f} ({m['items']} éléments)")
             if args.details:
                 print("   faux positifs par règle :", metrics["fp_rules"])
                 print("   manqués :", [(f["id"], f["original"]) for f in metrics["false_negatives"]])
