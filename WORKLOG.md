@@ -264,5 +264,9 @@
   pour les requêtes modifiantes avec cookie), type des jetons, nom tronqué, `unbind` LDAP en
   `finally`, annulation de la relecture à la déconnexion, `mode` non textuel → 400,
   `--no-slots`, permissions de `init-secrets.sh`, verbe retiré d'un message d'erreur.
+- Annulation de la relecture vérifiée avec un faux service lent (8 s) : premier essai,
+  `request.is_disconnected()` ne voit jamais la déconnexion derrière le middleware HTTP de
+  Starlette (portée annulée avant la lecture) ; corrigé en attendant `http.disconnect` dans une
+  tâche concurrente. Requête abandonnée à 2 s → 499, la suivante obtient 200 (et non 429).
 - Journal de llama.cpp vérifié sur 959 requêtes : aucun texte, seulement durées et jetons.
 - Tests ajoutés (`test_auth.py`, `test_relecture.py`) ; 214 tests passent.

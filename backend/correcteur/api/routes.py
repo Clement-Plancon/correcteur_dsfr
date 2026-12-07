@@ -336,19 +336,25 @@ async def relecture_ia(body: dict, request: Request, state: AppState = Depends(g
         raise HTTPException(429, "Une relecture est déjà en cours sur cette instance : réessayez dans un instant.")
     async with lock:
         # La relecture est abandonnée (et le verrou libéré) si le client se déconnecte ou interrompt.
+        # (``request.is_disconnected`` ne voit pas la déconnexion derrière le middleware HTTP :
+        # le message « http.disconnect » est attendu directement.)
+        async def disconnected() -> None:
+            while (await request.receive())["type"] != "http.disconnect":
+                pass
+
         task = asyncio.ensure_future(review(state.client, s.ia_url, text, s.ia_timeout_s, mode))
+        watch = asyncio.ensure_future(disconnected())
         try:
-            while not task.done():
-                await asyncio.wait({task}, timeout=1)
-                if not task.done() and await request.is_disconnected():
-                    task.cancel()
-                    raise HTTPException(499, "Relecture interrompue.")
+            await asyncio.wait({task, watch}, return_when=asyncio.FIRST_COMPLETED)
+            if not task.done():
+                raise HTTPException(499, "Relecture interrompue.")
             res = task.result()
         except RelectureError as e:
             raise HTTPException(503, str(e)) from e
         finally:
-            if not task.done():
-                task.cancel()
+            for t in (task, watch):
+                if not t.done():
+                    t.cancel()
     m = Utf16Mapper(text)
     for e in res["modifications"]:
         e["start"], e["end"] = m.to_utf16(e["start"]), m.to_utf16(e["end"])
