@@ -206,22 +206,63 @@ def _breaks(prev: Line, ln: Line, right_edge: float, gap_ref: float, para: Para)
     return ln.left > prev.right  # ligne placée à droite de la précédente : autre bloc
 
 
+def _fragment_gauche(chars: list[tuple[str, int]]) -> str:
+    out = []
+    for c, _ in reversed(chars):
+        if not c.isalpha():
+            break
+        out.append(c)
+    return "".join(reversed(out))
+
+
+def _fragment_droit(chars: list[tuple[str, int]]) -> str:
+    out = []
+    for c, _ in chars:
+        if c.isspace() and not out:
+            continue
+        if not c.isalpha():
+            break
+        out.append(c)
+    return "".join(out)
+
+
+def _cesure_lexicale(gauche: str, droite: str) -> bool | None:
+    """Tiret de fin de ligne entre ``gauche`` et ``droite`` : césure (True), trait d'union (False),
+    ou indécidable (None), d'après le lexique : « exem-ple » → « exemple » attesté, « exem-ple » non."""
+    if len(gauche) < 1 or len(droite) < 1:
+        return None
+    try:
+        from ..linguistique.lexique import lexique
+
+        lex = lexique()
+        soude, compose = lex.existe(gauche + droite), lex.existe(f"{gauche}-{droite}")
+    except Exception:  # noqa: BLE001 - lexique indisponible : comportement par défaut
+        return None
+    if soude and not compose:
+        return True
+    if compose and not soude:
+        return False
+    return None
+
+
 def _join(para: Para, chars: list[tuple[str, int]], ocr: bool = False) -> None:
     """Ajoute une ligne au paragraphe : espace de liaison, ou recollage d'une césure.
 
-    Un tiret ordinaire en fin de ligne est conservé dans le texte natif (trait d'union d'un mot
-    composé, les césures automatiques utilisant d'autres caractères) ; dans le texte lu par OCR,
-    où cette distinction est perdue, il est traité comme une césure (cas de loin le plus fréquent
-    dans un document justifié numérisé)."""
+    Un tiret ordinaire en fin de ligne est tranché par le lexique : césure si seul le mot soudé est
+    attesté (« exem-ple »), trait d'union si seul le composé l'est (« porte-monnaie »). Indécidable :
+    conservé dans le texte natif (les césures automatiques utilisent d'autres caractères) ; dans le
+    texte lu par OCR, où cette distinction est perdue, traité comme une césure (cas de loin le plus
+    fréquent dans un document justifié numérisé)."""
     if para.chars:
         while para.chars and para.chars[-1][0] == " ":
             para.chars.pop()
         last = para.chars[-1][0] if para.chars else ""
         first = next((c for c, _ in chars if not c.isspace()), "")
         hyphen = last == "-" and len(para.chars) > 1 and para.chars[-2][0].isalpha() and first.islower()
-        if (last in SOFT_HYPHENS and first.islower()) or (ocr and hyphen):
+        lexicale = _cesure_lexicale(_fragment_gauche(para.chars[:-1]), _fragment_droit(chars)) if hyphen else None
+        if (last in SOFT_HYPHENS and first.islower()) or (hyphen and (lexicale if lexicale is not None else ocr)):
             para.chars.pop()  # césure typographique : le tiret disparaît
-        elif last == "-" and len(para.chars) > 1 and para.chars[-2][0].isalpha() and first.islower():
+        elif hyphen:
             pass  # trait d'union en fin de ligne : conservé, mots recollés
         else:
             para.chars.append((" ", -1))

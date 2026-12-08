@@ -322,9 +322,11 @@ Deux exports (ADR 0010 et 0012) :
   texte est signalé et annoté, jamais réécrit (même en correction directe).
 - Non analysés : petites images, champs de formulaire, annotations existantes, pièces jointes.
 - Tableaux et mises en page en colonnes : les cellules d'une même ligne peuvent être
-  réunies en un paragraphe ; un trait d'union réel en fin de ligne est conservé
-  (« porte-monnaie »), une césure marquée par un tiret ordinaire peut donc rester
-  (« exem-ple ») et être signalée.
+  réunies en un paragraphe.
+- Tiret ordinaire en fin de ligne : tranché par le lexique du moteur propre — césure
+  recollée si seul le mot soudé est attesté (« exem-ple » → « exemple »), trait d'union
+  conservé si seul le composé l'est (« porte-monnaie ») ; cas indécidable (mot inconnu
+  du lexique) : tiret conservé dans le texte natif, recollé dans le texte lu par OCR.
 - Polices sans table Unicode : avertissement, fausses alertes possibles.
 - PDF protégé par mot de passe : refusé. PDF avec restrictions d'usage : analysé,
   sans copie annotée. PDF signé : la copie annotée n'a plus de signature valide

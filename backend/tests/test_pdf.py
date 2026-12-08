@@ -147,3 +147,20 @@ def test_parcours_api_pdf(tmp_path):
         assert exp.json()["name"] == "Rapport (annoté).pdf" and exp.json()["applied"] == 1
         pdf = c.get(f"/api/v1/documents/{job['id']}/download/document", headers=h)
         assert pdf.content.startswith(b"%PDF-") and pdf.headers["content-type"] == "application/pdf"
+
+
+@pytest.mark.parametrize(("l1", "l2", "ocr", "attendu"), [
+    ("Un exem-", "ple de texte.", False, "Un exemple de texte."),       # césure par tiret ordinaire
+    ("Un porte-", "monnaie vide.", False, "Un porte-monnaie vide."),     # composé attesté : conservé
+    ("la contre-", "indication.", True, "la contre-indication."),        # OCR : composé attesté conservé
+    ("les procédures adminis-", "tratives.", False, "les procédures administratives."),
+    ("un xyzt-", "abcd final.", False, "un xyzt-abcd final."),           # indécidable : texte natif conservé
+    ("un xyzt-", "abcd final.", True, "un xyztabcd final."),             # indécidable : OCR recollé
+])
+def test_tiret_de_fin_de_ligne_tranche_par_le_lexique(l1, l2, ocr, attendu):
+    from correcteur.documents.pdf_adapter import Para, _join
+
+    para = Para(page=1)
+    _join(para, [(c, i) for i, c in enumerate(l1)], ocr)
+    _join(para, [(c, 100 + i) for i, c in enumerate(l2)], ocr)
+    assert para.text == attendu

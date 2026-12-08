@@ -454,3 +454,6 @@
   que la correction directe (champs, tabulations). Vérifié : vues « tout accepter » et « tout
   refuser », relecture LibreOffice (suppressions et insertions reconnues), route d'export.
   Microsoft Word non essayé (pas de licence dans l'environnement).
+- PDF (F8) : tiret ordinaire en fin de ligne tranché par le lexique (césure si seul le mot soudé
+  est attesté, trait d'union si seul le composé l'est) au lieu d'être toujours conservé dans le
+  texte natif ; supprime les fausses alertes « exem-ple » des PDF justifiés.
