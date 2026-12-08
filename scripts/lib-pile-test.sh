@@ -86,7 +86,7 @@ case "${1:-}" in
     extra=()
     manque() { echo "Données de la fonction « $n » absentes : $1"; exit 77; }
     case "$n" in
-      auth) extra=(AUTH_MODE=ldap "LDAP_URL=ldap://annuaire.invalid:389"
+      auth) extra=(AUTH_MODE=ldap "LDAP_URL=ldaps://annuaire.invalid:636"
                    "LDAP_MODELE_DN=uid={identifiant},ou=personnes,dc=exemple,dc=fr" COOKIE_SECURE=false) ;;
       lexique) [ -f "${VALIDATION_LEXIQUE_DIR:-/x}/lexique-fr.sqlite" ] || manque "VALIDATION_LEXIQUE_DIR (lexique-fr.sqlite)"
                extra=("LEXIQUE_DIR=$VALIDATION_LEXIQUE_DIR") ;;

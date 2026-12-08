@@ -415,3 +415,6 @@
   `precedent/`, restaurée par `scripts/retour-arriere.sh` ; `test-installation-vierge.sh`
   l'utilise et vérifie la version de l'API en service. Simulation (docker factice) réussie ;
   essai réel dans la validation de publication.
+- Validation de publication (4a37416) : 34 contrôles réussis, 1 échec — option `auth` : le test
+  configurait un annuaire en `ldap://`, que l'API refuse au démarrage (mots de passe en clair).
+  Défaut du test, corrigé (`ldaps://`). Mise à jour 1.0.0-rc1 → 1.0.0 et retour arrière réussis.
