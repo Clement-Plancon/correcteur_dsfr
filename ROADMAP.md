@@ -1,6 +1,6 @@
 # Feuille de route
 
-Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
+Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire · ⏸ reporté après 1.0.0 (consigne du mainteneur du 2026-12-08 : aucune nouvelle fonction)
 
 ## Phase 1 — Recherche et architecture
 - ✅ Étude des moteurs, des bibliothèques documentaires et des licences (`docs/ARCHITECTURE.md`)
@@ -85,14 +85,16 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire
 - ✅ Audit des vulnérabilités des images (paquets Debian, bibliothèques Java) par la base OSV ;
   inventaire des licences ; contrôles des versions et de la documentation
 - 🔶 Réconciliation de la documentation avec l'état réel (backlog, limites, critères, état)
-- ⬜ Vulnérabilités des images : bibliothèques Java de LanguageTool 6.6, OpenSSL (critère S5)
-- ⬜ Qualité linguistique : taxonomie des erreurs, approches générales (analyse morphologique et
+- 🔶 Vulnérabilités des images : bibliothèques Java de LanguageTool 6.6 remplacées, OpenSSL mis à jour
+  (critère S5, à confirmer par la validation de publication)
+- 🔶 Qualité linguistique (taxonomie faite ; modèle masqué et dépendances étudiés, non intégrés ;
+  niveaux de confiance mesurés ; objectif non atteint, arbitrage du mainteneur) : taxonomie des erreurs, approches générales (analyse morphologique et
   syntaxique, modèles non génératifs, classement contextuel), fiabilité par règle et par moteur,
   niveaux de confiance calibrés, protocole d'évaluation enrichi (nouveau test indépendant)
-- ⬜ IA locale : vérification ciblée, documents importés (asynchrone, progression, annulation)
-- ⬜ Style : suggestions localisées et facultatives (répétitions, pléonasmes, phrases longues…)
-- ⬜ Documents : modifications suivies DOCX, débordements PPTX par polices réelles, grande
+- ⏸ IA locale : vérification ciblée, documents importés (asynchrone, progression, annulation)
+- ⏸ Style : suggestions localisées et facultatives (répétitions, pléonasmes, phrases longues…)
+- 🔶 Documents (volume mesuré ; reste reporté, aucune nouvelle fonction) : modifications suivies DOCX, débordements PPTX par polices réelles, grande
   grille Excel, OpenDocument, EPUB, EML, PDF ; fidélité sur documents volumineux
-- ⬜ Revue UX/UI et accessibilité (RGAA), authentification (révocation, préférences synchronisées)
-- ⬜ Sécurité (confinement sur Debian 13, documents malveillants), performances (4 vCPU, 8 Go)
+- 🔶 Revue UX/UI et accessibilité (contrôles automatisés, `docs/ACCESSIBILITE.md` ; audit humain à faire) ; ⏸ authentification (révocation, préférences synchronisées)
+- 🔶 Sécurité (témoins réseau, documents piégés ; Debian 13 réel à vérifier), performances (4 vCPU mesuré)
 - ⬜ Profils de déploiement, licences et publication, audit final, `docs/RELEASE_REPORT_1.0.0.md`

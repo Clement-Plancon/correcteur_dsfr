@@ -9,6 +9,9 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- Tests d'accessibilité : affichage à 320 px sans défilement horizontal (RGAA 10.11), espacement
+  du texte augmenté (10.12), langue et titre propre à chaque page (8.3, 8.5, 8.6) ;
+  `docs/ACCESSIBILITE.md` distingue ces contrôles de l'audit humain restant.
 - `verify-airgap.sh` : témoin positif de connexion sortante (conteneur jetable hors des réseaux
   de l'application), pour distinguer l'isolement configuré de l'absence de route de l'hôte.
 - Niveau de confiance de chaque signalement : « Étayé » (accord des moteurs, juste à 94 % sur le

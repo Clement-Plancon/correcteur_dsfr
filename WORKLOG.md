@@ -394,3 +394,15 @@
 - Sécurité (tâche 43) : témoin positif ajouté à `verify-airgap.sh` (conteneur jetable de
   l'image de l'API sur le réseau par défaut) ; sur la machine de développement il joint
   Internet, donc les échecs de connexion des services prouvent l'isolement configuré.
+- Accessibilité (tâche 41) : tests 10.11 (320 px), 10.12 (espacement), 8.3/8.5/8.6 ajoutés ;
+  le premier essai signalait le bouton « Menu » du DSFR, réduit à son icône par conception :
+  le test compare désormais avant et après l'espacement. `docs/ACCESSIBILITE.md`.
+- UX (tâche 40) : captures de l'espace de correction à 1920, 1280, 768 px, clair et sombre,
+  examinées ; aucun défaut constaté.
+- Performances (tâche 44) : image LanguageTool corrigée comparée à l'image d'origine (2 cœurs,
+  959 textes) : 15,3 s contre 16,7 s, pas de régression. Document de 480 132 caractères :
+  analyse 104 s, export 0,6 s, 175 décisions écartées pour chevauchement (prévu). Scripts
+  versionnés `evaluation/perf_languagetool.py`, `evaluation/volume_document.py`.
+- Tâches 38/39 : comportements PDF multi-opérations, numérisations dégradées, formules et
+  signatures déjà testés et documentés ; numérisations réelles non disponibles (aucun document
+  confidentiel collecté).

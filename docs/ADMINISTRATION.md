@@ -132,6 +132,21 @@ modifiés) ; 60 s par palier, chaque utilisateur avec sa propre adresse.
 Documents : 10 DOCX d'environ 19 000 caractères (≈ 6 pages) déposés en même temps,
 `MAX_CONCURRENT_JOBS=2` : premier prêt en 4,2 s, dernier en 18,6 s, aucun échec.
 
+Document volumineux (`evaluation/volume_document.py`, résultat
+`evaluation/results/volume-document.json`, 2026-12-08) : un DOCX de 480 132 caractères
+(6 059 paragraphes, près de la limite `MAX_TEXT_CHARS`) est analysé en 104 s, seul sur la
+machine ; l'export avec 6 965 décisions prend 0,6 s ; 6 790 corrections sont appliquées, 175
+écartées pour chevauchement (deux signalements sur le même passage, comportement prévu) ;
+le fichier produit garde ses 6 059 paragraphes. Mesure faite avec l'API hors conteneur et des
+moteurs sans limite de ressources : l'ordre de grandeur, pas une garantie.
+
+Ces mesures de charge datent d'avant le remplacement des bibliothèques Java de LanguageTool
+(2026-12-07). Comparaison des deux images dans les mêmes conditions (2 cœurs, 959 textes,
+`evaluation/perf_languagetool.py`, `evaluation/results/languagetool-bibliotheques-perf.json`) :
+15,3 s contre 16,7 s, latence p95 0,133 s contre 0,135 s, donc aucune dégradation mesurée.
+Elles n'ont pas été refaites avec une limite de mémoire totale de 8 Go ; la somme des limites
+des conteneurs (voir plus haut) borne la consommation.
+
 Lecture :
 - LanguageTool est le facteur limitant : à 80 utilisateurs actifs, il approche sa
   limite de 2 cœurs et la latence p95 dépasse la seconde.

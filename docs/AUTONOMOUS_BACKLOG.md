@@ -48,13 +48,13 @@ Preuves : `docs/AUTONOMOUS_STATE.md` (état courant) et `docs/historique/etat-au
 | 35 | P1 | IA locale : vérification ciblée, documents importés (asynchrone, progression, annulation) | F3 | ⏸ reporté (nouvelle fonction ; consigne du 2026-12-08 : stabilisation seulement) |
 | 36 | P1 | Style : suggestions localisées et facultatives (répétitions, pléonasmes, phrases longues…) | F4 | ⏸ reporté (nouvelle fonction) |
 | 37 | P1 | Documents : DOCX en modifications suivies, PPTX polices réelles, grande grille Excel, ODF, EPUB, EML | C2 | ⏸ reporté (nouvelles fonctions ; limites actuelles documentées dans FORMAT_SUPPORT) |
-| 38 | P1 | PDF et OCR : corrections multi-opérateurs, numérisations réalistes | D3, O | ⬜ |
-| 39 | P1 | Fidélité documentaire avancée (documents volumineux, formules, signatures) | C2 | ⬜ |
-| 40 | P1 | Revue UX/UI complète (Playwright, résolutions, plusieurs documents) | C3 | ⬜ |
-| 41 | P1 | Accessibilité : vérifications manuelles, critères RGAA vérifiés / à auditer | A1, A2 | ⬜ |
+| 38 | P1 | PDF et OCR : corrections multi-opérateurs, numérisations réalistes | D3, O | 🔶 multi-opérations annotées (testé) ; numérisations dégradées synthétiques testées ; numérisations réelles hors corpus (aucun document confidentiel collecté) |
+| 39 | P1 | Fidélité documentaire avancée (documents volumineux, formules, signatures) | C2 | ✅ volume mesuré ; formules et signatures : comportement testé et documenté |
+| 40 | P1 | Revue UX/UI complète (Playwright, résolutions, plusieurs documents) | C3 | ✅ 320 px testé ; 768–1920 px, clair/sombre revus (2026-12-08) |
+| 41 | P1 | Accessibilité : vérifications manuelles, critères RGAA vérifiés / à auditer | A1, A2 | ✅ `docs/ACCESSIBILITE.md` ; audit humain hors de portée de la boucle |
 | 42 | P1 | Authentification : révocation, désactivation, préférences et dictionnaire synchronisés | F1 | ⏸ reporté (nouvelles fonctions ; comportement actuel documenté) |
 | 43 | P1 | Sécurité : confinement sur Debian 13, documents malveillants, témoins réseau positifs/négatifs | S1, R3 | 🔶 témoins réseau et documents piégés faits ; Debian 13 réel à vérifier sur hôte |
-| 44 | P1 | Performances : 4 vCPU / 8 Go, profils standard, conversion, OCR, IA | E2 | ⬜ |
+| 44 | P1 | Performances : 4 vCPU / 8 Go, profils standard, conversion, OCR, IA | E2 | 🔶 4 vCPU mesuré, image LT corrigée sans régression, document de 480 000 caractères ; 8 Go borné par les limites, non mesuré |
 | 45 | P1 | Profils de déploiement, Portainer, Artifactory, opérations testées | E1 | ⬜ |
 | 46 | P1 | Licences et publication (LGPL, GPL, corpus, modèles, DSFR, polices), procédure de release locale | P2, P3 | 🔶 (sources copyleft : arbitrage) |
 | 47 | — | Audit final, `validate.sh --release`, `docs/RELEASE_REPORT_1.0.0.md` | E4, Z2 | ⬜ |

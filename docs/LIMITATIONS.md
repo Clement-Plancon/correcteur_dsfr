@@ -95,8 +95,10 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
 ## Accessibilité
 
 - Aucun audit RGAA n'a été réalisé : l'application est déclarée **non conforme**.
-  Des contrôles automatiques (axe) sont exécutés dans les tests de bout en bout,
-  ce qui ne remplace pas un audit.
+  Des contrôles automatiques (axe, clavier, affichage à 320 px, espacement du texte, titres)
+  sont exécutés dans les tests de bout en bout, ce qui ne remplace pas un audit ; le détail des
+  points vérifiés et de ceux qui exigent un examen humain (lecteurs d'écran notamment) est dans
+  `docs/ACCESSIBILITE.md`.
 
 ## Exploitation
 
