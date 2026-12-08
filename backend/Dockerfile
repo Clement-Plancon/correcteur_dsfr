@@ -24,7 +24,10 @@ COPY correcteur ./correcteur
 RUN --mount=type=secret,id=build_ca,required=false \
     if [ -s /run/secrets/build_ca ]; then export SSL_CERT_FILE=/run/secrets/build_ca; fi; \
     /opt/uv/bin/uv sync --frozen --no-dev --no-editable \
- && find /opt/venv -name '__pycache__' -prune -exec rm -rf {} +
+ && find /opt/venv -name '__pycache__' -prune -exec rm -rf {} + \
+ && /opt/venv/bin/python3 -I -c "from correcteur.linguistique.lexique import lexique; assert lexique().existe('maison')"
+# ↑ Base SQLite du lexique (moteur propre, ADR 0018) construite à la construction de l'image :
+#   lecture seule à l'exécution, aucun fichier écrit par l'API.
 
 FROM ${BASE_IMAGE}
 ARG VERSION=dev

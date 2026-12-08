@@ -18,7 +18,7 @@ from functools import lru_cache
 from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parent.parent / "data" / "lexique" / "lexique-fr.tsv.gz"
-VERSION_SCHEMA = "1"
+VERSION_SCHEMA = "1"  # schéma de la base (les analyses sont calculées à la lecture)
 
 MODES = {"infi", "ppre", "ppas", "ipre", "iimp", "ipsi", "ifut", "cond", "spre", "simp", "impe"}
 PERSONNES = {"1sg", "2sg", "3sg", "1pl", "2pl", "3pl", "1jsg", "1isg", "3pl!"}
@@ -54,9 +54,10 @@ def analyser_tags(lemme: str, tags: str) -> list[Analyse]:
         drapeaux = tete[2:]
         aux = ("a" if drapeaux[-1:] == "a" else "") + ("e" if drapeaux[-2:-1] == "e" else "")
         mode = next((m for m in mots if m in MODES), "")
-        pers = next((p for p in mots if p in PERSONNES), "") if mode not in ("ppas", "infi", "ppre") else ""
-        pers = {"1jsg": "1s", "1isg": "1s", "3pl!": "3p"}.get(pers, pers.replace("sg", "s").replace("pl", "p"))
-        out.append(Analyse(lemme, "VER", mode, genre, nombre, mode, pers, aux, tags))
+        pers_l = [p for p in mots if p in PERSONNES] if mode not in ("ppas", "infi", "ppre") else []
+        conv = {"1jsg": "1s", "1isg": "1s", "3pl!": "3p"}
+        for pers in dict.fromkeys(conv.get(p, p.replace("sg", "s").replace("pl", "p")) for p in pers_l) or [""]:
+            out.append(Analyse(lemme, "VER", mode, genre, nombre, mode, pers, aux, tags))
         if mode == "ppas" and "adj" in mots:
             out.append(Analyse(lemme, "ADJ", "ppas", genre, nombre, "", "", "", tags))
         return out

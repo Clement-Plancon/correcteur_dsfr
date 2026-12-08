@@ -78,8 +78,8 @@ def _overlap(a: Candidate, b: Candidate) -> bool:
 # Valeur par défaut ; ajustée d'après les mesures de docs/BENCHMARKS.md.
 PREFERRED_ENGINE: dict[Category, tuple[str, ...]] = {
     Category.ORTHOGRAPHE: ("grammalecte", "languagetool"),
-    Category.GRAMMAIRE: ("grammalecte", "languagetool", "regles"),
-    Category.CONJUGAISON: ("grammalecte", "languagetool", "regles"),
+    Category.GRAMMAIRE: ("grammalecte", "languagetool", "propre", "regles"),
+    Category.CONJUGAISON: ("grammalecte", "languagetool", "propre", "regles"),
     Category.TYPOGRAPHIE: ("grammalecte", "languagetool", "regles"),
     Category.STYLE: ("languagetool", "grammalecte"),
     Category.TERMINOLOGIE: ("dictionnaires",),

@@ -44,6 +44,13 @@ P3 — Recommandations typographiques facultatives présentées comme suggestion
      conseillée avant « car » ou « mais », ou déconseillée avant « et ». Ces
      propositions restent affichées, sans être comptées comme des fautes.
 
+P7 — Mots inconnus, analyse lexicale (moteur propre, ADR 0018) : un mot inconnu des moteurs
+     formé d'un préfixe savant et d'un mot attesté (« autoconfiguration ») ou de mots attestés
+     reliés par un trait d'union est une formation régulière ; un mot inconnu dont aucune
+     proposition proche (au plus deux modifications) n'est un mot fréquent du lexique est
+     probablement un nom propre, un terme technique ou un mot étranger. Dans les deux cas, le
+     signalement devient une suggestion « à vérifier » (voir linguistique/inconnus.py).
+
 P6 — Participe passé d'un verbe pronominal à complément indirect (« ils se sont
      parlé », « elles se sont téléphoné ») : invariable. Une proposition d'accord
      faite par un moteur est retirée (règle grammaticale, voir regles.py, R8).
@@ -59,7 +66,7 @@ from .categories import Classification
 from .merge import Candidate
 from .regles import invariable_participle
 
-ENABLED = {"P1": True, "P1b": True, "P1c": True, "P2": True, "P3": True, "P5": True, "P6": True}
+ENABLED = {"P1": True, "P1b": True, "P1c": True, "P2": True, "P3": True, "P5": True, "P6": True, "P7": True}
 CASCADE_WINDOW = 25
 _SENT_END = re.compile(r"[.!?…]\s")
 _UPPER = re.compile(r"^[A-ZÀ-ÖØ-Þ]{2,10}s?$")
@@ -165,6 +172,21 @@ def _reclassify_unknown(text: str, c: Candidate, multi: bool) -> None:
           and not w.endswith(_FRENCH_ENDINGS)):
         c.cls = Classification(Category.ORTHOGRAPHE, "Mot inconnu (un seul moteur)", Kind.SUGGESTION,
                                Severity.INFORMATION)
+    if ENABLED["P7"] and c.cls.kind == Kind.ERREUR:
+        from ..linguistique.inconnus import derive_valide, faute_vraisemblable, suggestions_lexique
+
+        propres = list(suggestions_lexique(w)) if " " not in w else []
+        if propres and not faute_vraisemblable(w, c.replacements[:1]):
+            # Propositions du lexique (fréquence) en tête quand celle des moteurs n'est pas un mot fréquent.
+            c.replacements = propres + [r for r in c.replacements if r not in propres]
+        if faute_vraisemblable(w, c.replacements, distance_max=1):
+            pass  # proposition fréquente à une modification : faute probable (« comission »)
+        elif derive_valide(w):
+            c.cls = Classification(Category.ORTHOGRAPHE, "Formation régulière (à vérifier)", Kind.SUGGESTION,
+                                   Severity.INFORMATION)
+        elif not faute_vraisemblable(w, c.replacements):
+            c.cls = Classification(Category.ORTHOGRAPHE, "Mot inconnu (à vérifier)", Kind.SUGGESTION,
+                                   Severity.INFORMATION)
 
 
 def apply_policy(text: str, cands: list[Candidate], active_engines: set[str]) -> list[Candidate]:

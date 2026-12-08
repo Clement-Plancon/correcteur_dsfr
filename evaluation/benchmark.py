@@ -53,6 +53,9 @@ CONFIGS = {
     "union": {"engines": ["languagetool", "grammalecte"], "merge_strategy": "brute"},
     "fusion": {"engines": ["languagetool", "grammalecte"], "merge_strategy": "union"},
     "optimisee": {"engines": ["languagetool", "grammalecte"], "merge_strategy": "optimisee"},
+    # Moteur propre (ADR 0018) : seul (avec les règles R1–R11), puis avec les deux moteurs.
+    "propre": {"engines": ["propre"], "merge_strategy": "optimisee"},
+    "complete": {"engines": ["languagetool", "grammalecte", "propre"], "merge_strategy": "optimisee"},
 }
 OBJECTIVE = {"orthographe", "grammaire", "conjugaison", "typographie"}
 
@@ -235,7 +238,15 @@ async def main() -> None:
                     help="reel : erreurs humaines réelles (étiquette « humain ») ; synthetique : le reste")
     ap.add_argument("--sans-regles", action="store_true",
                     help="désactiver les règles complémentaires R1 à R11 (mesure de la politique seule)")
+    ap.add_argument("--desactiver", default="", help="règles de politique à désactiver (ex. P7) pour comparaison")
     args = ap.parse_args()
+    if args.desactiver:
+        from correcteur.orchestrator import policy
+        for r in args.desactiver.split(","):
+            policy.ENABLED[r] = False
+        report_desactive = args.desactiver
+    else:
+        report_desactive = ""
     if args.sans_regles:
         from correcteur.orchestrator import regles
         regles.scan = lambda text: []
@@ -246,7 +257,8 @@ async def main() -> None:
     gl_url = os.environ.get("GRAMMALECTE_URL", "http://127.0.0.1:8082")
     report = {"split": args.split, "sous_corpus": args.sous_corpus, "profile": args.profile, "date": time.strftime("%Y-%m-%d"),
               "machine": {"cpu": os.cpu_count(), "platform": platform.platform(), "python": platform.python_version()},
-              "regles_complementaires": not args.sans_regles, "configs": {}}
+              "regles_complementaires": not args.sans_regles,
+              "politique_desactivee": report_desactive, "configs": {}}
     dump: dict[str, dict] = {}
     async with httpx.AsyncClient(trust_env=False) as client:
         lt = LanguageToolEngine(lt_url, client)

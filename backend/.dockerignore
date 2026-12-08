@@ -4,3 +4,4 @@
 .ruff_cache
 tests
 *.sqlite3*
+*.sqlite

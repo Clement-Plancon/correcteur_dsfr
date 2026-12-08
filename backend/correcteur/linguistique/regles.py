@@ -1,0 +1,622 @@
+"""Règles du moteur linguistique propre (accords, conjugaison, homophones grammaticaux).
+
+Chaque règle travaille sur une phrase analysée (jetons, étiquette grammaticale choisie par
+l'étiqueteur, lectures morphologiques du lexique). Principe commun : ne signaler que lorsque
+**aucune** lecture du mot n'est compatible avec le contexte, et proposer des formes tirées du
+lexique (jamais construites par des suffixes). Les cas ambigus sont ignorés (abstention).
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Iterator
+from dataclasses import dataclass
+
+from .analyse import Mot, Phrase
+from .etiqueteur import lectures
+from .lexique import Analyse, lexique
+
+
+@dataclass(slots=True)
+class Signalement:
+    debut: int
+    fin: int
+    propositions: list[str]
+    regle: str
+    categorie: str  # grammaire, conjugaison
+    sous_categorie: str
+    message: str
+
+
+def _casse(src: str, repl: str) -> str:
+    return repl[:1].upper() + repl[1:] if src[:1].isupper() else repl
+
+
+def _proches(orig: str, xs: list[str]) -> list[str]:
+    """Propositions triées par ressemblance avec la forme écrite (stable)."""
+    from difflib import SequenceMatcher
+
+    return sorted(xs, key=lambda x: -SequenceMatcher(None, orig.lower(), x.lower()).ratio())
+
+
+def _uniq(xs: list[str]) -> list[str]:
+    out: list[str] = []
+    for x in xs:
+        if x and x not in out:
+            out.append(x)
+    return out
+
+
+SUJETS = {"je": "1s", "j'": "1s", "tu": "2s", "il": "3s", "elle": "3s", "on": "3s", "nous": "1p",
+          "vous": "2p", "ils": "3p", "elles": "3p"}
+GENRE_SUJET = {"il": "m", "ils": "m", "elle": "f", "elles": "f"}
+CLITIQUES = {"ne", "n'", "me", "m'", "te", "t'", "se", "s'", "le", "la", "l'", "les", "lui", "leur", "y",
+             "en", "nous", "vous"}
+ADVERBES_INSERES = {"pas", "plus", "jamais", "déjà", "bien", "toujours", "souvent", "beaucoup", "trop",
+                    "encore", "aussi", "rien", "guère", "point", "vraiment", "tout", "mal", "peu", "longtemps",
+                    "enfin", "ensuite", "même", "presque", "parfois", "rarement", "également", "seulement",
+                    "certainement", "probablement", "sans", "doute"}
+NOMBRES = {"deux", "trois", "quatre", "cinq", "six", "sept", "huit", "neuf", "dix", "onze", "douze",
+           "quinze", "vingt", "trente", "quarante", "cinquante", "soixante", "cent", "mille",
+           "plusieurs", "quelques", "maints", "divers", "différents", "nombreux", "nombreuses"}
+
+
+def _nombre_det(m: Mot) -> str:
+    """Nombre imposé par un déterminant (« s », « p ») ou « » s'il n'en impose pas."""
+    if m.bas in NOMBRES:
+        return "p"
+    if m.upos not in ("DET", "NUM") and m.bas not in ("les", "des", "ces", "mes", "tes", "ses", "nos", "vos"):
+        return ""
+    if m.bas in ("leur", "l'", "quelque", "nul", "nulle", "chaque"):  # « leur » : leur/leurs ambigu
+        return "s" if m.bas in ("chaque",) else ""
+    nb = {a.nombre for a in m.lect("DET")}
+    if nb == {"s"}:
+        return "s"
+    if nb == {"p"}:
+        return "p"
+    return ""
+
+
+def _genre_det(m: Mot) -> str:
+    g = {a.genre for a in m.lect("DET")}
+    if g == {"m"}:
+        return "m"
+    if g == {"f"}:
+        return "f"
+    return ""
+
+
+def _nom(m: Mot | None) -> bool:
+    return (m is not None and m.upos == "NOUN" and m.jeton.genre == "mot" and not m.texte[:1].isupper()
+            and bool(m.lect("NOM")) and "-" not in m.texte)
+
+
+def _adjectif(m: Mot | None) -> bool:
+    return (m is not None and m.upos == "ADJ" and not m.texte[:1].isupper() and bool(m.lect("ADJ"))
+            and "-" not in m.texte)
+
+
+def _accepte(lects: list[Analyse], nombre: str = "", genre: str = "") -> bool:
+    for a in lects:
+        if nombre and a.nombre not in (nombre, "i", ""):
+            continue
+        if genre and a.genre not in (genre, "e", ""):
+            continue
+        return True
+    return False
+
+
+def _flechir(m: Mot, cat: str, nombre: str = "", genre: str = "") -> list[str]:
+    lx = lexique()
+    out: list[str] = []
+    for lemme in dict.fromkeys(a.lemme for a in m.lect(cat)):
+        gen = genre or next((a.genre for a in m.lect(cat) if a.lemme == lemme and a.genre in ("m", "f")), "")
+        out += lx.flechir(lemme, cat, genre=gen, nombre=nombre)
+    return _proches(m.texte, _uniq([_casse(m.texte, f) for f in out if f.lower() != m.bas]))
+
+
+# --- G1 : accord en nombre déterminant – nom -----------------------------------------------
+def g1_det_nom(ph: Phrase) -> Iterator[Signalement]:
+    for i, d in enumerate(ph.mots):
+        n = ph[i + 1]
+        nb = _nombre_det(d)
+        if not nb or not _nom(n):
+            continue
+        assert n is not None
+        if _accepte(n.lect("NOM"), nombre=nb):
+            continue
+        prec = ph[i - 1]
+        if prec is not None and prec.bas in SUJETS or d.bas in ("son", "sa", "ses", "ces") and n.lect("VER"):
+            continue  # « ils son partis », « les acquis son inscrits » : homophone (G6), pas un déterminant
+        suiv = ph[i + 2]
+        if suiv is not None and (suiv.texte in ("-", "(") or suiv.bas in ("de", "d'") and nb == "p" and d.bas == "des"):
+            continue
+        props = _flechir(n, "NOM", nombre=nb)
+        if not props:
+            continue
+        yield Signalement(n.debut, n.fin, props[:3], "G1_DET_NOM", "grammaire", "Accords en genre et en nombre",
+                          f"Le nom s'accorde en nombre avec le déterminant « {d.texte} ».")
+
+
+# --- G2 : accord de l'adjectif épithète (avant ou après le nom) -------------------------------
+def g2_adj(ph: Phrase) -> Iterator[Signalement]:
+    for i, d in enumerate(ph.mots):
+        nb = _nombre_det(d)
+        if not nb:
+            continue
+        # DET (ADJ){0,2} NOM (ADJ)? : le nom est le premier nom après au plus deux adjectifs.
+        k = i + 1
+        while k <= i + 2 and _adjectif(ph[k]):
+            k += 1
+        n = ph[k]
+        if not _nom(n):
+            continue
+        assert n is not None
+        if not _accepte(n.lect("NOM"), nombre=nb):
+            continue  # désaccord déterminant–nom : traité par G1
+        genres = {x.genre for x in n.lect("NOM") if _accepte([x], nombre=nb)}
+        gd = _genre_det(d)
+        genre = gd if gd else (genres.pop() if len(genres) == 1 and genres <= {"m", "f"} else "")
+        if gd and genres and gd not in genres and "e" not in genres:
+            continue  # désaccord de genre déterminant–nom : ambigu
+        adjs = [ph.mots[j] for j in range(i + 1, k)]
+        apres, suite = ph[k + 1], ph[k + 2]
+        # Adjectif postposé, sauf complément ou coordination possibles (« de couleurs rouges », « et »)
+        if _adjectif(apres) and not (suite is not None and (suite.bas in ("de", "d'", "et", "ou")
+                                                              or suite.upos in ("NOUN", "ADJ"))):
+            adjs.append(apres)
+        for a in adjs:
+            ok_nb = _accepte(a.lect("ADJ"), nombre=nb)
+            ok_g = not genre or _accepte(a.lect("ADJ"), nombre=nb, genre=genre)
+            if ok_nb and ok_g:
+                continue
+            props = _flechir(a, "ADJ", nombre=nb, genre=genre)
+            if not props:
+                continue
+            yield Signalement(a.debut, a.fin, props[:3], "G2_ADJ", "grammaire", "Accords en genre et en nombre",
+                              f"L'adjectif s'accorde avec le nom « {n.texte} ».")
+
+
+# --- G3 : accord sujet (pronom personnel) – verbe ---------------------------------------------
+def _sujet_pronom(ph: Phrase, i: int) -> tuple[int, str] | None:
+    """Si le mot i est un verbe conjugué précédé d'un pronom sujet (clitiques permis), (index, pronom)."""
+    j = i - 1
+    while j >= 0 and ph.mots[j].bas in CLITIQUES and ph.mots[j].bas not in ("nous", "vous"):
+        j -= 1
+    if j < 0:
+        return None
+    s = ph.mots[j]
+    if s.bas not in SUJETS:
+        return None
+    if s.bas in ("nous", "vous", "elle", "elles", "lui"):
+        p = ph[j - 1]
+        # « avec elle », « il nous parle » : pas un sujet
+        if p is not None and (p.upos in ("ADP", "VERB", "AUX", "PRON") or p.bas in SUJETS or p.bas in CLITIQUES):
+            return None
+    p = ph[j - 1]
+    if p is not None and (p.texte.startswith("-") or p.bas in ("que", "qu'") and s.bas in ("il", "elle", "on")
+                          and ph[j - 2] is not None and ph.mots[j - 2].bas in ("ce", "c'")):
+        return None
+    return j, s.bas
+
+
+def g3_sujet_verbe(ph: Phrase) -> Iterator[Signalement]:
+    for i, v in enumerate(ph.mots):
+        if v.upos not in ("VERB", "AUX") or v.texte[:1].isupper():
+            continue
+        vl = v.lect("VER")
+        if not vl or not any(a.est_verbe_conjugue for a in vl):
+            continue
+        r = _sujet_pronom(ph, i)
+        if r is None:
+            continue
+        j, pron = r
+        pers = SUJETS[pron]
+        if any(a.personne == pers for a in vl if a.est_verbe_conjugue):
+            continue
+        if (pron in ("nous", "vous") and any(a.personne in ("3s", "3p") for a in vl) and j > 0
+                and ph.mots[j - 1].upos not in ("PUNCT", "CCONJ", "SCONJ")):
+            continue  # « vous » complément possible (« qui vous parle »)
+        lx = lexique()
+        props: list[str] = []
+        for a in vl:
+            if a.est_verbe_conjugue:
+                props += lx.flechir(a.lemme, "VER", mode=a.mode, personne=pers)
+        props = _proches(v.texte, _uniq([f for f in props if f.lower() != v.bas]))
+        if not props:
+            continue
+        s_ = ph.mots[j]
+        autre = {"il": "ils", "ils": "il", "elle": "elles", "elles": "elle"}.get(pron)
+        if autre and j == i - 1 and any(a.personne == SUJETS[autre] for a in vl if a.est_verbe_conjugue):
+            # « Il partirent » : le pronom ou le verbe peut être fautif.
+            sep = texte_entre = " " * (v.debut - s_.fin)
+            yield Signalement(s_.debut, v.fin, [f"{s_.texte}{sep}{props[0]}", f"{_casse(s_.texte, autre)}{texte_entre}{v.texte}"],
+                              "G3_SUJET_VERBE", "grammaire", "Accord du verbe",
+                              f"Le verbe s'accorde avec son sujet « {s_.texte} ».")
+            continue
+        yield Signalement(v.debut, v.fin, props[:3], "G3_SUJET_VERBE", "grammaire", "Accord du verbe",
+                          f"Le verbe s'accorde avec son sujet « {ph.mots[j].texte} ».")
+
+
+# --- G4 : auxiliaire suivi d'un infinitif ou d'une forme conjuguée → participe passé ------------
+def _aux(m: Mot) -> str:
+    if m.upos not in ("AUX", "VERB"):
+        return ""
+    for a in m.lect("VER"):
+        if a.lemme in ("avoir", "être") and a.est_verbe_conjugue:
+            return a.lemme
+    return ""
+
+
+def g4_aux_participe(ph: Phrase) -> Iterator[Signalement]:
+    for i, x in enumerate(ph.mots):
+        aux = _aux(x)
+        if not aux:
+            continue
+        k = i + 1
+        while ph[k] is not None and ph.mots[k].bas in ADVERBES_INSERES:
+            k += 1
+        v = ph[k]
+        if v is None or v.texte[:1].isupper() or not v.bas.endswith(("er", "ez", "ais", "ait", "aient")):
+            continue
+        lect = v.lect("VER") or ()
+        if not lect or any(a.mode == "ppas" for a in lect) or v.lect("NOM") or v.lect("ADJ"):
+            continue
+        if aux == "être" and not any(a.mode == "infi" for a in lect):
+            continue
+        if ph[k + 1] is not None and ph.mots[k + 1].bas in ("-", "à"):
+            continue
+        lx = lexique()
+        lemmes = dict.fromkeys(a.lemme for a in lect if a.mode in ("infi", "ipre", "iimp", "impe"))
+        props: list[str] = []
+        for lemme in lemmes:
+            if not lemme.endswith("er") or lemme in ("avoir", "être"):
+                continue
+            props += lx.flechir(lemme, "VER", mode="ppas", genre="m", nombre="s")
+        props = _uniq(props)
+        if not props:
+            continue
+        yield Signalement(v.debut, v.fin, props[:2], "G4_AUX_PARTICIPE", "conjugaison", "Participes passés",
+                          f"Après l'auxiliaire « {x.texte} », le verbe se met au participe passé.")
+
+
+# --- G5 : préposition ou semi-auxiliaire suivi d'un participe en -é → infinitif ----------------
+PREP_INF = {"de", "d'", "à", "pour", "sans", "afin", "avant", "après"}
+MODAUX = {"pouvoir", "devoir", "vouloir", "falloir", "aller", "savoir", "faire", "laisser", "venir", "sembler",
+          "paraître", "oser", "préférer", "aimer", "espérer", "compter"}
+
+
+def g5_infinitif(ph: Phrase) -> Iterator[Signalement]:
+    for i, x in enumerate(ph.mots):
+        v = ph[i + 1]
+        if v is None or v.texte[:1].isupper() or not v.bas.endswith(("é", "ez")):
+            continue
+        lect = v.lect("VER")
+        if not lect or v.lect("NOM") or v.upos not in ("VERB", "ADJ"):
+            continue
+        declencheur = ""
+        if x.bas in PREP_INF and x.upos in ("ADP", "SCONJ"):
+            if x.bas == "à" and ph[i - 1] is not None and ph.mots[i - 1].upos in ("NOUN", "PROPN", "PRON"):
+                continue  # « Dumas à créé » : confusion à / a (G6)
+            if x.bas in ("de", "d'") and (ph[i - 1] is None or ph.mots[i - 1].upos not in ("VERB", "ADJ", "NOUN")):
+                continue
+            if x.bas in ("avant", "après") and (ph[i + 2] is None or ph.mots[i + 2].bas != "de"):
+                pass
+            declencheur = x.texte
+        elif x.upos in ("VERB", "AUX") and any(a.lemme in MODAUX and a.est_verbe_conjugue for a in x.lect("VER")):
+            if any(a.lemme in ("aller", "venir", "faire", "laisser") for a in x.lect("VER")) and v.bas.endswith("é"):
+                # « il est allé », « fait » + participe : seulement si le modal n'est pas lui-même un participe
+                pass
+            declencheur = x.texte
+        if not declencheur:
+            continue
+        lemmes = [a.lemme for a in lect if a.mode in ("ppas", "ipre", "impe") and a.lemme.endswith("er")]
+        if not lemmes:
+            continue
+        if v.bas.endswith("é") and x.bas in ("de", "d'", "à") and v.lect("ADJ"):
+            # « digne d'être aimé », « prêt à l'emploi » : participe adjectif possible après « de » / « à »
+            # seulement si le mot précédent appelle un infinitif (verbe conjugué).
+            p = ph[i - 1]
+            if p is None or p.upos not in ("VERB", "AUX"):
+                continue
+        props = _uniq([lm for lm in dict.fromkeys(lemmes) if lexique().existe(lm)])
+        if not props:
+            continue
+        yield Signalement(v.debut, v.fin, props[:2], "G5_INFINITIF", "conjugaison", "Infinitif",
+                          f"Après « {declencheur} », le verbe se met à l'infinitif.")
+
+
+# --- G6 : homophones grammaticaux à contexte sûr ----------------------------------------------
+def g6_homophones(ph: Phrase) -> Iterator[Signalement]:
+    m = ph.mots
+    for i, x in enumerate(m):
+        p, s = ph[i - 1], ph[i + 1]
+        b = x.bas
+        sig = None
+        # Pronom sujet + « son » / « on » / « à » / « peu »
+        if p is not None and p.bas in ("ils", "elles") and b in ("son", "on") and (p.i == 0 or ph.mots[p.i - 1].upos != "ADP"):
+            sig = ("sont" if b == "son" else "ont", "Après le pronom sujet, il faut le verbe.")
+        elif p is not None and p.bas in ("il", "elle", "on") and b == "à" and (p.i == 0 or ph.mots[p.i - 1].upos != "ADP"):
+            sig = ("a", "Après le pronom sujet, il faut le verbe « avoir » : « a ».")
+        elif p is not None and p.bas in ("il", "elle", "on") and b == "peu" and (p.i == 0 or ph.mots[p.i - 1].upos != "ADP"):
+            sig = ("peut", "Après le pronom sujet, il faut le verbe « pouvoir » : « peut ».")
+        elif p is not None and p.bas in ("je", "tu") and b == "peu":
+            sig = ("peux", "Après le pronom sujet, il faut le verbe « pouvoir » : « peux ».")
+        elif b == "peut" and p is not None and (p.bas in ("un", "très", "trop", "si", "assez", "bien", "fort")
+                                                or p.bas in ("a", "avait", "aura") and s is not None and s.bas in ("de", "d'")):
+            sig = ("peu", "« Peu » (adverbe de quantité) et non « peut » (verbe pouvoir).")
+        # « à » devant un participe passé : auxiliaire « a » (« la chaîne à changé »)
+        elif (b == "à" and s is not None and s.lect("VER") and all(a.mode == "ppas" for a in s.lect("VER"))
+              and not s.lect("NOM") and s.bas.endswith(("é", "i", "u", "it", "is")) and p is not None
+              and p.upos in ("NOUN", "PROPN", "PRON") and p.bas not in ("qui", "que", "quoi")):
+            sig = ("a", "Devant un participe passé, il faut l'auxiliaire « avoir » : « a ».")
+        # leur + nom pluriel → leurs ; leurs + verbe conjugué → leur
+        elif b == "leur" and _nom(s) and s is not None and not _accepte(s.lect("NOM"), nombre="s"):
+            sig = ("leurs", "Devant un nom pluriel, le déterminant possessif s'écrit « leurs ».")
+        elif (b == "leurs" and s is not None and s.upos in ("VERB", "AUX") and any(a.est_verbe_conjugue for a in s.lect("VER"))
+              and not s.lect("NOM") and p is not None and (p.bas in SUJETS or p.bas in ("ne", "n'"))):
+            sig = ("leur", "Devant un verbe, le pronom « leur » est invariable.")
+        # quand / quant à
+        elif b == "quand" and s is not None and s.bas in ("à", "au", "aux"):
+            sig = ("quant", "On écrit « quant à » (en ce qui concerne).")
+        # tout / tous devant un déterminant pluriel
+        elif b == "tout" and s is not None and s.bas in ("les", "ces", "mes", "tes", "ses", "nos", "vos", "leurs"):
+            sig = ("tous", "Devant un déterminant pluriel masculin ou épicène, « tout » s'accorde : « tous ».")
+        # se / ce devant un relatif
+        elif b == "se" and s is not None and s.bas in ("qui", "que", "qu'", "dont", "quoi"):
+            sig = ("ce", "Devant un pronom relatif, on écrit le démonstratif « ce ».")
+        # ce + verbe conjugué après un pronom sujet : « il ce lave »
+        elif (b == "ce" and p is not None and p.bas in ("il", "elle", "on", "ils", "elles") and s is not None
+              and s.upos in ("VERB", "AUX") and any(a.est_verbe_conjugue for a in s.lect("VER")) and not s.lect("NOM")
+              and not any(a.lemme == "être" for a in s.lect("VER"))):
+            sig = ("se", "Devant un verbe pronominal, on écrit le pronom réfléchi « se ».")
+        # ça / sa
+        elif b == "ça" and _nom(s) and s is not None and not s.lect("VER"):
+            sig = ("sa", "Devant un nom, on écrit le déterminant possessif « sa ».")
+        if sig:
+            yield Signalement(x.debut, x.fin, [_casse(x.texte, sig[0])], "G6_HOMOPHONES", "grammaire",
+                              "Homophones", sig[1])
+
+
+# --- G7 : nom au singulier après un nom ou un adverbe de quantité ------------------------------
+QUANTITE = {"nombre", "ensemble", "multitude", "foule", "série", "milliers", "millions", "centaines",
+            "dizaines", "douzaines", "milliards", "majorité", "plupart", "beaucoup", "trop", "combien", "nombreux",
+            "tas", "quantité", "quantités", "plusieurs", "liste", "collection"}
+
+
+def g7_quantite(ph: Phrase) -> Iterator[Signalement]:
+    for i, q in enumerate(ph.mots):
+        if q.bas not in QUANTITE:
+            continue
+        de, n = ph[i + 1], ph[i + 2]
+        if n is not None and n.bas == "personne" and n.upos == "PRON":  # « nombre de personne » : nom
+            n = Mot(n.jeton, "NOUN", lectures(n.texte, "NOUN"), n.i)
+        if de is None or de.bas not in ("de", "d'", "des") or not _nom(n):
+            continue
+        assert n is not None
+        if q.bas in ("ensemble",) and (ph[i - 1] is None or ph.mots[i - 1].bas not in ("un", "une", "le", "la", "l'", "grand", "petit")):
+            continue
+        if q.bas in ("beaucoup", "trop", "combien", "quantité", "quantités", "tas", "plupart") and q.bas != "plupart":
+            continue  # noms non comptables possibles (« beaucoup de patience »)
+        if _accepte(n.lect("NOM"), nombre="p"):
+            continue
+        suiv = ph[i + 3]
+        if suiv is not None and suiv.texte in ("-",):
+            continue
+        props = _flechir(n, "NOM", nombre="p")
+        if props:
+            yield Signalement(n.debut, n.fin, props[:2], "G7_QUANTITE", "grammaire", "Accords en genre et en nombre",
+                              f"Après « {q.texte} {de.texte} », le nom se met au pluriel.")
+
+
+# --- G8 : nom et adjectif voisins de nombres opposés, sans déterminant -------------------------
+def g8_nom_adj(ph: Phrase) -> Iterator[Signalement]:
+    for i, n in enumerate(ph.mots):
+        a = ph[i + 1]
+        if not _nom(n) or a is None or a.texte[:1].isupper() or not (a.lect("ADJ")) or a.upos not in ("ADJ", "VERB"):
+            continue
+        p = ph[i - 1]
+        if p is None or p.bas not in ("de", "d'", "en", "à", "sans", "par", "pour", "avec"):
+            continue
+        s2 = ph[i + 2]
+        if s2 is not None and s2.jeton.genre == "mot" and s2.upos not in ("ADP", "CCONJ", "PUNCT", "SCONJ", "ADP+DET"):
+            continue
+        if s2 is not None and s2.bas in ("et", "ou"):
+            continue
+        nb_n = {x.nombre for x in n.lect("NOM")}
+        nb_a = {x.nombre for x in a.lect("ADJ")}
+        if "i" in nb_n or "i" in nb_a or len(nb_n) != 1 or len(nb_a) != 1 or nb_n == nb_a:
+            continue
+        nb = nb_a.pop()
+        tete = ph[i - 2]
+        if tete is not None and tete.lect("NOM") and _accepte(tete.lect("NOM"), nombre=nb):
+            continue  # l'adjectif peut qualifier le nom tête (« éléments d'actif amortis »)
+        noms = _flechir(n, "NOM", nombre=nb)
+        genre = next((x.genre for x in n.lect("NOM") if x.genre in ("m", "f")), "")
+        adjs = _flechir(a, "ADJ", nombre=nb_n.pop(), genre=genre)
+        if not noms or not adjs:
+            continue
+        espace = ph.mots[i + 1].debut - n.fin
+        sep = " " * espace
+        props = [f"{noms[0]}{sep}{a.texte}", f"{n.texte}{sep}{adjs[0]}"]
+        yield Signalement(n.debut, a.fin, props, "G8_NOM_ADJ", "grammaire", "Accords en genre et en nombre",
+                          "Le nom et l'adjectif qui le qualifie doivent être au même nombre.")
+
+
+# --- G9 : accord du verbe avec un sujet nominal (début de proposition) ou l'antécédent de « qui » --
+COLLECTIFS = QUANTITE | {"partie", "moitié", "totalité", "reste", "tiers", "quart", "couple", "famille", "équipe",
+                         "peuple", "population", "personne", "infinité", "poignée", "dizaine", "centaine",
+                         "millier", "million", "milliard", "type", "sorte", "genre", "espèce"}
+DEBUT_PROP = {",", ";", ":", "mais", "car", "puis", "donc", "or", "(", "«"}  # « et » : sujets coordonnés
+
+
+def _verbe_fini(m: Mot | None) -> bool:
+    return (m is not None and m.upos in ("VERB", "AUX") and not m.texte[:1].isupper() and not m.lect("NOM")
+            and not m.lect("ADJ") and any(a.est_verbe_conjugue for a in m.lect("VER")))
+
+
+def _accord_verbe(v: Mot, nb: str) -> list[str]:
+    pers = "3s" if nb == "s" else "3p"
+    vl = [a for a in v.lect("VER") if a.est_verbe_conjugue]
+    if not vl or any(a.personne == pers for a in vl):
+        return []
+    lx = lexique()
+    props: list[str] = []
+    for a in vl:
+        if a.personne in ("3s", "3p"):
+            props += lx.flechir(a.lemme, "VER", mode=a.mode, personne=pers)
+    return _proches(v.texte, _uniq([f for f in props if f.lower() != v.bas]))
+
+
+def g9_sujet_nominal(ph: Phrase) -> Iterator[Signalement]:
+    m = ph.mots
+    for i, d in enumerate(m):
+        nb = _nombre_det(d)
+        if not nb or d.upos != "DET":
+            continue
+        p = ph[i - 1]
+        debut = p is None or p.bas in DEBUT_PROP
+        n = ph[i + 1]
+        if not _nom(n):
+            continue
+        assert n is not None
+        if n.bas in COLLECTIFS or not _accepte(n.lect("NOM"), nombre=nb) or "i" in {x.nombre for x in n.lect("NOM")}:
+            continue
+        k = i + 2
+        while _adjectif(ph[k]) and _accepte(ph.mots[k].lect("ADJ"), nombre=nb):
+            k += 1
+        x = ph[k]
+        if x is None:
+            continue
+        if x.bas == "qui":
+            # Antécédent de « qui » : le groupe nominal ne doit pas être lui-même complément d'un nom.
+            if p is not None and p.bas in ("de", "d'", "des", "du"):
+                continue
+            v = ph[k + 1]
+            if not _verbe_fini(v):
+                continue
+            assert v is not None
+            props = _accord_verbe(v, nb)
+            if props:
+                yield Signalement(v.debut, v.fin, props[:3], "G9_SUJET_NOMINAL", "grammaire", "Accord du verbe",
+                                  f"Le verbe s'accorde avec l'antécédent de « qui » : « {n.texte} ».")
+            continue
+        if not debut:
+            continue
+        # Complément du nom facultatif : de/du/des/d' + (DET)? NOM (ADJ)?
+        if x.bas in ("de", "d'", "du", "des"):
+            k2 = k + 1
+            if ph[k2] is not None and ph.mots[k2].upos == "DET":
+                k2 += 1
+            if not (_nom(ph[k2]) or (ph[k2] is not None and ph.mots[k2].upos == "PROPN")):
+                continue
+            k2 += 1
+            if _adjectif(ph[k2]):
+                k2 += 1
+            x = ph[k2]
+        v = x
+        if not _verbe_fini(v):
+            continue
+        assert v is not None
+        props = _accord_verbe(v, nb)
+        if props:
+            yield Signalement(v.debut, v.fin, props[:3], "G9_SUJET_NOMINAL", "grammaire", "Accord du verbe",
+                              f"Le verbe s'accorde avec son sujet « {d.texte} {n.texte} ».")
+
+
+# --- G10 : verbe conjugué après un semi-auxiliaire ou une préposition → infinitif ----------------
+def g10_infinitif_conjugue(ph: Phrase) -> Iterator[Signalement]:
+    for i, x in enumerate(ph.mots):
+        j = i + 1
+        declencheur = ""
+        if x.upos in ("VERB", "AUX") and any(a.lemme in MODAUX - {"aller", "venir"} and a.est_verbe_conjugue
+                                             for a in x.lect("VER")):
+            declencheur = x.texte
+        elif x.bas in ("pour", "sans", "afin") or (x.bas in ("à", "de", "d'") and ph[i - 1] is not None
+                                                     and ph.mots[i - 1].upos in ("VERB", "AUX")):
+            declencheur = x.texte
+            while ph[j] is not None and ph.mots[j].bas in ("le", "la", "l'", "les", "se", "s'", "y", "en", "lui",
+                                                          "leur", "me", "m'", "te", "t'", "nous", "vous"):
+                j += 1
+        if not declencheur:
+            continue
+        v = ph[j]
+        if v is None or v.upos not in ("VERB", "AUX") or v.texte[:1].isupper() or v.lect("NOM"):
+            continue
+        lect = v.lect("VER")
+        if not lect or any(a.mode == "infi" for a in lect):
+            continue
+        if any(a.cat == "ADJ" and a.sous != "ppas" for a in v.lectures):
+            continue
+        if any(a.mode == "ppas" for a in lect) and not v.bas.endswith(("é", "és", "ée", "ées")):
+            continue  # « il faut fini » rare ; participes irréguliers ambigus
+        if x.upos in ("VERB", "AUX") and any(a.mode == "ppas" for a in lect):
+            continue  # « fait » + participe : « il a fait fait » rare, « laissé tombé »… traités par G5
+        props = _uniq([a.lemme for a in lect])
+        props = [p for p in props if lexique().existe(p)]
+        if not props:
+            continue
+        yield Signalement(v.debut, v.fin, props[:2], "G10_INFINITIF", "conjugaison", "Infinitif",
+                          f"Après « {declencheur} », le verbe se met à l'infinitif.")
+
+
+# --- G11 : infinitif en -er employé comme participe (« éditer par », « qui piller ») -------------
+def g11_infinitif_participe(ph: Phrase) -> Iterator[Signalement]:
+    for i, v in enumerate(ph.mots):
+        if v.upos not in ("VERB",) or not v.bas.endswith("er") or v.texte[:1].isupper() or v.lect("NOM") or v.lect("ADJ"):
+            continue
+        lect = v.lect("VER")
+        if not lect or any(a.mode != "infi" for a in lect):
+            continue
+        p, s = ph[i - 1], ph[i + 1]
+        lx = lexique()
+        lemme = lect[0].lemme
+        if s is not None and s.bas == "par" and p is not None and p.upos in ("NOUN", "PROPN", "CCONJ", "ADV"):
+            props = lx.flechir(lemme, "VER", mode="ppas", genre="m", nombre="s")
+            msg = "Devant le complément d'agent « par », le verbe se met au participe passé."
+        elif p is not None and p.bas == "qui" and ph[i - 2] is not None and ph.mots[i - 2].upos in ("NOUN", "PROPN"):
+            props = (lx.flechir(lemme, "VER", mode="ipre", personne="3s") + lx.flechir(lemme, "VER", mode="iimp", personne="3s")
+                     + lx.flechir(lemme, "VER", mode="ipre", personne="3p") + lx.flechir(lemme, "VER", mode="iimp", personne="3p"))
+            msg = "Après le pronom relatif sujet « qui », le verbe se conjugue."
+        else:
+            continue
+        props = _uniq(props)
+        if props:
+            yield Signalement(v.debut, v.fin, props[:4], "G11_INFINITIF_PARTICIPE", "conjugaison", "Participes passés", msg)
+
+
+# --- G12 : homophones (voir/voire, ou/où, peu/peut, son/sont) ---------------------------------
+def g12_homophones(ph: Phrase) -> Iterator[Signalement]:
+    for i, x in enumerate(ph.mots):
+        p, s = ph[i - 1], ph[i + 1]
+        b = x.bas
+        sig = None
+        if b == "voir" and p is not None and s is not None and (p.texte == "," or p.upos in ("ADJ", "NUM", "NOUN")) \
+                and (s.upos in ("ADJ", "NUM", "ADV") or s.bas in ("même", "plus", "parfois", "carrément", "jamais", "des", "un", "une")) \
+                and not s.bas.startswith(("ci-", "aussi", "plus")):
+            sig = ("voire", "« Voire » (et même) introduit une gradation ; « voir » est le verbe.")
+        elif b == "ou" and p is not None and p.upos in ("NOUN", "PROPN") and s is not None \
+                and s.bas in ("il", "ils", "elle", "elles", "on", "nous", "vous") and _verbe_fini(ph[i + 2]):
+            sig = ("où", "« Où » (pronom relatif de lieu ou de temps) introduit ici une proposition.")
+        elif b == "peu" and s is not None and (p is None or p.bas not in ("un", "très", "trop", "si", "assez", "bien", "fort",
+                                                                          "à", "pour", "de", "d'", "aussi", "le", "si", "peu")):
+            j = i + 1
+            while ph[j] is not None and ph.mots[j].bas in ("se", "s'", "le", "la", "l'", "les", "y", "en", "lui", "leur", "ne", "pas"):
+                j += 1
+            v = ph[j]
+            if v is not None and v.upos in ("VERB", "AUX") and v.lect("VER") and all(a.mode == "infi" for a in v.lect("VER")) \
+                    and not v.lect("NOM"):
+                sig = ("peut", "Devant un infinitif, il faut le verbe « pouvoir » : « peut » (ou « peuvent »).")
+        elif b == "son" and s is not None and s.bas in ("des", "les", "de", "d'", "ces", "mes", "tes", "nos", "vos", "leurs", "souvent",
+                                                         "toujours", "très", "plus", "bien", "aussi"):
+            sig = ("sont", "Devant ce mot, il faut le verbe « être » : « sont ».")
+        elif b == "son" and s is not None and any(a.mode == "ppas" and a.nombre == "p" for a in s.lect("VER")) \
+                and not _accepte(s.lect("NOM"), nombre="s"):
+            sig = ("sont", "Devant un participe passé pluriel, il faut le verbe « être » : « sont ».")
+        if sig:
+            yield Signalement(x.debut, x.fin, [_casse(x.texte, sig[0])], "G12_HOMOPHONES", "grammaire", "Homophones", sig[1])
+
+
+REGLES: list[Callable[[Phrase], Iterator[Signalement]]] = [
+    g1_det_nom, g2_adj, g3_sujet_verbe, g4_aux_participe, g5_infinitif, g6_homophones, g7_quantite, g8_nom_adj,
+    g9_sujet_nominal, g10_infinitif_conjugue, g11_infinitif_participe, g12_homophones,
+]

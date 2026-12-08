@@ -18,7 +18,8 @@ async def test_duplicates_merged_by_minimal_edit():
     assert (s.start, s.end, s.original) == (4, 10, "enfant")
     assert s.replacements[0] == "enfants"
     assert s.agreement == "unanime"
-    assert {x.engine for x in s.sources} == {"languagetool", "grammalecte"}
+    # Le moteur propre (ADR 0018) confirme aussi cet accord.
+    assert {x.engine for x in s.sources} == {"languagetool", "grammalecte", "propre"}
     assert s.unambiguous
 
 
@@ -57,7 +58,8 @@ async def test_degraded_mode():
     gl = FakeEngine("grammalecte", lambda t: [rm("grammalecte", t, "enfant", ["enfants"], "gn", "gn", "grammar")])
     res = await Orchestrator([lt, gl]).check(text, CheckOptions())
     assert res.degraded
-    assert {e.name: e.status for e in res.engines} == {"languagetool": "indisponible", "grammalecte": "ok"}
+    assert {e.name: e.status for e in res.engines} == {"languagetool": "indisponible", "grammalecte": "ok",
+                                                     "propre": "ok"}
     assert len(res.suggestions) == 1
 
 

@@ -239,6 +239,13 @@ class Orchestrator:
         if opts.merge_strategy == "optimisee":
             from . import regles
             cands += regles.scan(text)
+            if opts.engines is None or "propre" in opts.engines:
+                from ..linguistique import moteur
+                t_propre = time.monotonic()
+                cands += await asyncio.to_thread(moteur.scan, text)
+                statuses.append(EngineStatus(name=moteur.ENGINE, label=moteur.LABEL, status="ok",
+                                             duration_ms=int((time.monotonic() - t_propre) * 1000),
+                                             version=moteur.VERSION))
         cands = [c for c in cands if self._keep(text, c, profile, opts, terms, protected, ignored_words,
                                                     disabled_rules)]
         # Un terme déconseillé par un dictionnaire remplace le signalement « mot inconnu » au même endroit.

@@ -45,6 +45,8 @@ export const ENGINE_LABEL: Record<string, string> = {
   languagetool: "LanguageTool",
   grammalecte: "Grammalecte",
   dictionnaires: "Dictionnaires",
+  regles: "Règles typographiques intégrées",
+  propre: "Moteur linguistique intégré",
 };
 
 export function kindLabel(s: Suggestion): string {
