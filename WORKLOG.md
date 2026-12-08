@@ -448,3 +448,9 @@
 - Sessions côté serveur (F7) : révocation, fermeture des autres sessions, comptes désactivés
   par l'administrateur, synchronisation facultative des préférences ; comptes stockés sous
   pseudonyme HMAC uniquement.
+- Export Word en modifications suivies (F6) : runs isolés aux bornes du passage, texte d'origine
+  placé dans `w:del` (`w:delText`), remplacement dans `w:ins` avec la mise en forme du début du
+  passage, au nom de « Correcteur » ; identifiants supérieurs à ceux du document. Mêmes refus
+  que la correction directe (champs, tabulations). Vérifié : vues « tout accepter » et « tout
+  refuser », relecture LibreOffice (suppressions et insertions reconnues), route d'export.
+  Microsoft Word non essayé (pas de licence dans l'environnement).

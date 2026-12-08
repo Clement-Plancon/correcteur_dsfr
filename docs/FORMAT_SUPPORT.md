@@ -106,7 +106,13 @@ Limites :
   dont une partie est en gras) prend la mise en forme du début du passage ; un
   avertissement l'indique à l'export ;
 - les numéros de page ne sont pas connus (la pagination dépend du logiciel) ;
-- les corrections ne sont pas enregistrées comme modifications suivies ;
+- export au choix : document corrigé (texte remplacé) ou document avec modifications
+  suivies (chaque correction devient une suppression suivie d'une insertion, au nom de
+  « Correcteur », à accepter ou refuser ; texte d'origine conservé). Le mode suivi est
+  vérifié par lecture LibreOffice dans les tests ; il n'a pas été essayé dans Microsoft
+  Word faute de licence dans l'environnement de développement (le balisage employé,
+  `w:ins`/`w:del`, est celui de la norme ECMA-376) ;
+- les modifications suivies ne sont pas proposées pour PPTX, XLSX et OpenDocument ;
 - un document signé perd la validité de sa signature (avertissement).
 
 ## Détail : PowerPoint (PPTX)

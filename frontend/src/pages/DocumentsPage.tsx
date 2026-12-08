@@ -17,6 +17,7 @@ import {
   cancelJob,
   deleteJob,
   exportJob,
+  type ExportMode,
   jobResult,
   jobStatus,
   previewUrl,
@@ -387,16 +388,16 @@ function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
     select(visible[n].id);
   };
 
-  const doExport = async (kind: string, modePdf?: "annotation" | "directe") => {
-    setBusy(modePdf === "directe" ? "directe" : kind);
+  const doExport = async (kind: string, mode?: ExportMode) => {
+    setBusy(mode ?? kind);
     setExportMsg(null);
     try {
-      const info = await exportJob(job, kind, [...decisions.values()], modePdf);
+      const info = await exportJob(job, kind, [...decisions.values()], mode);
       if (kind === "document") setExportedDoc((n) => n + 1);
       const skipped = Array.isArray(info.skipped) ? info.skipped.length : 0;
       const all = Array.isArray(info.warnings) ? info.warnings : [];
       // Bilan de la correction directe d'un PDF : affiché tel quel (corrections appliquées, annotées et motifs).
-      const pdfNotes = all.filter((w) => w.code === "pdf-directe" || (modePdf === "directe" && w.code === "pdf-annotation"));
+      const pdfNotes = all.filter((w) => w.code === "pdf-directe" || (mode === "directe" && w.code === "pdf-annotation"));
       const warnings = all.filter((w) => w.level !== "information").length;
       setExportMsg({
         ok: true,
@@ -698,6 +699,24 @@ function Workspace({ job, onClose }: { job: Job; onClose(): void }) {
                   Chaque correction est appliquée dans le texte du PDF seulement si la police contient déjà les
                   caractères nécessaires et si la ligne garde sa mise en page ; les autres restent surlignées et
                   commentées. Le bilan s’affiche après l’export.
+                </p>
+              </li>
+            )}
+            {job.format === "docx" && (
+              <li>
+                <Button
+                  size="small"
+                  priority="secondary"
+                  iconId="fr-icon-file-download-line"
+                  disabled={busy !== null}
+                  onClick={() => void doExport("document", "suivi")}
+                  title="Chaque correction retenue apparaît dans Word comme une modification suivie, à accepter ou refuser"
+                >
+                  Document avec modifications suivies (DOCX)
+                </Button>
+                <p className={fr.cx("fr-text--xs")}>
+                  Le texte d’origine est conservé : chaque correction est une suppression suivie d’une insertion au nom
+                  de « Correcteur », que l’on accepte ou refuse dans le traitement de texte.
                 </p>
               </li>
             )}

@@ -41,14 +41,18 @@ export interface ExportWarning {
   level: string;
 }
 
-/** ``modePdf`` : « annotation » (copie annotée) ou « directe » (texte remplacé lorsque c'est fiable). */
-export async function exportJob(j: Job, kind: string, decisions: DecisionPayload[], modePdf?: "annotation" | "directe") {
+/** Mode d'export du document : PDF « directe » (texte remplacé lorsque c'est fiable, sinon copie annotée) ;
+ * Word « suivi » (corrections enregistrées comme modifications suivies, à accepter ou refuser). */
+export type ExportMode = "directe" | "suivi";
+
+export async function exportJob(j: Job, kind: string, decisions: DecisionPayload[], mode?: ExportMode) {
+  const extra = mode === "directe" ? { mode_pdf: "directe" } : mode === "suivi" ? { mode_docx: "suivi" } : {};
   const info = await api<{ name: string; applied: number; skipped: unknown[]; warnings: ExportWarning[] }>(
     `/documents/${j.id}/export`,
     {
       method: "POST",
       headers: h(j.token!),
-      body: JSON.stringify(modePdf ? { kind, decisions, mode_pdf: modePdf } : { kind, decisions }),
+      body: JSON.stringify({ kind, decisions, ...extra }),
     },
   );
   // Téléchargement par requête authentifiée : le jeton n'apparaît jamais dans une adresse.

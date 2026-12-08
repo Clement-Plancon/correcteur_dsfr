@@ -157,6 +157,8 @@ class ExportRequest(BaseModel):
     decisions: list[Decision] = Field(default_factory=list, max_length=200_000)
     # PDF : « annotation » (copie annotée, texte inchangé) ou « directe » (texte remplacé lorsque c'est fiable).
     mode_pdf: str = Field("annotation", pattern="^(annotation|directe)$")
+    # Word : « directe » (texte remplacé) ou « suivi » (modifications suivies à accepter ou refuser).
+    mode_docx: str = Field("directe", pattern="^(directe|suivi)$")
 
 
 def _group(decisions: list[Decision]) -> dict[str, list[Edit]]:
@@ -164,6 +166,14 @@ def _group(decisions: list[Decision]) -> dict[str, list[Edit]]:
     for d in decisions:
         out.setdefault(d.segment_id, []).append(Edit(d.start, d.end, d.replacement, d.suggestion_id))
     return out
+
+
+def _mode_export(fmt: str, body: ExportRequest) -> str:
+    if fmt == "pdf":
+        return body.mode_pdf
+    if fmt == "docx" and body.mode_docx == "suivi":
+        return "suivi"
+    return ""
 
 
 def _stem(name: str) -> str:
@@ -188,13 +198,15 @@ async def export(jid: str, body: ExportRequest, x_document_token: str | None = H
                                      "téléchargez le texte corrigé ou le rapport.")
         suffix = f".{job.format}" if job.source_format else (Path(job.filename).suffix or f".{job.format}")
         annotated = getattr(adapter, "annotations", False) and body.mode_pdf != "directe"
-        out_name = f"{stem} (annoté){suffix}" if annotated else f"{stem} (corrigé){suffix}"
+        suivi = job.format == "docx" and body.mode_docx == "suivi"
+        out_name = (f"{stem} (annoté){suffix}" if annotated else
+                    f"{stem} (modifications suivies){suffix}" if suivi else f"{stem} (corrigé){suffix}")
         (job.dir / "edits.json").write_text(json.dumps(
             {k: [e.__dict__ for e in v] for k, v in edits.items()}, ensure_ascii=False), encoding="utf-8")
         try:
             await state.jobs.run_sandbox(job, ["apply", job.format, "original", "extraction.json", "edits.json",
                                                "export.bin", "export-report.json",
-                                               body.mode_pdf if job.format == "pdf" else ""])
+                                               _mode_export(job.format, body)])
         except DocumentError as exc:
             raise HTTPException(422, str(exc)) from exc
         report = json.loads((job.dir / "export-report.json").read_text(encoding="utf-8"))

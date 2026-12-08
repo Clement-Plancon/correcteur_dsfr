@@ -107,13 +107,15 @@ précision 0,95 / rappel 0,90 sont des cibles de recherche, suivies et publiées
 - ⬜ Protocole : corpus `test2` d'erreurs grammaticales réelles relu et figé avant le
   développement ; intervalles de confiance par rééchantillonnage ; mesure par source
 - ✅ Lexique morphologique libre (Grammalecte / Dicollecte 7.7, MPL-2.0), base SQLite
-- ⬜ Segmentation et désambiguïsation grammaticale (étiqueteur perceptron contraint par le lexique)
-- ⬜ Règles d'accord (groupe nominal, sujet-verbe, participes), homophones, infinitif / participe
-- ⬜ Classifieurs de confusion contextuels sans modèle génératif, avec abstention
+- ✅ Segmentation et désambiguïsation grammaticale (étiqueteur perceptron contraint par le lexique)
+- 🔶 Règles d'accord (groupe nominal, sujet-verbe, participes), homophones, infinitif / participe
+  (règles G1–G13 en service ; couverture à étendre)
+- ✅ Classifieurs de confusion contextuels sans modèle génératif, avec abstention
 - ⬜ Réduction des faux positifs : arbitrage entre sources par fiabilité mesurée
-- ⬜ Règles stylistiques déterministes facultatives (répétitions, pléonasmes, phrases longues,
+- ✅ Règles stylistiques déterministes facultatives (répétitions, pléonasmes, phrases longues,
   voix passive, jargon administratif)
 - ⬜ Dictionnaires administratifs, scientifiques et techniques enrichis
-- ⬜ Documents : export DOCX en modifications suivies ; amélioration du traitement PDF
-- ⬜ Préférences synchronisées et gestion des sessions (instances avec authentification)
+- ✅ Documents : export DOCX en modifications suivies
+- ⬜ Documents : amélioration du traitement PDF
+- ✅ Préférences synchronisées et gestion des sessions (instances avec authentification)
 - ⬜ Paquet séparé des sources correspondantes des composants tiers (critère P3)

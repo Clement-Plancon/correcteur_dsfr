@@ -18,6 +18,7 @@ from pathlib import Path
 from lxml import etree
 
 from .base import Adapter, ApplyReport, DocumentError, Edit, Extraction, Segment, Warning_, plan_edits
+from .docx_suivi import Revisions, apply_edit_suivi, premier_id_libre
 from .package import Package
 from .runs import Para, Piece, apply_edit, fmt_key
 
@@ -268,9 +269,9 @@ class DocxAdapter(Adapter):
         if pkg.has("word/settings.xml"):
             st = pkg.xml("word/settings.xml").getroot()
             if st.find(w("trackRevisions")) is not None:
-                warnings.append(Warning_("suivi", "Le suivi des modifications est activé dans ce document : les "
-                                         "corrections exportées ne sont pas enregistrées comme modifications "
-                                         "suivies.", "information"))
+                warnings.append(Warning_("suivi", "Le suivi des modifications est activé dans ce document : "
+                                         "choisissez l’export « modifications suivies » pour que les "
+                                         "corrections y apparaissent comme telles.", "information"))
             prot = st.find(w("documentProtection"))
             if prot is not None and prot.get(w("enforcement")) in ("1", "true", "on"):
                 warnings.append(Warning_("protection", "Le document est protégé contre la modification : la "
@@ -289,10 +290,20 @@ class DocxAdapter(Adapter):
             return Extraction(segments=segs, warnings=warnings, not_analyzed=not_analyzed,
                               meta={"parts": len(text_parts(pkg))})
 
-    def apply(self, path: Path, edits: dict[str, list[Edit]], out: Path, segments: dict[str, dict]) -> ApplyReport:
+    def apply(self, path: Path, edits: dict[str, list[Edit]], out: Path, segments: dict[str, dict],
+              options: dict | None = None) -> ApplyReport:
+        """Réinjecte les corrections ; ``options["mode"] == "suivi"`` : modifications suivies Word."""
         rep = ApplyReport(output_mime=self.mime)
+        suivi = (options or {}).get("mode") == "suivi"
         with Package(path) as pkg:
             segs, elements = self._segments(pkg)
+            rev = Revisions(prochain_id=premier_id_libre([pkg.xml(part).getroot() for part, _ in text_parts(pkg)]))
+
+            def appliquer(para: Para, e: Edit):
+                if suivi:
+                    return apply_edit_suivi(para, e.start, e.end, e.replacement, rev)
+                return apply_edit(para, e.start, e.end, e.replacement)
+
             current = {s.id: s for s in segs}
             modified: dict[str, etree._ElementTree] = {}
             fmt_warn = 0
@@ -309,16 +320,20 @@ class DocxAdapter(Adapter):
                 kept, bad = plan_edits(lst, len(seg.text))
                 rep.skipped += bad
                 for e in kept:
-                    res = apply_edit(para, e.start, e.end, e.replacement)
+                    res = appliquer(para, e)
                     if not res.applied:
                         rep.skipped.append({"suggestion_id": e.suggestion_id, "reason": res.reason})
                         continue
                     for t in twins:
-                        apply_edit(t, e.start, e.end, e.replacement)
+                        appliquer(t, e)
                     rep.applied.append(e.suggestion_id)
                     if res.warning:
                         fmt_warn += 1
                 modified[seg.meta["part"]] = pkg.xml(seg.meta["part"])
+            if suivi and rep.applied:
+                rep.warnings.append(Warning_("suivi", f"{len(rep.applied)} correction(s) enregistrée(s) comme "
+                                             f"modifications suivies au nom de « {rev.auteur} » : à accepter ou "
+                                             "refuser dans le traitement de texte.", "information"))
             if fmt_warn:
                 rep.warnings.append(Warning_("mise_en_forme", f"{fmt_warn} correction(s) portent sur un passage dont "
                                              "la mise en forme varie : la mise en forme du début du passage a été "

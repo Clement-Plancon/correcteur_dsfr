@@ -9,6 +9,8 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- Export Word avec modifications suivies : chaque correction retenue devient une suppression
+  et une insertion attribuées à « Correcteur », à accepter ou refuser dans le traitement de texte.
 - Moteur linguistique propre (ADR 0018), sans IA générative et sans GPU : lexique libre,
   étiqueteur, règles d'accord et d'homophones G1–G13, classifieur de confusions par contexte
   (a/à, et/est, son/sont, ou/où…), politique des mots inconnus ; actif par défaut comme

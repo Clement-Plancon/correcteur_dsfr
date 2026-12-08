@@ -81,7 +81,9 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
 - OpenDocument : un paragraphe contenant des espaces non normalisés dans le fichier
   est analysé mais non modifiable ; les espaces multiples codés ne sont jamais
   modifiés ; index générés et commentaires non analysés.
-- Les corrections exportées ne sont pas enregistrées comme modifications suivies.
+- Modifications suivies : disponibles pour Word (DOCX, et DOC converti) seulement ; non
+  essayées dans Microsoft Word (vérifiées par lecture LibreOffice). PPTX, XLSX et
+  OpenDocument : corrections appliquées directement.
 - Un document signé numériquement perd la validité de sa signature après
   correction (avertissement affiché).
 - Aperçu de mise en page : pour les formats bureautiques, il s'agit du rendu de

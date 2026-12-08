@@ -161,10 +161,12 @@ version ; elles ne bloquent plus la publication.
 - [ ] M5 — Coût du moteur propre mesuré (temps, mémoire) sur serveur sans GPU.
 
 ### Fonctions rouvertes
-- [ ] F5 — Règles stylistiques déterministes, facultatives, désactivables par profil.
-- [ ] F6 — Export DOCX en modifications suivies (révisions Word attribuées), testé.
-- [ ] F7 — Préférences et dictionnaire personnel synchronisés côté serveur (instances avec
-  authentification), gestion et révocation des sessions, testées.
+- [x] F5 — Règles stylistiques déterministes, facultatives, désactivables par profil
+  (`linguistique/style.py`, `data/style/style-fr.tsv`, sous-catégories filtrées par profil).
+- [x] F6 — Export DOCX en modifications suivies (révisions Word attribuées), testé
+  (`tests/test_docx_suivi.py`, relecture LibreOffice ; Microsoft Word non essayé).
+- [x] F7 — Préférences et dictionnaire personnel synchronisés côté serveur (instances avec
+  authentification), gestion et révocation des sessions, testées (`tests/test_auth.py`).
 - [ ] F8 — PDF : traitement amélioré, limites restantes documentées.
 
 ### Licences
