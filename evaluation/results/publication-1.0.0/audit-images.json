@@ -1,0 +1,3041 @@
+{
+ "date": "2026-12-08T10:00:26+00:00",
+ "base": "OSV (api.osv.dev)",
+ "composants_interroges": 376,
+ "par_ecosysteme": {
+  "Debian:13": 199,
+  "Maven": 113,
+  "PyPI": 28,
+  "npm": 36
+ },
+ "vulnerabilites_corrigeables": [],
+ "sans_correctif_publie": [
+  {
+   "id": "DEBIAN-CVE-2026-54369",
+   "ecosysteme": "Debian:13",
+   "paquet": "acl",
+   "version": "2.3.2-2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-54370",
+   "ecosysteme": "Debian:13",
+   "paquet": "acl",
+   "version": "2.3.2-2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2011-3374",
+   "ecosysteme": "Debian:13",
+   "paquet": "apt",
+   "version": "3.0.4",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-54371",
+   "ecosysteme": "Debian:13",
+   "paquet": "attr",
+   "version": "1:2.5.2-3",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2024-52615",
+   "ecosysteme": "Debian:13",
+   "paquet": "avahi",
+   "version": "0.8-16",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2024-52616",
+   "ecosysteme": "Debian:13",
+   "paquet": "avahi",
+   "version": "0.8-16",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-59529",
+   "ecosysteme": "Debian:13",
+   "paquet": "avahi",
+   "version": "0.8-16",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-68276",
+   "ecosysteme": "Debian:13",
+   "paquet": "avahi",
+   "version": "0.8-16",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-68468",
+   "ecosysteme": "Debian:13",
+   "paquet": "avahi",
+   "version": "0.8-16",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-68471",
+   "ecosysteme": "Debian:13",
+   "paquet": "avahi",
+   "version": "0.8-16",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-145353",
+   "ecosysteme": "Debian:13",
+   "paquet": "avahi",
+   "version": "0.8-16",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-145354",
+   "ecosysteme": "Debian:13",
+   "paquet": "avahi",
+   "version": "0.8-16",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-24401",
+   "ecosysteme": "Debian:13",
+   "paquet": "avahi",
+   "version": "0.8-16",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-34933",
+   "ecosysteme": "Debian:13",
+   "paquet": "avahi",
+   "version": "0.8-16",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-59987",
+   "ecosysteme": "Debian:13",
+   "paquet": "avahi",
+   "version": "0.8-16",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-42250",
+   "ecosysteme": "Debian:13",
+   "paquet": "bzip2",
+   "version": "1.0.8-6",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2017-7475",
+   "ecosysteme": "Debian:13",
+   "paquet": "cairo",
+   "version": "1.18.4-1",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : low",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2018-18064",
+   "ecosysteme": "Debian:13",
+   "paquet": "cairo",
+   "version": "1.18.4-1",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-50422",
+   "ecosysteme": "Debian:13",
+   "paquet": "cairo",
+   "version": "1.18.4-1",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2017-18018",
+   "ecosysteme": "Debian:13",
+   "paquet": "coreutils",
+   "version": "9.7-3",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-5278",
+   "ecosysteme": "Debian:13",
+   "paquet": "coreutils",
+   "version": "9.7-3",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-56391",
+   "ecosysteme": "Debian:13",
+   "paquet": "coreutils",
+   "version": "9.7-3",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-56392",
+   "ecosysteme": "Debian:13",
+   "paquet": "coreutils",
+   "version": "9.7-3",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-10966",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-14017",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-15079",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-15224",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-10536",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-107928",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-107929",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-11856",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-12064",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-13608",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-18924",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-19931",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-80229",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-80230",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-80255",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-82208",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-82209",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-8458",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-86409",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-86410",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-86414",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-87862",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-87863",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-87864",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-87865",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-87866",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-8926",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-8932",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-9079",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-9080",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-92386",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-92387",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-92388",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-92389",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-92390",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-92391",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-94266",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-9545",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-9547",
+   "ecosysteme": "Debian:13",
+   "paquet": "curl",
+   "version": "8.14.1-2+deb13u7",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-107161",
+   "ecosysteme": "Debian:13",
+   "paquet": "cyrus-sasl2",
+   "version": "2.1.28+dfsg1-9",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-129483",
+   "ecosysteme": "Debian:13",
+   "paquet": "cyrus-sasl2",
+   "version": "2.1.28+dfsg1-9",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-102473",
+   "ecosysteme": "Debian:13",
+   "paquet": "dash",
+   "version": "0.5.12-12",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-102474",
+   "ecosysteme": "Debian:13",
+   "paquet": "dash",
+   "version": "0.5.12-12",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-120749",
+   "ecosysteme": "Debian:13",
+   "paquet": "dbus",
+   "version": "1.16.2-2",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-128885",
+   "ecosysteme": "Debian:13",
+   "paquet": "dbus",
+   "version": "1.16.2-2",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-128886",
+   "ecosysteme": "Debian:13",
+   "paquet": "dbus",
+   "version": "1.16.2-2",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-128987",
+   "ecosysteme": "Debian:13",
+   "paquet": "dbus",
+   "version": "1.16.2-2",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-53910",
+   "ecosysteme": "Debian:13",
+   "paquet": "diffutils",
+   "version": "1:3.10-4",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-91094",
+   "ecosysteme": "Debian:13",
+   "paquet": "dpkg",
+   "version": "1.22.22",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2024-25260",
+   "ecosysteme": "Debian:13",
+   "paquet": "elfutils",
+   "version": "0.192-4",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-1352",
+   "ecosysteme": "Debian:13",
+   "paquet": "elfutils",
+   "version": "0.192-4",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-1365",
+   "ecosysteme": "Debian:13",
+   "paquet": "elfutils",
+   "version": "0.192-4",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-1371",
+   "ecosysteme": "Debian:13",
+   "paquet": "elfutils",
+   "version": "0.192-4",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-1372",
+   "ecosysteme": "Debian:13",
+   "paquet": "elfutils",
+   "version": "0.192-4",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-1376",
+   "ecosysteme": "Debian:13",
+   "paquet": "elfutils",
+   "version": "0.192-4",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-1377",
+   "ecosysteme": "Debian:13",
+   "paquet": "elfutils",
+   "version": "0.192-4",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-66382",
+   "ecosysteme": "Debian:13",
+   "paquet": "expat",
+   "version": "2.9.0-1~deb13u1",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-113351",
+   "ecosysteme": "Debian:13",
+   "paquet": "expat",
+   "version": "2.9.0-1~deb13u1",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-115506",
+   "ecosysteme": "Debian:13",
+   "paquet": "expat",
+   "version": "2.9.0-1~deb13u1",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-117610",
+   "ecosysteme": "Debian:13",
+   "paquet": "expat",
+   "version": "2.9.0-1~deb13u1",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-118370",
+   "ecosysteme": "Debian:13",
+   "paquet": "expat",
+   "version": "2.9.0-1~deb13u1",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-124317",
+   "ecosysteme": "Debian:13",
+   "paquet": "expat",
+   "version": "2.9.0-1~deb13u1",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-128241",
+   "ecosysteme": "Debian:13",
+   "paquet": "expat",
+   "version": "2.9.0-1~deb13u1",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-134703",
+   "ecosysteme": "Debian:13",
+   "paquet": "expat",
+   "version": "2.9.0-1~deb13u1",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-137951",
+   "ecosysteme": "Debian:13",
+   "paquet": "expat",
+   "version": "2.9.0-1~deb13u1",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-137992",
+   "ecosysteme": "Debian:13",
+   "paquet": "expat",
+   "version": "2.9.0-1~deb13u1",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-139881",
+   "ecosysteme": "Debian:13",
+   "paquet": "expat",
+   "version": "2.9.0-1~deb13u1",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-141595",
+   "ecosysteme": "Debian:13",
+   "paquet": "expat",
+   "version": "2.9.0-1~deb13u1",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-141596",
+   "ecosysteme": "Debian:13",
+   "paquet": "expat",
+   "version": "2.9.0-1~deb13u1",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-102010",
+   "ecosysteme": "Debian:13",
+   "paquet": "gcc-14",
+   "version": "14.2.0-19",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-114690",
+   "ecosysteme": "Debian:13",
+   "paquet": "gcc-14",
+   "version": "14.2.0-19",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-114691",
+   "ecosysteme": "Debian:13",
+   "paquet": "gcc-14",
+   "version": "14.2.0-19",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-115455",
+   "ecosysteme": "Debian:13",
+   "paquet": "gcc-14",
+   "version": "14.2.0-19",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-115456",
+   "ecosysteme": "Debian:13",
+   "paquet": "gcc-14",
+   "version": "14.2.0-19",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-125709",
+   "ecosysteme": "Debian:13",
+   "paquet": "gcc-14",
+   "version": "14.2.0-19",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-95619",
+   "ecosysteme": "Debian:13",
+   "paquet": "gcc-14",
+   "version": "14.2.0-19",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2023-39742",
+   "ecosysteme": "Debian:13",
+   "paquet": "giflib",
+   "version": "5.2.2-1+deb13u1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2024-45993",
+   "ecosysteme": "Debian:13",
+   "paquet": "giflib",
+   "version": "5.2.2-1+deb13u1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-31344",
+   "ecosysteme": "Debian:13",
+   "paquet": "giflib",
+   "version": "5.2.2-1+deb13u1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2012-0039",
+   "ecosysteme": "Debian:13",
+   "paquet": "glib2.0",
+   "version": "2.84.4-3~deb13u5",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-139844",
+   "ecosysteme": "Debian:13",
+   "paquet": "glib2.0",
+   "version": "2.84.4-3~deb13u5",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-140063",
+   "ecosysteme": "Debian:13",
+   "paquet": "glib2.0",
+   "version": "2.84.4-3~deb13u5",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-140124",
+   "ecosysteme": "Debian:13",
+   "paquet": "glib2.0",
+   "version": "2.84.4-3~deb13u5",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-86469",
+   "ecosysteme": "Debian:13",
+   "paquet": "glib2.0",
+   "version": "2.84.4-3~deb13u5",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2010-4756",
+   "ecosysteme": "Debian:13",
+   "paquet": "glibc",
+   "version": "2.41-12+deb13u5",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2018-20796",
+   "ecosysteme": "Debian:13",
+   "paquet": "glibc",
+   "version": "2.41-12+deb13u5",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2019-1010022",
+   "ecosysteme": "Debian:13",
+   "paquet": "glibc",
+   "version": "2.41-12+deb13u5",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2019-1010023",
+   "ecosysteme": "Debian:13",
+   "paquet": "glibc",
+   "version": "2.41-12+deb13u5",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2019-1010024",
+   "ecosysteme": "Debian:13",
+   "paquet": "glibc",
+   "version": "2.41-12+deb13u5",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2019-1010025",
+   "ecosysteme": "Debian:13",
+   "paquet": "glibc",
+   "version": "2.41-12+deb13u5",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2019-9192",
+   "ecosysteme": "Debian:13",
+   "paquet": "glibc",
+   "version": "2.41-12+deb13u5",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-100290",
+   "ecosysteme": "Debian:13",
+   "paquet": "glibc",
+   "version": "2.41-12+deb13u5",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-115819",
+   "ecosysteme": "Debian:13",
+   "paquet": "glibc",
+   "version": "2.41-12+deb13u5",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-121757",
+   "ecosysteme": "Debian:13",
+   "paquet": "glibc",
+   "version": "2.41-12+deb13u5",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-121758",
+   "ecosysteme": "Debian:13",
+   "paquet": "glibc",
+   "version": "2.41-12+deb13u5",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-124024",
+   "ecosysteme": "Debian:13",
+   "paquet": "glibc",
+   "version": "2.41-12+deb13u5",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-126765",
+   "ecosysteme": "Debian:13",
+   "paquet": "glibc",
+   "version": "2.41-12+deb13u5",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-84243",
+   "ecosysteme": "Debian:13",
+   "paquet": "glibc",
+   "version": "2.41-12+deb13u5",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2022-3219",
+   "ecosysteme": "Debian:13",
+   "paquet": "gnupg2",
+   "version": "2.4.7-21+deb13u1",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-68972",
+   "ecosysteme": "Debian:13",
+   "paquet": "gnupg2",
+   "version": "2.4.7-21+deb13u1",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-105712",
+   "ecosysteme": "Debian:13",
+   "paquet": "gnupg2",
+   "version": "2.4.7-21+deb13u1",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-24882",
+   "ecosysteme": "Debian:13",
+   "paquet": "gnupg2",
+   "version": "2.4.7-21+deb13u1",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-57062",
+   "ecosysteme": "Debian:13",
+   "paquet": "gnupg2",
+   "version": "2.4.7-21+deb13u1",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2011-3389",
+   "ecosysteme": "Debian:13",
+   "paquet": "gnutls28",
+   "version": "3.8.9-3+deb13u4",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-127039",
+   "ecosysteme": "Debian:13",
+   "paquet": "gnutls28",
+   "version": "3.8.9-3+deb13u4",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-127040",
+   "ecosysteme": "Debian:13",
+   "paquet": "gnutls28",
+   "version": "3.8.9-3+deb13u4",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-127231",
+   "ecosysteme": "Debian:13",
+   "paquet": "gnutls28",
+   "version": "3.8.9-3+deb13u4",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-67693",
+   "ecosysteme": "Debian:13",
+   "paquet": "gnutls28",
+   "version": "3.8.9-3+deb13u4",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-88647",
+   "ecosysteme": "Debian:13",
+   "paquet": "gnutls28",
+   "version": "3.8.9-3+deb13u4",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-88648",
+   "ecosysteme": "Debian:13",
+   "paquet": "gnutls28",
+   "version": "3.8.9-3+deb13u4",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-95184",
+   "ecosysteme": "Debian:13",
+   "paquet": "gnutls28",
+   "version": "3.8.9-3+deb13u4",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-95210",
+   "ecosysteme": "Debian:13",
+   "paquet": "gnutls28",
+   "version": "3.8.9-3+deb13u4",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2012-2663",
+   "ecosysteme": "Debian:13",
+   "paquet": "iptables",
+   "version": "1.8.11-2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2017-9937",
+   "ecosysteme": "Debian:13",
+   "paquet": "jbigkit",
+   "version": "2.1-6.1",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2018-5709",
+   "ecosysteme": "Debian:13",
+   "paquet": "krb5",
+   "version": "1.21.3-5+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2024-26458",
+   "ecosysteme": "Debian:13",
+   "paquet": "krb5",
+   "version": "1.21.3-5+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2024-26461",
+   "ecosysteme": "Debian:13",
+   "paquet": "krb5",
+   "version": "1.21.3-5+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-107708",
+   "ecosysteme": "Debian:13",
+   "paquet": "krb5",
+   "version": "1.21.3-5+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-107778",
+   "ecosysteme": "Debian:13",
+   "paquet": "krb5",
+   "version": "1.21.3-5+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-29070",
+   "ecosysteme": "Debian:13",
+   "paquet": "lcms2",
+   "version": "2.16-2+deb13u2",
+   "origine": "image-correcteur_languagetool_6.6-1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2023-30571",
+   "ecosysteme": "Debian:13",
+   "paquet": "libarchive",
+   "version": "3.7.4-4+deb13u1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-25724",
+   "ecosysteme": "Debian:13",
+   "paquet": "libarchive",
+   "version": "3.7.4-4+deb13u1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-60753",
+   "ecosysteme": "Debian:13",
+   "paquet": "libarchive",
+   "version": "3.7.4-4+deb13u1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-14164",
+   "ecosysteme": "Debian:13",
+   "paquet": "libarchive",
+   "version": "3.7.4-4+deb13u1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-15028",
+   "ecosysteme": "Debian:13",
+   "paquet": "libarchive",
+   "version": "3.7.4-4+deb13u1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-16517",
+   "ecosysteme": "Debian:13",
+   "paquet": "libarchive",
+   "version": "3.7.4-4+deb13u1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-17591",
+   "ecosysteme": "Debian:13",
+   "paquet": "libarchive",
+   "version": "3.7.4-4+deb13u1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-5745",
+   "ecosysteme": "Debian:13",
+   "paquet": "libarchive",
+   "version": "3.7.4-4+deb13u1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2018-6829",
+   "ecosysteme": "Debian:13",
+   "paquet": "libgcrypt20",
+   "version": "1.11.0-7+deb13u1",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2024-2236",
+   "ecosysteme": "Debian:13",
+   "paquet": "libgcrypt20",
+   "version": "1.11.0-7+deb13u1",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2021-4214",
+   "ecosysteme": "Debian:13",
+   "paquet": "libpng1.6",
+   "version": "1.6.48-1+deb13u6",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-3713",
+   "ecosysteme": "Debian:13",
+   "paquet": "libpng1.6",
+   "version": "1.6.48-1+deb13u6",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2012-5639",
+   "ecosysteme": "Debian:13",
+   "paquet": "libreoffice",
+   "version": "4:26.8.3.1-0+deb13u1",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2018-10583",
+   "ecosysteme": "Debian:13",
+   "paquet": "libreoffice",
+   "version": "4:26.8.3.1-0+deb13u1",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-104357",
+   "ecosysteme": "Debian:13",
+   "paquet": "libtirpc",
+   "version": "1.3.6+ds-1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-141999",
+   "ecosysteme": "Debian:13",
+   "paquet": "libtirpc",
+   "version": "1.3.6+ds-1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-85231",
+   "ecosysteme": "Debian:13",
+   "paquet": "libtirpc",
+   "version": "1.3.6+ds-1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-85977",
+   "ecosysteme": "Debian:13",
+   "paquet": "libtirpc",
+   "version": "1.3.6+ds-1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-88806",
+   "ecosysteme": "Debian:13",
+   "paquet": "libx11",
+   "version": "2:1.8.12-1",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-94283",
+   "ecosysteme": "Debian:13",
+   "paquet": "libx11",
+   "version": "2:1.8.12-1",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-94284",
+   "ecosysteme": "Debian:13",
+   "paquet": "libx11",
+   "version": "2:1.8.12-1",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-94285",
+   "ecosysteme": "Debian:13",
+   "paquet": "libx11",
+   "version": "2:1.8.12-1",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-11979",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxml2",
+   "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-137067",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxml2",
+   "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-137068",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxml2",
+   "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-137069",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxml2",
+   "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-137072",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxml2",
+   "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-137073",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxml2",
+   "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-137074",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxml2",
+   "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-137075",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxml2",
+   "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-137082",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxml2",
+   "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-6653",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxml2",
+   "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-74860",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxml2",
+   "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-76781",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxml2",
+   "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-86138",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxml2",
+   "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-86140",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxml2",
+   "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-86141",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxml2",
+   "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-86142",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxml2",
+   "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-86143",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxml2",
+   "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-86144",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxml2",
+   "version": "2.12.7+dfsg+really2.9.14-2.1+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-88807",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxrender",
+   "version": "1:0.9.12-1",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2015-9019",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxslt",
+   "version": "1.1.35-1.2+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-10911",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxslt",
+   "version": "1.1.35-1.2+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-11731",
+   "ecosysteme": "Debian:13",
+   "paquet": "libxslt",
+   "version": "1.1.35-1.2+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-6141",
+   "ecosysteme": "Debian:13",
+   "paquet": "ncurses",
+   "version": "6.5+20250216-2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-69720",
+   "ecosysteme": "Debian:13",
+   "paquet": "ncurses",
+   "version": "6.5+20250216-2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2009-4487",
+   "ecosysteme": "Debian:13",
+   "paquet": "nginx",
+   "version": "1.26.3-3+deb13u12",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2013-0337",
+   "ecosysteme": "Debian:13",
+   "paquet": "nginx",
+   "version": "1.26.3-3+deb13u12",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2017-11695",
+   "ecosysteme": "Debian:13",
+   "paquet": "nss",
+   "version": "2:3.110-1+deb13u5",
+   "origine": "image-correcteur_languagetool_6.6-1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2017-11696",
+   "ecosysteme": "Debian:13",
+   "paquet": "nss",
+   "version": "2:3.110-1+deb13u5",
+   "origine": "image-correcteur_languagetool_6.6-1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2017-11697",
+   "ecosysteme": "Debian:13",
+   "paquet": "nss",
+   "version": "2:3.110-1+deb13u5",
+   "origine": "image-correcteur_languagetool_6.6-1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2017-11698",
+   "ecosysteme": "Debian:13",
+   "paquet": "nss",
+   "version": "2:3.110-1+deb13u5",
+   "origine": "image-correcteur_languagetool_6.6-1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2016-10505",
+   "ecosysteme": "Debian:13",
+   "paquet": "openjpeg2",
+   "version": "2.5.3-2.1~deb13u2",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2016-9113",
+   "ecosysteme": "Debian:13",
+   "paquet": "openjpeg2",
+   "version": "2.5.3-2.1~deb13u2",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2016-9114",
+   "ecosysteme": "Debian:13",
+   "paquet": "openjpeg2",
+   "version": "2.5.3-2.1~deb13u2",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2016-9115",
+   "ecosysteme": "Debian:13",
+   "paquet": "openjpeg2",
+   "version": "2.5.3-2.1~deb13u2",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2016-9116",
+   "ecosysteme": "Debian:13",
+   "paquet": "openjpeg2",
+   "version": "2.5.3-2.1~deb13u2",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2016-9117",
+   "ecosysteme": "Debian:13",
+   "paquet": "openjpeg2",
+   "version": "2.5.3-2.1~deb13u2",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2016-9580",
+   "ecosysteme": "Debian:13",
+   "paquet": "openjpeg2",
+   "version": "2.5.3-2.1~deb13u2",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2016-9581",
+   "ecosysteme": "Debian:13",
+   "paquet": "openjpeg2",
+   "version": "2.5.3-2.1~deb13u2",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2018-16376",
+   "ecosysteme": "Debian:13",
+   "paquet": "openjpeg2",
+   "version": "2.5.3-2.1~deb13u2",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2019-6988",
+   "ecosysteme": "Debian:13",
+   "paquet": "openjpeg2",
+   "version": "2.5.3-2.1~deb13u2",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : low",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2023-39327",
+   "ecosysteme": "Debian:13",
+   "paquet": "openjpeg2",
+   "version": "2.5.3-2.1~deb13u2",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2023-39328",
+   "ecosysteme": "Debian:13",
+   "paquet": "openjpeg2",
+   "version": "2.5.3-2.1~deb13u2",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2023-39329",
+   "ecosysteme": "Debian:13",
+   "paquet": "openjpeg2",
+   "version": "2.5.3-2.1~deb13u2",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-107080",
+   "ecosysteme": "Debian:13",
+   "paquet": "openjpeg2",
+   "version": "2.5.3-2.1~deb13u2",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2015-3276",
+   "ecosysteme": "Debian:13",
+   "paquet": "openldap",
+   "version": "2.6.10+dfsg-1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2017-14159",
+   "ecosysteme": "Debian:13",
+   "paquet": "openldap",
+   "version": "2.6.10+dfsg-1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2017-17740",
+   "ecosysteme": "Debian:13",
+   "paquet": "openldap",
+   "version": "2.6.10+dfsg-1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2020-15719",
+   "ecosysteme": "Debian:13",
+   "paquet": "openldap",
+   "version": "2.6.10+dfsg-1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-22185",
+   "ecosysteme": "Debian:13",
+   "paquet": "openldap",
+   "version": "2.6.10+dfsg-1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-121481",
+   "ecosysteme": "Debian:13",
+   "paquet": "openssl",
+   "version": "3.5.10-1~deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-95690",
+   "ecosysteme": "Debian:13",
+   "paquet": "openssl",
+   "version": "3.5.10-1~deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-13757",
+   "ecosysteme": "Debian:13",
+   "paquet": "p11-kit",
+   "version": "0.25.5-3",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-18938",
+   "ecosysteme": "Debian:13",
+   "paquet": "p11-kit",
+   "version": "0.25.5-3",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-8941",
+   "ecosysteme": "Debian:13",
+   "paquet": "pam",
+   "version": "1.7.0-5",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-137898",
+   "ecosysteme": "Debian:13",
+   "paquet": "pam",
+   "version": "1.7.0-5",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-54411",
+   "ecosysteme": "Debian:13",
+   "paquet": "pam",
+   "version": "1.7.0-5",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2011-4116",
+   "ecosysteme": "Debian:13",
+   "paquet": "perl",
+   "version": "5.40.1-6+deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-15534",
+   "ecosysteme": "Debian:13",
+   "paquet": "perl",
+   "version": "5.40.1-6+deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-40558",
+   "ecosysteme": "Debian:13",
+   "paquet": "perl",
+   "version": "5.40.1-6+deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-82560",
+   "ecosysteme": "Debian:13",
+   "paquet": "perl",
+   "version": "5.40.1-6+deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-9538",
+   "ecosysteme": "Debian:13",
+   "paquet": "perl",
+   "version": "5.40.1-6+deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2023-37769",
+   "ecosysteme": "Debian:13",
+   "paquet": "pixman",
+   "version": "0.44.0-3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2013-4472",
+   "ecosysteme": "Debian:13",
+   "paquet": "poppler",
+   "version": "25.03.0-5+deb13u4",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2017-2814",
+   "ecosysteme": "Debian:13",
+   "paquet": "poppler",
+   "version": "25.03.0-5+deb13u4",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2017-2818",
+   "ecosysteme": "Debian:13",
+   "paquet": "poppler",
+   "version": "25.03.0-5+deb13u4",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2017-2820",
+   "ecosysteme": "Debian:13",
+   "paquet": "poppler",
+   "version": "25.03.0-5+deb13u4",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2017-9083",
+   "ecosysteme": "Debian:13",
+   "paquet": "poppler",
+   "version": "25.03.0-5+deb13u4",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2019-9543",
+   "ecosysteme": "Debian:13",
+   "paquet": "poppler",
+   "version": "25.03.0-5+deb13u4",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : low",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2019-9545",
+   "ecosysteme": "Debian:13",
+   "paquet": "poppler",
+   "version": "25.03.0-5+deb13u4",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : low",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2022-24106",
+   "ecosysteme": "Debian:13",
+   "paquet": "poppler",
+   "version": "25.03.0-5+deb13u4",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-102620",
+   "ecosysteme": "Debian:13",
+   "paquet": "poppler",
+   "version": "25.03.0-5+deb13u4",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-102621",
+   "ecosysteme": "Debian:13",
+   "paquet": "poppler",
+   "version": "25.03.0-5+deb13u4",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-107705",
+   "ecosysteme": "Debian:13",
+   "paquet": "poppler",
+   "version": "25.03.0-5+deb13u4",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-93311",
+   "ecosysteme": "Debian:13",
+   "paquet": "poppler",
+   "version": "25.03.0-5+deb13u4",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-93312",
+   "ecosysteme": "Debian:13",
+   "paquet": "poppler",
+   "version": "25.03.0-5+deb13u4",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-93313",
+   "ecosysteme": "Debian:13",
+   "paquet": "poppler",
+   "version": "25.03.0-5+deb13u4",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-93314",
+   "ecosysteme": "Debian:13",
+   "paquet": "poppler",
+   "version": "25.03.0-5+deb13u4",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-93653",
+   "ecosysteme": "Debian:13",
+   "paquet": "poppler",
+   "version": "25.03.0-5+deb13u4",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-12781",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-15366",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-15367",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-103995",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-114583",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-115557",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-115559",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-115791",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-116566",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-12003",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-12345",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-124249",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-15308",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-15310",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-15806",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-16052",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-17084",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-18503",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-19445",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-19552",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-19553",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-19672",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-3479",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-7210",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-82049",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-87910",
+   "ecosysteme": "Debian:13",
+   "paquet": "python3.13",
+   "version": "3.13.5-2+deb13u5",
+   "origine": "image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-71436",
+   "ecosysteme": "Debian:13",
+   "paquet": "raptor2",
+   "version": "2.0.16-6",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-112060",
+   "ecosysteme": "Debian:13",
+   "paquet": "rtmpdump",
+   "version": "2.4+20151223.gitfa8646d.1-2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-112061",
+   "ecosysteme": "Debian:13",
+   "paquet": "rtmpdump",
+   "version": "2.4+20151223.gitfa8646d.1-2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2007-5686",
+   "ecosysteme": "Debian:13",
+   "paquet": "shadow",
+   "version": "1:4.17.4-2+deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2024-56433",
+   "ecosysteme": "Debian:13",
+   "paquet": "shadow",
+   "version": "1:4.17.4-2+deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2021-45346",
+   "ecosysteme": "Debian:13",
+   "paquet": "sqlite3",
+   "version": "3.46.1-7+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-70873",
+   "ecosysteme": "Debian:13",
+   "paquet": "sqlite3",
+   "version": "3.46.1-7+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-119371",
+   "ecosysteme": "Debian:13",
+   "paquet": "sqlite3",
+   "version": "3.46.1-7+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-119372",
+   "ecosysteme": "Debian:13",
+   "paquet": "sqlite3",
+   "version": "3.46.1-7+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-119373",
+   "ecosysteme": "Debian:13",
+   "paquet": "sqlite3",
+   "version": "3.46.1-7+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-119374",
+   "ecosysteme": "Debian:13",
+   "paquet": "sqlite3",
+   "version": "3.46.1-7+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-119375",
+   "ecosysteme": "Debian:13",
+   "paquet": "sqlite3",
+   "version": "3.46.1-7+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-119376",
+   "ecosysteme": "Debian:13",
+   "paquet": "sqlite3",
+   "version": "3.46.1-7+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-119377",
+   "ecosysteme": "Debian:13",
+   "paquet": "sqlite3",
+   "version": "3.46.1-7+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-119378",
+   "ecosysteme": "Debian:13",
+   "paquet": "sqlite3",
+   "version": "3.46.1-7+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-119379",
+   "ecosysteme": "Debian:13",
+   "paquet": "sqlite3",
+   "version": "3.46.1-7+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-119586",
+   "ecosysteme": "Debian:13",
+   "paquet": "sqlite3",
+   "version": "3.46.1-7+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-119591",
+   "ecosysteme": "Debian:13",
+   "paquet": "sqlite3",
+   "version": "3.46.1-7+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-145576",
+   "ecosysteme": "Debian:13",
+   "paquet": "sqlite3",
+   "version": "3.46.1-7+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-145577",
+   "ecosysteme": "Debian:13",
+   "paquet": "sqlite3",
+   "version": "3.46.1-7+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-50812",
+   "ecosysteme": "Debian:13",
+   "paquet": "sqlite3",
+   "version": "3.46.1-7+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-50813",
+   "ecosysteme": "Debian:13",
+   "paquet": "sqlite3",
+   "version": "3.46.1-7+deb13u2",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2013-4392",
+   "ecosysteme": "Debian:13",
+   "paquet": "systemd",
+   "version": "257.13-1~deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2023-31437",
+   "ecosysteme": "Debian:13",
+   "paquet": "systemd",
+   "version": "257.13-1~deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2023-31438",
+   "ecosysteme": "Debian:13",
+   "paquet": "systemd",
+   "version": "257.13-1~deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2023-31439",
+   "ecosysteme": "Debian:13",
+   "paquet": "systemd",
+   "version": "257.13-1~deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-15059",
+   "ecosysteme": "Debian:13",
+   "paquet": "systemd",
+   "version": "257.13-1~deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-16742",
+   "ecosysteme": "Debian:13",
+   "paquet": "systemd",
+   "version": "257.13-1~deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2005-2541",
+   "ecosysteme": "Debian:13",
+   "paquet": "tar",
+   "version": "1.35+dfsg-3.1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-18477",
+   "ecosysteme": "Debian:13",
+   "paquet": "tar",
+   "version": "1.35+dfsg-3.1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-18508",
+   "ecosysteme": "Debian:13",
+   "paquet": "tar",
+   "version": "1.35+dfsg-3.1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-5704",
+   "ecosysteme": "Debian:13",
+   "paquet": "tar",
+   "version": "1.35+dfsg-3.1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-119338",
+   "ecosysteme": "Debian:13",
+   "paquet": "tesseract",
+   "version": "5.5.0-1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-119339",
+   "ecosysteme": "Debian:13",
+   "paquet": "tesseract",
+   "version": "5.5.0-1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-119340",
+   "ecosysteme": "Debian:13",
+   "paquet": "tesseract",
+   "version": "5.5.0-1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-119341",
+   "ecosysteme": "Debian:13",
+   "paquet": "tesseract",
+   "version": "5.5.0-1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-73066",
+   "ecosysteme": "Debian:13",
+   "paquet": "tesseract",
+   "version": "5.5.0-1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-73067",
+   "ecosysteme": "Debian:13",
+   "paquet": "tesseract",
+   "version": "5.5.0-1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-88047",
+   "ecosysteme": "Debian:13",
+   "paquet": "tesseract",
+   "version": "5.5.0-1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-88048",
+   "ecosysteme": "Debian:13",
+   "paquet": "tesseract",
+   "version": "5.5.0-1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-88049",
+   "ecosysteme": "Debian:13",
+   "paquet": "tesseract",
+   "version": "5.5.0-1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-88050",
+   "ecosysteme": "Debian:13",
+   "paquet": "tesseract",
+   "version": "5.5.0-1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-88051",
+   "ecosysteme": "Debian:13",
+   "paquet": "tesseract",
+   "version": "5.5.0-1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-88052",
+   "ecosysteme": "Debian:13",
+   "paquet": "tesseract",
+   "version": "5.5.0-1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-88053",
+   "ecosysteme": "Debian:13",
+   "paquet": "tesseract",
+   "version": "5.5.0-1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-88054",
+   "ecosysteme": "Debian:13",
+   "paquet": "tesseract",
+   "version": "5.5.0-1",
+   "origine": "image-correcteur_api_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2017-16232",
+   "ecosysteme": "Debian:13",
+   "paquet": "tiff",
+   "version": "4.7.0-3+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2018-10126",
+   "ecosysteme": "Debian:13",
+   "paquet": "tiff",
+   "version": "4.7.0-3+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2022-1210",
+   "ecosysteme": "Debian:13",
+   "paquet": "tiff",
+   "version": "4.7.0-3+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-61143",
+   "ecosysteme": "Debian:13",
+   "paquet": "tiff",
+   "version": "4.7.0-3+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-61144",
+   "ecosysteme": "Debian:13",
+   "paquet": "tiff",
+   "version": "4.7.0-3+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-61145",
+   "ecosysteme": "Debian:13",
+   "paquet": "tiff",
+   "version": "4.7.0-3+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-8176",
+   "ecosysteme": "Debian:13",
+   "paquet": "tiff",
+   "version": "4.7.0-3+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-8177",
+   "ecosysteme": "Debian:13",
+   "paquet": "tiff",
+   "version": "4.7.0-3+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2025-8534",
+   "ecosysteme": "Debian:13",
+   "paquet": "tiff",
+   "version": "4.7.0-3+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-18495",
+   "ecosysteme": "Debian:13",
+   "paquet": "tiff",
+   "version": "4.7.0-3+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-36849",
+   "ecosysteme": "Debian:13",
+   "paquet": "tiff",
+   "version": "4.7.0-3+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-52490",
+   "ecosysteme": "Debian:13",
+   "paquet": "tiff",
+   "version": "4.7.0-3+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-52491",
+   "ecosysteme": "Debian:13",
+   "paquet": "tiff",
+   "version": "4.7.0-3+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-52492",
+   "ecosysteme": "Debian:13",
+   "paquet": "tiff",
+   "version": "4.7.0-3+deb13u3",
+   "origine": "image-correcteur_convertisseur_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2022-0563",
+   "ecosysteme": "Debian:13",
+   "paquet": "util-linux",
+   "version": "2.41.5-0+deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-3184",
+   "ecosysteme": "Debian:13",
+   "paquet": "util-linux",
+   "version": "2.41.5-0+deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-76642",
+   "ecosysteme": "Debian:13",
+   "paquet": "util-linux",
+   "version": "2.41.5-0+deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-78408",
+   "ecosysteme": "Debian:13",
+   "paquet": "util-linux",
+   "version": "2.41.5-0+deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-78409",
+   "ecosysteme": "Debian:13",
+   "paquet": "util-linux",
+   "version": "2.41.5-0+deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-78410",
+   "ecosysteme": "Debian:13",
+   "paquet": "util-linux",
+   "version": "2.41.5-0+deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  }
+ ],
+ "exceptions": [
+  {
+   "id": "GHSA-crwc-vw2r-qr6m",
+   "ecosysteme": "Maven",
+   "paquet": "ognl:ognl",
+   "version": "3.4.2",
+   "origine": "image-correcteur_languagetool_6.6-1.0.0.cdx.json",
+   "severite": "MODERATE",
+   "resume": "OGNL stricter-invocation block list bypass via java.lang.reflect reflection proxies",
+   "justification": "Contournement de la liste de blocage du mode d'invocation strict d'OGNL : exige qu'un attaquant fournisse une expression OGNL. Dans LanguageTool, OGNL n'est appelé que par MyBatis sur ses propres fichiers de correspondance (fixes, dans le jar) et seulement si une base de données est configurée, ce qui n'est pas le cas (server.properties sans dbDriver). Bibliothèque intégrée (relocalisée) à mybatis.jar : non remplaçable sans reconstruire MyBatis."
+  }
+ ]
+}

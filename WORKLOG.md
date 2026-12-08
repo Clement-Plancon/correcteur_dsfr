@@ -418,3 +418,10 @@
 - Validation de publication (4a37416) : 34 contrôles réussis, 1 échec — option `auth` : le test
   configurait un annuaire en `ldap://`, que l'API refuse au démarrage (mots de passe en clair).
   Défaut du test, corrigé (`ldaps://`). Mise à jour 1.0.0-rc1 → 1.0.0 et retour arrière réussis.
+- Validation de publication (0bac50c) : `validate.sh --release` réussie, 35 contrôles réussis,
+  0 échec, 1 facultatif non exécuté (shellcheck) ; bancs finaux identiques aux mesures publiées ;
+  audit des images : 0 vulnérabilité corrigeable ; installation vierge, mise à jour 1.0.0-rc1 →
+  1.0.0 et retour arrière réussis (rc1 = paquet du 2026-12-07 renuméroté, décrit dans le
+  rapport). Jeton de la pile de test trouvé en clair dans le rapport : masquage ajouté.
+  `docs/RELEASE_REPORT_1.0.0.md`, résultats bruts dans `evaluation/results/publication-1.0.0/`.
+  Publication suspendue à l'arbitrage du mainteneur (qualité, sources copyleft).

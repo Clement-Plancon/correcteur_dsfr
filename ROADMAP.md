@@ -97,4 +97,4 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire · ⏸ 
   grille Excel, OpenDocument, EPUB, EML, PDF ; fidélité sur documents volumineux
 - 🔶 Revue UX/UI et accessibilité (contrôles automatisés, `docs/ACCESSIBILITE.md` ; audit humain à faire) ; ⏸ authentification (révocation, préférences synchronisées)
 - 🔶 Sécurité (témoins réseau, documents piégés ; Debian 13 réel à vérifier), performances (4 vCPU mesuré)
-- ⬜ Profils de déploiement, licences et publication, audit final, `docs/RELEASE_REPORT_1.0.0.md`
+- 🔶 Profils de déploiement, licences et publication (arbitrage P3), audit final et `docs/RELEASE_REPORT_1.0.0.md` (validation réussie le 2026-12-08)

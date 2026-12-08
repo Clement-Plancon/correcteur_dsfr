@@ -1,36 +1,47 @@
 # État de la boucle autonome
 
 Mis à jour à chaque lot de travail. Lots antérieurs : `docs/historique/etat-autonome-2026-12-07.md`.
-Tâches et priorités : `docs/AUTONOMOUS_BACKLOG.md` ; critères de publication : `docs/RELEASE_CRITERIA.md`.
+Tâches et priorités : `docs/AUTONOMOUS_BACKLOG.md` ; critères de publication : `docs/RELEASE_CRITERIA.md` ;
+rapport de validation : `docs/RELEASE_REPORT_1.0.0.md`.
 
 ## Branche et version
 
-- Branche de travail : `claude/elegant-gates-ot6xq5` (demande de fusion vers `main` ouverte,
-  aucune fusion sans accord explicite du mainteneur).
-- Version : 1.0.0 **en préparation, non publiée** (statut bêta / candidate) ; le dernier commit
-  se lit avec `git log -1`.
+- Branche de travail : `claude/elegant-gates-ot6xq5`. La demande de fusion vers `main` est
+  ouverte ; aucune fusion sans accord explicite du mainteneur.
+- Version : 1.0.0 **validée techniquement, non publiée** (statut bêta / candidate). Le dernier
+  commit se lit avec `git log -1`.
 
-## Fait (second audit du 2026-12-07)
+## Fait (2026-12-07 et 2026-12-08)
 
-- GitHub Actions supprimé ; aucune CI distante. Validation locale `scripts/validate.sh`
-  (`--quick`, `--full`, `--release`), hooks `.githooks/pre-commit` et `.githooks/pre-push`,
-  `scripts/setup-dev.sh`, `AGENTS.md`. Aucune règle de protection de branche n'exigeait de
-  statut de CI (vérifié : branche non protégée, aucun ensemble de règles).
-- Essais Docker sûrs : pile de test à projet, réseau, volumes, port et préfixe d'images dédiés ;
-  installation vierge dans un démon Docker privé, vide et sans réseau
-  (`scripts/lib-demon-isole.sh`) ; nettoyage vérifié en cas d'échec et d'interruption.
-- Audit des vulnérabilités hors ligne de la CI (base OSV, `scripts/audit-vulnerabilites.py`),
-  inventaire des licences, détection de secrets, contrôle des versions et de la documentation.
-- Documentation réconciliée : backlog, limites, critères, feuille de route, `publiccode.yml`.
+- **Validation locale** (`scripts/validate.sh`, hooks), GitHub Actions supprimé ; essais
+  Docker isolés, documentation réconciliée.
+- **Qualité linguistique** :
+  - taxonomie des erreurs manquées ;
+  - méthodes générales évaluées avec un protocole A/B, sans intégration : modèle masqué
+    (ADR 0016), dépendances (ADR 0017), fiabilité par règle ;
+  - niveaux de confiance mesurés et affichés (« Étayé » / « À vérifier »).
+- **Sécurité** :
+  - bibliothèques Java de LanguageTool remplacées et Debian mis à jour (0 vulnérabilité
+    corrigeable) ;
+  - témoin réseau positif dans `verify-airgap.sh` ;
+  - masquage des secrets dans les rapports de validation.
+- **Accessibilité et UX** : tests 320 px, espacement du texte, langue et titres ;
+  `docs/ACCESSIBILITE.md` ; revue visuelle.
+- **Performances** : image LanguageTool corrigée sans régression ; document de 480 000
+  caractères mesuré.
+- **Exploitation** : étiquettes des images des moteurs versionnées ; retour arrière fiable
+  (`scripts/retour-arriere.sh`).
+- **Licences** : sources copyleft recensées (`docs/SOURCES_COPYLEFT.md`), données d'évaluation
+  inventoriées.
 
 ## Résultats
 
-Dernière validation complète locale : commit `caf151b`, `validate.sh --full` réussie
-(19 contrôles réussis, 0 échec, 1 facultatif non exécuté : shellcheck absent), 401 s.
-Contenu : 218 tests pytest (aucun ignoré), 14 tests Vitest, Playwright et axe, 21 formats
-sur la pile Docker, `verify-airgap`, non-régression linguistique.
+Validation de publication réussie le 2026-12-08 sur `0bac50c` : `validate.sh --release`,
+35 contrôles réussis, 0 échec, 1 facultatif non exécuté (shellcheck absent), 1 730 s.
+Détail : `docs/RELEASE_REPORT_1.0.0.md` et `evaluation/results/publication-1.0.0/`.
 
-Qualité (`evaluation/results/*.json`, configuration `optimisee`, 2026-12-07) :
+Qualité (`evaluation/results/*.json`, configuration `optimisee`), redonnée à l'identique par
+les bancs finaux de la validation :
 
 | Corpus | Éléments | Erreurs | P | R | F0,5 | FP | FN |
 |---|---|---|---|---|---|---|---|
@@ -39,25 +50,25 @@ Qualité (`evaluation/results/*.json`, configuration `optimisee`, 2026-12-07) :
 
 Objectif (P ≥ 0,95, R ≥ 0,90) **non atteint**.
 
-Audit des images (OSV) : dépendances Python et npm sans vulnérabilité corrigeable connue ;
-image LanguageTool : 61 vulnérabilités corrigeables (bibliothèques Java de LanguageTool 6.6,
-OpenSSL Debian) ; 108 vulnérabilités Debian sans correctif publié, listées à part.
+## Blocages (décisions du mainteneur)
 
-## Blocages
-
-- Objectif de qualité linguistique non atteint (critère Q) : priorité des prochains lots.
-- Vulnérabilités de l'image LanguageTool (critère S5).
-- `validate.sh --release` pas encore exécuté en entier (critère E4).
+- **Objectif de qualité linguistique** : non atteignable sans suradaptation avec les moteurs
+  actuels. Options : bêta avec les mesures publiées, modèle de correction plus lourd ou
+  corpus plus large (`docs/RELEASE_CRITERIA.md`, section 7).
+- **P3, sources copyleft** : soit les joindre au paquet, soit faire une offre écrite, qui
+  exige un contact du mainteneur (`docs/SOURCES_COPYLEFT.md`).
+- **Essais qui demandent un environnement réel** : hôte Debian 13 (confinement), Portainer et
+  Artifactory, audit RGAA humain.
 
 ## Prochaine tâche exacte
 
-Tâche 33 : fiabilité par règle et par moteur dans l'orchestrateur (faux positifs du `dev`
-concentrés sur l'orthographe des textes réels : noms propres, mots rares), niveaux de confiance
-calibrés sur une partie de validation distincte. Accords par dépendances : non retenu (ADR 0017). Taxonomie
-du `dev` (2026-12-07) : manques concentrés sur les erreurs humaines réelles (40/220), les
-homophones (29/111) et les accords à distance (6/10). Modèle masqué : gain +0,8 point de rappel
-sur le `test`, non intégré (ADR 0016). Vulnérabilités des images : corrigées (S5 à confirmer en
-release).
+Attendre l'arbitrage du mainteneur sur les deux blocages. Aucune tâche du périmètre actuel
+ne reste exécutable sans lui : les tâches 35, 36, 37 et 42 sont reportées, car ce sont de
+nouvelles fonctions. Si la publication est décidée, il faut successivement :
+1. relancer `scripts/validate.sh --release` sur le commit final ;
+2. mettre à jour `CHANGELOG.md` (date) et `publiccode.yml` (`releaseDate`, contacts fournis
+   par le mainteneur) ;
+3. créer l'étiquette et la release, avec l'autorisation du mainteneur.
 
 ## Reprise
 

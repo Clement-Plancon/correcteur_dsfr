@@ -18,10 +18,13 @@ mkdir -p "$RAPPORT/journaux"
 : > "$ETAPES"
 
 _tsv() { printf '%s' "$*" | tr '\t\n' '  '; }
+# Valeurs secrètes passées en variables d'environnement (jetons, mots de passe) masquées dans
+# les commandes consignées : le rapport ne contient jamais de secret.
+_masquer() { sed -E 's/((TOKEN|SECRET|PASSWORD|MOT_DE_PASSE)[A-Z_]*=)[^ ]*/\1<masqué>/g'; }
 
 _consigner() {  # id libellé catégorie statut durée code commande raison
   printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$(_tsv "$1")" "$(_tsv "$2")" "$3" "$4" "$5" "$6" \
-    "$(_tsv "$7")" "$(_tsv "$8")" >> "$ETAPES"
+    "$(_tsv "$7" | _masquer)" "$(_tsv "$8")" >> "$ETAPES"
 }
 
 # etape ID "Libellé" catégorie [--dans RÉP] -- commande…

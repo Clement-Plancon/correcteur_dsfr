@@ -121,6 +121,10 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 - Mesure des options d'orthographe classique / rectifiée (`evaluation/variantes.py`).
 
 ### Corrigé
+- Rapports de validation : les valeurs secrètes passées en variables d'environnement (jeton
+  d'administration de la pile de test) sont masquées dans les commandes consignées.
+- Validation de publication : l'essai de l'authentification LDAP utilise `ldaps://` (l'API refuse
+  à juste titre `ldap://` en clair).
 - Retour arrière après mise à jour : `update-airgap.sh` conserve la configuration Compose et les
   scripts de la version en service (`precedent/`), restaurés par le nouveau
   `scripts/retour-arriere.sh` ; auparavant, seul `VERSION` était remis et les anciennes images

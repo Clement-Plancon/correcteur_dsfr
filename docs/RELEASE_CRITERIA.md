@@ -30,11 +30,11 @@ de fichiers de résultats versionnés.
 - [x] S3 — SBOM CycloneDX des composants Python et npm (et des images) produit par
   `scripts/build.sh` et inclus dans le paquet hors ligne.
 - [x] S4 — `scripts/verify-airgap.sh` réussi sur la pile construite.
-- [ ] S5 — Audit des images livrées (paquets Debian, bibliothèques Java de LanguageTool) sans
+- [x] S5 — Audit des images livrées (paquets Debian, bibliothèques Java de LanguageTool) sans
   vulnérabilité corrigeable non traitée ou non justifiée (`scripts/audit-vulnerabilites.py`,
-  base OSV). 2026-12-07 : 61 vulnérabilités corrigeables dans l'image LanguageTool ; après
-  remplacement des bibliothèques Java et mise à jour Debian, 0 sur une image d'essai (1
-  exception justifiée). À confirmer sur toutes les images reconstruites par `validate.sh --release`.
+  base OSV). Validation de publication du 2026-12-08 : 376 composants, 0 corrigeable, 1 exception
+  justifiée, 335 vulnérabilités Debian sans correctif publié
+  (`evaluation/results/publication-1.0.0/audit-images.json`).
 
 ## 4. Accessibilité
 - [x] A1 — Analyse axe sans violation sur toutes les pages, y compris l'espace de
@@ -51,9 +51,10 @@ de fichiers de résultats versionnés.
   supprimé le 2026-12-07) : `scripts/validate.sh --quick` (hook pre-commit) et `--full` (hook
   pre-push, sur les commits poussés) : lint, tests API et interface, construction, pile Docker de
   test indépendante, isolation, Playwright, axe, non-régression linguistique ; voir `AGENTS.md`.
-- [ ] E4 — `scripts/validate.sh --release` réussi sur le commit publié (paquet, SBOM, licences,
-  audit des images, installation vierge dans un démon isolé, mises à jour, restauration),
-  rapport consigné dans `docs/RELEASE_REPORT_1.0.0.md`.
+- [x] E4 — `scripts/validate.sh --release` réussi sur le commit `0bac50c` (35 contrôles réussis,
+  0 échec, 1 facultatif non exécuté : paquet, SBOM, licences, audit des images, installation
+  vierge dans un démon isolé, mise à jour et retour arrière, restauration), rapport consigné
+  dans `docs/RELEASE_REPORT_1.0.0.md`.
 
 ## 6. Publication
 - [x] P1 — Version 1.0.0 dans `pyproject.toml`, `package.json`, `publiccode.yml`,

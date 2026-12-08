@@ -55,6 +55,6 @@ Preuves : `docs/AUTONOMOUS_STATE.md` (état courant) et `docs/historique/etat-au
 | 42 | P1 | Authentification : révocation, désactivation, préférences et dictionnaire synchronisés | F1 | ⏸ reporté (nouvelles fonctions ; comportement actuel documenté) |
 | 43 | P1 | Sécurité : confinement sur Debian 13, documents malveillants, témoins réseau positifs/négatifs | S1, R3 | 🔶 témoins réseau et documents piégés faits ; Debian 13 réel à vérifier sur hôte |
 | 44 | P1 | Performances : 4 vCPU / 8 Go, profils standard, conversion, OCR, IA | E2 | 🔶 4 vCPU mesuré, image LT corrigée sans régression, document de 480 000 caractères ; 8 Go borné par les limites, non mesuré |
-| 45 | P1 | Profils de déploiement, Portainer, Artifactory, opérations testées | E1 | 🔶 retour arrière corrigé (étiquettes, configuration précédente) ; essai réel en validation de publication |
+| 45 | P1 | Profils de déploiement, Portainer, Artifactory, opérations testées | E1 | 🔶 installation, mise à jour, retour arrière, sauvegarde, restauration essayés en démon isolé (2026-12-08) ; Portainer et Artifactory non essayés (aucune instance disponible) |
 | 46 | P1 | Licences et publication (LGPL, GPL, corpus, modèles, DSFR, polices), procédure de release locale | P2, P3 | 🔶 (sources copyleft : arbitrage) |
-| 47 | — | Audit final, `validate.sh --release`, `docs/RELEASE_REPORT_1.0.0.md` | E4, Z2 | ⬜ |
+| 47 | — | Audit final, `validate.sh --release`, `docs/RELEASE_REPORT_1.0.0.md` | E4, Z2 | ✅ validation réussie (0bac50c) ; publication suspendue à l'arbitrage (qualité, P3) |
