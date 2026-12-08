@@ -379,3 +379,15 @@
   `dev` (deux moteurs 0,94 / 0,97 ; un moteur 0,81 / 0,83) ; mesure `dev`/`test` ajoutée au banc
   (`precision_par_accord`, `fiabilite-*.json`) : unanime 0,944, unique 0,682 sur le `test`.
   Badge « Étayé » / « À vérifier » dans la fiche d'un signalement ; rien n'est retiré ni déplacé.
+
+## 2026-12-08
+
+- Reprise après redémarrage de la machine (démon Docker relancé, ressources conservées).
+- Qualité : retrait des règles d'un seul moteur peu précises sur la moitié A (2 règles) →
+  moitié B −2 FP mais −3 TP : non retenu. Mots à majuscule en milieu de phrase : effectifs trop
+  faibles (une dizaine par moitié). Conclusion consignée pour arbitrage (RELEASE_CRITERIA).
+- Licences : sources des composants copyleft recensées (`docs/SOURCES_COPYLEFT.md`) ; seules
+  celles de Grammalecte sont jointes ; téléchargement du dépôt LanguageTool refusé par la
+  politique réseau de l'environnement → critère P3 ouvert, arbitrage (sources jointes ou offre
+  écrite, qui exige un contact). Données d'évaluation ajoutées à THIRD_PARTY_LICENSES.
+- Consigne du mainteneur : aucune nouvelle fonction ; tâches 35, 36, 37, 42 reportées (⏸).

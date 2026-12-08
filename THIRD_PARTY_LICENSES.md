@@ -119,3 +119,14 @@ les autres organismes doivent utiliser le thème `neutre` (`UI_THEME=neutre`).
 
 Vite, TypeScript, Vitest, Playwright, axe-core (MPL-2.0), pytest, ruff, uv : utilisés
 pour construire et tester, absents des images de production.
+
+## Données et modèles d'évaluation
+
+- Corpus d'erreurs réelles WiCoPaCo (LIMSI-CNRS, texte de Wikipédia en français) : CC BY-SA ;
+  attribution et conditions dans `evaluation/corpus/reel/LISEZMOI.md`. Données d'évaluation du
+  dépôt, absentes des images.
+- Corpus synthétiques du projet : CC0-1.0 (en-tête de chaque fichier).
+- Expériences non intégrées (ADR 0016, 0017) : Lexique 3.83 (CC BY-SA 4.0), CamemBERT (MIT),
+  spaCy `fr_core_news_md` (LGPL-LR) ; fournis par l'expérimentateur, ni versionnés ni
+  distribués.
+- Sources des composants copyleft livrés : `docs/SOURCES_COPYLEFT.md`.

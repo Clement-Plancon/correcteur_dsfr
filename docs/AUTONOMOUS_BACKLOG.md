@@ -1,7 +1,8 @@
 # Backlog de la boucle autonome
 
 Priorité : P0 bloque la version 1.0.0 (voir `docs/RELEASE_CRITERIA.md`), P1 souhaitable,
-P2 complément. Statut : ⬜ à faire · 🔶 en cours · ✅ fait · ⛔ bloqué (raison indiquée).
+P2 complément. Statut : ⬜ à faire · 🔶 en cours · ✅ fait · ⛔ bloqué (raison indiquée) · ⏸ reporté
+(consigne du mainteneur du 2026-12-08 : aucune nouvelle fonction, finalisation et stabilisation).
 Preuves : `docs/AUTONOMOUS_STATE.md` (état courant) et `docs/historique/etat-autonome-2026-12-07.md`
 (lots antérieurs), détail technique dans `WORKLOG.md`.
 
@@ -40,20 +41,20 @@ Preuves : `docs/AUTONOMOUS_STATE.md` (état courant) et `docs/historique/etat-au
 | 28 | P0 | Essais Docker sûrs sur hôte partagé : pile de test dédiée, installation vierge en démon isolé | R6, E4 | ✅ |
 | 29 | P0 | Réconciliation de la documentation (backlog, limites, critères, état, publiccode) | P2 | ✅ |
 | 30 | P0 | Vulnérabilités des images (bibliothèques Java de LanguageTool, OpenSSL) | S5 | 🔶 (à confirmer en release) |
-| 31 | P0 | Qualité : taxonomie des erreurs du `dev`, homophones grammaticaux, accords | Q (objectif) | 🔶 (taxonomie faite) |
+| 31 | P0 | Qualité : taxonomie des erreurs du `dev`, homophones grammaticaux, accords | Q (objectif) | ✅ taxonomie ; objectif non atteint → arbitrage |
 | 32 | P0 | Qualité : approches générales évaluées (morphologie, dépendances, modèles masqués, classifieur) | Q (objectif) | 🔶 (modèle masqué : ADR 0016, non intégré ; dépendances : ADR 0017, non retenu) |
 | 33 | P1 | Orchestrateur : fiabilité par règle/moteur, niveaux (étayée, à vérifier, style), confiance calibrée | Q | 🔶 (niveaux par accord des moteurs) |
 | 34 | P1 | Protocole : appariement individuel, exactitude des remplacements, intervalles de confiance, validation séparée | Q | ⬜ |
-| 35 | P1 | IA locale : vérification ciblée, documents importés (asynchrone, progression, annulation) | F3 | ⬜ |
-| 36 | P1 | Style : suggestions localisées et facultatives (répétitions, pléonasmes, phrases longues…) | F4 | ⬜ |
-| 37 | P1 | Documents : DOCX en modifications suivies, PPTX polices réelles, grande grille Excel, ODF, EPUB, EML | C2 | ⬜ |
+| 35 | P1 | IA locale : vérification ciblée, documents importés (asynchrone, progression, annulation) | F3 | ⏸ reporté (nouvelle fonction ; consigne du 2026-12-08 : stabilisation seulement) |
+| 36 | P1 | Style : suggestions localisées et facultatives (répétitions, pléonasmes, phrases longues…) | F4 | ⏸ reporté (nouvelle fonction) |
+| 37 | P1 | Documents : DOCX en modifications suivies, PPTX polices réelles, grande grille Excel, ODF, EPUB, EML | C2 | ⏸ reporté (nouvelles fonctions ; limites actuelles documentées dans FORMAT_SUPPORT) |
 | 38 | P1 | PDF et OCR : corrections multi-opérateurs, numérisations réalistes | D3, O | ⬜ |
 | 39 | P1 | Fidélité documentaire avancée (documents volumineux, formules, signatures) | C2 | ⬜ |
 | 40 | P1 | Revue UX/UI complète (Playwright, résolutions, plusieurs documents) | C3 | ⬜ |
 | 41 | P1 | Accessibilité : vérifications manuelles, critères RGAA vérifiés / à auditer | A1, A2 | ⬜ |
-| 42 | P1 | Authentification : révocation, désactivation, préférences et dictionnaire synchronisés | F1 | ⬜ |
+| 42 | P1 | Authentification : révocation, désactivation, préférences et dictionnaire synchronisés | F1 | ⏸ reporté (nouvelles fonctions ; comportement actuel documenté) |
 | 43 | P1 | Sécurité : confinement sur Debian 13, documents malveillants, témoins réseau positifs/négatifs | S1, R3 | ⬜ |
 | 44 | P1 | Performances : 4 vCPU / 8 Go, profils standard, conversion, OCR, IA | E2 | ⬜ |
 | 45 | P1 | Profils de déploiement, Portainer, Artifactory, opérations testées | E1 | ⬜ |
-| 46 | P1 | Licences et publication (LGPL, GPL, corpus, modèles, DSFR, polices), procédure de release locale | P2 | ⬜ |
+| 46 | P1 | Licences et publication (LGPL, GPL, corpus, modèles, DSFR, polices), procédure de release locale | P2, P3 | 🔶 (sources copyleft : arbitrage) |
 | 47 | — | Audit final, `validate.sh --release`, `docs/RELEASE_REPORT_1.0.0.md` | E4, Z2 | ⬜ |

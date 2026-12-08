@@ -60,6 +60,9 @@ de fichiers de résultats versionnés.
   `deploy/.env.example`, images ; `CHANGELOG.md` avec une section 1.0.0.
 - [x] P2 — Documentation cohérente (README fr/en, FORMAT_SUPPORT, LIMITATIONS,
   ADMINISTRATION, AIRGAP, SECURITY) ; limites restantes listées.
+- [ ] P3 — Sources correspondantes des composants copyleft livrés (LanguageTool, bibliothèques
+  Java LGPL/EPL, paquets Debian, ldap3) jointes au paquet ou offre écrite : seules les sources
+  de Grammalecte sont jointes ; **arbitrage du mainteneur** (`docs/SOURCES_COPYLEFT.md`).
 
 ## 7. Périmètre rouvert par l'audit du 2026-12-07
 
@@ -97,6 +100,15 @@ consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
   0,941 mais précision 0,891 ; modèle seul : précision 0,956, rappel 0,673). Piste restante :
   homophones grammaticaux. Toute nouvelle règle doit être évaluée sur un nouveau corpus de
   test, le test actuel ayant été mesuré. **Bloquant pour la publication de la 1.0.0.**
+  Méthodes générales évaluées ensuite (2026-12-07/08, seuils réglés sur une moitié du `dev`,
+  vérifiés sur l'autre) : modèle masqué sur les homophones (ADR 0016 : rappel test 0,840 →
+  0,848, précision inchangée, coût ~14 min pour 200 000 caractères, non intégré), accord par
+  analyse en dépendances (ADR 0017 : non généralisable), retrait de règles peu fiables ou des
+  mots à majuscule (gain sur A non confirmé sur B). Conclusion : avec les deux moteurs et un
+  post-traitement par règles, l'objectif n'est pas atteignable sans suradaptation au corpus.
+  **Arbitrage du mainteneur** : publier en bêta avec les mesures publiées, investir dans un
+  modèle de correction plus lourd (service facultatif, coût mesuré) ou dans un corpus
+  d'erreurs réelles plus large ; l'objectif lui-même n'a pas été modifié.
 
 ### P1 — Documents
 - [x] D1 — PDF.js intégré : affichage du PDF avec sa mise en page, corrections
