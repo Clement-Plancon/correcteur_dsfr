@@ -71,3 +71,37 @@ Le test n'avait alors jamais été mesuré.
   décisions discutables peuvent subsister. Un faux positif sur une telle erreur pénalise la
   précision mesurée. Tout signalement corrigé est consigné ici avec sa date.
 - Style encyclopédique : beaucoup de noms propres et de termes techniques, peu de dialogue.
+
+## Corpus `test2` et `dev2` (2026-12-09, ADR 0018)
+
+Constitués **avant** le développement du moteur linguistique propre, pour le mesurer sur des
+données qu'aucune règle n'a vues.
+
+- **Candidats** :
+  - `test2_ortho` : candidats n° 411 à 710 de la partie test de `wicopaco.py`, jamais relus
+    jusque-là ;
+  - `test2_gram` et `dev2_gram` : `wicopaco_grammaire.py` (graine 20261209). Il retient les fautes
+    « réelles », où les deux mots existent dans le lexique : formes d'un même lemme (accord,
+    conjugaison, participe ou infinitif) ou homophones grammaticaux (au plus un tiers). Ces fautes
+    sont invisibles pour un simple vérificateur d'orthographe.
+- **Relecture** : cinq lots de 300 relus par des relecteurs distincts. Chaque relecteur suit le
+  protocole ci-dessus et n'a accès à aucune sortie de moteur ; les décisions et les motifs sont
+  dans `relecture_{test2_ortho,test2_gram,dev2_gram}.tsv`. Une relecture par lot : les limites
+  ci-dessous s'appliquent.
+- **Fuites** : trois éléments de `dev2` (n° 58, 306, 431) étaient d'autres révisions de phrases de
+  `test2`. Ils ont été écartés de `dev2`, et `reel_construire.py` vérifie désormais l'absence de
+  fuite entre `dev`/`dev2` et `test`/`test2`.
+
+| Partie | Relus | Gardés | Écartés | Erreurs annotées |
+|---|---|---|---|---|
+| test2 (orthographe) | 300 | 234 | 66 | voir le banc |
+| test2 (grammaire) | 600 | 464 | 136 | voir le banc |
+| dev2 (grammaire) | 600 | 447 | 153 | voir le banc |
+
+Empreintes SHA-256 au gel (2026-12-09) :
+- `corpus/test2/reel_wicopaco_gram.txt` : `26fa6aa6169c57c536bdf68e31e4abdf3864210ccb78f2437b377ebf53d7bba0`
+- `corpus/test2/reel_wicopaco_ortho.txt` : `fdc044677f55473dedff3d0ecc9ea469876b5ce0e9d45962812586ffac592d07`
+
+Le développeur du moteur a vu cinq candidats grammaticaux de `test2` (les cinq premières lignes
+du fichier de candidats) lors du contrôle de l'extraction, avant la relecture. Aucune règle ne
+vise ces phrases.

@@ -95,12 +95,13 @@ consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
 - [x] L4 — Orchestrateur : classement des suggestions, réduction des faux positifs
   (politique P1–P6), accords complexes (règles R1–R11) ; gains mesurés sur `dev`,
   mesurés une seule fois sur le nouveau `test` le 2026-12-07.
-- [ ] **Objectif chiffré non atteint** : précision 0,865 et rappel 0,840 sur le test
+- [ ] **Cible de recherche** (depuis l'ADR 0018 du 2026-12-09, ne bloque plus la publication ;
+  remplacée pour la publication par les critères M de la section 8). **Objectif chiffré non atteint** : précision 0,865 et rappel 0,840 sur le test
   (`evaluation/results/test.json`, `docs/BENCHMARKS.md`). Les modèles de langue locaux
   (F3) ont été évalués sur `dev` : ils n'atteignent pas l'objectif non plus (union : rappel
   0,941 mais précision 0,891 ; modèle seul : précision 0,956, rappel 0,673). Piste restante :
   homophones grammaticaux. Toute nouvelle règle doit être évaluée sur un nouveau corpus de
-  test, le test actuel ayant été mesuré. **Bloquant pour la publication de la 1.0.0.**
+  test, le test actuel ayant été mesuré.
   Méthodes générales évaluées ensuite (2026-12-07/08, seuils réglés sur une moitié du `dev`,
   vérifiés sur l'autre) : modèle masqué sur les homophones (ADR 0016 : rappel test 0,840 →
   0,848, précision inchangée, coût ~14 min pour 200 000 caractères, non intégré), accord par
@@ -142,3 +143,30 @@ consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
   distribution final reconstruit et installé à vierge (38 tests de bout en bout, 21 formats),
   demande de fusion vers `main`. La 1.0.0 reste non publiée tant que l'objectif chiffré de
   qualité linguistique n'est pas atteint (section P1 ci-dessus).
+
+## 8. Orientation du 2026-12-09 : produit complet sans IA générative (ADR 0018)
+
+Le produit principal doit être complet et de qualité sans aucun modèle génératif. Les cibles
+précision 0,95 / rappel 0,90 restent des cibles de recherche, mesurées et publiées à chaque
+version ; elles ne bloquent plus la publication.
+
+### Moteur linguistique propre
+- [ ] M1 — Corpus `test2` d'erreurs grammaticales réelles, relu et figé avant le développement
+  du moteur (empreinte consignée), jamais utilisé pour ajuster les règles.
+- [ ] M2 — Moteur propre intégré (lexique libre, étiquetage, règles, classifieurs de confusion),
+  activé par défaut, tests unitaires par règle (exemples positifs et négatifs).
+- [ ] M3 — Gain mesuré du moteur propre sur `test2` et sur le `test` historique, sans baisse de
+  précision au-delà de l'intervalle de confiance ; résultats dans `evaluation/results/`.
+- [ ] M4 — Aucune fonction ni aucun test du produit principal ne dépend du service `ia`.
+- [ ] M5 — Coût du moteur propre mesuré (temps, mémoire) sur serveur sans GPU.
+
+### Fonctions rouvertes
+- [ ] F5 — Règles stylistiques déterministes, facultatives, désactivables par profil.
+- [ ] F6 — Export DOCX en modifications suivies (révisions Word attribuées), testé.
+- [ ] F7 — Préférences et dictionnaire personnel synchronisés côté serveur (instances avec
+  authentification), gestion et révocation des sessions, testées.
+- [ ] F8 — PDF : traitement amélioré, limites restantes documentées.
+
+### Licences
+- [ ] P3 (voir section 6) — paquet séparé des sources correspondantes des composants tiers,
+  obligations de chaque licence vérifiées (`docs/SOURCES_COPYLEFT.md`).

@@ -1,6 +1,10 @@
 # Feuille de route
 
-Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire · ⏸ reporté après 1.0.0 (consigne du mainteneur du 2026-12-08 : aucune nouvelle fonction)
+Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire · ⏸ reporté
+
+Orientation (2026-12-09, ADR 0018) : correcteur complet et autonome **sans IA générative**,
+moteur linguistique propre ; l'IA locale reste un module expérimental facultatif. Les cibles
+précision 0,95 / rappel 0,90 sont des cibles de recherche, suivies et publiées.
 
 ## Phase 1 — Recherche et architecture
 - ✅ Étude des moteurs, des bibliothèques documentaires et des licences (`docs/ARCHITECTURE.md`)
@@ -19,7 +23,7 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire · ⏸ 
 - ✅ Versions récentes des moteurs évaluées (ADR 0011)
 - ✅ Corpus d'évaluation élargi : 1 332 erreurs (dev 659, test 673), mesure publiée (historique ; test actuel : 1 100 erreurs dont 296 phrases réelles)
 - ✅ Erreurs humaines réelles (WiCoPaCo, CC BY-SA) : nouveau test gelé, mesuré une fois le 2026-12-07
-- 🔶 Objectif précision 0,95 / rappel 0,90 : **non atteint** (0,865 / 0,840 sur le test)
+- 🔶 Cible de recherche précision 0,95 / rappel 0,90 : non atteinte (0,865 / 0,840 sur le test du 2026-12-07) ; voir phase 10
 - ✅ Variantes orthographiques : mesure classique / rectifiée (30 paires)
 
 ## Phase 3 — Application web
@@ -70,7 +74,7 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire · ⏸ 
 - ✅ Périmètre rouvert traité (P0, P1 documents et OCR, P2, clôture Z1 : audit, paquet final,
   installation vierge) ; reste l'objectif chiffré de qualité linguistique, bloquant pour la 1.0.0
 
-## Phase 8 — IA locale optionnelle
+## Phase 8 — IA locale optionnelle (module expérimental, jamais requis)
 - ✅ Service facultatif `ia` (llama.cpp), relecture des fautes validée une à une (ADR 0008)
 - ✅ Banc d'évaluation et mesure de trois modèles (Qwen3-4B recommandé, Lucie-7B, Mistral-7B)
 - ✅ Reclassement des suggestions des moteurs par le modèle (1ʳᵉ suggestion 0,817 → 0,889)
@@ -91,10 +95,25 @@ Légende : ✅ fait et testé · 🔶 en cours / partiel · ⬜ à faire · ⏸ 
   niveaux de confiance mesurés ; objectif non atteint, arbitrage du mainteneur) : taxonomie des erreurs, approches générales (analyse morphologique et
   syntaxique, modèles non génératifs, classement contextuel), fiabilité par règle et par moteur,
   niveaux de confiance calibrés, protocole d'évaluation enrichi (nouveau test indépendant)
-- ⏸ IA locale : vérification ciblée, documents importés (asynchrone, progression, annulation)
-- ⏸ Style : suggestions localisées et facultatives (répétitions, pléonasmes, phrases longues…)
+- ⏸ IA locale : vérification ciblée, documents importés (module expérimental ; hors priorité, ADR 0018)
+- 🔶 Style : rouvert en phase 10
 - 🔶 Documents (volume mesuré ; reste reporté, aucune nouvelle fonction) : modifications suivies DOCX, débordements PPTX par polices réelles, grande
   grille Excel, OpenDocument, EPUB, EML, PDF ; fidélité sur documents volumineux
 - 🔶 Revue UX/UI et accessibilité (contrôles automatisés, `docs/ACCESSIBILITE.md` ; audit humain à faire) ; ⏸ authentification (révocation, préférences synchronisées)
 - 🔶 Sécurité (témoins réseau, documents piégés ; Debian 13 réel à vérifier), performances (4 vCPU mesuré)
 - 🔶 Profils de déploiement, licences et publication (arbitrage P3), audit final et `docs/RELEASE_REPORT_1.0.0.md` (validation réussie le 2026-12-08)
+
+## Phase 10 — Moteur linguistique propre et produit complet sans IA générative (ADR 0018)
+- ⬜ Protocole : corpus `test2` d'erreurs grammaticales réelles relu et figé avant le
+  développement ; intervalles de confiance par rééchantillonnage ; mesure par source
+- ✅ Lexique morphologique libre (Grammalecte / Dicollecte 7.7, MPL-2.0), base SQLite
+- ⬜ Segmentation et désambiguïsation grammaticale (étiqueteur perceptron contraint par le lexique)
+- ⬜ Règles d'accord (groupe nominal, sujet-verbe, participes), homophones, infinitif / participe
+- ⬜ Classifieurs de confusion contextuels sans modèle génératif, avec abstention
+- ⬜ Réduction des faux positifs : arbitrage entre sources par fiabilité mesurée
+- ⬜ Règles stylistiques déterministes facultatives (répétitions, pléonasmes, phrases longues,
+  voix passive, jargon administratif)
+- ⬜ Dictionnaires administratifs, scientifiques et techniques enrichis
+- ⬜ Documents : export DOCX en modifications suivies ; amélioration du traitement PDF
+- ⬜ Préférences synchronisées et gestion des sessions (instances avec authentification)
+- ⬜ Paquet séparé des sources correspondantes des composants tiers (critère P3)

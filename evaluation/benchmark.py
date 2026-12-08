@@ -69,6 +69,32 @@ def _correct(text: str, ps: int, pe: int, repl: str, gs: int, ge: int, golds: li
     return any(pred == text[a:gs] + g + text[ge:b] for g in golds)
 
 
+def intervalles(par_element: list[tuple[int, int, int]], tirages: int = 1000, graine: int = 20261209) -> dict:
+    """Intervalles de confiance à 95 % de P, R et F0,5 par rééchantillonnage des éléments (bootstrap)."""
+    import random
+
+    rnd = random.Random(graine)
+    n = len(par_element)
+    vals: dict[str, list[float]] = {"precision": [], "recall": [], "f05": []}
+    for _ in range(tirages if n else 0):
+        tp = fp = fn = 0
+        for _k in range(n):
+            a, b, c = par_element[rnd.randrange(n)]
+            tp += a
+            fp += b
+            fn += c
+        p = tp / (tp + fp) if tp + fp else 0.0
+        r = tp / (tp + fn) if tp + fn else 0.0
+        vals["precision"].append(p)
+        vals["recall"].append(r)
+        vals["f05"].append(1.25 * p * r / (0.25 * p + r) if p + r else 0.0)
+    out = {}
+    for k, v in vals.items():
+        v.sort()
+        out[k] = [round(v[int(0.025 * (len(v) - 1))], 4), round(v[int(0.975 * (len(v) - 1))], 4)] if v else []
+    return out
+
+
 def evaluate(items: list[Item], results: dict[str, list[dict]]) -> dict:
     tp = fn = fp = 0
     corr_any = corr_top = 0
@@ -83,7 +109,9 @@ def evaluate(items: list[Item], results: dict[str, list[dict]]) -> dict:
     par_accord: dict[str, dict[str, int]] = {}
     words = 0
     correct_items_with_fp = 0
+    par_element: list[tuple[int, int, int]] = []  # (vp, fp, fn) par élément, pour les intervalles
     for it in items:
+        tp0, fp0, fn0 = tp, fp, fn
         sugg = results[it.id]
         words += len(it.text.split())
         errs = [s for s in sugg if s["kind"] == "erreur"]
@@ -135,6 +163,7 @@ def evaluate(items: list[Item], results: dict[str, list[dict]]) -> dict:
                 fp_rules[key] = fp_rules.get(key, 0) + 1
         if not it.errors and item_fp:
             correct_items_with_fp += 1
+        par_element.append((tp - tp0, fp - fp0, fn - fn0))
         style_gold += len(golds_sty)
         style_pred += len(styles)
         for g in golds_sty:
@@ -154,6 +183,7 @@ def evaluate(items: list[Item], results: dict[str, list[dict]]) -> dict:
         "miss_rate": round(fn / max(1, tp + fn), 4),
         "correction_accuracy": round(corr_any / max(1, tp), 4),
         "top1_accuracy": round(corr_top / max(1, tp), 4),
+        "ic95": intervalles(par_element),
         "per_category": per_cat,
         "precision_par_accord": {k: {**v, "precision": round(v["justes"] / max(1, v["justes"] + v["faux"]), 4)}
                                  for k, v in sorted(par_accord.items())},
@@ -193,7 +223,7 @@ async def perf(orch: Orchestrator, items: list[Item]) -> list[dict]:
 
 async def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--split", default="dev", choices=["dev", "test"])
+    ap.add_argument("--split", default="dev", help="dev, test, dev2, test2 ou plusieurs séparés par « + »")
     ap.add_argument("--profile", default="standard")
     ap.add_argument("--configs", default=",".join(CONFIGS))
     ap.add_argument("--perf", action="store_true", help="mesurer aussi les temps sur textes longs")
@@ -210,7 +240,7 @@ async def main() -> None:
         from correcteur.orchestrator import regles
         regles.scan = lambda text: []
 
-    items = [it for it in load_split(HERE / "corpus", args.split)
+    items = [it for sp in args.split.split("+") for it in load_split(HERE / "corpus", sp)
              if args.sous_corpus == "tout" or (("humain" in it.tags) == (args.sous_corpus == "reel"))]
     lt_url = os.environ.get("LANGUAGETOOL_URL", "http://127.0.0.1:8081")
     gl_url = os.environ.get("GRAMMALECTE_URL", "http://127.0.0.1:8082")
@@ -250,7 +280,8 @@ async def main() -> None:
                   f"F0.5={metrics['f05']:.3f} FP={metrics['fp']:3d} FN={metrics['fn']:3d} "
                   f"top1={metrics['top1_accuracy']:.3f} corr={metrics['correction_accuracy']:.3f} "
                   f"style={metrics['style']['detected']}/{metrics['style']['gold']} "
-                  f"lat_med={metrics['latency_ms']['median']}ms")
+                  f"lat_med={metrics['latency_ms']['median']}ms IC95 P={metrics['ic95']['precision']} "
+                  f"R={metrics['ic95']['recall']}")
             for origine, m in metrics["par_origine"].items():
                 print(f"   {origine:12s} P={m['precision']:.3f} R={m['recall']:.3f} F1={m['f1']:.3f} "
                       f"FP={m['fp']:3d} FN={m['fn']:3d} top1={m['top1_accuracy']:.3f} ({m['items']} éléments)")

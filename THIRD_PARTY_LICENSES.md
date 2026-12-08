@@ -19,6 +19,15 @@ du fichier de verrouillage au moment de la rédaction).
 L'API (EUPL-1.2) n'importe aucun code de Grammalecte : les deux programmes
 communiquent par le réseau, comme deux œuvres distinctes.
 
+## Données linguistiques du moteur propre (incluses dans l'image `api`)
+
+| Données | Version | Licence | Fichier | Remarques |
+|---|---|---|---|---|
+| Lexique des formes fléchies (Grammalecte / Dicollecte) | 7.7 | MPL-2.0 | `backend/correcteur/data/lexique/lexique-fr.tsv.gz` | Fichier de données modifié (colonnes retenues), lisible tel quel ; voir le `LISEZMOI.md` voisin |
+| Modèle de l'étiqueteur (entraîné sur UD French-GSD r2.15) | — | CC BY-SA 4.0 | `backend/correcteur/data/modeles/etiqueteur-fr.json.gz` | Poids d'un perceptron dérivés du corpus arboré ; attribution aux contributeurs d'UD French-GSD |
+
+Ces fichiers de données sont distincts du code de l'API (EUPL-1.2) et gardent leur licence.
+
 ## Données facultatives (non incluses dans les images)
 
 | Donnée | Licence | Remarque |
