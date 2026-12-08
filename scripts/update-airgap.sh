@@ -15,9 +15,15 @@ for f in images/*.tar; do docker load -i "$f" >/dev/null; done
 # Installation sur registre interne : les nouvelles images y sont poussées, comme à l'installation.
 ENV_FILE="$CUR/deploy/.env" push_registry images/liste.txt
 NEWVER="$(sed -n 's/.*correcteur\/api:\(.*\)/\1/p' images/liste.txt)"
+# Configuration et scripts de la version en service, conservés pour scripts/retour-arriere.sh
+# (les images de cette version restent chargées : leurs étiquettes portent sa version).
+OLDVER="$(sed -n 's/^VERSION=//p' "$CUR/deploy/.env" | tail -n 1)"
+rm -rf "$CUR/precedent"; mkdir -p "$CUR/precedent/deploy"
+cp "$CUR"/deploy/docker-compose*.yml "$CUR/precedent/deploy/"; cp -r "$CUR/scripts" "$CUR/precedent/"
+echo "$OLDVER" > "$CUR/precedent/VERSION"
 cp deploy/docker-compose*.yml "$CUR/deploy/"
 sed -i "s/^VERSION=.*/VERSION=$NEWVER/" "$CUR/deploy/.env"
 cp -r scripts docs "$CUR/"
 ENV_FILE="$CUR/deploy/.env" COMPOSE_FILE="$CUR/deploy/docker-compose.yml" compose up -d --no-build --pull never --remove-orphans
 ENV_FILE="$CUR/deploy/.env" COMPOSE_FILE="$CUR/deploy/docker-compose.yml" "$CUR/scripts/verify-airgap.sh"
-ok "Mise à jour vers $NEWVER terminée. Retour arrière : VERSION précédente dans deploy/.env puis « docker compose up -d »."
+ok "Mise à jour $OLDVER → $NEWVER terminée. Retour arrière : scripts/retour-arriere.sh (depuis $CUR)."

@@ -101,6 +101,14 @@ relecture par modèle de langue, lexique…) sont mis à jour et restent appliqu
 registre interne (`REGISTRY` dans `deploy/.env`), les nouvelles images y sont poussées
 avant le redémarrage, comme à l'installation.
 
+Retour arrière : depuis le répertoire de l'installation, `scripts/retour-arriere.sh`. La mise à
+jour conserve la configuration Compose, les scripts et la version en service dans `precedent/` ;
+le retour arrière les remet, redémarre et vérifie. Toutes les images d'un paquet, moteurs
+compris, portent la version du correcteur dans leur étiquette (`correcteur/languagetool:6.6-1.0.0`) :
+les images de la version précédente ne sont pas écrasées par la mise à jour. Les données sont
+conservées ; si la nouvelle version les a rendues incompatibles, restaurer la sauvegarde faite
+par `update-airgap.sh` (section 5). Un seul niveau de retour arrière est conservé.
+
 ## 5. Sauvegarder et restaurer
 
 Seuls les dictionnaires d'instance, les réglages, `deploy/.env` et les secrets sont

@@ -121,6 +121,14 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 - Mesure des options d'orthographe classique / rectifiée (`evaluation/variantes.py`).
 
 ### Corrigé
+- Retour arrière après mise à jour : `update-airgap.sh` conserve la configuration Compose et les
+  scripts de la version en service (`precedent/`), restaurés par le nouveau
+  `scripts/retour-arriere.sh` ; auparavant, seul `VERSION` était remis et les anciennes images
+  tournaient avec la nouvelle configuration.
+- Étiquettes des images des moteurs suffixées par la version du correcteur
+  (`languagetool:6.6-1.0.0`, `grammalecte:2.3.0-1.0.0`, `ia:0.3.38-1.0.0`) : une image modifiée
+  (bibliothèques remplacées, mises à jour Debian) ne réutilise plus l'étiquette de l'image
+  précédente, que la mise à jour écrasait.
 - Vulnérabilités des images : bibliothèques Java de LanguageTool 6.6 (Jackson, Guava, Netty,
   Logback, commons-lang3, OpenNLP, org.json, client MariaDB) remplacées par leur version
   corrective, empreintes fixées, résultats identiques sur le corpus `dev` ; paquets Debian mis à

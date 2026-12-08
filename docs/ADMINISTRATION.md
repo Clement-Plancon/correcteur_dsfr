@@ -43,7 +43,7 @@ Formats d'import (UTF-8) :
 | Variable | Défaut | Rôle |
 |---|---|---|
 | `VERSION` | `1.0.0` | Version des images de l'application (web, api, convertisseur) |
-| `LT_VERSION`, `GRAMMALECTE_VERSION` | `6.6`, `2.3.0` | Étiquettes des images des moteurs (ne pas modifier sans reconstruire les images) |
+| `LT_VERSION`, `GRAMMALECTE_VERSION` | `6.6`, `2.3.0` | Version des moteurs, première partie de l'étiquette de leurs images (`correcteur/languagetool:6.6-1.0.0` : version du moteur, puis version du correcteur ; ne pas modifier sans reconstruire les images) |
 | `REGISTRY` | (vide) | Préfixe d'un registre interne, avec barre oblique finale |
 | `BASE_IMAGE`, `NODE_IMAGE` | images Debian/Node officielles | Images de base pour la construction (miroir interne possible) |
 | `WEB_BIND`, `WEB_PORT` | `127.0.0.1`, `8080` | Adresse et port publiés par `web` |
@@ -228,7 +228,7 @@ Aucun modèle n'est inclus ni téléchargé par l'application. Modèle évalué 
 modèle de langue » apparaît sous l'éditeur.
 
 Autres réglages : `IA_THREADS` (fils de calcul, par défaut égal à `IA_CPUS`), `IA_CONTEXTE`
-(fenêtre du modèle en jetons, 4096), `IA_VERSION` (étiquette de l'image, `0.3.38`).
+(fenêtre du modèle en jetons, 4096), `IA_VERSION` (version de llama.cpp, `0.3.38` ; étiquette de l'image : `0.3.38-` suivi de la version du correcteur).
 
 Ressources : le modèle tourne sur le processeur, `IA_CPUS` cœurs (4 par défaut) et
 `IA_MEMOIRE` (6 Go par défaut ; le modèle recommandé, un fichier de 2,5 Go, est chargé en

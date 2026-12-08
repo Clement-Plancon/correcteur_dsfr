@@ -12,7 +12,7 @@ services:
     networks: [liaison_api, moteurs, conversion, ia]
 
   ia:
-    image: ${REGISTRY:-}correcteur/ia:${IA_VERSION:-0.3.38}
+    image: ${REGISTRY:-}correcteur/ia:${IA_VERSION:-0.3.38}-${VERSION:-1.0.0}
     build: { context: ../services/ia, args: { BASE_IMAGE: "${BASE_IMAGE:-debian:trixie-slim}" } }
     restart: unless-stopped
     read_only: true

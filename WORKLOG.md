@@ -406,3 +406,12 @@
 - Tâches 38/39 : comportements PDF multi-opérations, numérisations dégradées, formules et
   signatures déjà testés et documentés ; numérisations réelles non disponibles (aucun document
   confidentiel collecté).
+- Exploitation (tâche 45) : deux défauts du retour arrière trouvés en préparant l'essai de
+  publication. (1) Les images des moteurs gardaient leur étiquette (`languagetool:6.6`) alors
+  que leur contenu avait changé : la mise à jour écrasait l'image précédente. Étiquettes
+  désormais suffixées par la version du correcteur. (2) `update-airgap.sh` écrasait la
+  configuration Compose et les scripts ; le retour arrière (VERSION seule) relançait les
+  anciennes images avec la nouvelle configuration. Configuration précédente conservée dans
+  `precedent/`, restaurée par `scripts/retour-arriere.sh` ; `test-installation-vierge.sh`
+  l'utilise et vérifie la version de l'API en service. Simulation (docker factice) réussie ;
+  essai réel dans la validation de publication.

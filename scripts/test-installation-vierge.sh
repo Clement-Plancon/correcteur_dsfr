@@ -137,9 +137,12 @@ if [ "${OPERATIONS:-0}" = 1 ]; then
 
   if [ -n "${PAQUET_PRECEDENT:-}" ]; then
     info "Retour arrière vers $VERSION_PRECEDENTE"
-    sed -i "s/^VERSION=.*/VERSION=$VERSION_PRECEDENTE/" "$INST/deploy/.env"
-    inst "$INST" 'compose up -d --no-build --pull never --wait --wait-timeout 300 >/dev/null && scripts/verify-airgap.sh' \
+    interruptible dans_ns env COMPOSE_PROJECT_NAME="$PROJET" bash -c "cd '$INST' && scripts/retour-arriere.sh" \
       >/dev/null || die "Retour arrière en échec."
+    [ "$(sed -n 's/^VERSION=//p' "$INST/deploy/.env" | tail -n 1)" = "$VERSION_PRECEDENTE" ] \
+      || die "Retour arrière : VERSION non rétablie."
+    inst "$INST" "compose ps --format '{{.Image}}' | grep -qx 'correcteur/api:$VERSION_PRECEDENTE'" \
+      || die "Retour arrière : l'API de la version précédente n'est pas en service."
     temoin_present || die "Données perdues au retour arrière."
     ok "Retour arrière : version $VERSION_PRECEDENTE en service, données conservées"
   else

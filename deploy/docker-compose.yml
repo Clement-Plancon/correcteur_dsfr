@@ -82,7 +82,7 @@ services:
 
   languagetool:
     <<: *durci
-    image: ${REGISTRY:-}correcteur/languagetool:${LT_VERSION:-6.6}
+    image: ${REGISTRY:-}correcteur/languagetool:${LT_VERSION:-6.6}-${VERSION:-1.0.0}
     build: { context: ../services/languagetool, args: { BASE_IMAGE: "${BASE_IMAGE:-debian:trixie-slim}" } }
     environment:
       LT_HEAP: ${LT_HEAP:-1g}
@@ -96,7 +96,7 @@ services:
 
   grammalecte:
     <<: *durci
-    image: ${REGISTRY:-}correcteur/grammalecte:${GRAMMALECTE_VERSION:-2.3.0}
+    image: ${REGISTRY:-}correcteur/grammalecte:${GRAMMALECTE_VERSION:-2.3.0}-${VERSION:-1.0.0}
     build: { context: ../services/grammalecte, args: { BASE_IMAGE: "${BASE_IMAGE:-debian:trixie-slim}" } }
     environment:
       GL_WORKERS: ${GL_WORKERS:-2}

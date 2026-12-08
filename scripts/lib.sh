@@ -25,7 +25,10 @@ compose() {
 }
 # Images facultatives livrées dans le paquet hors ligne même si l'instance ne les utilise pas.
 optional_images() {
-  echo "$(registry)correcteur/ia:$(sed -n 's/.*IA_VERSION:-\([^}]*\)}.*/\1/p' "$ROOT/deploy/docker-compose.ia.yml")"
+  # Nom résolu par Compose (registre, IA_VERSION, VERSION) ; modèle factice : seul le nom est lu.
+  local env=(); [ -f "$ENV_FILE" ] && env=(--env-file "$ENV_FILE")
+  IA_MODELE_FICHIER=nom IA_MODELE_DIR=/nonexistent docker compose -f "$COMPOSE_FILE" \
+    -f "$(dirname "$COMPOSE_FILE")/docker-compose.ia.yml" "${env[@]}" config --images | grep 'correcteur/ia:'
 }
 # Registre interne : REGISTRY de l'environnement, sinon celui de deploy/.env (vide : images locales).
 registry() {
