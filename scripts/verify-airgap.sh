@@ -59,6 +59,18 @@ connexion() {  # service hôte port
 for s in $SERVICES; do
   check "Échec effectif d'une connexion sortante depuis $s" "! connexion $s 1.1.1.1 443"
 done
+# Témoin positif : la même tentative, depuis un conteneur jetable de l'image de l'API placé sur le
+# réseau par défaut de l'hôte. S'il joint Internet, les échecs ci-dessus prouvent l'isolement par
+# la configuration ; sinon, ils ne prouvent que l'absence de route depuis l'hôte (cas d'un
+# serveur hors ligne), ce qui est indiqué tel quel.
+IMAGE_API="$(docker inspect "$(compose ps -q api)" -f '{{.Config.Image}}')"
+if docker run --rm --network bridge --entrypoint bash "$IMAGE_API" -c \
+    '(exec 3<>/dev/tcp/1.1.1.1/443) 2>/dev/null & p=$!; for _ in 1 2 3 4 5 6 7 8 9 10; do kill -0 $p 2>/dev/null || { wait $p; exit $?; }; sleep 0.5; done; kill $p; exit 1' \
+    >/dev/null 2>&1; then
+  ok "Témoin positif : un conteneur hors des réseaux de l'application joint Internet ; les échecs ci-dessus sont dus à l'isolement configuré"
+else
+  warn "Témoin positif non concluant : l'hôte lui-même ne joint pas Internet (attendu sur un serveur hors ligne) ; les échecs de connexion ci-dessus ne démontrent alors que l'absence de route, l'isolement configuré reste vérifié par les réseaux « internal »"
+fi
 check "Le service web ne joint ni les moteurs ni le convertisseur" \
   "! connexion web languagetool 8010 && ! connexion web grammalecte 8080 && ! connexion web convertisseur 8090"
 check "Contrôle : le service web joint l'API" "connexion web api 8000"

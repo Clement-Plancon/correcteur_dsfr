@@ -7,7 +7,7 @@ vérifier. Pour signaler une vulnérabilité : [SECURITY.md](../SECURITY.md).
 
 | Menace | Mesure |
 |---|---|
-| Fuite de textes vers l'extérieur | Aucun appel sortant : réseaux Docker `liaison_api`, `moteurs`, `conversion` en `internal: true`, réseau `front` (service web) sans traduction d'adresse sortante ; connexion sortante effectivement tentée depuis chaque conteneur par `verify-airgap.sh` ; aucune ressource distante dans l'interface (CSP `default-src 'none'`, vérifié par `scripts/verify-airgap.sh`) ; aucune télémétrie |
+| Fuite de textes vers l'extérieur | Aucun appel sortant : réseaux Docker `liaison_api`, `moteurs`, `conversion` en `internal: true`, réseau `front` (service web) sans traduction d'adresse sortante ; connexion sortante effectivement tentée depuis chaque conteneur par `verify-airgap.sh`, avec un témoin positif (même tentative depuis un conteneur jetable de l'image de l'API sur le réseau par défaut : s'il joint Internet, les échecs prouvent l'isolement configuré ; sinon le script l'indique, l'hôte n'ayant lui-même aucune route) ; aucune ressource distante dans l'interface (CSP `default-src 'none'`, vérifié par `scripts/verify-airgap.sh`) ; aucune télémétrie |
 | Fuite de textes dans les journaux ou la base | Journaux limités à méthode, chemin sans paramètres, statut, durée ; base SQLite réduite aux dictionnaires d'instance et réglages ; messages d'erreur génériques |
 | Document piégé (XXE, bombe de décompression, chemins) | Contrôles avant lecture, analyse XML sans DTD ni entités, traitement en sous-processus limité et confiné (Landlock : seul le répertoire de la tâche est accessible, aucune connexion TCP, aucun signal vers l'API) |
 | Exécution de code via un document | Macros jamais exécutées ; DOCM/PPTM/XLSM refusés ; LibreOffice confiné dans le conteneur facultatif `convertisseur` ; rendu PDFium des pages numérisées et OCR Tesseract exécutés dans le sous-processus isolé et limité de l'API |
@@ -58,6 +58,11 @@ unique puis vérifie qu'il n'apparaît dans les journaux d'aucun conteneur.
    jeton d'administration sont inaccessibles ; aucune connexion ni écoute TCP ;
    aucun signal ni socket UNIX abstrait vers un processus extérieur. Vérifié par
    `backend/tests/test_confinement.py` (tentatives réelles) et `verify-airgap.sh`.
+   Ces vérifications ont été exécutées sur un noyau 6.18 (machine de développement) ;
+   le noyau de Debian 13 (6.12) offre le même niveau Landlock (ABI 6), mais
+   l'exécution sur un hôte Debian 13 réel reste à faire : lancer `verify-airgap.sh`
+   après installation, qui signale un confinement absent ou partiel
+   (`SANDBOX_CONFINEMENT=requis` refuse alors de traiter les documents).
 5. **Fichiers de travail** : répertoire propre à chaque tâche (droits `0700`, masque
    `077`), supprimé à la demande, à l'annulation, en cas d'échec, après
    `JOB_RETENTION_MINUTES` d'inactivité et au redémarrage ; répertoires orphelins

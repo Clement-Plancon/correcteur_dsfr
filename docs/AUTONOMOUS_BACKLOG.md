@@ -53,7 +53,7 @@ Preuves : `docs/AUTONOMOUS_STATE.md` (état courant) et `docs/historique/etat-au
 | 40 | P1 | Revue UX/UI complète (Playwright, résolutions, plusieurs documents) | C3 | ⬜ |
 | 41 | P1 | Accessibilité : vérifications manuelles, critères RGAA vérifiés / à auditer | A1, A2 | ⬜ |
 | 42 | P1 | Authentification : révocation, désactivation, préférences et dictionnaire synchronisés | F1 | ⏸ reporté (nouvelles fonctions ; comportement actuel documenté) |
-| 43 | P1 | Sécurité : confinement sur Debian 13, documents malveillants, témoins réseau positifs/négatifs | S1, R3 | ⬜ |
+| 43 | P1 | Sécurité : confinement sur Debian 13, documents malveillants, témoins réseau positifs/négatifs | S1, R3 | 🔶 témoins réseau et documents piégés faits ; Debian 13 réel à vérifier sur hôte |
 | 44 | P1 | Performances : 4 vCPU / 8 Go, profils standard, conversion, OCR, IA | E2 | ⬜ |
 | 45 | P1 | Profils de déploiement, Portainer, Artifactory, opérations testées | E1 | ⬜ |
 | 46 | P1 | Licences et publication (LGPL, GPL, corpus, modèles, DSFR, polices), procédure de release locale | P2, P3 | 🔶 (sources copyleft : arbitrage) |

@@ -391,3 +391,6 @@
   politique réseau de l'environnement → critère P3 ouvert, arbitrage (sources jointes ou offre
   écrite, qui exige un contact). Données d'évaluation ajoutées à THIRD_PARTY_LICENSES.
 - Consigne du mainteneur : aucune nouvelle fonction ; tâches 35, 36, 37, 42 reportées (⏸).
+- Sécurité (tâche 43) : témoin positif ajouté à `verify-airgap.sh` (conteneur jetable de
+  l'image de l'API sur le réseau par défaut) ; sur la machine de développement il joint
+  Internet, donc les échecs de connexion des services prouvent l'isolement configuré.

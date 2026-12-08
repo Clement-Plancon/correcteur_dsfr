@@ -9,6 +9,8 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- `verify-airgap.sh` : témoin positif de connexion sortante (conteneur jetable hors des réseaux
+  de l'application), pour distinguer l'isolement configuré de l'absence de route de l'hôte.
 - Niveau de confiance de chaque signalement : « Étayé » (accord des moteurs, juste à 94 % sur le
   corpus de test) ou « À vérifier » (un seul moteur ou désaccord) ; précision par niveau mesurée
   par le banc (`evaluation/results/fiabilite-*.json`).
