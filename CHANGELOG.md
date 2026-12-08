@@ -9,6 +9,14 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- Moteur linguistique propre (ADR 0018), sans IA générative et sans GPU : lexique libre,
+  étiqueteur, règles d'accord et d'homophones G1–G13, classifieur de confusions par contexte
+  (a/à, et/est, son/sont, ou/où…), politique des mots inconnus ; actif par défaut comme
+  troisième source de la fusion.
+- Règles de style déterministes : pléonasmes, tours critiqués, anglicismes avec
+  recommandation officielle, formules administratives lourdes, répétitions, phrases longues.
+- Sessions révocables côté serveur (liste des sessions, fermeture des autres, désactivation
+  d'un compte par l'administrateur) et synchronisation facultative des préférences.
 - Tests d'accessibilité : affichage à 320 px sans défilement horizontal (RGAA 10.11), espacement
   du texte augmenté (10.12), langue et titre propre à chaque page (8.3, 8.5, 8.6) ;
   `docs/ACCESSIBILITE.md` distingue ces contrôles de l'audit humain restant.

@@ -68,6 +68,10 @@ def test_etiqueteur():
     ("Un grand nombre de personne attend.", "personne", "personnes", "G7_QUANTITE"),
     ("Pour manges, il faut cuisiner.", "manges", "manger", "G10_INFINITIF"),
     ("Il est rouge, voir écarlate.", "voir", "voire", "G12_HOMOPHONES"),
+    ("Ce formulaire est a renvoyer.", "a", "à", "G6_HOMOPHONES"),
+    ("Elles sont parti hier.", "parti", "parties", "G13_ATTRIBUT"),
+    ("Les enfants sont fatigué.", "fatigué", "fatigués", "G13_ATTRIBUT"),
+    ("La porte est fermé.", "fermé", "fermée", "G13_ATTRIBUT"),
 ])
 def test_regle_detecte(texte, mot, proposition, regle):
     trouves = sig(texte)
@@ -98,6 +102,17 @@ def test_regle_detecte(texte, mot, proposition, regle):
     "Il est rouge, voire écarlate.",
     "Va voir ci-dessous.",
     "Le livre est lu par les élèves.",
+    "Ils sont très heureux.",
+    "Elle n'est pas prête.",
+    "Il est arrivé une chose.",
+    "La plupart sont partis.",
+    "La France est devenue riche.",
+    "Elle est fonction de la taille.",
+    "Vous qui connaissez bien la région, que nous conseillez-vous ?",  # sujet inversé
+    "Je vous remercie et vous souhaite une bonne journée.",  # « vous » complément
+    "Les remarques que vous avez faites ont été prises en compte.",  # « faites » participe
+    "Nos concurrents excellent aussi.",  # verbe homographe d'un adjectif
+    "Le spectacle dure deux heures.",
 ])
 def test_regle_s_abstient(texte):
     assert sig(texte) == []
@@ -136,3 +151,39 @@ def test_p7_faute_probable_reste_erreur_mot_rare_devient_suggestion():
     assert faute.cls.kind == Kind.ERREUR and faute.replacements[0] == "maintenant"
     (rare,) = apply_policy(t, [_cand(t, "hyperconnectivité", ["hyper connectivité"])], moteurs)
     assert rare.cls.kind == Kind.SUGGESTION and rare.cls.subcategory == "Formation régulière (à vérifier)"
+
+
+# --- Style (remarques facultatives) ---------------------------------------------------------
+@pytest.mark.parametrize(("texte", "empan", "proposition", "sous_categorie"), [
+    ("Prenez l’ascenseur pour monter en haut.", "monter en haut", "monter", "Pléonasmes"),
+    ("Ils montaient en haut chaque soir.", "montaient en haut", "montaient", "Pléonasmes"),
+    ("Au jour d’aujourd’hui, rien n’est fait.", "Au jour d’aujourd’hui", "Aujourd’hui", "Pléonasmes"),
+    ("Les collègues doivent s’entraider mutuellement.", "s’entraider mutuellement", "s’entraider", "Pléonasmes"),
+    ("Ces pannes impactent les services.", "impactent", "affectent", "Anglicismes"),
+    ("La deadline est fixée à vendredi.", "deadline", "date limite", "Anglicismes"),
+    ("Malgré qu’il pleuve, le marché aura lieu.", "Malgré qu’il", "Bien qu’il", "Tours critiqués"),
+    ("Il faut pallier à ce manque.", "pallier à", "pallier", "Tours critiqués"),
+])
+def test_style_motifs(texte, empan, proposition, sous_categorie):
+    sigs = [s for s in moteur.signalements(texte) if s.categorie == "style"]
+    assert any(texte[s.debut:s.fin] == empan and proposition in s.propositions and s.sous_categorie == sous_categorie
+               for s in sigs), [(texte[s.debut:s.fin], s.propositions) for s in sigs]
+
+
+@pytest.mark.parametrize("texte", [
+    "Ils montent en haut de la tour.",  # complément de lieu
+    "Les empreintes digitales sont relevées.",
+    "Le manager de l'équipe est parti.",  # nom, pas le verbe
+    "Il monte l'escalier.",
+])
+def test_style_abstention(texte):
+    assert [s for s in moteur.signalements(texte) if s.categorie == "style"] == []
+
+
+def test_style_repetition_et_phrase_longue():
+    t = "Le rapport présente le rapport annuel."
+    assert [s.regle for s in moteur.signalements(t)] == ["S2_REPETITION"]
+    longue = "Il court " + " ".join(["vite"] * 45) + "."
+    assert any(s.regle == "S3_PHRASE_LONGUE" for s in moteur.signalements(longue))
+    (c,) = [c for c in moteur.scan(t)]
+    assert c.cls.kind == Kind.SUGGESTION and c.cls.subcategory == "Répétitions"

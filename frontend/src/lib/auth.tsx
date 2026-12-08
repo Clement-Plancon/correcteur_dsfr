@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 import { api } from "../api";
+import { initSync } from "./prefs";
 
 export interface AuthSession {
   mode: "aucune" | "oidc" | "ldap";
@@ -29,7 +30,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<AuthSession | null>(null);
   const reload = useCallback(async () => {
     try {
-      setSession(await api<AuthSession>("/auth/session"));
+      const s = await api<AuthSession>("/auth/session");
+      setSession(s);
+      void initSync(s.mode !== "aucune" && s.connecte);
     } catch {
       setSession({ mode: "aucune", connecte: true, nom: null, admin: false });
     }

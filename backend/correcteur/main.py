@@ -102,10 +102,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     async def _gate(request: Request, call_next):
         """Authentification facultative : session exigée pour l'API (sauf chemins publics)."""
-        from .auth import SESSION_COOKIE, read_session
+        from .auth import SESSION_COOKIE, compte_id, read_session, session_id_hash
 
         cfg = settings.auth
-        request.state.user = read_session(request.cookies.get(SESSION_COOKIE), cfg) if cfg.enabled else None
+        user = read_session(request.cookies.get(SESSION_COOKIE), cfg) if cfg.enabled else None
+        if user is not None and not (user.sid and request.app.state.app.db.session_valide(
+                session_id_hash(user.sid), compte_id(user.sub, cfg))):
+            user = None  # session révoquée, expirée côté serveur ou compte désactivé
+        request.state.user = user
         path = request.url.path
         # Le jeton d'administration reste accepté pour l'administration (scripts d'exploitation).
         admin_token = path.startswith("/api/v1/admin") and request.headers.get("Authorization", "").startswith("Bearer ")

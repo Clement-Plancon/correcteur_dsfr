@@ -10,6 +10,11 @@ directement du point de terminaison de jetons du fournisseur, en TLS : conformé
 Connect Core 1.0 (§ 3.1.3.7, point 6), la validation TLS du serveur tient lieu de vérification de
 signature ; émetteur, audience, expiration et ``nonce`` sont contrôlés.
 
+Sessions : chaque connexion est aussi enregistrée côté serveur (table ``sessions``) sous un
+identifiant aléatoire dont seule l'empreinte est conservée ; le compte y est désigné par une
+empreinte HMAC de son identifiant (jamais l'identifiant lui-même). Une session peut ainsi être
+révoquée (par l'utilisateur ou l'administrateur) et un compte désactivé avant l'expiration du cookie.
+
 LDAP : liaison (« bind ») avec l'identifiant et le mot de passe de l'utilisateur, soit sur un DN
 calculé (``LDAP_MODELE_DN``), soit après recherche du DN avec un compte de service ; groupes lus
 dans l'attribut ``memberOf``. Le mot de passe n'est ni conservé ni journalisé.
@@ -108,6 +113,16 @@ class User:
     name: str
     groups: list[str]
     admin: bool
+    sid: str = ""  # identifiant de session (porté par le cookie signé)
+
+
+def compte_id(sub: str, cfg: AuthSettings) -> str:
+    """Empreinte pseudonyme du compte (HMAC de l'identifiant) : seule forme conservée en base."""
+    return hmac.new(cfg.session_secret.encode(), b"compte:" + sub.encode(), hashlib.sha256).hexdigest()[:40]
+
+
+def session_id_hash(sid: str) -> str:
+    return hashlib.sha256(b"session:" + sid.encode()).hexdigest()
 
 
 class AuthError(Exception):
@@ -150,8 +165,8 @@ def make_user(sub: str, name: str, groups: list[str], cfg: AuthSettings) -> User
     return User(sub=sub[:256], name=(name or sub)[:120], groups=groups, admin=bool(cfg.admin_group and cfg.admin_group in groups))
 
 
-def session_token(user: User, cfg: AuthSettings) -> str:
-    return sign({"typ": "session", "sub": user.sub, "name": user.name, "admin": user.admin,
+def session_token(user: User, cfg: AuthSettings, sid: str = "") -> str:
+    return sign({"typ": "session", "sub": user.sub, "name": user.name, "admin": user.admin, "sid": sid,
                  "exp": int(time.time()) + cfg.session_hours * 3600}, cfg.session_secret)
 
 
@@ -161,7 +176,7 @@ def read_session(token: str | None, cfg: AuthSettings) -> User | None:
     p = unsign(token, cfg.session_secret)
     if p is None or p.get("typ") != "session" or "sub" not in p:
         return None
-    return User(sub=p["sub"], name=p.get("name", ""), groups=[], admin=bool(p.get("admin")))
+    return User(sub=p["sub"], name=p.get("name", ""), groups=[], admin=bool(p.get("admin")), sid=str(p.get("sid", "")))
 
 
 # --------------------------------------------------------------------------- OIDC

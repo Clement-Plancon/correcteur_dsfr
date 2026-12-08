@@ -1,6 +1,9 @@
-"""Persistance SQLite : dictionnaires d'instance et paramètres d'administration.
+"""Persistance SQLite : dictionnaires d'instance, paramètres d'administration, sessions.
 
-Aucun texte ni document utilisateur n'est jamais enregistré ici.
+Aucun texte ni document soumis à la correction n'est jamais enregistré ici. Les comptes ne sont
+désignés que par une empreinte HMAC de leur identifiant (``auth.compte_id``). La table
+``preferences`` ne contient des données (réglages et dictionnaire personnel) que pour les
+utilisateurs qui ont activé la synchronisation ; ils peuvent les supprimer à tout moment.
 """
 
 from __future__ import annotations
@@ -8,6 +11,7 @@ from __future__ import annotations
 import json
 import sqlite3
 import threading
+import time
 from contextlib import contextmanager
 from importlib import resources
 from pathlib import Path
@@ -38,6 +42,24 @@ CREATE TABLE IF NOT EXISTS entries (
 CREATE TABLE IF NOT EXISTS settings (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS sessions (
+    id TEXT PRIMARY KEY,            -- empreinte de l'identifiant aléatoire porté par le cookie
+    compte TEXT NOT NULL,           -- empreinte HMAC du compte
+    cree INTEGER NOT NULL,
+    vu INTEGER NOT NULL,
+    expire INTEGER NOT NULL,
+    mode TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS i_sessions_compte ON sessions(compte);
+CREATE TABLE IF NOT EXISTS comptes_bloques (
+    compte TEXT PRIMARY KEY,
+    depuis INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS preferences (
+    compte TEXT PRIMARY KEY,
+    donnees TEXT NOT NULL,
+    maj INTEGER NOT NULL
 );
 """
 
@@ -72,6 +94,84 @@ class Database:
     def query(self, sql: str, args: tuple = ()) -> list[sqlite3.Row]:
         with self._lock:
             return list(self._conn.execute(sql, args))
+
+    # ------------------------------------------------------------ sessions et comptes
+    def session_ouvrir(self, sid_hash: str, compte: str, expire: int, mode: str) -> None:
+        now = int(time.time())
+        with self.tx() as c:
+            c.execute("DELETE FROM sessions WHERE expire < ?", (now,))
+            c.execute("INSERT INTO sessions(id,compte,cree,vu,expire,mode) VALUES (?,?,?,?,?,?)",
+                      (sid_hash, compte, now, now, expire, mode))
+
+    def session_valide(self, sid_hash: str, compte: str) -> bool:
+        """Session connue, non expirée, compte non bloqué ; met à jour la dernière activité (par minute)."""
+        now = int(time.time())
+        with self._lock:
+            r = self._conn.execute("SELECT vu, expire FROM sessions WHERE id=? AND compte=?", (sid_hash, compte)).fetchone()
+            if r is None or r["expire"] < now:
+                return False
+            if self._conn.execute("SELECT 1 FROM comptes_bloques WHERE compte=?", (compte,)).fetchone():
+                return False
+            if now - r["vu"] >= 60:
+                self._conn.execute("UPDATE sessions SET vu=? WHERE id=?", (now, sid_hash))
+        return True
+
+    def sessions_du_compte(self, compte: str) -> list[dict]:
+        rows = self.query("SELECT id, cree, vu, expire, mode FROM sessions WHERE compte=? AND expire>=? "
+                          "ORDER BY vu DESC", (compte, int(time.time())))
+        return [dict(r) for r in rows]
+
+    def session_revoquer(self, compte: str, prefixe: str) -> int:
+        """Révoque la session du compte dont l'empreinte commence par ``prefixe`` (12 caractères au moins)."""
+        if len(prefixe) < 12 or not all(ch in "0123456789abcdef" for ch in prefixe):
+            return 0
+        with self.tx() as c:
+            return c.execute("DELETE FROM sessions WHERE compte=? AND id LIKE ?", (compte, prefixe + "%")).rowcount
+
+    def sessions_revoquer_compte(self, compte: str, sauf: str = "") -> int:
+        with self.tx() as c:
+            return c.execute("DELETE FROM sessions WHERE compte=? AND id<>?", (compte, sauf)).rowcount
+
+    def sessions_revoquer_toutes(self) -> int:
+        with self.tx() as c:
+            return c.execute("DELETE FROM sessions").rowcount
+
+    def sessions_statistiques(self) -> dict:
+        now = int(time.time())
+        r = self.query("SELECT COUNT(*) AS n, COUNT(DISTINCT compte) AS c FROM sessions WHERE expire>=?", (now,))[0]
+        b = self.query("SELECT COUNT(*) AS n FROM comptes_bloques")[0]
+        p = self.query("SELECT COUNT(*) AS n FROM preferences")[0]
+        return {"sessions_actives": r["n"], "comptes_connectes": r["c"], "comptes_bloques": b["n"],
+                "comptes_synchronises": p["n"]}
+
+    def compte_bloquer(self, compte: str) -> None:
+        with self.tx() as c:
+            c.execute("INSERT OR IGNORE INTO comptes_bloques(compte, depuis) VALUES (?,?)", (compte, int(time.time())))
+            c.execute("DELETE FROM sessions WHERE compte=?", (compte,))
+
+    def compte_debloquer(self, compte: str) -> bool:
+        with self.tx() as c:
+            return c.execute("DELETE FROM comptes_bloques WHERE compte=?", (compte,)).rowcount > 0
+
+    def compte_bloque(self, compte: str) -> bool:
+        return bool(self.query("SELECT 1 FROM comptes_bloques WHERE compte=?", (compte,)))
+
+    # ------------------------------------------------------------ préférences synchronisées
+    def preferences_lire(self, compte: str) -> tuple[dict, int] | None:
+        rows = self.query("SELECT donnees, maj FROM preferences WHERE compte=?", (compte,))
+        return (json.loads(rows[0]["donnees"]), rows[0]["maj"]) if rows else None
+
+    def preferences_ecrire(self, compte: str, donnees: dict) -> int:
+        now = int(time.time())
+        with self.tx() as c:
+            c.execute("INSERT INTO preferences(compte, donnees, maj) VALUES (?,?,?) "
+                      "ON CONFLICT(compte) DO UPDATE SET donnees=excluded.donnees, maj=excluded.maj",
+                      (compte, json.dumps(donnees, ensure_ascii=False, separators=(",", ":")), now))
+        return now
+
+    def preferences_supprimer(self, compte: str) -> bool:
+        with self.tx() as c:
+            return c.execute("DELETE FROM preferences WHERE compte=?", (compte,)).rowcount > 0
 
     # ------------------------------------------------------------ dictionnaires
     def seed_builtin(self) -> None:

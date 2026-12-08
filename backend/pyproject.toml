@@ -37,7 +37,7 @@ build-backend = "setuptools.build_meta"
 include = ["correcteur*"]
 
 [tool.setuptools.package-data]
-correcteur = ["data/dictionaries/*.json", "data/lexique/*.gz", "data/lexique/*.md", "data/modeles/*.gz", "data/modeles/*.md"]
+correcteur = ["data/dictionaries/*.json", "data/lexique/*.gz", "data/lexique/*.md", "data/modeles/*.gz", "data/modeles/*.md", "data/style/*.tsv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

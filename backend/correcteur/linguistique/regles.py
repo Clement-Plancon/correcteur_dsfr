@@ -125,7 +125,8 @@ def g1_det_nom(ph: Phrase) -> Iterator[Signalement]:
         if _accepte(n.lect("NOM"), nombre=nb):
             continue
         prec = ph[i - 1]
-        if prec is not None and prec.bas in SUJETS or d.bas in ("son", "sa", "ses", "ces") and n.lect("VER"):
+        if prec is not None and prec.bas in SUJETS or d.bas in ("son", "sa", "ses", "ces") and any(
+                a.cat == "VER" for a in lexique().analyser(n.texte)):
             continue  # « ils son partis », « les acquis son inscrits » : homophone (G6), pas un déterminant
         suiv = ph[i + 2]
         if suiv is not None and (suiv.texte in ("-", "(") or suiv.bas in ("de", "d'") and nb == "p" and d.bas == "des"):
@@ -163,7 +164,10 @@ def g2_adj(ph: Phrase) -> Iterator[Signalement]:
         # Adjectif postposé, sauf complément ou coordination possibles (« de couleurs rouges », « et »)
         if _adjectif(apres) and not (suite is not None and (suite.bas in ("de", "d'", "et", "ou")
                                                               or suite.upos in ("NOUN", "ADJ"))):
-            adjs.append(apres)
+            assert apres is not None
+            pers = "3s" if nb == "s" else "3p"
+            if not any(a.cat == "VER" and a.personne == pers for a in lexique().analyser(apres.texte)):
+                adjs.append(apres)  # sinon « nos concurrents excellent », « le spectacle dure » : verbe possible
         for a in adjs:
             ok_nb = _accepte(a.lect("ADJ"), nombre=nb)
             ok_g = not genre or _accepte(a.lect("ADJ"), nombre=nb, genre=genre)
@@ -206,6 +210,9 @@ def g3_sujet_verbe(ph: Phrase) -> Iterator[Signalement]:
         vl = v.lect("VER")
         if not vl or not any(a.est_verbe_conjugue for a in vl):
             continue
+        suiv = ph[i + 1]
+        if suiv is not None and suiv.texte.startswith("-"):
+            continue  # sujet inversé (« que nous conseillez-vous ? »)
         r = _sujet_pronom(ph, i)
         if r is None:
             continue
@@ -214,7 +221,7 @@ def g3_sujet_verbe(ph: Phrase) -> Iterator[Signalement]:
         if any(a.personne == pers for a in vl if a.est_verbe_conjugue):
             continue
         if (pron in ("nous", "vous") and any(a.personne in ("3s", "3p") for a in vl) and j > 0
-                and ph.mots[j - 1].upos not in ("PUNCT", "CCONJ", "SCONJ")):
+                and ph.mots[j - 1].upos != "PUNCT"):
             continue  # « vous » complément possible (« qui vous parle »)
         lx = lexique()
         props: list[str] = []
@@ -250,7 +257,7 @@ def _aux(m: Mot) -> str:
 def g4_aux_participe(ph: Phrase) -> Iterator[Signalement]:
     for i, x in enumerate(ph.mots):
         aux = _aux(x)
-        if not aux:
+        if not aux or x.bas == "a" and _etre_conjugue(ph[i - 1]):
             continue
         k = i + 1
         while ph[k] is not None and ph.mots[k].bas in ADVERBES_INSERES:
@@ -349,6 +356,10 @@ def g6_homophones(ph: Phrase) -> Iterator[Signalement]:
               and not s.lect("NOM") and s.bas.endswith(("é", "i", "u", "it", "is")) and p is not None
               and p.upos in ("NOUN", "PROPN", "PRON") and p.bas not in ("qui", "que", "quoi")):
             sig = ("a", "Devant un participe passé, il faut l'auxiliaire « avoir » : « a ».")
+        # « est a renvoyer » : préposition « à » devant l'infinitif
+        elif (b == "a" and _etre_conjugue(p) and s is not None and s.lect("VER")
+              and all(a.mode == "infi" for a in s.lect("VER"))):
+            sig = ("à", "Devant un infinitif, après « être », on écrit la préposition « à ».")
         # leur + nom pluriel → leurs ; leurs + verbe conjugué → leur
         elif b == "leur" and _nom(s) and s is not None and not _accepte(s.lect("NOM"), nombre="s"):
             sig = ("leurs", "Devant un nom pluriel, le déterminant possessif s'écrit « leurs ».")
@@ -489,7 +500,7 @@ def g9_sujet_nominal(ph: Phrase) -> Iterator[Signalement]:
             continue
         if x.bas == "qui":
             # Antécédent de « qui » : le groupe nominal ne doit pas être lui-même complément d'un nom.
-            if p is not None and p.bas in ("de", "d'", "des", "du"):
+            if p is not None and (p.bas in ("de", "d'", "des", "du") or p.upos in ("ADP", "ADP+DET")):
                 continue
             v = ph[k + 1]
             if not _verbe_fini(v):
@@ -528,8 +539,9 @@ def g10_infinitif_conjugue(ph: Phrase) -> Iterator[Signalement]:
     for i, x in enumerate(ph.mots):
         j = i + 1
         declencheur = ""
-        if x.upos in ("VERB", "AUX") and any(a.lemme in MODAUX - {"aller", "venir"} and a.est_verbe_conjugue
-                                             for a in x.lect("VER")):
+        if (x.upos in ("VERB", "AUX") and any(a.lemme in MODAUX - {"aller", "venir"} and a.est_verbe_conjugue
+                                              for a in x.lect("VER"))
+                and not (_aux(ph[i - 1]) if ph[i - 1] is not None else "")):
             declencheur = x.texte
         elif x.bas in ("pour", "sans", "afin") or (x.bas in ("à", "de", "d'") and ph[i - 1] is not None
                                                      and ph.mots[i - 1].upos in ("VERB", "AUX")):
@@ -545,6 +557,10 @@ def g10_infinitif_conjugue(ph: Phrase) -> Iterator[Signalement]:
         lect = v.lect("VER")
         if not lect or any(a.mode == "infi" for a in lect):
             continue
+        apres = ph[j + 1]
+        if (any(a.lemme in ("être", "avoir") for a in lect) and apres is not None
+                and any(a.mode == "ppas" for a in apres.lect("VER"))):
+            continue  # « il sans est allé » : la faute est ailleurs (« s'en »)
         if any(a.cat == "ADJ" and a.sous != "ppas" for a in v.lectures):
             continue
         if any(a.mode == "ppas" for a in lect) and not v.bas.endswith(("é", "és", "ée", "ées")):
@@ -616,7 +632,83 @@ def g12_homophones(ph: Phrase) -> Iterator[Signalement]:
             yield Signalement(x.debut, x.fin, [_casse(x.texte, sig[0])], "G12_HOMOPHONES", "grammaire", "Homophones", sig[1])
 
 
+# --- G13 : accord de l'attribut ou du participe passé avec « être » ------------------------------
+SUJETS_ATTRIBUT = {"il": ("s", "m"), "elle": ("s", "f"), "ils": ("p", "m"), "elles": ("p", "f")}
+
+
+def _etre_conjugue(m: Mot | None) -> bool:
+    return m is not None and any(a.lemme == "être" and a.est_verbe_conjugue for a in m.lect("VER"))
+
+
+def _sujet_attribut(ph: Phrase, i: int) -> tuple[str, str, str] | None:
+    """Sujet du verbe en position i : (nombre, genre, texte) d'un pronom ou d'un groupe DET NOM."""
+    j = i - 1
+    while j >= 0 and ph.mots[j].bas in ("ne", "n'", "y", "en"):
+        j -= 1
+    s = ph[j]
+    if s is None:
+        return None
+    if s.bas in SUJETS_ATTRIBUT:
+        p = ph[j - 1]
+        if p is not None and (p.upos in ("ADP", "VERB", "AUX") or p.texte.startswith("-")):
+            return None
+        nb, g = SUJETS_ATTRIBUT[s.bas]
+        return nb, g, s.texte
+    d = ph[j - 1]
+    if not _nom(s) or d is None or d.upos != "DET" or s.bas in COLLECTIFS:
+        return None
+    nb = _nombre_det(d)
+    p = ph[j - 2]
+    if not nb or not (p is None or p.bas in DEBUT_PROP) or not _accepte(s.lect("NOM"), nombre=nb):
+        return None
+    genres = {a.genre for a in s.lect("NOM") if _accepte([a], nombre=nb)}
+    g = genres.pop() if len(genres) == 1 and genres <= {"m", "f"} else ""
+    if not g:
+        gd = _genre_det(d)
+        g = gd
+    return nb, g, f"{d.texte} {s.texte}"
+
+
+def g13_attribut(ph: Phrase) -> Iterator[Signalement]:
+    m = ph.mots
+    for i, v in enumerate(m):
+        if not _etre_conjugue(v):
+            continue
+        suj = _sujet_attribut(ph, i)
+        if suj is None:
+            continue
+        nb, g, texte_sujet = suj
+        k = i + 1
+        while ph[k] is not None and ph.mots[k].bas in ADVERBES_INSERES | {"pas", "point"}:
+            k += 1
+        t = ph[k]
+        if (t is None or t.upos not in ("ADJ", "VERB") or t.texte[:1].isupper() or "-" in t.texte
+                or t.jeton.genre != "mot"):
+            continue
+        lects = [a for a in t.lectures if a.cat in ("ADJ", "NOM") or a.cat == "VER" and a.mode == "ppas"]
+        if not any(a.cat == "ADJ" or a.cat == "VER" for a in lects) or any(a.nombre == "i" for a in lects):
+            continue
+        if any(a.cat == "VER" and a.mode != "ppas" for a in t.lectures):
+            continue  # forme verbale conjuguée possible : pas un attribut
+        if _accepte(lects, nombre=nb, genre=g):
+            continue
+        s = ph[k + 1]
+        if s is not None and s.bas in ("de", "d'", "que", "qu'", "à"):
+            continue  # « elle est fonction de », constructions figées : abstention
+        props: list[str] = []
+        if t.lect("ADJ"):
+            props = _flechir(t, "ADJ", nombre=nb, genre=g)
+        if not props:
+            lx = lexique()
+            for lemme in dict.fromkeys(a.lemme for a in t.lect("VER")):
+                props += lx.flechir(lemme, "VER", genre=g, nombre=nb, mode="ppas")
+            props = _proches(t.texte, _uniq([_casse(t.texte, f) for f in props if f.lower() != t.bas]))
+        if props:
+            yield Signalement(t.debut, t.fin, props[:2], "G13_ATTRIBUT", "grammaire", "Accords en genre et en nombre",
+                              f"Après « être », l'attribut ou le participe s'accorde avec le sujet « {texte_sujet} ».")
+
+
 REGLES: list[Callable[[Phrase], Iterator[Signalement]]] = [
     g1_det_nom, g2_adj, g3_sujet_verbe, g4_aux_participe, g5_infinitif, g6_homophones, g7_quantite, g8_nom_adj,
-    g9_sujet_nominal, g10_infinitif_conjugue, g11_infinitif_participe, g12_homophones,
+    g9_sujet_nominal, g10_infinitif_conjugue, g11_infinitif_participe, g12_homophones, g13_attribut,
 ]

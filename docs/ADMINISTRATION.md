@@ -279,8 +279,22 @@ Si un réglage manque, l'API refuse de démarrer et le journal nomme la variable
 
 Le service `api` reçoit alors un réseau sortant (`identite`). Le pare-feu de l'hôte doit
 limiter ses sorties au fournisseur d'identité ou à l'annuaire. Le jeton d'administration
-reste utilisable par les scripts. Pour fermer toutes les sessions ouvertes, remplacer
-`session_secret`, puis redémarrer `api`.
+reste utilisable par les scripts.
+
+Sessions et comptes (page Administration, ou API avec le jeton) :
+
+| Action | API |
+|---|---|
+| Nombre de sessions actives, de comptes connectés, désactivés, synchronisés | `GET /api/v1/admin/sessions` |
+| Fermer toutes les sessions (tous les utilisateurs se reconnectent) | `POST /api/v1/admin/sessions/fermer-toutes` |
+| Désactiver un compte : ses sessions sont fermées, ses connexions refusées | `POST /api/v1/admin/comptes/desactiver` `{"identifiant": "…"}` |
+| Réactiver un compte | `POST /api/v1/admin/comptes/reactiver` `{"identifiant": "…"}` |
+
+L'identifiant est celui de la connexion LDAP, ou l'attribut `sub` du fournisseur OIDC. La base
+ne conserve que son empreinte HMAC (clé `session_secret`) : elle ne permet pas de lister les
+comptes. Chaque utilisateur voit et ferme ses propres sessions dans ses paramètres. Remplacer
+`session_secret` ferme aussi toutes les sessions, mais rend orphelines les préférences
+synchronisées.
 
 ## Journaux et supervision
 

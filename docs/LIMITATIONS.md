@@ -104,10 +104,11 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
 
 - L'authentification des utilisateurs (OIDC ou LDAP) est facultative ; sans elle,
   l'application est prévue pour un réseau interne, derrière le mandataire de l'organisation.
-  Une session reste valable jusqu'à son échéance même si le compte est désactivé (pas de
-  liste de révocation), et un retrait du groupe d'administration ne prend effet qu'à cette
-  échéance ; la déconnexion n'est pas propagée au fournisseur OIDC. SAML et Kerberos ne sont
-  pas pris en charge.
+  Les sessions sont révocables (par l'utilisateur, ou par l'administrateur qui peut aussi
+  désactiver un compte) ; en revanche un retrait du groupe d'administration dans l'annuaire ou
+  chez le fournisseur ne prend effet qu'à la reconnexion (fermer les sessions du compte pour
+  l'imposer), et la déconnexion n'est pas propagée au fournisseur OIDC. SAML et Kerberos ne
+  sont pas pris en charge.
 - Relecture par modèle de langue (facultative, expérimentale) : le modèle n'est pas fourni
   (l'administrateur le télécharge et le monte) ; plusieurs secondes par phrase sur processeur,
   une seule relecture à la fois par instance, 3 000 caractères par demande. Le modèle peut se
@@ -117,7 +118,9 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
 - Pas de relecture du style par modèle de langue : avec les trois modèles locaux évalués
   (Qwen3-4B, Lucie-7B, Mistral-7B), elle trouvait moins de tours critiqués que les règles des
   moteurs et modifiait des phrases correctes (ADR 0008). Le style reste traité par les règles.
-- Les préférences et le dictionnaire personnel sont conservés dans le navigateur
-  (stockage local) : ils ne suivent pas l'utilisateur d'un poste à l'autre.
+- Les préférences et le dictionnaire personnel ne suivent l'utilisateur d'un poste à l'autre
+  que sur une instance avec authentification et s'il active la synchronisation ; sinon ils
+  restent dans le navigateur. En cas de modifications simultanées sur deux postes, la dernière
+  enregistrée l'emporte (pas de fusion).
 - Test de charge réalisé sur une seule machine (voir `docs/ADMINISTRATION.md`) :
   les chiffres sont à refaire sur le serveur cible.

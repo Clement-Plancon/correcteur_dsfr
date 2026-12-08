@@ -64,3 +64,41 @@ def _sandbox_state(mode: str) -> dict:
 
     abi = 0 if mode == "desactive" else abi_version()
     return {"mode": mode, "landlock_abi": abi, "files": abi >= 1, "network": abi >= 4, "signals": abi >= 6}
+
+
+# --------------------------------------------------------------------------- sessions et comptes
+class Identifiant(BaseModel):
+    identifiant: str
+
+
+def _compte(state: AppState, identifiant: str) -> str:
+    from ..auth import compte_id
+
+    cfg = state.settings.auth
+    if not cfg.enabled:
+        raise HTTPException(404, "L’authentification n’est pas activée sur cette instance.")
+    ident = identifiant.strip()
+    if not ident or len(ident) > 256:
+        raise HTTPException(400, "Identifiant invalide.")
+    return compte_id(ident, cfg)
+
+
+@router.get("/sessions", summary="Sessions ouvertes (nombres seulement, aucune identité)")
+async def sessions(state: AppState = Depends(get_state)) -> dict:  # noqa: B008
+    return {"authentification": state.settings.auth.enabled, **state.db.sessions_statistiques()}
+
+
+@router.post("/sessions/fermer-toutes", summary="Fermer toutes les sessions (reconnexion de tous les utilisateurs)")
+async def fermer_toutes(state: AppState = Depends(get_state)) -> dict:  # noqa: B008
+    return {"fermees": state.db.sessions_revoquer_toutes()}
+
+
+@router.post("/comptes/desactiver", summary="Désactiver un compte (ferme ses sessions, refuse ses connexions)")
+async def desactiver(body: Identifiant, state: AppState = Depends(get_state)) -> dict:  # noqa: B008
+    state.db.compte_bloquer(_compte(state, body.identifiant))
+    return {"desactive": True}
+
+
+@router.post("/comptes/reactiver", summary="Réactiver un compte désactivé")
+async def reactiver(body: Identifiant, state: AppState = Depends(get_state)) -> dict:  # noqa: B008
+    return {"reactive": state.db.compte_debloquer(_compte(state, body.identifiant))}

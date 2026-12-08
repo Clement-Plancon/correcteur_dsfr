@@ -252,6 +252,10 @@ class Orchestrator:
         term_spans = [(c.start, c.end) for c in cands if c.cls.category == Category.TERMINOLOGIE]
         if term_spans:
             cands = [c for c in cands if not (c.cls.subcategory == "Mot inconnu" and inside(term_spans, c.start, c.end))]
+            # Le glossaire de l'organisation prime sur les règles de style génériques du moteur
+            # propre (anglicismes, etc.) pour le même passage : ses propositions ne sont pas diluées.
+            cands = [c for c in cands if not (c.engines == {"propre"} and c.cls.category == Category.STYLE
+                                              and inside(term_spans, c.start, c.end))]
         if opts.merge_strategy == "brute":
             merged = sorted(cands, key=lambda c: (c.start, c.end))
         else:

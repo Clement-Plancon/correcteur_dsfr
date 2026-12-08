@@ -425,3 +425,26 @@
   rapport). Jeton de la pile de test trouvé en clair dans le rapport : masquage ajouté.
   `docs/RELEASE_REPORT_1.0.0.md`, résultats bruts dans `evaluation/results/publication-1.0.0/`.
   Publication suspendue à l'arbitrage du mainteneur (qualité, sources copyleft).
+
+## 2026-12-08 (suite) — Moteur linguistique propre, style, sessions
+
+- Règles G1–G13 du moteur propre (accords, homophones grammaticaux, attribut après « être »),
+  politique P7 des mots inconnus. Faux positifs examinés sur dev et dev2 un par un : inversion
+  du sujet, verbes homographes d'adjectifs (« nos concurrents excellent »), « personne » nom,
+  antécédent de « qui » après préposition, auxiliaire avant modal → abstentions ajoutées.
+- Classifieur de confusions C1 (perceptron moyenné par ensemble, contexte seul, étiquettes
+  recalculées en masquant le mot) entraîné sur texte correct (UD train, phrases « après » de
+  WiCoPaCo hors corpus d'évaluation) ; seuils par mot calibrés sur un échantillon réservé
+  (taux 1/1000, au moins 50 occurrences, sinon jamais signalé). Premier réglage par ensemble
+  trop prudent (petits ensembles à seuil nul) → seuils par mot.
+- Style déterministe : pléonasmes, tours critiqués, anglicismes (recommandations de la
+  Commission d'enrichissement), formules lourdes (`data/style/style-fr.tsv`), répétitions,
+  phrases longues. Entrées à risque retirées après examen (« digital », « conséquent », etc.).
+- Banc dev et dev2 (`evaluation/results/dev-moteur-propre.json`, `dev2-moteur-propre.json`) :
+  configuration complète (LanguageTool, Grammalecte et moteur propre) contre optimisée —
+  dev F1 0,907 contre 0,899 (FP 67 contre 72), dev2 F1 0,696 contre 0,663 (FP 184 contre 190).
+  Moteur propre seul : P 1,000 R 0,208 (dev), P 0,994 R 0,246 (dev2), 0,6 à 1,4 ms par texte.
+  test et test2 non mesurés à ce stade.
+- Sessions côté serveur (F7) : révocation, fermeture des autres sessions, comptes désactivés
+  par l'administrateur, synchronisation facultative des préférences ; comptes stockés sous
+  pseudonyme HMAC uniquement.

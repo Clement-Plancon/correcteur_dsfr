@@ -13,7 +13,9 @@ from ..auth import (
     AuthError,
     LoginThrottle,
     Oidc,
+    compte_id,
     ldap_login,
+    session_id_hash,
     session_token,
 )
 from .deps import AppState, get_state
@@ -32,9 +34,26 @@ def _cfg(state: AppState, mode: str):
 
 
 def _set_session(resp: Response, state: AppState, user) -> None:
+    import secrets
+    import time
+
     cfg = state.settings.auth
-    resp.set_cookie(SESSION_COOKIE, session_token(user, cfg), max_age=cfg.session_hours * 3600, httponly=True,
+    compte = compte_id(user.sub, cfg)
+    if state.db.compte_bloque(compte):
+        raise AuthError("Ce compte a été désactivé par l’administrateur de l’instance.")
+    sid = secrets.token_urlsafe(24)
+    state.db.session_ouvrir(session_id_hash(sid), compte, int(time.time()) + cfg.session_hours * 3600, cfg.mode)
+    resp.set_cookie(SESSION_COOKIE, session_token(user, cfg, sid), max_age=cfg.session_hours * 3600, httponly=True,
                     secure=cfg.cookie_secure, samesite="lax", path="/")
+
+
+def _utilisateur(request: Request, state: AppState):
+    user = getattr(request.state, "user", None)
+    if not state.settings.auth.enabled:
+        raise HTTPException(404, "Fonction disponible seulement avec l’authentification activée.")
+    if user is None:
+        raise HTTPException(401, "Connexion requise.")
+    return user, compte_id(user.sub, state.settings.auth)
 
 
 @router.get("/session", summary="Utilisateur connecté")
@@ -61,9 +80,9 @@ async def login_ldap(body: LdapLogin, request: Request, response: Response,
         raise HTTPException(429, "Trop de tentatives : réessayez dans quelques minutes.")
     try:
         user = await asyncio.to_thread(ldap_login, body.identifiant, body.mot_de_passe, cfg)
+        _set_session(response, state, user)
     except AuthError as exc:
         raise HTTPException(401, str(exc)) from exc
-    _set_session(response, state, user)
     return {"connecte": True, "nom": user.name, "admin": user.admin}
 
 
@@ -100,14 +119,77 @@ async def oidc_callback(request: Request, state: AppState = Depends(get_state), 
         return RedirectResponse("/?connexion=indisponible", status_code=302)
     resp = RedirectResponse("/", status_code=302)
     resp.delete_cookie(FLOW_COOKIE, path="/api/v1/auth/")
-    _set_session(resp, state, user)
+    try:
+        _set_session(resp, state, user)
+    except AuthError:
+        return RedirectResponse("/?connexion=refusee", status_code=302)
     return resp
 
 
 @router.post("/deconnexion", summary="Se déconnecter")
-async def logout(response: Response, state: AppState = Depends(get_state)) -> dict:  # noqa: B008
+async def logout(request: Request, response: Response, state: AppState = Depends(get_state)) -> dict:  # noqa: B008
+    user = getattr(request.state, "user", None)
+    if user is not None and user.sid:
+        state.db.session_revoquer(compte_id(user.sub, state.settings.auth), session_id_hash(user.sid))
     response.delete_cookie(SESSION_COOKIE, path="/")
     end = None
     if state.settings.auth.mode == "oidc":
         end = await _oidc_client(state).logout_url()
     return {"connecte": False, "fin_de_session": end}
+
+
+# --------------------------------------------------------------------------- sessions de l'utilisateur
+@router.get("/sessions", summary="Mes sessions ouvertes")
+async def mes_sessions(request: Request, state: AppState = Depends(get_state)) -> dict:  # noqa: B008
+    user, compte = _utilisateur(request, state)
+    courante = session_id_hash(user.sid)
+    return {"sessions": [{"id": r["id"][:16], "cree": r["cree"], "vu": r["vu"], "expire": r["expire"],
+                          "courante": r["id"] == courante} for r in state.db.sessions_du_compte(compte)]}
+
+
+@router.delete("/sessions/{sid}", summary="Fermer une de mes sessions")
+async def fermer_session(sid: str, request: Request, state: AppState = Depends(get_state)) -> dict:  # noqa: B008
+    _, compte = _utilisateur(request, state)
+    if not state.db.session_revoquer(compte, sid):
+        raise HTTPException(404, "Session inconnue.")
+    return {"fermees": 1}
+
+
+@router.post("/sessions/fermer-autres", summary="Fermer toutes mes autres sessions")
+async def fermer_autres(request: Request, state: AppState = Depends(get_state)) -> dict:  # noqa: B008
+    user, compte = _utilisateur(request, state)
+    return {"fermees": state.db.sessions_revoquer_compte(compte, sauf=session_id_hash(user.sid))}
+
+
+# --------------------------------------------------------------------------- préférences synchronisées
+PREFS_MAX_OCTETS = 512 * 1024
+
+
+@router.get("/preferences", summary="Mes préférences synchronisées (si la synchronisation est activée)")
+async def lire_preferences(request: Request, state: AppState = Depends(get_state)) -> dict:  # noqa: B008
+    _, compte = _utilisateur(request, state)
+    lu = state.db.preferences_lire(compte)
+    return {"synchronise": lu is not None, "donnees": lu[0] if lu else None, "maj": lu[1] if lu else None}
+
+
+@router.put("/preferences", summary="Enregistrer mes préférences (active la synchronisation)")
+async def ecrire_preferences(request: Request, state: AppState = Depends(get_state)) -> dict:  # noqa: B008
+    import json
+
+    _, compte = _utilisateur(request, state)
+    brut = await request.body()
+    if len(brut) > PREFS_MAX_OCTETS:
+        raise HTTPException(413, "Préférences trop volumineuses (512 Kio au plus).")
+    try:
+        donnees = json.loads(brut)
+    except ValueError as exc:
+        raise HTTPException(400, "Préférences illisibles (JSON attendu).") from exc
+    if not isinstance(donnees, dict) or len(donnees) > 64 or not all(isinstance(k, str) for k in donnees):
+        raise HTTPException(400, "Préférences invalides : objet JSON de 64 clés au plus attendu.")
+    return {"synchronise": True, "maj": state.db.preferences_ecrire(compte, donnees)}
+
+
+@router.delete("/preferences", summary="Supprimer mes préférences du serveur (désactive la synchronisation)")
+async def supprimer_preferences(request: Request, state: AppState = Depends(get_state)) -> dict:  # noqa: B008
+    _, compte = _utilisateur(request, state)
+    return {"synchronise": False, "supprime": state.db.preferences_supprimer(compte)}

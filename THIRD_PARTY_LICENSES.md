@@ -25,6 +25,8 @@ communiquent par le réseau, comme deux œuvres distinctes.
 |---|---|---|---|---|
 | Lexique des formes fléchies (Grammalecte / Dicollecte) | 7.7 | MPL-2.0 | `backend/correcteur/data/lexique/lexique-fr.tsv.gz` | Fichier de données modifié (colonnes retenues), lisible tel quel ; voir le `LISEZMOI.md` voisin |
 | Modèle de l'étiqueteur (entraîné sur UD French-GSD r2.15) | — | CC BY-SA 4.0 | `backend/correcteur/data/modeles/etiqueteur-fr.json.gz` | Poids d'un perceptron dérivés du corpus arboré ; attribution aux contributeurs d'UD French-GSD |
+| Classifieur de confusions (entraîné sur UD French-GSD r2.15 et WiCoPaCo) | — | CC BY-SA 4.0 | `backend/correcteur/data/modeles/confusions-fr.json.gz` | Poids de perceptrons dérivés de texte correct ; attribution aux contributeurs d'UD French-GSD, aux auteurs de WiCoPaCo et aux contributeurs de Wikipédia |
+| Motifs stylistiques du moteur propre | — | EUPL-1.2 | `backend/correcteur/data/style/style-fr.tsv` | Liste rédigée pour le projet ; équivalents recommandés d'après les publications de la Commission d'enrichissement de la langue française |
 
 Ces fichiers de données sont distincts du code de l'API (EUPL-1.2) et gardent leur licence.
 

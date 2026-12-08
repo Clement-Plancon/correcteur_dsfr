@@ -36,6 +36,83 @@ function gb(n: number) {
   return `${(n / 1024 ** 3).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} Go`;
 }
 
+interface SessionsStats {
+  authentification: boolean;
+  sessions_actives: number;
+  comptes_connectes: number;
+  comptes_bloques: number;
+  comptes_synchronises: number;
+}
+
+/** Sessions et comptes : nombres seulement ; un compte n'est désigné que par l'identifiant saisi. */
+function SessionsAdmin({ token }: { token: string }) {
+  const [stats, setStats] = useState<SessionsStats | null>(null);
+  const [ident, setIdent] = useState("");
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const H = adminHeaders(token);
+  const load = useCallback(() => {
+    api<SessionsStats>("/admin/sessions", { headers: adminHeaders(token) }).then(setStats).catch(() => setStats(null));
+  }, [token]);
+  useEffect(load, [load]);
+  if (!stats?.authentification) return null;
+  const call = async (fn: () => Promise<unknown>, ok: string) => {
+    try {
+      await fn();
+      setMsg({ ok: true, text: ok });
+      load();
+    } catch (e) {
+      setMsg({ ok: false, text: (e as Error).message });
+    }
+  };
+  const compte = (action: "desactiver" | "reactiver") => (e: FormEvent) => {
+    e.preventDefault();
+    const nom = ident.trim();
+    if (!nom) return;
+    void call(
+      () => api(`/admin/comptes/${action}`, { method: "POST", headers: H, body: JSON.stringify({ identifiant: nom }) }),
+      action === "desactiver" ? "Compte désactivé : ses sessions sont fermées." : "Demande de réactivation traitée.",
+    );
+  };
+  return (
+    <section className={fr.cx("fr-mt-4w")}>
+      <h2 className={fr.cx("fr-h5")}>Sessions et comptes</h2>
+      <p>
+        Sessions actives : {stats.sessions_actives} ({stats.comptes_connectes} comptes) · comptes désactivés :{" "}
+        {stats.comptes_bloques} · comptes avec préférences synchronisées : {stats.comptes_synchronises}. Les comptes
+        ne sont conservés que sous forme d’empreinte : aucune liste d’identités n’est tenue.
+      </p>
+      <Button
+        priority="secondary"
+        iconId="fr-icon-logout-box-r-line"
+        onClick={() => {
+          if (window.confirm("Fermer toutes les sessions ? Chaque utilisateur devra se reconnecter."))
+            void call(() => api("/admin/sessions/fermer-toutes", { method: "POST", headers: H }), "Toutes les sessions sont fermées.");
+        }}
+      >
+        Fermer toutes les sessions
+      </Button>
+      <form className={fr.cx("fr-mt-3w") + " narrow-form"} onSubmit={compte("desactiver")}>
+        <Input
+          label="Identifiant du compte"
+          hintText="Identifiant de connexion (annuaire) ou identifiant « sub » du fournisseur d’identité."
+          nativeInputProps={{ value: ident, onChange: (e) => setIdent(e.target.value), autoComplete: "off" }}
+        />
+        <ul className={fr.cx("fr-btns-group", "fr-btns-group--inline-md")}>
+          <li>
+            <Button type="submit">Désactiver le compte</Button>
+          </li>
+          <li>
+            <Button type="button" priority="secondary" onClick={(e) => compte("reactiver")(e as unknown as FormEvent)}>
+              Réactiver le compte
+            </Button>
+          </li>
+        </ul>
+      </form>
+      {msg && <Alert severity={msg.ok ? "success" : "error"} small description={msg.text} className="fr-mt-2w" />}
+    </section>
+  );
+}
+
 function DictionaryAdmin({ token, profiles }: { token: string; profiles: { id: string; label: string }[] }) {
   const [dicts, setDicts] = useState<DictionaryInfo[]>([]);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -336,6 +413,7 @@ export function AdminPage() {
                   </table>
                 </div>
               </section>
+              <SessionsAdmin token={token} />
               <DictionaryAdmin token={token} profiles={config?.profiles ?? []} />
             </>
           )}

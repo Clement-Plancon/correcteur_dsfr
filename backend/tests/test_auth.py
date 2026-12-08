@@ -132,6 +132,71 @@ def test_ldap_api_session(tmp_path, monkeypatch):
         assert codes[-1] == 429  # 5 tentatives par fenêtre
 
 
+def test_sessions_revocables_compte_desactive_et_preferences(tmp_path, monkeypatch):
+    server = _directory()
+    import correcteur.api.auth as auth_api
+
+    monkeypatch.setattr(auth_api, "ldap_login", lambda u, p, cfg: ldap_login(u, p, cfg, server))
+    app_cfg = AuthSettings(**LDAP_CFG)
+    with _client(tmp_path, app_cfg, admin_token="jeton-admin-" + "x" * 20) as c1, \
+            TestClient(c1.app) as c2:
+        def login(c, who="paul", pw="autre"):
+            return c.post("/api/v1/auth/ldap", json={"identifiant": who, "mot_de_passe": pw})
+
+        assert login(c1).status_code == 200 and login(c2).status_code == 200
+        ses = c1.get("/api/v1/auth/sessions").json()["sessions"]
+        assert len(ses) == 2 and sum(s["courante"] for s in ses) == 1
+        # La base ne contient ni l'identifiant ni le nom, seulement des empreintes.
+        brut = b"".join(f.read_bytes() for f in (tmp_path / "data").glob("correcteur.sqlite3*"))
+        assert b"paul" not in brut and b"Paul" not in brut
+        # Fermer les autres sessions : la seconde est refusée aussitôt.
+        assert c1.post("/api/v1/auth/sessions/fermer-autres").json() == {"fermees": 1}
+        assert c2.post("/api/v1/check", json={"text": "Bonjour."}).status_code == 401
+        assert c1.post("/api/v1/check", json={"text": "Bonjour."}).status_code == 200
+        # Fermer une session précise
+        login(c2)
+        autre = next(s["id"] for s in c1.get("/api/v1/auth/sessions").json()["sessions"] if not s["courante"])
+        assert c1.delete(f"/api/v1/auth/sessions/{autre}").status_code == 200
+        assert c2.get("/api/v1/auth/sessions").status_code == 401
+        assert c1.delete("/api/v1/auth/sessions/zz").status_code == 404
+        # Préférences : absentes, enregistrées, relues sur un autre appareil, supprimées.
+        assert c1.get("/api/v1/auth/preferences").json()["synchronise"] is False
+        prefs = {"profile": "administratif", "personalDictionary": [{"term": "DINUM", "status": "autorise"}]}
+        assert c1.put("/api/v1/auth/preferences", json=prefs).json()["synchronise"] is True
+        login(c2)
+        lu = c2.get("/api/v1/auth/preferences").json()
+        assert lu["synchronise"] is True and lu["donnees"] == prefs
+        assert c2.put("/api/v1/auth/preferences", content=b"[1, 2]").status_code == 400
+        assert c2.put("/api/v1/auth/preferences", content=b"{" + b" " * 600_000 + b"}").status_code == 413
+        assert c2.delete("/api/v1/auth/preferences").json()["supprime"] is True
+        assert c1.get("/api/v1/auth/preferences").json()["synchronise"] is False
+        # Administration : statistiques sans identité, désactivation et réactivation d'un compte.
+        adm = {"Authorization": "Bearer jeton-admin-" + "x" * 20}
+        st = c1.get("/api/v1/admin/sessions", headers=adm).json()
+        assert st["sessions_actives"] == 2 and st["comptes_connectes"] == 1 and "paul" not in json.dumps(st)
+        assert c1.post("/api/v1/admin/comptes/desactiver", json={"identifiant": "paul"}, headers=adm).status_code == 200
+        assert c1.get("/api/v1/auth/sessions").status_code == 401
+        r = login(c1)
+        assert r.status_code == 401 and "désactivé" in r.json()["detail"]
+        assert c1.post("/api/v1/admin/comptes/reactiver", json={"identifiant": "paul"}, headers=adm).json() == {
+            "reactive": True}
+        assert login(c1).status_code == 200
+        assert c1.post("/api/v1/admin/sessions/fermer-toutes", headers=adm).json()["fermees"] == 1
+        assert c1.get("/api/v1/auth/sessions").status_code == 401
+        # Déconnexion : la session est supprimée côté serveur, le cookie rejoué est refusé.
+        login(c1)
+        cookie = c1.cookies.get(auth.SESSION_COOKIE)
+        c1.post("/api/v1/auth/deconnexion")
+        c2.cookies.set(auth.SESSION_COOKIE, cookie)
+        assert c2.post("/api/v1/check", json={"text": "Bonjour."}).status_code == 401
+
+
+def test_sessions_sans_authentification(tmp_path):
+    with _client(tmp_path, AuthSettings(mode="aucune")) as c:
+        assert c.get("/api/v1/auth/sessions").status_code == 404
+        assert c.get("/api/v1/auth/preferences").status_code == 404
+
+
 # ----------------------------------------------------------------------------- OIDC
 def _jwt(claims: dict) -> str:
     enc = lambda d: base64.urlsafe_b64encode(json.dumps(d).encode()).decode().rstrip("=")

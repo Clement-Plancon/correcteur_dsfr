@@ -7,7 +7,114 @@ import { ToggleSwitch } from "@codegouvfr/react-dsfr/ToggleSwitch";
 import { CATEGORIES, CATEGORY_ORDER } from "../lib/categories";
 import { useConfig } from "../lib/config";
 import { downloadText } from "../lib/download";
-import { DEFAULT_PREFS, type Prefs, resetPrefs, setPrefs, usePrefs } from "../lib/prefs";
+import { useCallback, useEffect, useState } from "react";
+import { api } from "../api";
+import { type Prefs, resetPrefs, sanitizePrefs, setPrefs, setSync, usePrefs, useSync } from "../lib/prefs";
+
+interface SessionInfo {
+  id: string;
+  cree: number;
+  vu: number;
+  expire: number;
+  courante: boolean;
+}
+
+const dateHeure = (t: number) =>
+  new Date(t * 1000).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
+
+/** Synchronisation des préférences et sessions ouvertes (authentification activée seulement). */
+function CompteSection() {
+  const sync = useSync();
+  const [sessions, setSessions] = useState<SessionInfo[] | null>(null);
+  const [message, setMessage] = useState("");
+  const charger = useCallback(async () => {
+    try {
+      setSessions((await api<{ sessions: SessionInfo[] }>("/auth/sessions")).sessions);
+    } catch {
+      setSessions(null);
+    }
+  }, []);
+  useEffect(() => {
+    if (sync.available) void charger();
+  }, [sync.available, charger]);
+  if (!sync.available) return null;
+  const basculer = async (on: boolean) => {
+    if (!on && !window.confirm("Supprimer vos paramètres et votre dictionnaire personnel du serveur ? Ils restent dans ce navigateur.")) return;
+    try {
+      await setSync(on);
+      setMessage(on ? "Synchronisation activée." : "Paramètres supprimés du serveur.");
+    } catch {
+      setMessage("L’opération a échoué ; réessayez.");
+    }
+  };
+  const fermer = async (id: string | null) => {
+    try {
+      if (id) await api(`/auth/sessions/${id}`, { method: "DELETE" });
+      else await api("/auth/sessions/fermer-autres", { method: "POST" });
+      setMessage(id ? "Session fermée." : "Autres sessions fermées.");
+    } catch {
+      setMessage("L’opération a échoué ; réessayez.");
+    }
+    await charger();
+  };
+  return (
+    <>
+      <h2 className={fr.cx("fr-h5", "fr-mt-4w")}>Mon compte</h2>
+      <ToggleSwitch
+        label="Synchroniser mes paramètres entre mes appareils"
+        helperText="Vos paramètres et votre dictionnaire personnel sont alors aussi enregistrés sur le serveur de l’instance, rattachés à votre compte. Les textes et documents analysés ne le sont jamais. Désactiver la synchronisation les supprime du serveur."
+        checked={sync.active}
+        onChange={(v) => void basculer(v)}
+        showCheckedHint={false}
+      />
+      {sync.error && <p className={fr.cx("fr-error-text")}>{sync.error}</p>}
+      <h3 className={fr.cx("fr-h6", "fr-mt-3w")}>Sessions ouvertes</h3>
+      {sessions === null ? (
+        <p>Liste des sessions indisponible.</p>
+      ) : (
+        <div className={fr.cx("fr-table")}>
+          <table>
+            <caption className={fr.cx("fr-sr-only")}>Sessions ouvertes avec votre compte</caption>
+            <thead>
+              <tr>
+                <th scope="col">Ouverte le</th>
+                <th scope="col">Dernière activité</th>
+                <th scope="col">Expire le</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sessions.map((x) => (
+                <tr key={x.id}>
+                  <td>{dateHeure(x.cree)}</td>
+                  <td>{dateHeure(x.vu)}</td>
+                  <td>{dateHeure(x.expire)}</td>
+                  <td>
+                    {x.courante ? (
+                      <span className={fr.cx("fr-badge", "fr-badge--info", "fr-badge--sm")}>Cette session</span>
+                    ) : (
+                      <Button size="small" priority="secondary" onClick={() => void fermer(x.id)}>
+                        Fermer
+                      </Button>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {sessions && sessions.length > 1 && (
+        <Button priority="secondary" iconId="fr-icon-logout-box-r-line" onClick={() => void fermer(null)}>
+          Fermer toutes mes autres sessions
+        </Button>
+      )}
+      <p role="status" className={fr.cx("fr-mt-2w")}>
+        {message}
+      </p>
+    </>
+  );
+}
 
 export function SettingsPage() {
   const prefs = usePrefs();
@@ -17,12 +124,7 @@ export function SettingsPage() {
   const importPrefs = async (f: File | undefined) => {
     if (!f) return;
     try {
-      const data = JSON.parse(await f.text());
-      const clean: Partial<Prefs> = {};
-      for (const k of Object.keys(DEFAULT_PREFS) as (keyof Prefs)[]) {
-        if (k in data && typeof data[k] === typeof DEFAULT_PREFS[k]) (clean as Record<string, unknown>)[k] = data[k];
-      }
-      setPrefs(clean);
+      setPrefs(sanitizePrefs(JSON.parse(await f.text())));
       window.alert("Paramètres importés.");
     } catch {
       window.alert("Fichier de paramètres illisible.");
@@ -33,8 +135,9 @@ export function SettingsPage() {
     <div className={fr.cx("fr-container", "fr-pt-3w")}>
       <h1 className={fr.cx("fr-h3")}>Paramètres</h1>
       <p>
-        Vos paramètres et votre dictionnaire personnel sont conservés <strong>uniquement dans ce navigateur</strong>.
-        Ils accompagnent chaque demande d’analyse mais ne sont jamais enregistrés sur le serveur.
+        Vos paramètres et votre dictionnaire personnel sont conservés <strong>dans ce navigateur</strong> et
+        accompagnent chaque demande d’analyse. Ils ne sont enregistrés sur le serveur que si vous activez la
+        synchronisation (instances avec connexion).
       </p>
 
       <div className={fr.cx("fr-grid-row", "fr-grid-row--gutters")}>
@@ -162,6 +265,8 @@ export function SettingsPage() {
           ))}
         </ul>
       )}
+
+      <CompteSection />
 
       <h2 className={fr.cx("fr-h5", "fr-mt-4w")}>Sauvegarde des paramètres</h2>
       <ul className={fr.cx("fr-btns-group", "fr-btns-group--inline-md", "fr-btns-group--icon-left")}>

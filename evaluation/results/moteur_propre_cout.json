@@ -1,6 +1,6 @@
 {
   "outil": "evaluation/moteur_propre_cout.py",
-  "version_moteur": "1",
+  "version_moteur": "3",
   "date": "2026-12-08",
   "machine": {
     "processeur": "x86_64",
@@ -12,10 +12,10 @@
   ],
   "elements": 1406,
   "caracteres": 142756,
-  "signalements": 264,
-  "demarrage_s": 0.203,
-  "duree_s": 0.65,
-  "debit_caracteres_par_s": 219774,
-  "memoire_supplementaire_mo": 40.3,
+  "signalements": 488,
+  "demarrage_s": 0.256,
+  "duree_s": 0.914,
+  "debit_caracteres_par_s": 156172,
+  "memoire_supplementaire_mo": 76.8,
   "gpu": false
 }

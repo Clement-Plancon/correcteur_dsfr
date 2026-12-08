@@ -29,7 +29,17 @@ vérifier. Pour signaler une vulnérabilité : [SECURITY.md](../SECURITY.md).
   - à la demande de l'utilisateur (bouton « Supprimer » ou fermeture de la page) ;
   - automatiquement après `JOB_RETENTION_MINUTES` (60 min par défaut) ;
   - au redémarrage de l'API.
-- Préférences et dictionnaire personnel : stockage local du navigateur uniquement.
+- Préférences et dictionnaire personnel : stockage local du navigateur. Avec l'authentification
+  activée, l'utilisateur peut choisir de les synchroniser : ils sont alors enregistrés dans la
+  base de l'instance (table `preferences`), rattachés à une empreinte HMAC de son compte, et
+  supprimés dès qu'il désactive la synchronisation. Les textes et documents analysés n'y sont
+  jamais enregistrés.
+- Sessions (authentification activée) : la base conserve, pour chaque session, l'empreinte de
+  son identifiant aléatoire, l'empreinte HMAC du compte et trois dates (ouverture, dernière
+  activité à la minute près, expiration). Ni identifiant de connexion, ni nom, ni adresse IP.
+  Une session révoquée (par l'utilisateur, l'administrateur ou la déconnexion) est refusée à la
+  requête suivante, même si son cookie est rejoué. Remplacer `session_secret` rend orphelines
+  les sessions et les préférences synchronisées (empreintes calculées avec cette clé).
 - Le jeton d'un document est transmis dans l'en-tête `X-Document-Token`, jamais
   dans l'adresse (qui pourrait être journalisée par un mandataire).
 
