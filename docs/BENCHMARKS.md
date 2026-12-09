@@ -1,16 +1,19 @@
 # Benchmarks
 
 Toutes les valeurs de ce document sont **mesurées** avec `evaluation/benchmark.py`
-et proviennent des fichiers `evaluation/results/dev.json` et `evaluation/results/test.json` ;
+et proviennent des fichiers `evaluation/results/dev.json`, `dev2.json`, `test.json` et `test2.json` ;
 les tableaux sont produits par `evaluation/tableaux.py` à partir de ces fichiers.
 Aucune valeur n'a été estimée ou recopiée d'une source externe.
 
 ## Objectifs et état
 
-Objectifs fixés pour la configuration retenue : **précision 0,95** et **rappel 0,90**
-sur le corpus de test. **Ils ne sont pas atteints** : précision 0,865 et rappel 0,840
-sur l'ensemble du test du 2026-12-07 (0,794 et 0,810 sur les erreurs humaines réelles,
-0,915 et 0,859 sur les textes synthétiques). Voir « Lecture des résultats ».
+Cibles de recherche (orientation du 2026-12-09, elles ne bloquent plus la publication) :
+**précision 0,95** et **rappel 0,90** sur le corpus de test. **Elles ne sont pas atteintes** :
+le produit livré (configuration complète : LanguageTool, Grammalecte, moteur propre, politique)
+obtient sur le test, mesure unique du 2026-12-09 après gel du moteur, une précision de 0,894 et
+un rappel de 0,851 (0,842 et 0,808 sur les erreurs humaines réelles, 0,928 et 0,878 sur les
+textes synthétiques) ; sur `test2` (erreurs humaines réelles, gelé avant le moteur propre),
+0,755 et 0,748. Voir « Lecture des résultats ».
 
 ## Protocole
 
@@ -64,15 +67,20 @@ de révocation ») ; au 2026-12-09 : 0 signalement.
 
 ## Résultats sur le corpus de test (évaluation finale)
 
-Corpus `test` : 725 éléments, 17031 mots, 1100 erreurs objectives, 97 éléments sans erreur ; mesure du 2026-12-07.
+Mesure unique du 2026-12-09, après le gel du moteur propre (version 16 des règles, commit
+« G24, G25 ») : aucun réglage n'a suivi. Ancienne référence : `historique/test-2026-12-07.json`.
+
+Corpus `test` : 725 éléments, 17031 mots, 1100 erreurs objectives, 97 éléments sans erreur ; mesure du 2026-12-09.
 
 | Configuration | Précision | Rappel | F1 | F0.5 | Faux positifs | Manqués | FP / 1000 mots | Éléments corrects signalés à tort | 1ʳᵉ suggestion exacte | Une suggestion exacte | Latence médiane |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| LanguageTool seul | 0,805 | 0,790 | 0,798 | **0,802** | 210 | 231 | 12,33 | 9 | 0,774 | 0,927 | 54,3 ms |
-| Grammalecte seul | 0,711 | 0,772 | 0,740 | **0,722** | 345 | 251 | 20,26 | 11 | 0,826 | 0,936 | 56,2 ms |
-| Juxtaposition (sans fusion) | 0,634 | 0,875 | 0,735 | **0,671** | 555 | 138 | 32,59 | 16 | 0,789 | 0,928 | 64,1 ms |
-| Fusion orchestrée | 0,712 | 0,874 | 0,785 | **0,740** | 388 | 139 | 22,78 | 16 | 0,815 | 0,939 | 64,2 ms |
-| Configuration retenue (politique et règles) | 0,865 | 0,840 | 0,852 | **0,860** | 144 | 176 | 8,46 | 11 | 0,819 | 0,946 | 64,1 ms |
+| LanguageTool seul | 0,805 | 0,790 | 0,798 | **0,802** | 210 | 231 | 12,33 | 9 | 0,774 | 0,927 | 52,2 ms |
+| Grammalecte seul | 0,711 | 0,772 | 0,740 | **0,722** | 345 | 251 | 20,26 | 11 | 0,826 | 0,936 | 56,1 ms |
+| Juxtaposition (sans fusion) | 0,634 | 0,875 | 0,735 | **0,671** | 555 | 138 | 32,59 | 16 | 0,789 | 0,928 | 63,8 ms |
+| Fusion orchestrée | 0,712 | 0,874 | 0,785 | **0,740** | 388 | 139 | 22,78 | 16 | 0,822 | 0,946 | 63,0 ms |
+| Configuration retenue (politique et règles) | 0,893 | 0,836 | 0,863 | **0,881** | 110 | 181 | 6,46 | 10 | 0,840 | 0,957 | 63,7 ms |
+| Moteur propre seul | 0,946 | 0,206 | 0,339 | **0,551** | 13 | 873 | 0,76 | 2 | 0,934 | 0,938 | 2,3 ms |
+| Configuration complète (avec moteur propre) | 0,894 | 0,851 | 0,872 | **0,885** | 111 | 164 | 6,52 | 12 | 0,848 | 0,959 | 64,9 ms |
 
 Par origine des textes (erreurs humaines réelles, textes synthétiques) :
 
@@ -86,19 +94,76 @@ Par origine des textes (erreurs humaines réelles, textes synthétiques) :
 | Juxtaposition (sans fusion) | synthetique | 429 | 0,827 | 0,893 | 0,859 | 126 | 72 |
 | Fusion orchestrée | reel | 296 | 0,552 | 0,845 | 0,668 | 293 | 66 |
 | Fusion orchestrée | synthetique | 429 | 0,863 | 0,891 | 0,877 | 95 | 73 |
-| Configuration retenue (politique et règles) | reel | 296 | 0,794 | 0,810 | 0,802 | 90 | 81 |
-| Configuration retenue (politique et règles) | synthetique | 429 | 0,915 | 0,859 | 0,886 | 54 | 95 |
+| Configuration retenue (politique et règles) | reel | 296 | 0,845 | 0,803 | 0,824 | 63 | 84 |
+| Configuration retenue (politique et règles) | synthetique | 429 | 0,925 | 0,856 | 0,889 | 47 | 97 |
+| Moteur propre seul | reel | 296 | 0,902 | 0,087 | 0,158 | 4 | 390 |
+| Moteur propre seul | synthetique | 429 | 0,955 | 0,282 | 0,436 | 9 | 483 |
+| Configuration complète (avec moteur propre) | reel | 296 | 0,842 | 0,808 | 0,824 | 65 | 82 |
+| Configuration complète (avec moteur propre) | synthetique | 429 | 0,928 | 0,878 | 0,902 | 46 | 82 |
 
 Répartition par catégorie :
 
-| Catégorie | Erreurs | Détectées (LanguageTool seul) | Détectées (Grammalecte seul) | Détectées (Juxtaposition (sans fusion)) | Détectées (Fusion orchestrée) | Détectées (Configuration retenue (politique et règles)) |
-|---|---|---|---|---|---|---|
-| conjugaison | 135 | 103 (0,76) | 106 (0,79) | 122 (0,90) | 122 (0,90) | 113 (0,84) |
-| grammaire | 406 | 279 (0,69) | 256 (0,63) | 320 (0,79) | 319 (0,79) | 301 (0,74) |
-| orthographe | 505 | 464 (0,92) | 444 (0,88) | 472 (0,93) | 472 (0,93) | 464 (0,92) |
-| typographie | 54 | 23 (0,43) | 43 (0,80) | 48 (0,89) | 48 (0,89) | 46 (0,85) |
+| Catégorie | Erreurs | Détectées (LanguageTool seul) | Détectées (Grammalecte seul) | Détectées (Juxtaposition (sans fusion)) | Détectées (Fusion orchestrée) | Détectées (Configuration retenue (politique et règles)) | Détectées (Moteur propre seul) | Détectées (Configuration complète (avec moteur propre)) |
+|---|---|---|---|---|---|---|---|---|
+| conjugaison | 135 | 103 (0,76) | 106 (0,79) | 122 (0,90) | 122 (0,90) | 112 (0,83) | 42 (0,31) | 117 (0,87) |
+| grammaire | 406 | 279 (0,69) | 256 (0,63) | 320 (0,79) | 319 (0,79) | 302 (0,74) | 135 (0,33) | 312 (0,77) |
+| orthographe | 505 | 464 (0,92) | 444 (0,88) | 472 (0,93) | 472 (0,93) | 460 (0,91) | 50 (0,10) | 462 (0,91) |
+| typographie | 54 | 23 (0,43) | 43 (0,80) | 48 (0,89) | 48 (0,89) | 45 (0,83) | 0 (0,00) | 45 (0,83) |
 
-Style (facultatif), configuration retenue : 7 des 9 problèmes annotés couverts, 246 suggestions au total.
+Style (facultatif), configuration retenue : 7 des 9 problèmes annotés couverts, 282 suggestions au total.
+
+### Corpus test2 (erreurs humaines réelles, gelé avant le moteur propre)
+
+`test2` a été relu et figé le 2026-12-09 avant tout développement du moteur propre (empreintes
+dans `evaluation/corpus/reel/LISEZMOI.md`) ; il n'a servi qu'à cette mesure unique.
+
+Corpus `test2` : 698 éléments, 19449 mots, 995 erreurs objectives, 0 éléments sans erreur ; mesure du 2026-12-09.
+
+| Configuration | Précision | Rappel | F1 | F0.5 | Faux positifs | Manqués | FP / 1000 mots | Éléments corrects signalés à tort | 1ʳᵉ suggestion exacte | Une suggestion exacte | Latence médiane |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| LanguageTool seul | 0,518 | 0,678 | 0,588 | **0,544** | 628 | 320 | 32,29 | 0 | 0,758 | 0,920 | 55,5 ms |
+| Grammalecte seul | 0,441 | 0,647 | 0,524 | **0,471** | 817 | 351 | 42,01 | 0 | 0,826 | 0,927 | 72,0 ms |
+| Juxtaposition (sans fusion) | 0,346 | 0,768 | 0,477 | **0,389** | 1445 | 231 | 74,30 | 0 | 0,763 | 0,914 | 72,6 ms |
+| Fusion orchestrée | 0,452 | 0,767 | 0,568 | **0,492** | 927 | 232 | 47,66 | 0 | 0,810 | 0,929 | 72,0 ms |
+| Configuration retenue (politique et règles) | 0,756 | 0,734 | 0,745 | **0,752** | 235 | 265 | 12,08 | 0 | 0,822 | 0,936 | 68,3 ms |
+| Moteur propre seul | 0,900 | 0,181 | 0,301 | **0,501** | 20 | 815 | 1,03 | 0 | 0,956 | 0,967 | 2,8 ms |
+| Configuration complète (avec moteur propre) | 0,755 | 0,748 | 0,751 | **0,754** | 241 | 251 | 12,39 | 0 | 0,843 | 0,940 | 71,5 ms |
+
+Par origine des textes (erreurs humaines réelles, textes synthétiques) :
+
+| Configuration | Origine | Éléments | Précision | Rappel | F1 | Faux positifs | Manqués |
+|---|---|---|---|---|---|---|---|
+| LanguageTool seul | reel | 698 | 0,518 | 0,678 | 0,588 | 628 | 320 |
+| Grammalecte seul | reel | 698 | 0,441 | 0,647 | 0,524 | 817 | 351 |
+| Juxtaposition (sans fusion) | reel | 698 | 0,346 | 0,768 | 0,477 | 1445 | 231 |
+| Fusion orchestrée | reel | 698 | 0,452 | 0,767 | 0,568 | 927 | 232 |
+| Configuration retenue (politique et règles) | reel | 698 | 0,756 | 0,734 | 0,745 | 235 | 265 |
+| Moteur propre seul | reel | 698 | 0,900 | 0,181 | 0,301 | 20 | 815 |
+| Configuration complète (avec moteur propre) | reel | 698 | 0,755 | 0,748 | 0,751 | 241 | 251 |
+
+Répartition par catégorie :
+
+| Catégorie | Erreurs | Détectées (LanguageTool seul) | Détectées (Grammalecte seul) | Détectées (Juxtaposition (sans fusion)) | Détectées (Fusion orchestrée) | Détectées (Configuration retenue (politique et règles)) | Détectées (Moteur propre seul) | Détectées (Configuration complète (avec moteur propre)) |
+|---|---|---|---|---|---|---|---|---|
+| conjugaison | 81 | 50 (0,62) | 41 (0,51) | 59 (0,73) | 59 (0,73) | 54 (0,67) | 18 (0,22) | 58 (0,72) |
+| grammaire | 527 | 325 (0,62) | 276 (0,52) | 361 (0,69) | 361 (0,69) | 347 (0,66) | 158 (0,30) | 356 (0,68) |
+| orthographe | 338 | 287 (0,85) | 287 (0,85) | 303 (0,90) | 302 (0,89) | 290 (0,86) | 4 (0,01) | 291 (0,86) |
+| typographie | 49 | 13 (0,27) | 40 (0,82) | 41 (0,84) | 41 (0,84) | 39 (0,80) | 0 (0,00) | 39 (0,80) |
+
+Style (facultatif), configuration retenue : 0 des 0 problèmes annotés couverts, 708 suggestions au total.
+
+### Gain du moteur propre (critère M3)
+
+| Corpus | Sans moteur propre (P / R / F0.5) | Avec moteur propre (P / R / F0.5) | Détections ajoutées | Faux positifs ajoutés | IC 95 % de la précision (avec) |
+|---|---|---|---|---|---|
+| test | 0,893 / 0,836 / 0,881 | 0,894 / 0,851 / 0,885 | +17 | +1 | [0,871 ; 0,912] |
+| test2 | 0,756 / 0,734 / 0,752 | 0,755 / 0,748 / 0,754 | +14 | +6 | [0,726 ; 0,788] |
+
+Le moteur propre ajoute des détections sur les deux corpus indépendants sans baisse de précision
+au-delà de l'intervalle de confiance (variation de −0,001 à +0,001). Seul, il est plus précis sur
+le développement (1,000) que sur ces corpus (0,946 sur test, 0,900 sur test2) : l'écart mesure
+l'ajustement de ses règles au développement. Ses faux positifs en test2 se répartissent entre
+13 règles (au plus 3 pour G1) ; ils ne sont pas corrigés, `test2` ne servant jamais au réglage.
 
 ## Résultats sur le corpus de développement
 
@@ -106,13 +171,13 @@ Corpus `dev` : 959 éléments, 10501 mots, 878 erreurs objectives, 124 élément
 
 | Configuration | Précision | Rappel | F1 | F0.5 | Faux positifs | Manqués | FP / 1000 mots | Éléments corrects signalés à tort | 1ʳᵉ suggestion exacte | Une suggestion exacte | Latence médiane |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| LanguageTool seul | 0,806 | 0,782 | 0,794 | **0,801** | 165 | 191 | 15,71 | 13 | 0,786 | 0,911 | 53,0 ms |
-| Grammalecte seul | 0,762 | 0,782 | 0,772 | **0,766** | 215 | 191 | 20,47 | 6 | 0,795 | 0,908 | 48,1 ms |
-| Juxtaposition (sans fusion) | 0,668 | 0,870 | 0,756 | **0,700** | 380 | 114 | 36,19 | 16 | 0,783 | 0,900 | 55,9 ms |
-| Fusion orchestrée | 0,748 | 0,870 | 0,805 | **0,770** | 257 | 114 | 24,47 | 16 | 0,804 | 0,907 | 56,0 ms |
-| Configuration retenue (politique et règles) | 0,918 | 0,884 | 0,901 | **0,911** | 69 | 102 | 6,57 | 10 | 0,830 | 0,924 | 56,0 ms |
-| Moteur propre seul | 1,000 | 0,259 | 0,411 | **0,635** | 0 | 651 | 0,00 | 0 | 0,960 | 0,974 | 1,3 ms |
-| Configuration complète (avec moteur propre) | 0,927 | 0,920 | 0,923 | **0,925** | 64 | 70 | 6,09 | 10 | 0,837 | 0,926 | 59,1 ms |
+| LanguageTool seul | 0,806 | 0,782 | 0,794 | **0,801** | 165 | 191 | 15,71 | 13 | 0,786 | 0,911 | 55,6 ms |
+| Grammalecte seul | 0,762 | 0,782 | 0,772 | **0,766** | 215 | 191 | 20,47 | 6 | 0,795 | 0,908 | 48,2 ms |
+| Juxtaposition (sans fusion) | 0,668 | 0,870 | 0,756 | **0,700** | 380 | 114 | 36,19 | 16 | 0,783 | 0,900 | 56,1 ms |
+| Fusion orchestrée | 0,748 | 0,870 | 0,805 | **0,770** | 257 | 114 | 24,47 | 16 | 0,811 | 0,915 | 59,3 ms |
+| Configuration retenue (politique et règles) | 0,924 | 0,884 | 0,903 | **0,915** | 64 | 102 | 6,09 | 10 | 0,830 | 0,928 | 68,1 ms |
+| Moteur propre seul | 1,000 | 0,294 | 0,454 | **0,675** | 0 | 620 | 0,00 | 0 | 0,961 | 0,973 | 1,1 ms |
+| Configuration complète (avec moteur propre) | 0,937 | 0,933 | 0,935 | **0,936** | 55 | 59 | 5,24 | 10 | 0,839 | 0,930 | 67,2 ms |
 
 Par origine des textes (erreurs humaines réelles, textes synthétiques) :
 
@@ -127,64 +192,108 @@ Par origine des textes (erreurs humaines réelles, textes synthétiques) :
 | Fusion orchestrée | reel | 156 | 0,507 | 0,846 | 0,634 | 181 | 34 |
 | Fusion orchestrée | synthetique | 803 | 0,884 | 0,878 | 0,881 | 76 | 80 |
 | Configuration retenue (politique et règles) | reel | 156 | 0,873 | 0,814 | 0,842 | 26 | 41 |
-| Configuration retenue (politique et règles) | synthetique | 803 | 0,933 | 0,907 | 0,920 | 43 | 61 |
-| Moteur propre seul | reel | 156 | 1,000 | 0,077 | 0,143 | 0 | 203 |
-| Moteur propre seul | synthetique | 803 | 1,000 | 0,319 | 0,484 | 0 | 448 |
-| Configuration complète (avec moteur propre) | reel | 156 | 0,880 | 0,836 | 0,858 | 25 | 36 |
-| Configuration complète (avec moteur propre) | synthetique | 803 | 0,941 | 0,948 | 0,945 | 39 | 34 |
+| Configuration retenue (politique et règles) | synthetique | 803 | 0,940 | 0,907 | 0,923 | 38 | 61 |
+| Moteur propre seul | reel | 156 | 1,000 | 0,096 | 0,174 | 0 | 199 |
+| Moteur propre seul | synthetique | 803 | 1,000 | 0,360 | 0,530 | 0 | 421 |
+| Configuration complète (avec moteur propre) | reel | 156 | 0,882 | 0,850 | 0,866 | 25 | 33 |
+| Configuration complète (avec moteur propre) | synthetique | 803 | 0,955 | 0,961 | 0,958 | 30 | 26 |
 
 Répartition par catégorie :
 
 | Catégorie | Erreurs | Détectées (LanguageTool seul) | Détectées (Grammalecte seul) | Détectées (Juxtaposition (sans fusion)) | Détectées (Fusion orchestrée) | Détectées (Configuration retenue (politique et règles)) | Détectées (Moteur propre seul) | Détectées (Configuration complète (avec moteur propre)) |
 |---|---|---|---|---|---|---|---|---|
-| conjugaison | 148 | 126 (0,85) | 133 (0,90) | 142 (0,96) | 142 (0,96) | 142 (0,96) | 29 (0,20) | 142 (0,96) |
-| grammaire | 291 | 212 (0,73) | 187 (0,64) | 228 (0,78) | 228 (0,78) | 246 (0,85) | 146 (0,50) | 263 (0,90) |
-| orthographe | 376 | 316 (0,84) | 309 (0,82) | 334 (0,89) | 334 (0,89) | 327 (0,87) | 51 (0,14) | 342 (0,91) |
+| conjugaison | 148 | 126 (0,85) | 133 (0,90) | 142 (0,96) | 142 (0,96) | 142 (0,96) | 46 (0,31) | 145 (0,98) |
+| grammaire | 291 | 212 (0,73) | 187 (0,64) | 228 (0,78) | 228 (0,78) | 246 (0,85) | 154 (0,53) | 267 (0,92) |
+| orthographe | 376 | 316 (0,84) | 309 (0,82) | 334 (0,89) | 334 (0,89) | 327 (0,87) | 57 (0,15) | 346 (0,92) |
 | typographie | 63 | 33 (0,52) | 58 (0,92) | 60 (0,95) | 60 (0,95) | 61 (0,97) | 1 (0,02) | 61 (0,97) |
 
-Style (facultatif), configuration retenue : 23 des 33 problèmes annotés couverts, 224 suggestions au total.
+Style (facultatif), configuration retenue : 23 des 33 problèmes annotés couverts, 220 suggestions au total.
+
+### Corpus dev2 (erreurs humaines réelles, développement du moteur propre)
+
+Corpus `dev2` : 447 éléments, 12304 mots, 638 erreurs objectives, 0 éléments sans erreur ; mesure du 2026-12-09.
+
+| Configuration | Précision | Rappel | F1 | F0.5 | Faux positifs | Manqués | FP / 1000 mots | Éléments corrects signalés à tort | 1ʳᵉ suggestion exacte | Une suggestion exacte | Latence médiane |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| LanguageTool seul | 0,487 | 0,572 | 0,526 | **0,502** | 385 | 273 | 31,29 | 0 | 0,732 | 0,929 | 54,4 ms |
+| Grammalecte seul | 0,412 | 0,556 | 0,473 | **0,434** | 507 | 283 | 41,21 | 0 | 0,879 | 0,921 | 56,0 ms |
+| Juxtaposition (sans fusion) | 0,325 | 0,672 | 0,438 | **0,362** | 892 | 209 | 72,50 | 0 | 0,758 | 0,925 | 62,3 ms |
+| Fusion orchestrée | 0,432 | 0,672 | 0,526 | **0,465** | 565 | 209 | 45,92 | 0 | 0,849 | 0,942 | 63,2 ms |
+| Configuration retenue (politique et règles) | 0,718 | 0,643 | 0,678 | **0,702** | 161 | 228 | 13,09 | 0 | 0,856 | 0,951 | 62,6 ms |
+| Moteur propre seul | 0,994 | 0,252 | 0,403 | **0,626** | 1 | 477 | 0,08 | 0 | 0,925 | 0,950 | 2,8 ms |
+| Configuration complète (avec moteur propre) | 0,743 | 0,696 | 0,718 | **0,733** | 154 | 194 | 12,52 | 0 | 0,869 | 0,957 | 64,9 ms |
+
+Par origine des textes (erreurs humaines réelles, textes synthétiques) :
+
+| Configuration | Origine | Éléments | Précision | Rappel | F1 | Faux positifs | Manqués |
+|---|---|---|---|---|---|---|---|
+| LanguageTool seul | reel | 447 | 0,487 | 0,572 | 0,526 | 385 | 273 |
+| Grammalecte seul | reel | 447 | 0,412 | 0,556 | 0,473 | 507 | 283 |
+| Juxtaposition (sans fusion) | reel | 447 | 0,325 | 0,672 | 0,438 | 892 | 209 |
+| Fusion orchestrée | reel | 447 | 0,432 | 0,672 | 0,526 | 565 | 209 |
+| Configuration retenue (politique et règles) | reel | 447 | 0,718 | 0,643 | 0,678 | 161 | 228 |
+| Moteur propre seul | reel | 447 | 0,994 | 0,252 | 0,403 | 1 | 477 |
+| Configuration complète (avec moteur propre) | reel | 447 | 0,743 | 0,696 | 0,718 | 154 | 194 |
+
+Répartition par catégorie :
+
+| Catégorie | Erreurs | Détectées (LanguageTool seul) | Détectées (Grammalecte seul) | Détectées (Juxtaposition (sans fusion)) | Détectées (Fusion orchestrée) | Détectées (Configuration retenue (politique et règles)) | Détectées (Moteur propre seul) | Détectées (Configuration complète (avec moteur propre)) |
+|---|---|---|---|---|---|---|---|---|
+| conjugaison | 64 | 36 (0,56) | 37 (0,58) | 41 (0,64) | 41 (0,64) | 40 (0,62) | 17 (0,27) | 44 (0,69) |
+| grammaire | 436 | 239 (0,55) | 216 (0,50) | 276 (0,63) | 276 (0,63) | 263 (0,60) | 144 (0,33) | 293 (0,67) |
+| orthographe | 111 | 82 (0,74) | 82 (0,74) | 90 (0,81) | 90 (0,81) | 86 (0,77) | 0 (0,00) | 86 (0,77) |
+| typographie | 27 | 8 (0,30) | 20 (0,74) | 22 (0,81) | 22 (0,81) | 21 (0,78) | 0 (0,00) | 21 (0,78) |
+
+Style (facultatif), configuration retenue : 0 des 0 problèmes annotés couverts, 414 suggestions au total.
 
 Moteur propre (ADR 0018) : « Moteur propre seul » mesure le moteur linguistique du projet sans
-LanguageTool ni Grammalecte ; « Configuration complète » l'ajoute à la configuration retenue.
-Changement de référence du 2026-12-09 (`historique/dev-2026-12-07.json` → `dev.json`), décidé
-et non subi : la politique P7 (mots inconnus sans proposition proche et fréquente présentés « à
-vérifier ») retire 5 faux positifs (noms savants et mots étrangers) et 2 détections
-(« hallstatt », « vigipirate », pour lesquels les moteurs proposaient « viviparité » ou
-« biopirate ») ; précision 0,910 → 0,915, rappel 0,885 → 0,883, F0.5 0,905 → 0,908. Corpus dev2
-(`dev2-moteur-propre.json`) : configuration complète F1 0,713 (précision 0,739, 155 faux positifs)
-contre 0,679 sans le moteur propre.
+LanguageTool ni Grammalecte ; « Configuration complète » l'ajoute à la configuration retenue :
+c'est le produit livré (moteur propre activé par défaut).
 
-Mise à jour du 2026-12-09 (soir), ancienne référence `historique/dev-2026-12-09-g13.json` : règles
-G9 (accords à distance), G14 à G19 (participe avec avoir, adverbes de quantité, homophones
-structurels, coordination et pronominaux, participe après « les », sujets inversés) et politique
-P8 (indices de contexte des mots inconnus : répétition, prénom ou particule, nom de langue, binôme
-latin, sujet sans déterminant, suite de mots capitalisés). Moteur propre seul : rappel 0,208 →
-0,259 sans faux positif ; configuration complète : rappel 0,893 → 0,920, faux positifs 67 → 64,
-F0.5 0,915 → 0,925 ; dev2 complète : faux positifs 184 → 155, F1 0,696 → 0,713.
+Gel du 2026-12-09 (anciennes références `historique/dev-2026-12-09-g22.json` et
+`historique/dev2-moteur-propre-2026-12-09.json`) :
+
+- règles G23 (« ou/où » d'interrogation indirecte, « c'est/s'est », « mais/mes », accord de
+  « quel » attribut), G24 (subjonctif imposé par « il faut que », « bien que »…), G25 (impératif
+  sans « s », locutions figées : « à jeun », « jeu d'échecs », « plus tôt que prévu », « quel que
+  soit ») ; G16 « et/est » étendu aux subordonnées ; G10 et G15 tolèrent adverbes et pronoms
+  intercalés ;
+- arbitrage entre les trois moteurs : politique P9 (un signalement d'accord collé à une erreur sûre
+  — confirmée par le moteur propre, ou homophone grammatical confirmé par deux moteurs — en est la
+  conséquence et est retiré), signalements du moteur propre exemptés de P2, fusion insensible aux
+  variantes d'apostrophe et d'espace (« s’est » et « s'est » : un seul signalement, deux sources) ;
+- effet sur dev : configuration complète précision 0,927 → 0,937, rappel 0,920 → 0,933, faux
+  positifs 64 → 55 ; dev2 : précision 0,739 → 0,743, rappel 0,688 → 0,696, faux positifs
+  155 → 154. Les règles G24 et G25 n'ajoutent aucune détection sur dev2 : leur apport mesuré sur
+  dev est optimiste.
+
+Les mesures intermédiaires de mise au point utilisent l'option `--cache-moteurs` de
+`benchmark.py` (réponses brutes de LanguageTool et Grammalecte mémorisées, fusion, politique et
+moteur propre rejoués) ; les fichiers de référence ci-dessus sont mesurés sans cache.
 
 ## Lecture des résultats
 
-1. **Les objectifs (précision 0,95, rappel 0,90) ne sont pas atteints.** Sur le test,
-   la configuration retenue obtient 0,865 et 0,840. L'écart est le plus grand sur les
-   erreurs humaines réelles (0,794 et 0,810).
+1. **Les cibles (précision 0,95, rappel 0,90) ne sont pas atteintes.** Sur le test, le
+   produit livré obtient 0,894 et 0,851 ; l'écart est le plus grand sur les erreurs humaines
+   réelles (0,842 et 0,808 ; 0,755 et 0,748 sur `test2`).
 2. **Sur des textes réels, aucun moteur seul n'est fiable** : LanguageTool seul a une
    précision de 0,661 sur le test réel (174 faux positifs pour 296 phrases),
    Grammalecte seul 0,566. Les faux positifs portent surtout sur des noms propres,
    des sigles et des mots étrangers inconnus des dictionnaires.
 3. **La politique est l'apport principal** sur les textes réels : de la fusion à la
-   configuration retenue, les faux positifs du test réel passent de 293 à 90, pour un
-   rappel de 0,845 à 0,810 (15 erreurs de moins détectées sur 427). Les mots inconnus
+   configuration retenue, les faux positifs du test réel passent de 293 à 63, pour un
+   rappel de 0,845 à 0,803 (18 erreurs de moins détectées sur 427). Les mots inconnus
    à majuscule restent signalés, comme suggestions « à vérifier ».
 4. **Les règles complémentaires R1 à R11 ne se généralisent pas** : elles ajoutent
    21 détections sur le développement (rappel 0,861 → 0,885 ;
    `dev_sans_regles.json`, `benchmark.py --sans-regles`, contre `dev.json`)
    mais aucune de plus sur le test synthétique : 95 erreurs manquées, autant que le
-   2026-12-05 avec la seule politique P1/P2. Elles visent des tournures précises relevées dans
+   2026-12-05 avec la seule politique P1/P2 (mesure du 2026-12-07). Elles visent des tournures précises relevées dans
    le développement ; leur gain mesuré sur dev est donc optimiste. Elles sont
    conservées : aucun faux positif ne leur est imputable, ni en développement ni en test
    (champ `false_positives` des fichiers de résultats).
-5. **Écart dev / test** : précision 0,910 et rappel 0,885 sur le développement contre
-   0,865 et 0,840 sur le test. Cet écart mesure la part d'ajustement au développement ;
+5. **Écart dev / test** : précision 0,937 et rappel 0,933 sur le développement contre
+   0,894 et 0,851 sur le test (produit livré). Cet écart mesure la part d'ajustement au développement ;
    seuls les chiffres du test décrivent le comportement attendu.
 6. **Erreurs manquées** : surtout des homophones grammaticaux (et/est, ou/où, ces/ses,
    a/à en contexte ambigu), des accords à distance et des fautes de mots existants
@@ -195,7 +304,7 @@ F0.5 0,915 → 0,925 ; dev2 complète : faux positifs 184 → 155, F1 0,696 → 
 ## Performances
 
 Temps d'analyse complet (deux moteurs, fusion, politique et règles), texte du corpus de
-test concaténé (mesure du 2026-12-07) :
+test concaténé (mesure du 2026-12-07, `historique/test-2026-12-07.json`, champ `performance`) :
 
 | Caractères | Durée |
 |---|---|
@@ -210,6 +319,13 @@ n'est pas comparable à celui de la mesure du 2026-12-05 (9,5 s pour 200 000 car
 Un profilage de l'analyse de 200 000 caractères (`cProfile`) attribue moins de 0,5 s au
 traitement de l'API (fusion, politique, règles) ; le reste est le temps de réponse des
 moteurs.
+
+Coût du moteur propre (critère M5, `evaluation/moteur_propre_cout.py`,
+`evaluation/results/moteur_propre_cout.json`, version 16 des règles, mesure du 2026-12-09) sur
+un serveur sans GPU (4 cœurs Intel Xeon 2,3 GHz, Python 3.13) : démarrage (lexique, étiqueteur,
+classifieur) 0,36 s ; 105 000 caractères analysés par seconde sur un cœur (dev et dev2, 142 756
+caractères en 1,4 s) ; 78 Mo de mémoire supplémentaire. Le moteur propre représente moins de 5 %
+de la latence médiane de la configuration complète (2 à 3 ms par phrase contre 60 à 70 ms).
 
 Charge multi-utilisateur et dimensionnement : voir
 [ADMINISTRATION.md](ADMINISTRATION.md#mesure-de-charge) (`evaluation/results/charge.json`).

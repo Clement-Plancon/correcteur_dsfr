@@ -26,7 +26,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("nouveau", type=Path)
     ap.add_argument("--reference", type=Path, default=HERE / "results" / "dev.json")
-    ap.add_argument("--config", default="optimisee")
+    ap.add_argument("--config", default="complete", help="configuration comparée (par défaut celle du produit livré)")
     args = ap.parse_args()
     ref, new = json.loads(args.reference.read_text()), json.loads(args.nouveau.read_text())
     for cle in ("split", "sous_corpus"):

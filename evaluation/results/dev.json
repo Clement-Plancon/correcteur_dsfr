@@ -5,7 +5,7 @@
  "date": "2026-12-09",
  "machine": {
   "cpu": 4,
-  "platform": "Linux-6.18.44-fc-v1401-x86_64-with-glibc2.39",
+  "platform": "Linux-6.18.44-fc-v1422-x86_64-with-glibc2.39",
   "python": "3.13.18"
  },
  "regles_complementaires": true,
@@ -43,16 +43,6 @@
     ]
    },
    "per_category": {
-    "orthographe": {
-     "gold": 376,
-     "detected": 316,
-     "top1": 257
-    },
-    "conjugaison": {
-     "gold": 148,
-     "detected": 126,
-     "top1": 92
-    },
     "grammaire": {
      "gold": 291,
      "detected": 212,
@@ -62,6 +52,16 @@
      "gold": 63,
      "detected": 33,
      "top1": 29
+    },
+    "conjugaison": {
+     "gold": 148,
+     "detected": 126,
+     "top1": 92
+    },
+    "orthographe": {
+     "gold": 376,
+     "detected": 316,
+     "top1": 257
     }
    },
    "precision_par_accord": {
@@ -3135,8 +3135,8 @@
     }
    ],
    "latency_ms": {
-    "median": 53.0,
-    "p95": 88.1
+    "median": 55.6,
+    "p95": 80.3
    },
    "par_origine": {
     "reel": {
@@ -3197,16 +3197,6 @@
     ]
    },
    "per_category": {
-    "orthographe": {
-     "gold": 376,
-     "detected": 309,
-     "top1": 244
-    },
-    "conjugaison": {
-     "gold": 148,
-     "detected": 133,
-     "top1": 89
-    },
     "grammaire": {
      "gold": 291,
      "detected": 187,
@@ -3216,6 +3206,16 @@
      "gold": 63,
      "detected": 58,
      "top1": 47
+    },
+    "conjugaison": {
+     "gold": 148,
+     "detected": 133,
+     "top1": 89
+    },
+    "orthographe": {
+     "gold": 376,
+     "detected": 309,
+     "top1": 244
     }
    },
    "precision_par_accord": {
@@ -7036,8 +7036,8 @@
     }
    ],
    "latency_ms": {
-    "median": 48.1,
-    "p95": 132.1
+    "median": 48.2,
+    "p95": 116.2
    },
    "par_origine": {
     "reel": {
@@ -7098,16 +7098,6 @@
     ]
    },
    "per_category": {
-    "orthographe": {
-     "gold": 376,
-     "detected": 334,
-     "top1": 271
-    },
-    "conjugaison": {
-     "gold": 148,
-     "detected": 142,
-     "top1": 104
-    },
     "grammaire": {
      "gold": 291,
      "detected": 228,
@@ -7117,6 +7107,16 @@
      "gold": 63,
      "detected": 60,
      "top1": 45
+    },
+    "conjugaison": {
+     "gold": 148,
+     "detected": 142,
+     "top1": 104
+    },
+    "orthographe": {
+     "gold": 376,
+     "detected": 334,
+     "top1": 271
     }
    },
    "precision_par_accord": {
@@ -12379,8 +12379,8 @@
     }
    ],
    "latency_ms": {
-    "median": 55.9,
-    "p95": 134.2
+    "median": 56.1,
+    "p95": 124.3
    },
    "par_origine": {
     "reel": {
@@ -12424,8 +12424,8 @@
    "correct_items": 124,
    "correct_items_with_fp": 16,
    "miss_rate": 0.1298,
-   "correction_accuracy": 0.9071,
-   "top1_accuracy": 0.8037,
+   "correction_accuracy": 0.9149,
+   "top1_accuracy": 0.8115,
    "ic95": {
     "precision": [
      0.7119,
@@ -12441,16 +12441,6 @@
     ]
    },
    "per_category": {
-    "orthographe": {
-     "gold": 376,
-     "detected": 334,
-     "top1": 263
-    },
-    "conjugaison": {
-     "gold": 148,
-     "detected": 142,
-     "top1": 106
-    },
     "grammaire": {
      "gold": 291,
      "detected": 228,
@@ -12459,24 +12449,34 @@
     "typographie": {
      "gold": 63,
      "detected": 60,
-     "top1": 46
+     "top1": 49
+    },
+    "conjugaison": {
+     "gold": 148,
+     "detected": 142,
+     "top1": 106
+    },
+    "orthographe": {
+     "gold": 376,
+     "detected": 334,
+     "top1": 266
     }
    },
    "precision_par_accord": {
     "divergent": {
-     "justes": 24,
+     "justes": 22,
      "faux": 15,
-     "precision": 0.6154
+     "precision": 0.5946
     },
     "unanime": {
-     "justes": 563,
+     "justes": 580,
      "faux": 99,
-     "precision": 0.8505
+     "precision": 0.8542
     },
     "unique": {
-     "justes": 211,
+     "justes": 181,
      "faux": 143,
-     "precision": 0.596
+     "precision": 0.5586
     }
    },
    "style": {
@@ -12749,7 +12749,7 @@
      "fp": 1
     },
     "languagetool:ELISION": {
-     "tp": 0,
+     "tp": 1,
      "fp": 1
     },
     "grammalecte:g2__typo_ordinaux_chiffres_exposants__b9_a1_1": {
@@ -16488,8 +16488,8 @@
     }
    ],
    "latency_ms": {
-    "median": 56.0,
-    "p95": 140.3
+    "median": 59.3,
+    "p95": 173.7
    },
    "par_origine": {
     "reel": {
@@ -16501,7 +16501,7 @@
      "precision": 0.5068,
      "recall": 0.8455,
      "f1": 0.6337,
-     "top1_accuracy": 0.7957,
+     "top1_accuracy": 0.8065,
      "fp_per_1000_words": 43.58
     },
     "synthetique": {
@@ -16513,7 +16513,7 @@
      "precision": 0.8838,
      "recall": 0.8784,
      "f1": 0.8811,
-     "top1_accuracy": 0.8062,
+     "top1_accuracy": 0.8131,
      "fp_per_1000_words": 11.97
     }
    }
@@ -16523,90 +16523,88 @@
    "words": 10501,
    "gold_objective": 878,
    "tp": 776,
-   "fp": 69,
+   "fp": 64,
    "fn": 102,
-   "precision": 0.9183,
+   "precision": 0.9238,
    "recall": 0.8838,
-   "f1": 0.9008,
-   "f05": 0.9112,
-   "fp_per_1000_words": 6.57,
+   "f1": 0.9034,
+   "f05": 0.9155,
+   "fp_per_1000_words": 6.09,
    "correct_items": 124,
    "correct_items_with_fp": 10,
    "miss_rate": 0.1162,
-   "correction_accuracy": 0.924,
+   "correction_accuracy": 0.9278,
    "top1_accuracy": 0.8299,
    "ic95": {
     "precision": [
-     0.9003,
-     0.9353
+     0.9059,
+     0.9392
     ],
     "recall": [
      0.863,
      0.9039
     ],
     "f05": [
-     0.895,
-     0.9245
+     0.8997,
+     0.9285
     ]
    },
    "per_category": {
-    "orthographe": {
-     "gold": 376,
-     "detected": 327,
-     "top1": 267
+    "grammaire": {
+     "gold": 291,
+     "detected": 246,
+     "top1": 217
+    },
+    "typographie": {
+     "gold": 63,
+     "detected": 61,
+     "top1": 50
     },
     "conjugaison": {
      "gold": 148,
      "detected": 142,
      "top1": 107
     },
-    "grammaire": {
-     "gold": 291,
-     "detected": 246,
-     "top1": 220
-    },
-    "typographie": {
-     "gold": 63,
-     "detected": 61,
-     "top1": 50
+    "orthographe": {
+     "gold": 376,
+     "detected": 327,
+     "top1": 270
     }
    },
    "precision_par_accord": {
     "divergent": {
-     "justes": 24,
-     "faux": 2,
-     "precision": 0.9231
+     "justes": 22,
+     "faux": 1,
+     "precision": 0.9565
     },
     "unanime": {
-     "justes": 557,
-     "faux": 18,
-     "precision": 0.9687
+     "justes": 577,
+     "faux": 14,
+     "precision": 0.9763
     },
     "unique": {
-     "justes": 220,
+     "justes": 188,
      "faux": 49,
-     "precision": 0.8178
+     "precision": 0.7932
     }
    },
    "style": {
     "gold": 33,
     "detected": 23,
-    "suggestions": 224
+    "suggestions": 220
    },
    "fp_rules": {
     "languagetool:FR_SPELLING_RULE": 9,
     "grammalecte:graphspell": 8,
-    "languagetool:ETRE_VPPA_OU_ADJ": 7,
+    "languagetool:ETRE_VPPA_OU_ADJ": 6,
     "languagetool:AGREEMENT_POSTPONED_ADJ": 4,
-    "grammalecte:gv1__ppas_être_accord_plur__b1_a1_1": 3,
-    "grammalecte:gv1__ppas_être_accord_sing__b1_a1_1": 3,
     "languagetool:QUE_AVOIR": 3,
-    "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a1_1": 3,
     "languagetool:D_N_QUE_R_AVOIR_PPA": 2,
+    "grammalecte:gv1__ppas_être_accord_plur__b1_a1_1": 2,
+    "grammalecte:gv1__ppas_être_accord_sing__b1_a1_1": 2,
     "languagetool:TOUT_CHAUD": 2,
     "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": 2,
-    "languagetool:ACCORD_R_PERS_VERBE": 2,
-    "grammalecte:g2__conj_on__b1_a1_1": 2,
+    "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a1_1": 2,
     "grammalecte:g3__gn_la_1m__b2_a2_1": 2,
     "languagetool:D_N": 2,
     "languagetool:ACCORD_SUJET_VERBE": 1,
@@ -16617,7 +16615,6 @@
     "languagetool:WRONG_ETRE_VPPA": 1,
     "languagetool:AGREEMENT_PARTICULAR": 1,
     "grammalecte:gv2__conj_elle__b1_a1_1": 1,
-    "languagetool:AUX_AVOIR": 1,
     "languagetool:TRAIT_UNION": 1,
     "grammalecte:g2__conf_non_verbe_après_préverbes__b6_a3_1": 1,
     "grammalecte:g2__conj_il__b2_a1_1": 1,
@@ -16631,7 +16628,6 @@
     "grammalecte:g2__conf_a_à_verbe__b16_a2_1": 1,
     "languagetool:VOUS_NOUS_NON_VERBE": 1,
     "grammalecte:gv1__ppas_det_sing_COD_que_avoir__b7_a1_1": 1,
-    "languagetool:MOTS_INCOMP": 1,
     "languagetool:A_ACCENT": 1,
     "languagetool:ELISION": 1,
     "grammalecte:g3__gn_pfx_à_par_pour_sans_2m__b1_a1_1": 1,
@@ -16651,7 +16647,7 @@
      "fp": 1
     },
     "languagetool:FR_SPELLING_RULE": {
-     "tp": 220,
+     "tp": 223,
      "fp": 9
     },
     "grammalecte:graphspell": {
@@ -16668,15 +16664,15 @@
     },
     "languagetool:ETRE_VPPA_OU_ADJ": {
      "tp": 21,
-     "fp": 7
+     "fp": 6
     },
     "grammalecte:gv1__ppas_être_accord_plur__b1_a1_1": {
      "tp": 1,
-     "fp": 3
+     "fp": 2
     },
     "grammalecte:gv1__ppas_être_accord_sing__b1_a1_1": {
      "tp": 0,
-     "fp": 3
+     "fp": 2
     },
     "languagetool:AUX_ETRE_VCONJ": {
      "tp": 5,
@@ -16714,13 +16710,9 @@
      "tp": 0,
      "fp": 2
     },
-    "languagetool:AUX_AVOIR": {
-     "tp": 4,
-     "fp": 1
-    },
     "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a1_1": {
      "tp": 1,
-     "fp": 3
+     "fp": 2
     },
     "languagetool:TRAIT_UNION": {
      "tp": 1,
@@ -16745,14 +16737,6 @@
     "languagetool:VIRG_NON_TROUVEE": {
      "tp": 0,
      "fp": 1
-    },
-    "languagetool:ACCORD_R_PERS_VERBE": {
-     "tp": 23,
-     "fp": 2
-    },
-    "grammalecte:g2__conj_on__b1_a1_1": {
-     "tp": 0,
-     "fp": 2
     },
     "languagetool:COND_VS_FUTUR": {
      "tp": 2,
@@ -16786,16 +16770,12 @@
      "tp": 0,
      "fp": 1
     },
-    "languagetool:MOTS_INCOMP": {
-     "tp": 1,
-     "fp": 1
-    },
     "languagetool:A_ACCENT": {
      "tp": 2,
      "fp": 1
     },
     "languagetool:ELISION": {
-     "tp": 0,
+     "tp": 1,
      "fp": 1
     },
     "grammalecte:g3__gn_pfx_à_par_pour_sans_2m__b1_a1_1": {
@@ -17559,18 +17539,6 @@
      ]
     },
     {
-     "id": "dg2-099",
-     "original": "autorisées",
-     "propositions": [
-      "autorisée",
-      "autorisé"
-     ],
-     "regles": [
-      "languagetool:ETRE_VPPA_OU_ADJ",
-      "grammalecte:gv1__ppas_être_accord_sing__b1_a1_1"
-     ]
-    },
-    {
      "id": "dg2-112",
      "original": "rejetées",
      "propositions": [
@@ -17702,17 +17670,6 @@
      ]
     },
     {
-     "id": "de-095",
-     "original": "badge",
-     "propositions": [
-      "badges"
-     ],
-     "regles": [
-      "languagetool:AUX_AVOIR",
-      "grammalecte:gv1__ppas_être_accord_plur__b1_a1_1"
-     ]
-    },
-    {
      "id": "de-100",
      "original": "inscrite",
      "propositions": [
@@ -17782,19 +17739,6 @@
      ],
      "regles": [
       "languagetool:VIRG_NON_TROUVEE"
-     ]
-    },
-    {
-     "id": "de-122",
-     "original": "terminé",
-     "propositions": [
-      "terminait",
-      "termine",
-      "termina"
-     ],
-     "regles": [
-      "languagetool:ACCORD_R_PERS_VERBE",
-      "grammalecte:g2__conj_on__b1_a1_1"
      ]
     },
     {
@@ -17881,19 +17825,6 @@
      ]
     },
     {
-     "id": "do-013",
-     "original": "signé",
-     "propositions": [
-      "signait",
-      "signe",
-      "signa"
-     ],
-     "regles": [
-      "languagetool:ACCORD_R_PERS_VERBE",
-      "grammalecte:g2__conj_on__b1_a1_1"
-     ]
-    },
-    {
      "id": "do-015",
      "original": "arrivés",
      "propositions": [
@@ -17901,18 +17832,6 @@
      ],
      "regles": [
       "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1"
-     ]
-    },
-    {
-     "id": "do-017",
-     "original": "trompé",
-     "propositions": [
-      "trompés",
-      "trompées"
-     ],
-     "regles": [
-      "languagetool:MOTS_INCOMP",
-      "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a1_1"
      ]
     },
     {
@@ -18209,8 +18128,8 @@
     }
    ],
    "latency_ms": {
-    "median": 56.0,
-    "p95": 152.9
+    "median": 68.1,
+    "p95": 201.8
    },
    "par_origine": {
     "reel": {
@@ -18229,13 +18148,13 @@
      "items": 803,
      "gold_objective": 658,
      "tp": 597,
-     "fp": 43,
+     "fp": 38,
      "fn": 61,
-     "precision": 0.9328,
+     "precision": 0.9402,
      "recall": 0.9073,
-     "f1": 0.9199,
+     "f1": 0.9234,
      "top1_accuracy": 0.8241,
-     "fp_per_1000_words": 6.77
+     "fp_per_1000_words": 5.99
     }
    }
   },
@@ -18243,58 +18162,58 @@
    "items": 959,
    "words": 10501,
    "gold_objective": 878,
-   "tp": 227,
+   "tp": 258,
    "fp": 0,
-   "fn": 651,
+   "fn": 620,
    "precision": 1.0,
-   "recall": 0.2585,
-   "f1": 0.4109,
-   "f05": 0.6355,
+   "recall": 0.2938,
+   "f1": 0.4542,
+   "f05": 0.6754,
    "fp_per_1000_words": 0.0,
    "correct_items": 124,
    "correct_items_with_fp": 0,
-   "miss_rate": 0.7415,
-   "correction_accuracy": 0.9736,
-   "top1_accuracy": 0.9604,
+   "miss_rate": 0.7062,
+   "correction_accuracy": 0.9729,
+   "top1_accuracy": 0.9612,
    "ic95": {
     "precision": [
      1.0,
      1.0
     ],
     "recall": [
-     0.23,
-     0.2884
+     0.2645,
+     0.3276
     ],
     "f05": [
-     0.5989,
-     0.6696
+     0.6426,
+     0.709
     ]
    },
    "per_category": {
-    "orthographe": {
-     "gold": 376,
-     "detected": 51,
-     "top1": 49
-    },
-    "conjugaison": {
-     "gold": 148,
-     "detected": 29,
-     "top1": 27
-    },
     "grammaire": {
      "gold": 291,
-     "detected": 146,
-     "top1": 141
+     "detected": 154,
+     "top1": 149
     },
     "typographie": {
      "gold": 63,
      "detected": 1,
      "top1": 1
+    },
+    "conjugaison": {
+     "gold": 148,
+     "detected": 46,
+     "top1": 44
+    },
+    "orthographe": {
+     "gold": 376,
+     "detected": 57,
+     "top1": 54
     }
    },
    "precision_par_accord": {
     "unique": {
-     "justes": 227,
+     "justes": 258,
      "faux": 0,
      "precision": 1.0
     }
@@ -18317,24 +18236,6 @@
      "id": "dc-008",
      "original": "venez",
      "attendu": "veniez",
-     "categorie": "conjugaison"
-    },
-    {
-     "id": "dc-009",
-     "original": "est",
-     "attendu": "soit",
-     "categorie": "conjugaison"
-    },
-    {
-     "id": "dc-010",
-     "original": "fait",
-     "attendu": "fasse",
-     "categorie": "conjugaison"
-    },
-    {
-     "id": "dc-011",
-     "original": "peut",
-     "attendu": "puisse",
      "categorie": "conjugaison"
     },
     {
@@ -18395,12 +18296,6 @@
      "id": "dc-025",
      "original": "Vas",
      "attendu": "Va",
-     "categorie": "conjugaison"
-    },
-    {
-     "id": "dc-026",
-     "original": "Manges",
-     "attendu": "Mange",
      "categorie": "conjugaison"
     },
     {
@@ -18674,12 +18569,6 @@
      "categorie": "grammaire"
     },
     {
-     "id": "dg2-087",
-     "original": "oppose",
-     "attendu": "opposent",
-     "categorie": "grammaire"
-    },
-    {
      "id": "dg2-089",
      "original": "assistera",
      "attendu": "assisteront",
@@ -18695,12 +18584,6 @@
      "id": "dg2-093",
      "original": "engage",
      "attendu": "engagent",
-     "categorie": "grammaire"
-    },
-    {
-     "id": "dg2-094",
-     "original": "Ce sont",
-     "attendu": "C’est",
      "categorie": "grammaire"
     },
     {
@@ -18902,18 +18785,6 @@
      "categorie": "grammaire"
     },
     {
-     "id": "dg2-163",
-     "original": "tout",
-     "attendu": "toute",
-     "categorie": "grammaire"
-    },
-    {
-     "id": "dg2-164",
-     "original": "tout",
-     "attendu": "toutes",
-     "categorie": "grammaire"
-    },
-    {
      "id": "dg2-166",
      "original": "Tous",
      "attendu": "Tout",
@@ -18995,12 +18866,6 @@
      "id": "dg2-188",
      "original": "Quel",
      "attendu": "Quelle",
-     "categorie": "grammaire"
-    },
-    {
-     "id": "dg2-189",
-     "original": "Quels",
-     "attendu": "Quelles",
      "categorie": "grammaire"
     },
     {
@@ -19784,12 +19649,6 @@
      "categorie": "orthographe"
     },
     {
-     "id": "de-099",
-     "original": "c’est",
-     "attendu": "s’est",
-     "categorie": "orthographe"
-    },
-    {
      "id": "de-100",
      "original": "ces",
      "attendu": "s’est",
@@ -19865,12 +19724,6 @@
      "id": "de-124",
      "original": "plus tôt",
      "attendu": "plutôt",
-     "categorie": "orthographe"
-    },
-    {
-     "id": "de-125",
-     "original": "plutôt",
-     "attendu": "plus tôt",
      "categorie": "orthographe"
     },
     {
@@ -20012,12 +19865,6 @@
      "categorie": "orthographe"
     },
     {
-     "id": "de-154",
-     "original": "jeune",
-     "attendu": "jeun",
-     "categorie": "orthographe"
-    },
-    {
      "id": "de-155",
      "original": "quant",
      "attendu": "quand",
@@ -20039,12 +19886,6 @@
      "id": "de-158",
      "original": "est",
      "attendu": "et",
-     "categorie": "orthographe"
-    },
-    {
-     "id": "de-159",
-     "original": "ou",
-     "attendu": "où",
      "categorie": "orthographe"
     },
     {
@@ -20342,12 +20183,6 @@
      "categorie": "conjugaison"
     },
     {
-     "id": "de-225",
-     "original": "fait",
-     "attendu": "fasse",
-     "categorie": "conjugaison"
-    },
-    {
      "id": "de-226",
      "original": "prenons",
      "attendu": "prenions",
@@ -20360,39 +20195,9 @@
      "categorie": "conjugaison"
     },
     {
-     "id": "de-228",
-     "original": "sais",
-     "attendu": "saches",
-     "categorie": "conjugaison"
-    },
-    {
-     "id": "de-229",
-     "original": "peut",
-     "attendu": "puisse",
-     "categorie": "conjugaison"
-    },
-    {
-     "id": "de-230",
-     "original": "avons",
-     "attendu": "ayons",
-     "categorie": "conjugaison"
-    },
-    {
      "id": "de-231",
      "original": "voyez",
      "attendu": "voyiez",
-     "categorie": "conjugaison"
-    },
-    {
-     "id": "de-232",
-     "original": "comprend",
-     "attendu": "comprenne",
-     "categorie": "conjugaison"
-    },
-    {
-     "id": "de-233",
-     "original": "va",
-     "attendu": "aille",
      "categorie": "conjugaison"
     },
     {
@@ -20414,21 +20219,9 @@
      "categorie": "conjugaison"
     },
     {
-     "id": "de-237",
-     "original": "a",
-     "attendu": "ait",
-     "categorie": "conjugaison"
-    },
-    {
      "id": "de-238",
      "original": "Mange-en",
      "attendu": "Manges-en",
-     "categorie": "conjugaison"
-    },
-    {
-     "id": "de-239",
-     "original": "Penses",
-     "attendu": "Pense",
      "categorie": "conjugaison"
     },
     {
@@ -20453,18 +20246,6 @@
      "id": "de-243",
      "original": "Aies",
      "attendu": "Aie",
-     "categorie": "conjugaison"
-    },
-    {
-     "id": "de-244",
-     "original": "Offres",
-     "attendu": "Offre",
-     "categorie": "conjugaison"
-    },
-    {
-     "id": "de-245",
-     "original": "Ouvres",
-     "attendu": "Ouvre",
      "categorie": "conjugaison"
     },
     {
@@ -20552,12 +20333,6 @@
      "categorie": "conjugaison"
     },
     {
-     "id": "de-263",
-     "original": "hésitez",
-     "attendu": "hésiter",
-     "categorie": "conjugaison"
-    },
-    {
      "id": "de-264",
      "original": "hésiter",
      "attendu": "hésitez",
@@ -20585,12 +20360,6 @@
      "id": "dg-006",
      "original": "concerné",
      "attendu": "concernés",
-     "categorie": "grammaire"
-    },
-    {
-     "id": "dg-008",
-     "original": "encourageant",
-     "attendu": "encourageants",
      "categorie": "grammaire"
     },
     {
@@ -20633,12 +20402,6 @@
      "id": "dg-023",
      "original": "transmit",
      "attendu": "transmis",
-     "categorie": "grammaire"
-    },
-    {
-     "id": "dg-028",
-     "original": "Quelque soit",
-     "attendu": "Quel que soit",
      "categorie": "grammaire"
     },
     {
@@ -20753,12 +20516,6 @@
      "id": "do-020",
      "original": "ou",
      "attendu": "où",
-     "categorie": "orthographe"
-    },
-    {
-     "id": "do-022",
-     "original": "c’est",
-     "attendu": "sait",
      "categorie": "orthographe"
     },
     {
@@ -21218,12 +20975,6 @@
      "categorie": "orthographe"
     },
     {
-     "id": "dw-0056",
-     "original": "évite",
-     "attendu": "éviter",
-     "categorie": "conjugaison"
-    },
-    {
      "id": "dw-0059",
      "original": "canaanéennes",
      "attendu": "cananéennes",
@@ -21620,12 +21371,6 @@
      "categorie": "grammaire"
     },
     {
-     "id": "dw-0129",
-     "original": "défend",
-     "attendu": "défende",
-     "categorie": "conjugaison"
-    },
-    {
      "id": "dw-0130",
      "original": "persistente",
      "attendu": "persistante",
@@ -21749,12 +21494,6 @@
      "id": "dw-0159",
      "original": "quotidienement",
      "attendu": "quotidiennement",
-     "categorie": "orthographe"
-    },
-    {
-     "id": "dw-0161",
-     "original": "échec",
-     "attendu": "échecs",
      "categorie": "orthographe"
     },
     {
@@ -21900,12 +21639,6 @@
      "original": "bousier",
      "attendu": "boursier",
      "categorie": "orthographe"
-    },
-    {
-     "id": "dw-0193",
-     "original": "raisons",
-     "attendu": "raison",
-     "categorie": "grammaire"
     },
     {
      "id": "dw-0195",
@@ -22216,32 +21949,32 @@
    ],
    "false_positives": [],
    "latency_ms": {
-    "median": 1.3,
-    "p95": 3.5
+    "median": 1.1,
+    "p95": 3.4
    },
    "par_origine": {
     "reel": {
      "items": 156,
      "gold_objective": 220,
-     "tp": 17,
+     "tp": 21,
      "fp": 0,
-     "fn": 203,
+     "fn": 199,
      "precision": 1.0,
-     "recall": 0.0773,
-     "f1": 0.1435,
-     "top1_accuracy": 0.9412,
+     "recall": 0.0955,
+     "f1": 0.1743,
+     "top1_accuracy": 0.9524,
      "fp_per_1000_words": 0.0
     },
     "synthetique": {
      "items": 803,
      "gold_objective": 658,
-     "tp": 210,
+     "tp": 237,
      "fp": 0,
-     "fn": 448,
+     "fn": 421,
      "precision": 1.0,
-     "recall": 0.3191,
-     "f1": 0.4839,
-     "top1_accuracy": 0.9619,
+     "recall": 0.3602,
+     "f1": 0.5296,
+     "top1_accuracy": 0.962,
      "fp_per_1000_words": 0.0
     }
    }
@@ -22250,99 +21983,96 @@
    "items": 959,
    "words": 10501,
    "gold_objective": 878,
-   "tp": 808,
-   "fp": 64,
-   "fn": 70,
-   "precision": 0.9266,
-   "recall": 0.9203,
-   "f1": 0.9234,
-   "f05": 0.9253,
-   "fp_per_1000_words": 6.09,
+   "tp": 819,
+   "fp": 55,
+   "fn": 59,
+   "precision": 0.9371,
+   "recall": 0.9328,
+   "f1": 0.9349,
+   "f05": 0.9362,
+   "fp_per_1000_words": 5.24,
    "correct_items": 124,
    "correct_items_with_fp": 10,
-   "miss_rate": 0.0797,
-   "correction_accuracy": 0.9257,
-   "top1_accuracy": 0.8366,
+   "miss_rate": 0.0672,
+   "correction_accuracy": 0.9304,
+   "top1_accuracy": 0.8388,
    "ic95": {
     "precision": [
-     0.909,
-     0.9424
+     0.9216,
+     0.9517
     ],
     "recall": [
-     0.9037,
-     0.936
+     0.9177,
+     0.9483
     ],
     "f05": [
-     0.9106,
-     0.9384
+     0.9231,
+     0.9483
     ]
    },
    "per_category": {
-    "orthographe": {
-     "gold": 376,
-     "detected": 342,
-     "top1": 281
-    },
-    "conjugaison": {
-     "gold": 148,
-     "detected": 142,
-     "top1": 107
-    },
     "grammaire": {
      "gold": 291,
-     "detected": 263,
-     "top1": 238
+     "detected": 267,
+     "top1": 239
     },
     "typographie": {
      "gold": 63,
      "detected": 61,
      "top1": 50
+    },
+    "conjugaison": {
+     "gold": 148,
+     "detected": 145,
+     "top1": 110
+    },
+    "orthographe": {
+     "gold": 376,
+     "detected": 346,
+     "top1": 288
     }
    },
    "precision_par_accord": {
     "divergent": {
-     "justes": 25,
-     "faux": 2,
-     "precision": 0.9259
+     "justes": 23,
+     "faux": 1,
+     "precision": 0.9583
     },
     "unanime": {
-     "justes": 583,
-     "faux": 18,
-     "precision": 0.97
+     "justes": 611,
+     "faux": 13,
+     "precision": 0.9792
     },
     "unique": {
-     "justes": 225,
-     "faux": 44,
-     "precision": 0.8364
+     "justes": 195,
+     "faux": 41,
+     "precision": 0.8263
     }
    },
    "style": {
     "gold": 33,
     "detected": 31,
-    "suggestions": 231
+    "suggestions": 227
    },
    "fp_rules": {
     "languagetool:FR_SPELLING_RULE": 9,
     "grammalecte:graphspell": 8,
-    "languagetool:ETRE_VPPA_OU_ADJ": 7,
-    "grammalecte:gv1__ppas_être_accord_plur__b1_a1_1": 3,
-    "grammalecte:gv1__ppas_être_accord_sing__b1_a1_1": 3,
+    "languagetool:ETRE_VPPA_OU_ADJ": 4,
     "languagetool:QUE_AVOIR": 3,
-    "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a1_1": 3,
     "languagetool:AGREEMENT_POSTPONED_ADJ": 3,
     "languagetool:D_N_QUE_R_AVOIR_PPA": 2,
-    "languagetool:TOUT_CHAUD": 2,
-    "languagetool:ACCORD_R_PERS_VERBE": 2,
-    "grammalecte:g2__conj_on__b1_a1_1": 2,
+    "grammalecte:gv1__ppas_être_accord_plur__b1_a1_1": 2,
+    "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a1_1": 2,
     "grammalecte:g3__gn_la_1m__b2_a2_1": 2,
     "languagetool:D_N": 2,
     "languagetool:ACCORD_SUJET_VERBE": 1,
+    "grammalecte:gv1__ppas_être_accord_sing__b1_a1_1": 1,
     "languagetool:AUX_ETRE_VCONJ": 1,
+    "languagetool:TOUT_CHAUD": 1,
     "grammalecte:gv1__ppas_elles_se_être_verbe__b1_a1_1": 1,
     "languagetool:TOUS_TOUT": 1,
     "languagetool:WRONG_ETRE_VPPA": 1,
     "languagetool:AGREEMENT_PARTICULAR": 1,
-    "languagetool:AUX_AVOIR": 1,
     "languagetool:TRAIT_UNION": 1,
     "grammalecte:g2__conf_non_verbe_après_préverbes__b6_a3_1": 1,
     "grammalecte:g2__conj_il__b2_a1_1": 1,
@@ -22352,11 +22082,9 @@
     "languagetool:COND_VS_FUTUR": 1,
     "grammalecte:g2__conf_déterminant_mas_sing_verbe__b1_a1_1": 1,
     "grammalecte:g3__gn_la_1m__b3_a1_1": 1,
-    "grammalecte:g2__conf_non_verbe_après_préverbes__b3_a1_1": 1,
     "grammalecte:g2__conf_a_à_verbe__b16_a2_1": 1,
     "languagetool:VOUS_NOUS_NON_VERBE": 1,
     "grammalecte:gv1__ppas_det_sing_COD_que_avoir__b7_a1_1": 1,
-    "languagetool:MOTS_INCOMP": 1,
     "languagetool:A_ACCENT": 1,
     "languagetool:ELISION": 1,
     "grammalecte:g3__gn_pfx_à_par_pour_sans_2m__b1_a1_1": 1,
@@ -22376,7 +22104,7 @@
      "fp": 1
     },
     "languagetool:FR_SPELLING_RULE": {
-     "tp": 220,
+     "tp": 223,
      "fp": 9
     },
     "grammalecte:graphspell": {
@@ -22389,15 +22117,15 @@
     },
     "languagetool:ETRE_VPPA_OU_ADJ": {
      "tp": 21,
-     "fp": 7
+     "fp": 4
     },
     "grammalecte:gv1__ppas_être_accord_plur__b1_a1_1": {
      "tp": 1,
-     "fp": 3
+     "fp": 2
     },
     "grammalecte:gv1__ppas_être_accord_sing__b1_a1_1": {
      "tp": 0,
-     "fp": 3
+     "fp": 1
     },
     "languagetool:AUX_ETRE_VCONJ": {
      "tp": 5,
@@ -22405,7 +22133,7 @@
     },
     "languagetool:TOUT_CHAUD": {
      "tp": 0,
-     "fp": 2
+     "fp": 1
     },
     "languagetool:QUE_AVOIR": {
      "tp": 16,
@@ -22427,13 +22155,9 @@
      "tp": 2,
      "fp": 1
     },
-    "languagetool:AUX_AVOIR": {
-     "tp": 4,
-     "fp": 1
-    },
     "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a1_1": {
      "tp": 1,
-     "fp": 3
+     "fp": 2
     },
     "languagetool:TRAIT_UNION": {
      "tp": 1,
@@ -22459,14 +22183,6 @@
      "tp": 0,
      "fp": 1
     },
-    "languagetool:ACCORD_R_PERS_VERBE": {
-     "tp": 23,
-     "fp": 2
-    },
-    "grammalecte:g2__conj_on__b1_a1_1": {
-     "tp": 0,
-     "fp": 2
-    },
     "languagetool:COND_VS_FUTUR": {
      "tp": 2,
      "fp": 1
@@ -22476,10 +22192,6 @@
      "fp": 1
     },
     "grammalecte:g3__gn_la_1m__b3_a1_1": {
-     "tp": 0,
-     "fp": 1
-    },
-    "grammalecte:g2__conf_non_verbe_après_préverbes__b3_a1_1": {
      "tp": 0,
      "fp": 1
     },
@@ -22499,16 +22211,12 @@
      "tp": 0,
      "fp": 1
     },
-    "languagetool:MOTS_INCOMP": {
-     "tp": 1,
-     "fp": 1
-    },
     "languagetool:A_ACCENT": {
      "tp": 2,
      "fp": 1
     },
     "languagetool:ELISION": {
-     "tp": 0,
+     "tp": 1,
      "fp": 1
     },
     "grammalecte:g3__gn_pfx_à_par_pour_sans_2m__b1_a1_1": {
@@ -22562,12 +22270,6 @@
    },
    "false_negatives": [
     {
-     "id": "dc-011",
-     "original": "peut",
-     "attendu": "puisse",
-     "categorie": "conjugaison"
-    },
-    {
      "id": "dc-029",
      "original": "serai",
      "attendu": "serais",
@@ -22592,18 +22294,6 @@
      "categorie": "grammaire"
     },
     {
-     "id": "dg2-087",
-     "original": "oppose",
-     "attendu": "opposent",
-     "categorie": "grammaire"
-    },
-    {
-     "id": "dg2-094",
-     "original": "Ce sont",
-     "attendu": "C’est",
-     "categorie": "grammaire"
-    },
-    {
      "id": "dg2-112",
      "original": "sera",
      "attendu": "seront",
@@ -22625,12 +22315,6 @@
      "id": "dg2-154",
      "original": "faites",
      "attendu": "fait",
-     "categorie": "grammaire"
-    },
-    {
-     "id": "dg2-164",
-     "original": "tout",
-     "attendu": "toutes",
      "categorie": "grammaire"
     },
     {
@@ -22676,12 +22360,6 @@
      "categorie": "orthographe"
     },
     {
-     "id": "de-125",
-     "original": "plutôt",
-     "attendu": "plus tôt",
-     "categorie": "orthographe"
-    },
-    {
      "id": "de-136",
      "original": "prêt",
      "attendu": "près",
@@ -22724,19 +22402,7 @@
      "categorie": "orthographe"
     },
     {
-     "id": "de-154",
-     "original": "jeune",
-     "attendu": "jeun",
-     "categorie": "orthographe"
-    },
-    {
      "id": "de-158",
-     "original": "est",
-     "attendu": "et",
-     "categorie": "orthographe"
-    },
-    {
-     "id": "de-160",
      "original": "est",
      "attendu": "et",
      "categorie": "orthographe"
@@ -22751,12 +22417,6 @@
      "id": "de-193",
      "original": "résout",
      "attendu": "résolu",
-     "categorie": "conjugaison"
-    },
-    {
-     "id": "de-244",
-     "original": "Offres",
-     "attendu": "Offre",
      "categorie": "conjugaison"
     },
     {
@@ -22818,12 +22478,6 @@
      "original": "Arique",
      "attendu": "Afrique",
      "categorie": "orthographe"
-    },
-    {
-     "id": "dw-0056",
-     "original": "évite",
-     "attendu": "éviter",
-     "categorie": "conjugaison"
     },
     {
      "id": "dw-0076",
@@ -22898,12 +22552,6 @@
      "categorie": "grammaire"
     },
     {
-     "id": "dw-0161",
-     "original": "échec",
-     "attendu": "échecs",
-     "categorie": "orthographe"
-    },
-    {
      "id": "dw-0184",
      "original": "Titani",
      "attendu": "Titanide",
@@ -22914,12 +22562,6 @@
      "original": "bousier",
      "attendu": "boursier",
      "categorie": "orthographe"
-    },
-    {
-     "id": "dw-0193",
-     "original": "raisons",
-     "attendu": "raison",
-     "categorie": "grammaire"
     },
     {
      "id": "dw-0200",
@@ -23049,39 +22691,6 @@
      ]
     },
     {
-     "id": "dg2-091",
-     "original": "invités",
-     "propositions": [
-      "invitées"
-     ],
-     "regles": [
-      "languagetool:ETRE_VPPA_OU_ADJ"
-     ]
-    },
-    {
-     "id": "dg2-098",
-     "original": "closes",
-     "propositions": [
-      "close"
-     ],
-     "regles": [
-      "languagetool:ETRE_VPPA_OU_ADJ",
-      "grammalecte:gv1__ppas_être_accord_sing__b1_a1_1"
-     ]
-    },
-    {
-     "id": "dg2-099",
-     "original": "autorisées",
-     "propositions": [
-      "autorisée",
-      "autorisé"
-     ],
-     "regles": [
-      "languagetool:ETRE_VPPA_OU_ADJ",
-      "grammalecte:gv1__ppas_être_accord_sing__b1_a1_1"
-     ]
-    },
-    {
      "id": "dg2-112",
      "original": "rejetées",
      "propositions": [
@@ -23101,14 +22710,6 @@
      ],
      "regles": [
       "languagetool:AUX_ETRE_VCONJ"
-     ]
-    },
-    {
-     "id": "dg2-164",
-     "original": "surprises",
-     "propositions": [],
-     "regles": [
-      "languagetool:TOUT_CHAUD"
      ]
     },
     {
@@ -23191,17 +22792,6 @@
      ]
     },
     {
-     "id": "de-095",
-     "original": "badge",
-     "propositions": [
-      "badges"
-     ],
-     "regles": [
-      "languagetool:AUX_AVOIR",
-      "grammalecte:gv1__ppas_être_accord_plur__b1_a1_1"
-     ]
-    },
-    {
      "id": "de-100",
      "original": "inscrite",
      "propositions": [
@@ -23274,19 +22864,6 @@
      ]
     },
     {
-     "id": "de-122",
-     "original": "terminé",
-     "propositions": [
-      "terminait",
-      "termine",
-      "termina"
-     ],
-     "regles": [
-      "languagetool:ACCORD_R_PERS_VERBE",
-      "grammalecte:g2__conj_on__b1_a1_1"
-     ]
-    },
-    {
      "id": "de-124",
      "original": "prendrais",
      "propositions": [
@@ -23314,18 +22891,6 @@
      ],
      "regles": [
       "grammalecte:g3__gn_la_1m__b3_a1_1"
-     ]
-    },
-    {
-     "id": "de-161",
-     "original": "crainte",
-     "propositions": [
-      "craint",
-      "craignait",
-      "craignit"
-     ],
-     "regles": [
-      "grammalecte:g2__conf_non_verbe_après_préverbes__b3_a1_1"
      ]
     },
     {
@@ -23367,31 +22932,6 @@
      "regles": [
       "languagetool:QUE_AVOIR",
       "grammalecte:gv1__ppas_det_sing_COD_que_avoir__b7_a1_1"
-     ]
-    },
-    {
-     "id": "do-013",
-     "original": "signé",
-     "propositions": [
-      "signait",
-      "signe",
-      "signa"
-     ],
-     "regles": [
-      "languagetool:ACCORD_R_PERS_VERBE",
-      "grammalecte:g2__conj_on__b1_a1_1"
-     ]
-    },
-    {
-     "id": "do-017",
-     "original": "trompé",
-     "propositions": [
-      "trompés",
-      "trompées"
-     ],
-     "regles": [
-      "languagetool:MOTS_INCOMP",
-      "grammalecte:g3__gn_ces_aux_pluriel_1m__b1_a1_1"
      ]
     },
     {
@@ -23677,33 +23217,33 @@
     }
    ],
    "latency_ms": {
-    "median": 59.1,
-    "p95": 151.4
+    "median": 67.2,
+    "p95": 210.5
    },
    "par_origine": {
     "reel": {
      "items": 156,
      "gold_objective": 220,
-     "tp": 184,
+     "tp": 187,
      "fp": 25,
-     "fn": 36,
-     "precision": 0.8804,
-     "recall": 0.8364,
-     "f1": 0.8578,
-     "top1_accuracy": 0.8424,
+     "fn": 33,
+     "precision": 0.8821,
+     "recall": 0.85,
+     "f1": 0.8657,
+     "top1_accuracy": 0.8449,
      "fp_per_1000_words": 6.02
     },
     "synthetique": {
      "items": 803,
      "gold_objective": 658,
-     "tp": 624,
-     "fp": 39,
-     "fn": 34,
-     "precision": 0.9412,
-     "recall": 0.9483,
-     "f1": 0.9447,
-     "top1_accuracy": 0.8349,
-     "fp_per_1000_words": 6.14
+     "tp": 632,
+     "fp": 30,
+     "fn": 26,
+     "precision": 0.9547,
+     "recall": 0.9605,
+     "f1": 0.9576,
+     "top1_accuracy": 0.837,
+     "fp_per_1000_words": 4.73
     }
    }
   }

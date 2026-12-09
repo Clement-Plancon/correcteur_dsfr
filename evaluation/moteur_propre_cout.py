@@ -8,6 +8,7 @@ Usage : cd backend && uv run python ../evaluation/moteur_propre_cout.py
 from __future__ import annotations
 
 import json
+import os
 import platform
 import resource
 import sys
@@ -19,6 +20,14 @@ sys.path.insert(0, str(RACINE))
 from corpus_format import load_split
 
 SPLITS = ("dev", "dev2")
+
+
+def modele_processeur() -> str:
+    try:
+        lignes = Path("/proc/cpuinfo").read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return ""
+    return next((x.split(":", 1)[1].strip() for x in lignes if x.startswith("model name")), "")
 
 
 def rss_mo() -> float:
@@ -44,7 +53,8 @@ def main() -> None:
         "outil": "evaluation/moteur_propre_cout.py",
         "version_moteur": moteur.VERSION,
         "date": time.strftime("%Y-%m-%d"),
-        "machine": {"processeur": platform.processor() or platform.machine(), "python": platform.python_version()},
+        "machine": {"processeur": platform.processor() or platform.machine(), "modele": modele_processeur(),
+                    "coeurs": os.cpu_count(), "python": platform.python_version()},
         "corpus": list(SPLITS),
         "elements": len(textes),
         "caracteres": len(texte),

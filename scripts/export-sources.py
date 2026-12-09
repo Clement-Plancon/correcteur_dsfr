@@ -49,21 +49,79 @@ SNAPSHOT = "https://snapshot.debian.org"
 MAVEN = "https://repo1.maven.org/maven2"
 
 
-def _get(url: str, essais: int = 4) -> bytes:
+def _get(url: str, essais: int = 6) -> bytes:
     attente = 2.0
     for n in range(essais):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as r:
                 return r.read()
         except urllib.error.HTTPError as exc:
-            if exc.code in (404, 410) or n == essais - 1:
+            if exc.code in (403, 404, 410) or n == essais - 1:
                 raise
+            if exc.code == 429:  # limitation de débit (Maven Central) : attendre ce que le serveur demande
+                delai = exc.headers.get("Retry-After", "") if exc.headers else ""
+                attente = max(attente, float(delai) if delai.isdigit() else 30.0 * (n + 1))
         except (urllib.error.URLError, TimeoutError):
             if n == essais - 1:
                 raise
         time.sleep(attente)
         attente *= 2
     raise RuntimeError("inaccessible")
+
+
+def _source_amont(g: str, a: str, v: str) -> tuple[str, str] | None:
+    """Archive source amont d'un artefact Maven publié sans ``-sources.jar`` : (URL, nom de fichier).
+
+    Les modules de LanguageTool absents de Maven Central sous forme de sources (« standalone »,
+    « commandline », « tools ») sont construits depuis le dépôt du projet : l'archive de l'étiquette
+    de version les contient tous. Les modules d'ICU 75 sont issus de la distribution ``icu4j``."""
+    if g == "org.languagetool" and a.startswith("languagetool-"):
+        return (f"https://github.com/languagetool-org/languagetool/archive/refs/tags/v{v}.tar.gz",
+                f"languagetool-{v}.tar.gz")
+    if g == "com.ibm.icu":
+        return f"{MAVEN}/com/ibm/icu/icu4j/{v}/icu4j-{v}-sources.jar", f"icu4j-{v}-sources.jar"
+    return None
+
+
+# Artefacts sans code : rien à joindre (archive vide publiée pour résoudre un conflit de versions).
+SANS_CODE = {("com.google.guava", "listenablefuture", "9999.0-empty-to-avoid-conflict-with-guava")}
+
+
+def _maven_source(man, g: str, a: str, v: str, licence: str, note: str = "") -> None:
+    if (g, a, v) in SANS_CODE:
+        man.ajouter("maven", f"{g}:{a}", v, licence, "sans objet", note="archive vide, sans code")
+        return
+    nom = f"{a}-{v}-sources.jar"
+    dest = man.sortie / "maven" / g / nom
+    url = f"{MAVEN}/{g.replace('.', '/')}/{a}/{v}/{nom}"
+    try:
+        sha1 = _get(url + ".sha1").decode().split()[0].strip()
+        man.ajouter("maven", f"{g}:{a}", v, licence, "joint", [(dest, _telecharger(url, dest, "sha1", sha1))], note)
+        return
+    except urllib.error.HTTPError as exc:
+        erreur: Exception = exc
+        if exc.code != 404 or (amont := _source_amont(g, a, v)) is None:
+            man.ajouter("maven", f"{g}:{a}", v, licence, "manquant", note=f"{type(exc).__name__}: {exc}"[:160])
+            return
+    except Exception as exc:  # noqa: BLE001 - recensé dans le manifeste
+        man.ajouter("maven", f"{g}:{a}", v, licence, "manquant", note=f"{type(exc).__name__}: {exc}"[:160])
+        return
+    url_amont, fichier = amont
+    dest = man.sortie / "amont" / fichier
+    try:
+        if url_amont.startswith(MAVEN):
+            sha1 = _get(url_amont + ".sha1").decode().split()[0].strip()
+            h = _telecharger(url_amont, dest, "sha1", sha1)
+            verif = "SHA-1 du dépôt"
+        else:  # archive d'étiquette : aucune empreinte publiée, empreinte calculée et consignée
+            h = (_empreinte(dest.read_bytes(), "sha256") if dest.exists() and dest.stat().st_size
+                 else _telecharger(url_amont, dest))
+            verif = "empreinte calculée (aucune publiée par l'amont)"
+        man.ajouter("maven", f"{g}:{a}", v, licence, "joint", [(dest, h)],
+                    f"pas de -sources.jar ({erreur}) ; archive amont {url_amont} ; {verif}"[:300])
+    except Exception as exc:  # noqa: BLE001
+        man.ajouter("maven", f"{g}:{a}", v, licence, "manquant",
+                    note=f"pas de -sources.jar ; archive amont {url_amont} : {type(exc).__name__}: {exc}"[:200])
 
 
 def _empreinte(data: bytes, alg: str) -> str:
@@ -96,11 +154,11 @@ class Manifeste:
             "etat": etat, "note": note,
             "fichiers": [{"chemin": str(p.relative_to(self.sortie)), "sha256": h} for p, h in (fichiers or [])],
         })
-        marque = "✓" if etat == "joint" else "!"
+        marque = "✓" if etat in ("joint", "sans objet") else "!"
         print(f"{marque} {origine} {nom} {version} : {etat}{' — ' + note if note else ''}", flush=True)
 
     def manquants(self) -> list[dict]:
-        return [e for e in self.entrees if e["etat"] != "joint"]
+        return [e for e in self.entrees if e["etat"] not in ("joint", "sans objet")]
 
     def ecrire(self) -> None:
         (self.sortie / "MANIFESTE.json").write_text(json.dumps(
@@ -179,14 +237,7 @@ def maven(composants, man: Manifeste) -> None:
             if (g, a, v) in vus:
                 continue
             vus.add((g, a, v))
-            nom = f"{a}-{v}-sources.jar"
-            dest = man.sortie / "maven" / g / nom
-            url = f"{MAVEN}/{g.replace('.', '/')}/{a}/{v}/{nom}"
-            try:
-                sha1 = _get(url + ".sha1").decode().split()[0].strip()
-                man.ajouter("maven", f"{g}:{a}", v, _licence(c), "joint", [(dest, _telecharger(url, dest, "sha1", sha1))])
-            except Exception as exc:  # noqa: BLE001
-                man.ajouter("maven", f"{g}:{a}", v, _licence(c), "manquant", note=f"{type(exc).__name__}: {exc}"[:160])
+            _maven_source(man, g, a, v, _licence(c))
         elif c.get("bom-ref", "").startswith("jar:"):
             h = next((x["content"] for x in c.get("hashes", []) if x.get("alg") == "SHA-256"), "")
             sha1 = next((x["content"] for x in c.get("hashes", []) if x.get("alg") == "SHA-1"), "")
@@ -199,15 +250,7 @@ def maven(composants, man: Manifeste) -> None:
             if (g, a, v) in vus:
                 continue
             vus.add((g, a, v))
-            nom = f"{a}-{v}-sources.jar"
-            dest = man.sortie / "maven" / g / nom
-            url = f"{MAVEN}/{g.replace('.', '/')}/{a}/{v}/{nom}"
-            try:
-                sha1s = _get(url + ".sha1").decode().split()[0].strip()
-                man.ajouter("maven", f"{g}:{a}", v, _licence(c), "joint", [(dest, _telecharger(url, dest, "sha1", sha1s))],
-                            note=f"identifié par empreinte ({c['name']}.jar)")
-            except Exception as exc:  # noqa: BLE001
-                man.ajouter("maven", f"{g}:{a}", v, _licence(c), "manquant", note=f"{type(exc).__name__}: {exc}"[:160])
+            _maven_source(man, g, a, v, _licence(c), note=f"identifié par empreinte ({c['name']}.jar)")
 
 
 def pypi(composants, man: Manifeste) -> None:

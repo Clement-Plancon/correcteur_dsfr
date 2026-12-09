@@ -98,8 +98,9 @@ consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
   (politique P1–P6), accords complexes (règles R1–R11) ; gains mesurés sur `dev`,
   mesurés une seule fois sur le nouveau `test` le 2026-12-07.
 - [ ] **Cible de recherche** (depuis l'ADR 0018 du 2026-12-09, ne bloque plus la publication ;
-  remplacée pour la publication par les critères M de la section 8). **Objectif chiffré non atteint** : précision 0,865 et rappel 0,840 sur le test
-  (`evaluation/results/test.json`, `docs/BENCHMARKS.md`). Les modèles de langue locaux
+  remplacée pour la publication par les critères M de la section 8). **Objectif chiffré non atteint** : précision 0,894 et rappel 0,851 sur le test
+  pour le produit livré (mesure unique du 2026-12-09 après gel du moteur propre ; 0,865 et 0,840
+  le 2026-12-07 ; `evaluation/results/test.json`, `docs/BENCHMARKS.md`). Les modèles de langue locaux
   (F3) ont été évalués sur `dev` : ils n'atteignent pas l'objectif non plus (union : rappel
   0,941 mais précision 0,891 ; modèle seul : précision 0,956, rappel 0,673). Piste restante :
   homophones grammaticaux. Toute nouvelle règle doit être évaluée sur un nouveau corpus de
@@ -153,14 +154,25 @@ précision 0,95 / rappel 0,90 restent des cibles de recherche, mesurées et publ
 version ; elles ne bloquent plus la publication.
 
 ### Moteur linguistique propre
-- [ ] M1 — Corpus `test2` d'erreurs grammaticales réelles, relu et figé avant le développement
-  du moteur (empreinte consignée), jamais utilisé pour ajuster les règles.
-- [ ] M2 — Moteur propre intégré (lexique libre, étiquetage, règles, classifieurs de confusion),
-  activé par défaut, tests unitaires par règle (exemples positifs et négatifs).
-- [ ] M3 — Gain mesuré du moteur propre sur `test2` et sur le `test` historique, sans baisse de
-  précision au-delà de l'intervalle de confiance ; résultats dans `evaluation/results/`.
-- [ ] M4 — Aucune fonction ni aucun test du produit principal ne dépend du service `ia`.
-- [ ] M5 — Coût du moteur propre mesuré (temps, mémoire) sur serveur sans GPU.
+- [x] M1 — Corpus `test2` d'erreurs grammaticales réelles, relu et figé avant le développement
+  du moteur (empreinte consignée), jamais utilisé pour ajuster les règles. Empreintes SHA-256 dans
+  `evaluation/corpus/reel/LISEZMOI.md`, fichiers inchangés depuis le gel (commit a1df62e) ; une seule
+  mesure, après le gel du moteur (`evaluation/results/test2.json`, 2026-12-09).
+- [x] M2 — Moteur propre intégré (lexique libre, étiquetage, règles, classifieurs de confusion),
+  activé par défaut, tests unitaires par règle (exemples positifs et négatifs). Activé dès que la
+  requête ne restreint pas les moteurs (`orchestrator.py`) ; règles G1 à G25, C1 et S1 à S3 couvertes
+  par `tests/test_linguistique.py` (détection et abstention pour chacune).
+- [x] M3 — Gain mesuré du moteur propre sur `test2` et sur le `test` historique, sans baisse de
+  précision au-delà de l'intervalle de confiance ; résultats dans `evaluation/results/`. Test :
+  rappel 0,836 → 0,851, précision 0,893 → 0,894 ; test2 : rappel 0,734 → 0,748, précision
+  0,756 → 0,755 (IC 95 % [0,726 ; 0,788]) ; `test.json`, `test2.json`, `docs/BENCHMARKS.md`.
+- [x] M4 — Aucune fonction ni aucun test du produit principal ne dépend du service `ia`. La
+  relecture par modèle de langue n'existe que si `IA_URL` est défini (route `/relecture` : 404
+  sinon ; interface : bouton masqué) ; ses tests (`test_relecture.py`, `relecture.spec.ts`)
+  simulent le service ; la validation et les bancs s'exécutent sans lui.
+- [x] M5 — Coût du moteur propre mesuré (temps, mémoire) sur serveur sans GPU :
+  105 000 caractères par seconde sur un cœur, 78 Mo, démarrage 0,36 s
+  (`evaluation/results/moteur_propre_cout.json`, `docs/BENCHMARKS.md` § Performances).
 
 ### Fonctions rouvertes
 - [x] F5 — Règles stylistiques déterministes, facultatives, désactivables par profil

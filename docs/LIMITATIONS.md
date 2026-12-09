@@ -5,14 +5,18 @@ partiellement. Il est mis à jour à chaque lot de travail.
 
 ## Qualité linguistique
 
-- **Objectif de qualité non atteint** (précision 0,95, rappel 0,90). Mesure du 2026-12-07 sur
-  le corpus `test` (725 éléments, 1 100 erreurs : 429 éléments synthétiques et 296 phrases
-  réelles WiCoPaCo ; `evaluation/results/test.json`) : précision 0,865, rappel 0,840, F0.5 0,860,
-  144 faux positifs, 176 erreurs manquées. Sur les erreurs humaines réelles seules : précision
-  0,794, rappel 0,810. Rappel par catégorie : orthographe 0,919, typographie 0,852, conjugaison
-  0,837, **grammaire 0,741** (accords à distance, homophones grammaticaux, participes passés).
+- **Objectif de qualité non atteint** (cible de recherche précision 0,95, rappel 0,90). Mesure
+  unique du 2026-12-09, après gel du moteur propre, sur le corpus `test` (725 éléments, 1 100
+  erreurs : 429 éléments synthétiques et 296 phrases réelles WiCoPaCo ;
+  `evaluation/results/test.json`), produit livré (LanguageTool, Grammalecte, moteur propre,
+  politique) : précision 0,894, rappel 0,851, F0.5 0,885, 111 faux positifs, 164 erreurs
+  manquées. Sur les erreurs humaines réelles seules : précision 0,842, rappel 0,808 ; sur le
+  corpus indépendant `test2` (698 phrases réelles, 995 erreurs) : précision 0,755, rappel 0,748.
+  Rappel par catégorie (test) : orthographe 0,915, conjugaison 0,867, typographie 0,833,
+  **grammaire 0,768** (accords à distance, homophones grammaticaux, participes passés).
 - Ces scores indiquent une tendance sur un corpus annoté pour le projet, pas une garantie sur
-  tous les textes ; le corpus `test` a été mesuré une fois et n'a servi à ajuster aucune règle.
+  tous les textes ; les corpus `test` et `test2` sont mesurés une fois par version et n'ont servi
+  à ajuster aucune règle.
   Les anciens résultats (corpus synthétique seul, 673 erreurs en test) sont conservés à titre
   historique dans `evaluation/results/historique/`.
 - Aucun score de confiance n'est affiché : les moteurs n'en fournissent pas de

@@ -23,7 +23,7 @@ précision 0,95 / rappel 0,90 sont des cibles de recherche, suivies et publiées
 - ✅ Versions récentes des moteurs évaluées (ADR 0011)
 - ✅ Corpus d'évaluation élargi : 1 332 erreurs (dev 659, test 673), mesure publiée (historique ; test actuel : 1 100 erreurs dont 296 phrases réelles)
 - ✅ Erreurs humaines réelles (WiCoPaCo, CC BY-SA) : nouveau test gelé, mesuré une fois le 2026-12-07
-- 🔶 Cible de recherche précision 0,95 / rappel 0,90 : non atteinte (0,865 / 0,840 sur le test du 2026-12-07) ; voir phase 10
+- 🔶 Cible de recherche précision 0,95 / rappel 0,90 : non atteinte (0,894 / 0,851 sur le test, mesure unique du 2026-12-09 après gel du moteur propre) ; voir phase 10
 - ✅ Variantes orthographiques : mesure classique / rectifiée (30 paires)
 
 ## Phase 3 — Application web
