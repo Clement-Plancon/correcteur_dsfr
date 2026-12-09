@@ -532,3 +532,10 @@
   genre proposé au choix) ; abstention devant un infinitif, « à », « de » ou « que », et pour « l' »
   (genre inconnu). Mesure (propre seul) : dev tp 224 → 225, aucun faux positif ; dev2 inchangé.
   Moteur version 9.
+- G19 : sujet inversé après un complément circonstanciel en tête de phrase (« Dans ce répertoire
+  se trouve les fichiers » → « trouvent ») ; limité aux verbes précédés de « se », sans emploi
+  transitif direct, ou de présence et de position (figurer, rester, exister…), le groupe nominal
+  pluriel devant clore la proposition. Faux positif trouvé à l'essai et exclu : impératif suivi
+  de son objet (« Dans ce cas, envoie les documents »). Mesure (propre seul) : dev tp 225 → 227,
+  aucun faux positif ; dev2 inchangé ; documentation : aucun signalement hors exemples cités.
+  Moteur version 10.

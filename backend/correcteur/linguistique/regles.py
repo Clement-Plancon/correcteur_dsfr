@@ -1098,9 +1098,70 @@ def g18_participe_les(ph: Phrase) -> Iterator[Signalement]:
                               "Avec « avoir », le participe s'accorde avec le complément d'objet « les » placé avant.")
 
 
+# --- G19 : sujet inversé après un complément circonstanciel (« Dans ce répertoire se trouve les
+# fichiers » → « trouvent ») ---------------------------------------------------------------------
+TETES_INVERSION = {"dans", "sur", "sous", "parmi", "à", "au", "aux", "en", "chez", "derrière", "devant", "après",
+                   "avant", "ici", "là", "ci-joint", "ci-dessous", "ci-dessus", "ainsi"}
+VERBES_INVERSION = {"figurer", "rester", "exister", "apparaître", "venir", "arriver", "assister", "travailler",
+                    "vivre", "habiter", "régner", "résider", "siéger", "subsister", "demeurer", "naître", "mourir",
+                    "manquer", "traîner", "pousser", "dormir", "trôner", "flotter", "courir", "suivre", "coexister", "jaillir", "surgir", "planer", "reposer", "s'ajouter", "correspondre"}
+
+
+def _verbe_inversion(ph: Phrase, k: int) -> bool:
+    """Le verbe en k admet un sujet inversé sans ambiguïté avec un complément d'objet : précédé de
+    « se », sans emploi transitif direct, ou verbe de présence ou de position."""
+    v = ph.mots[k]
+    if ph[k - 1] is not None and ph.mots[k - 1].bas in ("se", "s'", "s’"):
+        return True
+    vl = [a for a in v.lect("VER") if a.est_verbe_conjugue]
+    imperatif = any(a.mode == "impe" for a in v.lect("VER"))
+    if not vl or imperatif and (ph[k - 1] is not None and ph.mots[k - 1].texte == ","
+                                or not any(a.lemme in VERBES_INVERSION for a in vl)):
+        return False  # « Dans ce cas, pousse les cartons » : impératif suivi de son objet
+    return all(a.lemme in VERBES_INVERSION or "t" not in a.tags.split()[0][2:] for a in vl)
+
+
+def g19_sujet_inverse(ph: Phrase) -> Iterator[Signalement]:
+    m = ph.mots
+    if not m or m[0].bas not in TETES_INVERSION:
+        return
+    for k, v in enumerate(m):
+        if k == 0:
+            continue
+        if not _verbe_fini(v):
+            if v.upos in ("PRON", "VERB", "AUX", "SCONJ", "CCONJ") and v.bas not in ("se", "s'", "s’", "en", "y"):
+                return  # sujet ou autre verbe avant : pas une inversion simple
+            continue
+        if any(x.upos in ("PRON",) and x.bas not in ("se", "s'", "s’", "en", "y") for x in m[:k]):
+            return
+        if not _verbe_inversion(ph, k):
+            return
+        d = ph[k + 1]
+        j = k + 2
+        while _adjectif(ph[j]) and not _nom(ph[j]):
+            j += 1
+        n = ph[j]
+        if d is None or d.upos != "DET" or _nombre_det(d) != "p" or not _nom(n):
+            return
+        assert n is not None
+        if not _accepte(n.lect("NOM"), nombre="p") or n.bas in COLLECTIFS:
+            return
+        k2 = _fin_complements(ph, j + 1)
+        if k2 is None:
+            return
+        fin = ph[k2]
+        if fin is not None and fin.texte not in (".", ";", "!", "…"):
+            return  # le groupe nominal n'est pas en fin de proposition : complément d'objet possible
+        props = _accord_verbe(v, "p")
+        if props:
+            yield Signalement(v.debut, v.fin, props[:3], "G19_SUJET_INVERSE", "grammaire", "Accord du verbe",
+                              f"Le sujet inversé « {d.texte} {n.texte} » est au pluriel.")
+        return
+
+
 REGLES: list[Callable[[Phrase], Iterator[Signalement]]] = [
     g1_det_nom, g2_adj, g3_sujet_verbe, g4_aux_participe, g5_infinitif, g6_homophones, g7_quantite, g8_nom_adj,
     g9_sujet_nominal, g10_infinitif_conjugue, g11_infinitif_participe, g12_homophones, g13_attribut,
     g14_participe_cod, g15_quantite_verbe, g16_homophones_structure,
-    g17_coordination_pronominaux, g18_participe_les,
+    g17_coordination_pronominaux, g18_participe_les, g19_sujet_inverse,
 ]

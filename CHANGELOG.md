@@ -9,6 +9,8 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- Accord du verbe avec un sujet inversé après un complément de lieu ou de temps
+  (« Dans ce répertoire se trouvent les fichiers »).
 - Politique P8 : un mot inconnu identifié comme nom propre, terme savant ou mot étranger par son
   contexte (répétition, prénom ou particule qui précède, binôme latin, chiffres, écriture non
   latine) est présenté « à vérifier » et non comme une faute.

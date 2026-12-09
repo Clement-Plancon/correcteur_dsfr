@@ -20,7 +20,7 @@ restent des cibles de recherche, elles ne bloquent pas la stabilisation fonction
 ## Fait depuis l'orientation
 
 - **Moteur propre** : lexique Dicollecte (MPL-2.0) en SQLite, segmentation, étiqueteur
-  perceptron (UD French-GSD, exactitude 0,975), règles G1–G17 (dont accords à distance,
+  perceptron (UD French-GSD, exactitude 0,975), règles G1–G19 (dont accords à distance,
   participe avec avoir, adverbes de quantité, homophones structurels, coordination, pronominaux),
   politiques P7 et P8 des mots inconnus,
   classifieur de confusions C1 (seuils par mot calibrés sur échantillon réservé), style S1–S3.
@@ -48,8 +48,7 @@ Source : `evaluation/results/dev.json`, `dev2-moteur-propre.json` (mesures du 20
 
 1. Pousser la branche après `validate.sh --full` (démon Docker à relancer après un redémarrage
    du conteneur de travail ; ne rien committer pendant un push, le hook le refuse désormais).
-2. Moteur propre : participe après pronom COD (« je l'ai croisée »), sujets inversés
-   (« se trouvent les fichiers »), « tout » adverbe variable ; faux positifs de dev2 restants
+2. Moteur propre : participe après « l' » (genre de l'antécédent), « tout » adverbe variable ; faux positifs de dev2 restants
    (mots inconnus en minuscules, typographie des unités), mesurés sur dev / dev2 uniquement.
 3. Fin du développement du moteur : mesure unique de test2 et test (critère M3), puis mise à jour
    de `BENCHMARKS.md`, de l'ADR 0018 et de la référence `test.json`.

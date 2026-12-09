@@ -110,6 +110,11 @@ def test_etiqueteur():
     # G18 : participe avec « avoir » après le pronom COD « les ».
     ("Ces documents, je les ai lu hier.", "lu", "lus", "G18_PARTICIPE_LES"),
     ("Je ne les ai pas trouvé.", "trouvé", "trouvées", "G18_PARTICIPE_LES"),
+    # G19 : sujet inversé après un complément circonstanciel.
+    ("Dans ce répertoire se trouve les fichiers de configuration.", "trouve", "trouvent",
+     "G19_SUJET_INVERSE"),
+    ("Parmi les invités figurait les représentants des syndicats.", "figurait", "figuraient",
+     "G19_SUJET_INVERSE"),
 ])
 def test_regle_detecte(texte, mot, proposition, regle):
     trouves = sig(texte)
@@ -195,6 +200,10 @@ def test_regle_detecte(texte, mot, proposition, regle):
     "Je les ai fait venir.",
     "Il les a aidé à partir.",
     "Ces documents, je les ai lus hier.",
+    "Dans ce cas, envoie les documents.",  # impératif et complément d'objet
+    "Dans ce cas, pousse les cartons.",
+    "Dans ce dossier, il manque les pièces.",
+    "Au fond du couloir se trouve le bureau.",
 ])
 def test_regle_s_abstient(texte):
     assert sig(texte) == []
