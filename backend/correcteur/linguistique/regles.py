@@ -1057,9 +1057,50 @@ def g17_coordination_pronominaux(ph: Phrase) -> Iterator[Signalement]:
                               f"Verbe pronominal : le participe s'accorde avec le sujet « {texte_sujet} ».")
 
 
+# --- G18 : participe passé avec « avoir » après le pronom COD « les » (« je les ai lu » → « lus ») --
+def g18_participe_les(ph: Phrase) -> Iterator[Signalement]:
+    m = ph.mots
+    for i, x in enumerate(m):
+        if x.bas != "les" or x.upos == "DET" and _nom(ph[i + 1]):
+            continue
+        j = i - 1
+        while j >= 0 and m[j].bas in ("ne", "n'", "n’"):
+            j -= 1
+        if j < 0 or m[j].bas not in SUJETS and not (m[j].bas in ("me", "m'", "m’", "te", "t'", "t’")):
+            continue
+        a = ph[i + 1]
+        if a is None or _aux(a) != "avoir":
+            continue
+        k = i + 2
+        while ph[k] is not None and ph.mots[k].bas in ADVERBES_INSERES | {"pas", "point"}:
+            k += 1
+        v = ph[k]
+        if (v is None or v.texte[:1].isupper() or "-" in v.texte or v.jeton.genre != "mot"
+                or v.bas in PARTICIPES_INVARIABLES):
+            continue
+        lect = [b for b in v.lect("VER") if b.mode == "ppas"]
+        if not lect or not any("t" in b.tags.split()[0][2:] for b in lect):
+            continue
+        suiv = ph[k + 1]
+        if suiv is not None and (any(b.mode == "infi" for b in suiv.lect("VER"))
+                                 or suiv.bas in ("à", "de", "d'", "d’", "que", "qu'", "qu’")):
+            continue
+        if _accepte(lect, nombre="p"):
+            continue
+        lx = lexique()
+        props: list[str] = []
+        for lemme in dict.fromkeys(b.lemme for b in lect):
+            props += lx.flechir(lemme, "VER", genre="m", nombre="p", mode="ppas")
+            props += lx.flechir(lemme, "VER", genre="f", nombre="p", mode="ppas")
+        props = _uniq([_casse(v.texte, f) for f in props if f.lower() != v.bas])
+        if props:
+            yield Signalement(v.debut, v.fin, props[:2], "G18_PARTICIPE_LES", "grammaire", "Participes passés",
+                              "Avec « avoir », le participe s'accorde avec le complément d'objet « les » placé avant.")
+
+
 REGLES: list[Callable[[Phrase], Iterator[Signalement]]] = [
     g1_det_nom, g2_adj, g3_sujet_verbe, g4_aux_participe, g5_infinitif, g6_homophones, g7_quantite, g8_nom_adj,
     g9_sujet_nominal, g10_infinitif_conjugue, g11_infinitif_participe, g12_homophones, g13_attribut,
     g14_participe_cod, g15_quantite_verbe, g16_homophones_structure,
-    g17_coordination_pronominaux,
+    g17_coordination_pronominaux, g18_participe_les,
 ]

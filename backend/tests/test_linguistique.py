@@ -107,6 +107,9 @@ def test_etiqueteur():
     ("Chacun des élèves doivent présenter un exposé.", "doivent", "doit", "G17_CHACUN"),
     ("Les parties se sont engagé à garder le secret.", "engagé", "engagées", "G17_PRONOMINAL"),
     ("Les élèves se sont inscrit en ligne.", "inscrit", "inscrits", "G17_PRONOMINAL"),
+    # G18 : participe avec « avoir » après le pronom COD « les ».
+    ("Ces documents, je les ai lu hier.", "lu", "lus", "G18_PARTICIPE_LES"),
+    ("Je ne les ai pas trouvé.", "trouvé", "trouvées", "G18_PARTICIPE_LES"),
 ])
 def test_regle_detecte(texte, mot, proposition, regle):
     trouves = sig(texte)
@@ -188,6 +191,10 @@ def test_regle_detecte(texte, mot, proposition, regle):
     "Ils se sont demandé si tout irait bien.",
     "La directrice s'est rendu compte de l'erreur.",
     "Les ministres se sont réunis hier.",
+    "Je les ai vu partir.",  # participe suivi d'un infinitif
+    "Je les ai fait venir.",
+    "Il les a aidé à partir.",
+    "Ces documents, je les ai lus hier.",
 ])
 def test_regle_s_abstient(texte):
     assert sig(texte) == []

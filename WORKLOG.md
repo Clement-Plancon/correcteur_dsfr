@@ -528,3 +528,7 @@
   binôme latin. Premier essai : perte de « Ville de Mulhpouse » (nom commun capitalisé pris pour un
   prénom) → l'indice exige désormais un mot qui n'est pas un nom commun du lexique. Mesure :
   dev2 complète FP 184 → 169 sans perte ; dev sans changement de vrais positifs ni de faux positifs.
+- G18 : participe passé avec « avoir » après le pronom COD « les » (« je les ai lu » → « lus »,
+  genre proposé au choix) ; abstention devant un infinitif, « à », « de » ou « que », et pour « l' »
+  (genre inconnu). Mesure (propre seul) : dev tp 224 → 225, aucun faux positif ; dev2 inchangé.
+  Moteur version 9.
