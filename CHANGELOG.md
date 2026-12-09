@@ -9,6 +9,8 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- Accord du participe passé avec « avoir » quand le complément d'objet « que » le précède
+  (« Les mesures que le gouvernement a annoncé » → « annoncées »).
 - Accords sujet–verbe à distance : sujet nominal séparé du verbe par plusieurs compléments
   (« La configuration des différents serveurs de l’infrastructure doivent » → « doit »).
 - Dictionnaires enrichis : sigles d'administrations et de dispositifs publics, outils et formats

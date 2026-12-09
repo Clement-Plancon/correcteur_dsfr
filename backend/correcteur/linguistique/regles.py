@@ -747,7 +747,95 @@ def g13_attribut(ph: Phrase) -> Iterator[Signalement]:
                               f"Après « être », l'attribut ou le participe s'accorde avec le sujet « {texte_sujet} ».")
 
 
+# --- G14 : participe passé avec « avoir » et COD antéposé (« les remarques que vous avez fait ») ---
+# Le complément d'objet direct est le pronom relatif « que », dont l'antécédent est le groupe
+# DET NOM qui le précède immédiatement. Abstention dès que l'antécédent est douteux (complément
+# d'un autre nom), que le verbe n'est pas transitif direct, que le participe est suivi d'un
+# infinitif (« que j'ai entendu chanter ») ou d'un autre complément d'objet, ou que « en » figure.
+PARTICIPES_INVARIABLES = {"fallu", "dormi", "duré", "coûté", "valu", "pesé", "vécu", "couru", "régné", "ri",
+                          "souri", "plu", "nui", "suffi", "dû", "pu", "voulu", "su", "cru", "pensé", "estimé"}
+SUJETS_RELATIVE = {"je", "j'", "j’", "tu", "il", "elle", "on", "nous", "vous", "ils", "elles"}
+CLITIQUES_RELATIVE = {"ne", "n'", "n’", "me", "m'", "m’", "te", "t'", "t’", "lui", "leur", "nous", "vous"}
+
+
+def _antecedent(ph: Phrase, q: int) -> tuple[str, str, str] | None:
+    """(nombre, genre, texte) du groupe DET NOM (ADJ) placé juste avant le « que » en q."""
+    j = q - 1
+    if ph[j] is not None and _adjectif(ph[j]) and _nom(ph[j - 1]):
+        j -= 1
+    n, d = ph[j], ph[j - 1]
+    if not _nom(n) or d is None or d.upos != "DET" or n.bas in COLLECTIFS:
+        return None
+    nb = _nombre_det(d)
+    if not nb or d.bas in ("de", "d'", "d’", "du", "des", "au", "aux"):
+        return None  # « la liste des agents que… » : antécédent ambigu
+    p = ph[j - 2]
+    if p is not None and p.bas in ("de", "d'", "d’", "à", "plus", "moins", "autant", "tant"):
+        return None
+    if not _accepte(n.lect("NOM"), nombre=nb):
+        return None
+    genres = {a.genre for a in n.lect("NOM") if _accepte([a], nombre=nb)}
+    g = genres.pop() if len(genres) == 1 and genres <= {"m", "f"} else _genre_det(d)
+    return nb, g, f"{d.texte} {n.texte}"
+
+
+def g14_participe_cod(ph: Phrase) -> Iterator[Signalement]:
+    for q, x in enumerate(ph.mots):
+        if x.bas not in ("que", "qu'", "qu’"):
+            continue
+        ante = _antecedent(ph, q)
+        if ante is None:
+            continue
+        nb, g, texte_ante = ante
+        k = q + 1
+        s = ph[k]
+        if s is None:
+            continue
+        if s.bas in SUJETS_RELATIVE:
+            k += 1
+        elif s.upos == "DET" and _nom(ph[k + 1]):
+            k += 2
+        else:
+            continue
+        while ph[k] is not None and ph.mots[k].bas in CLITIQUES_RELATIVE:
+            k += 1
+        a = ph[k]
+        if a is None or _aux(a) != "avoir":
+            continue
+        k += 1
+        while ph[k] is not None and ph.mots[k].bas in ADVERBES_INSERES | {"pas", "point"}:
+            k += 1
+        v = ph[k]
+        if any(y.bas == "en" for y in ph.mots[q + 1:k]):
+            continue  # « que je n'en ai lu » : COD « en », participe invariable
+        if (v is None or v.texte[:1].isupper() or "-" in v.texte or v.jeton.genre != "mot"
+                or v.bas in PARTICIPES_INVARIABLES):
+            continue
+        lect = [a for a in v.lect("VER") if a.mode == "ppas"]
+        if not lect:
+            continue
+        if not any("t" in a.tags.split()[0][2:] for a in lect):
+            continue  # verbe sans emploi transitif direct : participe invariable
+        suiv = ph[k + 1]
+        if suiv is not None and (suiv.upos in ("DET", "NOUN", "PROPN", "NUM", "ADJ")
+                                 or any(a.mode == "infi" for a in suiv.lect("VER"))
+                                 or suiv.bas in ("que", "qu'", "qu’", "de", "d'", "d’", "à", "comme")):
+            continue
+        if _accepte(lect, nombre=nb, genre=g):
+            continue
+        props: list[str] = []
+        lx = lexique()
+        for lemme in dict.fromkeys(a.lemme for a in lect):
+            props += lx.flechir(lemme, "VER", genre=g, nombre=nb, mode="ppas")
+        props = _proches(v.texte, _uniq([_casse(v.texte, f) for f in props if f.lower() != v.bas]))
+        if props:
+            yield Signalement(v.debut, v.fin, props[:2], "G14_PARTICIPE_COD", "grammaire", "Participes passés",
+                              f"Avec « avoir », le participe s'accorde avec le complément d'objet placé avant "
+                              f"(« que », mis pour « {texte_ante} »).")
+
+
 REGLES: list[Callable[[Phrase], Iterator[Signalement]]] = [
     g1_det_nom, g2_adj, g3_sujet_verbe, g4_aux_participe, g5_infinitif, g6_homophones, g7_quantite, g8_nom_adj,
     g9_sujet_nominal, g10_infinitif_conjugue, g11_infinitif_participe, g12_homophones, g13_attribut,
+    g14_participe_cod,
 ]

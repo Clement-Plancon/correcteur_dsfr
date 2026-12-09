@@ -81,6 +81,13 @@ def test_etiqueteur():
      "G9_SUJET_NOMINAL"),
     ("La liste des pièces versées au dossier ont été communiquée.", "ont", "a",
      "G9_SUJET_NOMINAL"),
+    # G14 : participe passé avec « avoir », COD « que » placé avant.
+    ("Les remarques que vous avez fait ont été prises en compte.", "fait", "faites", "G14_PARTICIPE_COD"),
+    ("La lettre que j'ai écrit hier est partie.", "écrit", "écrite", "G14_PARTICIPE_COD"),
+    ("Les mesures que le gouvernement a annoncé seront appliquées.", "annoncé", "annoncées",
+     "G14_PARTICIPE_COD"),
+    ("Les erreurs que nous n'avons pas corrigé subsistent.", "corrigé", "corrigées", "G14_PARTICIPE_COD"),
+    ("La réponse que vous m'avez adressé est arrivée.", "adressé", "adressée", "G14_PARTICIPE_COD"),
 ])
 def test_regle_detecte(texte, mot, proposition, regle):
     trouves = sig(texte)
@@ -129,6 +136,16 @@ def test_regle_detecte(texte, mot, proposition, regle):
     "L’ensemble des agents ont voté.",  # accord par le sens admis
     "L’un des agents a signé.",
     "Le président de la commission des finances a salué le travail.",
+    "Les documents que le service a transmis sont incomplets.",
+    "Les heures que j'ai dormi m'ont reposé.",  # verbe intransitif
+    "La chanson que j'ai entendu chanter était belle.",  # participe suivi d'un infinitif
+    "Les lettres que j'ai fait envoyer sont arrivées.",
+    "Les efforts qu'il a fallu sont importants.",
+    "La liste des agents que nous avons reçus est longue.",  # antécédent ambigu
+    "L'idée que vous avez eu raison me plaît.",  # « que » conjonction
+    "Plus de livres que je n'en ai lu.",  # COD « en »
+    "La somme que ce bien a coûté est élevée.",
+    "La personne que j'ai cru honnête m'a trompé.",
 ])
 def test_regle_s_abstient(texte):
     assert sig(texte) == []

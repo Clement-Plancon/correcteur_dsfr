@@ -484,3 +484,11 @@
   collectifs indéfinis (« un grand nombre de… ») et « l'ensemble des… » restent libres (accord
   par le sens admis) ; chaîne non reconnue → abstention. Mesure (moteur propre seul) : dev
   tp 183 → 189, 0 faux positif ; dev2 inchangé (tp 157, 1 FP). Moteur version 4.
+- Participe passé avec « avoir » et COD antéposé (G14) : « que » relatif dont l'antécédent est le
+  groupe DET NOM qui le précède, sujet pronom ou nominal, auxiliaire avoir, participe d'un verbe
+  transitif direct. Abstentions : antécédent complément d'un autre nom (« la liste des agents
+  que… »), participe suivi d'un infinitif, d'un objet ou de « à », COD « en », verbes de mesure
+  et participes à ellipse (« pu », « dû », « voulu »…). Premier essai : presque rien détecté
+  (« fait » exclu à tort, lecture « écrit » au présent, verbe principal suivant pris pour un
+  objet, « en compte » pris pour le COD « en ») → corrigé. Mesure (propre seul) : dev tp
+  189 → 200, dev2 157 → 158, aucun faux positif. Moteur version 5.
