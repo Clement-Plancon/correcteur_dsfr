@@ -3,7 +3,7 @@
 from correcteur.models import Agreement, Category, Kind, Source
 from correcteur.orchestrator.categories import GRAMMALECTE_TYPES, Classification, _cls
 from correcteur.orchestrator.merge import Candidate
-from correcteur.orchestrator.policy import apply_policy, near_certain_variant
+from correcteur.orchestrator.policy import apply_policy, contexte_nom_propre, near_certain_variant
 
 BOTH = {"languagetool", "grammalecte"}
 
@@ -34,6 +34,25 @@ def test_nom_propre_inconnu_devient_suggestion_sauf_variante_certaine():
     t = "Il vit près de Moubarak et visite la Austrarlie."
     assert kind_of(t, cand(t, "Moubarak", ["Mombasa"])) == Kind.SUGGESTION
     assert kind_of(t, cand(t, "Austrarlie", ["Australie"])) == Kind.ERREUR
+
+
+def test_p8_indices_de_contexte_des_mots_inconnus():
+    # Variante à une lettre (P1b) mais nom propre établi par le contexte.
+    t = "Bernard de Menthon est né en 923 au château de Menthon."
+    assert kind_of(t, cand(t, "Menthon", ["Menton"])) == Kind.SUGGESTION
+    t = "Baker consacre son temps libre à sa collection."
+    assert kind_of(t, cand(t, "Baker", ["Baser"])) == Kind.ERREUR  # aucun indice
+    t = "Baker consacre son temps libre à sa collection. Plus tard, Baker part."
+    assert kind_of(t, cand(t, "Baker", ["Baser"])) == Kind.SUGGESTION  # répété : nom propre
+    t = "Diceros bicornis vit en Afrique."
+    assert kind_of(t, cand(t, "bicornis", ["bicornes"])) == Kind.SUGGESTION
+    t = "Le caractère 五 se lit wǔ ou yong3."
+    assert kind_of(t, cand(t, "yong3", ["Hong"])) == Kind.SUGGESTION
+    # Nom commun capitalisé devant le mot : pas un indice (« Ville de Mulhpouse »).
+    t = "Il répond à une commande de la Ville de Mulhpouse et réalise une série."
+    assert kind_of(t, cand(t, "Mulhpouse", ["Mulhouse"])) == Kind.ERREUR
+    t = "Il visite la République Tcheque cet été."
+    assert not contexte_nom_propre(t, cand(t, "Tcheque", ["Tchèque"]))
 
 
 def test_debut_de_phrase_propositions_lointaines():

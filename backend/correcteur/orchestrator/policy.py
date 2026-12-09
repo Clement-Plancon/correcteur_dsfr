@@ -51,6 +51,15 @@ P7 — Mots inconnus, analyse lexicale (moteur propre, ADR 0018) : un mot inconn
      probablement un nom propre, un terme technique ou un mot étranger. Dans les deux cas, le
      signalement devient une suggestion « à vérifier » (voir linguistique/inconnus.py).
 
+P8 — Indices de contexte pour les mots inconnus (sans IA) : un mot inconnu n'est pas une faute
+     certaine (suggestion « à vérifier », prioritaire sur P1b et P1c) lorsque (a) il contient un
+     chiffre, une lettre hors de l'alphabet latin ou un possessif anglais (« yong3 », « 五 »,
+     « Disney’s ») ; (b) écrit avec une capitale, il figure au moins deux fois à l'identique dans
+     le texte (nom propre cohérent : « Menthon ») ; (c) capitalisé, il suit un mot capitalisé ou
+     une particule de nom (« de », « von »…) précédée d'un mot capitalisé (« Bernard de Menthon »,
+     « Julian Hernandez ») ; (d) en minuscules avec une terminaison latine, il suit un mot
+     capitalisé inconnu du lexique (binôme scientifique « Diceros bicornis »).
+
 P6 — Participe passé d'un verbe pronominal à complément indirect (« ils se sont
      parlé », « elles se sont téléphoné ») : invariable. Une proposition d'accord
      faite par un moteur est retirée (règle grammaticale, voir regles.py, R8).
@@ -66,7 +75,8 @@ from .categories import Classification
 from .merge import Candidate
 from .regles import invariable_participle
 
-ENABLED = {"P1": True, "P1b": True, "P1c": True, "P2": True, "P3": True, "P5": True, "P6": True, "P7": True}
+ENABLED = {"P1": True, "P1b": True, "P1c": True, "P2": True, "P3": True, "P5": True, "P6": True, "P7": True,
+           "P8": True}
 CASCADE_WINDOW = 25
 _SENT_END = re.compile(r"[.!?…]\s")
 _UPPER = re.compile(r"^[A-ZÀ-ÖØ-Þ]{2,10}s?$")
@@ -155,6 +165,59 @@ def optional_typography(text: str, c: Candidate) -> bool:
     return False
 
 
+_PARTICULES = {"de", "d’", "d'", "du", "des", "von", "van", "der", "den", "del", "della", "da", "di", "le", "la", "ibn",
+               "ben", "mac", "o’", "o'"}
+_LATIN = ("us", "is", "um", "ae", "ii", "ensis", "oides", "ata", "atus", "ica", "icus", "orum", "arum")
+_MOT_AVANT = re.compile(r"([\w’'-]+)[\s\u00a0]+$")
+
+
+def _mot_precedent(text: str, pos: int) -> tuple[str, int]:
+    m = _MOT_AVANT.search(text[max(0, pos - 80):pos])
+    if not m:
+        return "", -1
+    return m.group(1), max(0, pos - 80) + m.start(1)
+
+
+def _nom_commun(mot: str) -> bool:
+    """Mot du lexique employé comme nom commun ou adjectif (« Ville », « République »), et non
+    prénom ou nom propre : il ne signale pas un nom de personne."""
+    from ..linguistique.lexique import lexique
+
+    lx = lexique()
+    lects = lx.analyser(mot) + lx.analyser(mot.lower())
+    return any(a.cat in ("NOM", "ADJ", "VER", "DET", "PREP", "PRO", "ADV", "CONJ") for a in lects) \
+        and not any(a.cat == "NPR" for a in lx.analyser(mot))
+
+
+def contexte_nom_propre(text: str, c: Candidate) -> bool:
+    """P8 : indices de contexte faisant d'un mot inconnu un nom propre, un terme savant ou étranger."""
+    from ..linguistique.lexique import lexique
+
+    w = c.original
+    if not w or " " in w:
+        return False
+    if any(ch.isdigit() for ch in w) or any(ch.isalpha() and not ("LATIN" in unicodedata.name(ch, "")) for ch in w):
+        return True
+    if w.endswith(("’s", "'s")) and w[:1].isupper():
+        return True
+    if w[:1].isupper():
+        if len(re.findall(r"(?<![\w-])" + re.escape(w) + r"(?![\w-])", text)) >= 2:
+            return True
+        prec, ppos = _mot_precedent(text, c.start)
+        if prec[:1].isupper() and not _sentence_start(text, ppos) and not _UPPER.match(prec) \
+                and not _nom_commun(prec):
+            return True
+        if prec.lower() in _PARTICULES and ppos >= 0:
+            prec2, _ = _mot_precedent(text, ppos)
+            if prec2[:1].isupper() and not _nom_commun(prec2):
+                return True
+        return False
+    if w.islower() and w.endswith(_LATIN):
+        prec, _ = _mot_precedent(text, c.start)
+        return prec[:1].isupper() and not lexique().existe(prec) and not lexique().existe(prec.lower())
+    return False
+
+
 _FRENCH_ENDINGS = ("ez", "er", "ent", "ait", "ais", "ons", "ions", "tion", "ment", "eur", "euse", "ique",
                    "isme", "iste", "able", "ible", "ité", "age", "oir", "ir")
 
@@ -162,6 +225,10 @@ _FRENCH_ENDINGS = ("ez", "er", "ent", "ait", "ais", "ons", "ions", "tion", "ment
 def _reclassify_unknown(text: str, c: Candidate, multi: bool) -> None:
     """P1, P1b, P1c, P5 : mots inconnus présentés comme suggestions « à vérifier »."""
     w = c.original
+    if ENABLED["P8"] and contexte_nom_propre(text, c):
+        c.cls = Classification(Category.ORTHOGRAPHE, "Nom propre, terme savant ou mot étranger probable",
+                               Kind.SUGGESTION, Severity.INFORMATION)
+        return
     proper = w[:1].isupper() and not _sentence_start(text, c.start)
     if (_UPPER.match(w) or proper) and not (
             ENABLED["P1b"] and not _UPPER.match(w) and c.replacements

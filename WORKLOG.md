@@ -519,3 +519,12 @@
   complément indirect (« se sont parlé », « succédé », « demandé si… », « rendu compte »).
   Validation complète de 26f5055 (G14, G15) réussie. Mesure (propre seul) : dev tp 214 → 224,
   aucun faux positif ; dev2 inchangé. Moteur version 8.
+- Faux positifs d'orthographe sur dev2 (texte réel) : 159 des 184 faux positifs de la configuration
+  complète viennent des mots inconnus (noms propres, latin scientifique, mots étrangers, CJK). P1b
+  gardait comme faute un nom propre dont la proposition diffère d'une lettre (« Thuringie » →
+  « Thuringe », « Menthon » → « Menton »). Nouvelle politique P8 (indices de contexte, sans IA) :
+  chiffre ou écriture non latine, possessif anglais, mot capitalisé répété dans le texte, mot
+  capitalisé après un prénom ou un nom propre (directement ou par une particule « de », « von »…),
+  binôme latin. Premier essai : perte de « Ville de Mulhpouse » (nom commun capitalisé pris pour un
+  prénom) → l'indice exige désormais un mot qui n'est pas un nom commun du lexique. Mesure :
+  dev2 complète FP 184 → 169 sans perte ; dev sans changement de vrais positifs ni de faux positifs.

@@ -9,6 +9,9 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- Politique P8 : un mot inconnu identifié comme nom propre, terme savant ou mot étranger par son
+  contexte (répétition, prénom ou particule qui précède, binôme latin, chiffres, écriture non
+  latine) est présenté « à vérifier » et non comme une faute.
 - Accords : sujets coordonnés avec un pronom (« Ma collègue et moi sommes »), « chacun des… »
   au singulier, participe passé des verbes pronominaux (« Les parties se sont engagées »).
 - Homophones décidés par la structure de la phrase : et/est, ces/ses, s'en/sans, sûr/sur.
