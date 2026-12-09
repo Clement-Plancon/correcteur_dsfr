@@ -834,8 +834,62 @@ def g14_participe_cod(ph: Phrase) -> Iterator[Signalement]:
                               f"(« que », mis pour « {texte_ante} »).")
 
 
+# --- G15 : adverbe de quantité + « de » + nom pluriel, sujet d'un verbe au singulier ---------------
+# « Beaucoup de gens pense » → « pensent ». Le nom doit être exclusivement pluriel (« peu de monde
+# est venu » reste correct) et le groupe doit ouvrir la proposition ; les compléments du nom sont
+# franchis comme pour G9. « Combien » (interrogation, inversion possible) est exclu.
+QUANTIFICATEURS = {"beaucoup", "peu", "trop", "tant", "assez", "nombre", "plupart", "quantité", "moins",
+                   "plus", "autant"}
+
+
+def g15_quantite_verbe(ph: Phrase) -> Iterator[Signalement]:
+    m = ph.mots
+    for i, q in enumerate(m):
+        if q.bas not in QUANTIFICATEURS:
+            continue
+        debut = i - 1
+        if q.bas == "plupart":
+            if ph[i - 1] is None or ph.mots[i - 1].bas != "la":
+                continue
+            debut = i - 2
+        elif q.bas == "nombre" and ph[i - 1] is not None and ph.mots[i - 1].bas == "bon":
+            debut = i - 2
+        elif q.bas in ("quantité", "moins", "plus", "autant") and not (ph[i - 1] is not None
+                                                                     and ph.mots[i - 1].bas in ("bien", "une", "de")):
+            continue
+        p = ph[debut] if debut >= 0 else None
+        if not (p is None or p.bas in DEBUT_PROP):
+            continue
+        de = ph[i + 1]
+        if de is None or de.bas not in (("des",) if q.bas == "plupart" else ("de", "d'", "d’")):
+            continue
+        k = i + 2
+        while _adjectif(ph[k]) and not _nom(ph[k]):
+            k += 1
+        n = ph[k]
+        if not _nom(n):
+            continue
+        assert n is not None
+        nl = n.lect("NOM")
+        if not _accepte(nl, nombre="p") or any(a.nombre in ("s", "i", "") for a in nl):
+            continue
+        k2 = _fin_complements(ph, k + 1)
+        if k2 is None:
+            continue
+        while ph[k2] is not None and ph.mots[k2].bas in ("ne", "n'", "n’"):
+            k2 += 1
+        v = ph[k2]
+        if not _verbe_fini(v):
+            continue
+        assert v is not None
+        props = _accord_verbe(v, "p")
+        if props:
+            yield Signalement(v.debut, v.fin, props[:3], "G15_QUANTITE_VERBE", "grammaire", "Accord du verbe",
+                              f"Après « {q.texte} {de.texte} {n.texte} », le verbe se met au pluriel.")
+
+
 REGLES: list[Callable[[Phrase], Iterator[Signalement]]] = [
     g1_det_nom, g2_adj, g3_sujet_verbe, g4_aux_participe, g5_infinitif, g6_homophones, g7_quantite, g8_nom_adj,
     g9_sujet_nominal, g10_infinitif_conjugue, g11_infinitif_participe, g12_homophones, g13_attribut,
-    g14_participe_cod,
+    g14_participe_cod, g15_quantite_verbe,
 ]

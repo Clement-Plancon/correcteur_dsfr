@@ -88,6 +88,11 @@ def test_etiqueteur():
      "G14_PARTICIPE_COD"),
     ("Les erreurs que nous n'avons pas corrigé subsistent.", "corrigé", "corrigées", "G14_PARTICIPE_COD"),
     ("La réponse que vous m'avez adressé est arrivée.", "adressé", "adressée", "G14_PARTICIPE_COD"),
+    # G15 : adverbe de quantité + de + nom pluriel, sujet du verbe.
+    ("Beaucoup de gens pense que c'est faux.", "pense", "pensent", "G15_QUANTITE_VERBE"),
+    ("Peu de communes de la région dispose d'un service.", "dispose", "disposent", "G15_QUANTITE_VERBE"),
+    ("La plupart des agents est partie.", "est", "sont", "G15_QUANTITE_VERBE"),
+    ("Bon nombre d'agents souhaite partir.", "souhaite", "souhaitent", "G15_QUANTITE_VERBE"),
 ])
 def test_regle_detecte(texte, mot, proposition, regle):
     trouves = sig(texte)
@@ -146,6 +151,11 @@ def test_regle_detecte(texte, mot, proposition, regle):
     "Plus de livres que je n'en ai lu.",  # COD « en »
     "La somme que ce bien a coûté est élevée.",
     "La personne que j'ai cru honnête m'a trompé.",
+    "Beaucoup de temps est perdu.",  # nom singulier
+    "Peu de monde est venu.",
+    "Beaucoup de gens pensent que c'est faux.",
+    "Combien de personnes attend-on ?",
+    "Beaucoup de gens que je connais pensent ainsi.",
 ])
 def test_regle_s_abstient(texte):
     assert sig(texte) == []

@@ -492,3 +492,8 @@
   (« fait » exclu à tort, lecture « écrit » au présent, verbe principal suivant pris pour un
   objet, « en compte » pris pour le COD « en ») → corrigé. Mesure (propre seul) : dev tp
   189 → 200, dev2 157 → 158, aucun faux positif. Moteur version 5.
+- Adverbes de quantité (G15) : « beaucoup / peu / trop / tant / assez / bon nombre / nombre de »,
+  « la plupart des » + nom exclusivement pluriel en tête de proposition, compléments du nom
+  franchis comme pour G9, verbe au singulier → pluriel. « Combien » exclu (inversion), nom
+  singulier ou indifférent → abstention. Mesure (propre seul) : dev tp 200 → 205, dev2 inchangé,
+  aucun faux positif. Moteur version 6.
