@@ -109,9 +109,13 @@ précision 0,95 / rappel 0,90 sont des cibles de recherche, suivies et publiées
 - ✅ Lexique morphologique libre (Grammalecte / Dicollecte 7.7, MPL-2.0), base SQLite
 - ✅ Segmentation et désambiguïsation grammaticale (étiqueteur perceptron contraint par le lexique)
 - 🔶 Règles d'accord (groupe nominal, sujet-verbe, participes), homophones, infinitif / participe
-  (règles G1–G13 en service ; couverture à étendre)
+  (règles G1–G21 en service : accords à distance, participe avec avoir et COD antéposé, adverbes de
+  quantité, coordination avec un pronom, pronominaux, sujets inversés, « tout » adverbe, « ce
+  sont » ; reste notamment le participe après « l' », qui demande le genre de l'antécédent)
 - ✅ Classifieurs de confusion contextuels sans modèle génératif, avec abstention
-- ⬜ Réduction des faux positifs : arbitrage entre sources par fiabilité mesurée
+- 🔶 Réduction des faux positifs : politique P8 (indices de contexte des mots inconnus : noms
+  propres répétés ou précédés d'un prénom, langue citée, nom scientifique) ; arbitrage entre
+  sources par fiabilité mesurée à poursuivre
 - ✅ Règles stylistiques déterministes facultatives (répétitions, pléonasmes, phrases longues,
   voix passive, jargon administratif)
 - 🔶 Dictionnaires administratifs, scientifiques et techniques enrichis (administratif 219,
