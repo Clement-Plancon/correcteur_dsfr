@@ -546,6 +546,8 @@ def g9_sujet_nominal(ph: Phrase) -> Iterator[Signalement]:
             # Antécédent de « qui » : le groupe nominal ne doit pas être lui-même complément d'un nom.
             if p is not None and (p.bas in ("de", "d'", "des", "du") or p.upos in ("ADP", "ADP+DET")):
                 continue
+            if p is not None and p.bas in ("et", "ou", "ni", ",", "&"):
+                continue  # « mon frère et ma sœur qui viennent » : antécédent coordonné
             v = ph[k + 1]
             if not _verbe_fini(v):
                 continue
@@ -1187,10 +1189,41 @@ def g20_tout_adverbe(ph: Phrase) -> Iterator[Signalement]:
                           "« Tout » adverbe s'accorde devant un adjectif féminin commençant par une consonne.")
 
 
+# --- G21 : « Ce sont » devant un groupe nominal singulier (« Ce sont mon frère qui… » → « C'est ») ---
+def g21_ce_sont(ph: Phrase) -> Iterator[Signalement]:
+    m = ph.mots
+    for i, x in enumerate(m):
+        s = ph[i + 1]
+        if x.bas != "ce" or s is None or s.bas != "sont":
+            continue
+        d = ph[i + 2]
+        if d is None or d.upos != "DET" or _nombre_det(d) != "s":
+            continue
+        j = i + 3
+        while _adjectif(ph[j]) and not _nom(ph[j]):
+            j += 1
+        n = ph[j]
+        if not _nom(n) and not (n is not None and n.upos == "PROPN"):
+            continue
+        assert n is not None
+        if n.upos != "PROPN" and not _accepte(n.lect("NOM"), nombre="s"):
+            continue
+        k = j + 1
+        while _adjectif(ph[k]):
+            k += 1
+        suite = ph[k]
+        if suite is None or suite.bas not in ("qui", "que", "qu'", "qu’", ".", "!", "?") \
+                or any(y.bas in ("et", "ou", "ni", ",") for y in m[i + 2:k + 4]):
+            continue  # coordination (« Ce sont mon frère et ma sœur ») ou suite non reconnue
+        c_est = "C’est" if x.texte[:1].isupper() else "c’est"
+        yield Signalement(x.debut, s.fin, [c_est], "G21_CE_SONT", "grammaire", "Accord du verbe",
+                          f"« {d.texte} {n.texte} » est au singulier : « c’est ».")
+
+
 REGLES: list[Callable[[Phrase], Iterator[Signalement]]] = [
     g1_det_nom, g2_adj, g3_sujet_verbe, g4_aux_participe, g5_infinitif, g6_homophones, g7_quantite, g8_nom_adj,
     g9_sujet_nominal, g10_infinitif_conjugue, g11_infinitif_participe, g12_homophones, g13_attribut,
     g14_participe_cod, g15_quantite_verbe, g16_homophones_structure,
     g17_coordination_pronominaux, g18_participe_les, g19_sujet_inverse,
-    g20_tout_adverbe,
+    g20_tout_adverbe, g21_ce_sont,
 ]

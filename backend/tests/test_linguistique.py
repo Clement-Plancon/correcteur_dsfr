@@ -118,6 +118,8 @@ def test_etiqueteur():
     # G20 : « tout » adverbe variable devant un adjectif féminin à initiale consonantique.
     ("Les filles sont tout surprises de la nouvelle.", "tout", "toutes", "G20_TOUT_ADVERBE"),
     ("Elle est tout contente.", "tout", "toute", "G20_TOUT_ADVERBE"),
+    # G21 : « ce sont » devant un groupe singulier.
+    ("Ce sont mon frère qui m’a conseillé ce livre.", "Ce sont", "C’est", "G21_CE_SONT"),
 ])
 def test_regle_detecte(texte, mot, proposition, regle):
     trouves = sig(texte)
@@ -211,6 +213,9 @@ def test_regle_detecte(texte, mot, proposition, regle):
     "Elle est tout entière à son travail.",
     "Ils sont tout petits.",
     "C'est tout bête.",
+    "Ce sont mon frère et ma sœur qui viennent.",  # antécédent coordonné de « qui » (G9, G21)
+    "Ce sont mon père, ma mère et mon frère qui décident.",
+    "Ce sont des choses qui arrivent.",
 ])
 def test_regle_s_abstient(texte):
     assert sig(texte) == []

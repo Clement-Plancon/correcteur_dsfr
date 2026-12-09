@@ -9,6 +9,7 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- « Ce sont » devant un groupe singulier → « C’est » (« C’est mon frère qui m’a conseillé »).
 - « Tout » adverbe accordé devant un adjectif féminin à initiale consonantique
   (« Elles sont toutes surprises »).
 - Accord du verbe avec un sujet inversé après un complément de lieu ou de temps
@@ -155,6 +156,8 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 - Mesure des options d'orthographe classique / rectifiée (`evaluation/variantes.py`).
 
 ### Corrigé
+- Moteur propre : accord avec l'antécédent de « qui » à tort quand cet antécédent est coordonné
+  (« mon frère et ma sœur qui viennent »).
 - Hook pre-push : push refusé si la branche a bougé pendant la validation complète (un commit
   créé pendant la validation pouvait partir sans avoir été validé).
 - Rapports de validation : les valeurs secrètes passées en variables d'environnement (jeton

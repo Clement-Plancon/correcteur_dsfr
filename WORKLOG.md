@@ -551,3 +551,8 @@
   initiale consonantique → « toute(s) » ; invariable devant une voyelle, abstention devant « h »
   (muet ou aspiré) et pour les adjectifs épicènes. Mesure (propre seul) : dev tp 227 → 229, aucun
   faux positif ; dev2 inchangé. Moteur version 11.
+- G21 : « ce sont » devant un groupe nominal singulier suivi de « qui », « que » ou d'une fin de
+  phrase → « c'est » ; abstention dès qu'une coordination ou une virgule suit. En l'essayant, un
+  faux positif latent de G9 est apparu sur une phrase correcte (« Ce sont mon frère et ma sœur qui
+  viennent » → « vient ») : l'antécédent coordonné de « qui » est désormais exclu. Mesure (propre
+  seul) : dev tp 229 → 230, aucun faux positif ; dev2 inchangé. Moteur version 12.

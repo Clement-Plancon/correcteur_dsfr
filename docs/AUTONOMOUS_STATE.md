@@ -20,7 +20,7 @@ restent des cibles de recherche, elles ne bloquent pas la stabilisation fonction
 ## Fait depuis l'orientation
 
 - **Moteur propre** : lexique Dicollecte (MPL-2.0) en SQLite, segmentation, étiqueteur
-  perceptron (UD French-GSD, exactitude 0,975), règles G1–G20 (dont accords à distance,
+  perceptron (UD French-GSD, exactitude 0,975), règles G1–G21 (dont accords à distance,
   participe avec avoir, adverbes de quantité, homophones structurels, coordination, pronominaux),
   politiques P7 et P8 des mots inconnus,
   classifieur de confusions C1 (seuils par mot calibrés sur échantillon réservé), style S1–S3.
