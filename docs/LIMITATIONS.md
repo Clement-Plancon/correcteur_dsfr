@@ -73,13 +73,17 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
   images vectorielles non lues ; le texte d'une image est signalé mais jamais corrigé
   dans l'image ; images des formats historiques (DOC, PPT…) non lues.
 - Word : graphiques, SmartArt et objets incorporés non analysés ; champs (sommaire,
-  numéros, dates) jamais modifiés ; une correction couvrant plusieurs mises en forme
+  numéros, dates) jamais modifiés (après correction d'un titre, Word propose de mettre
+  à jour le sommaire à l'ouverture ; LibreOffice ne le fait pas automatiquement) ; une correction couvrant plusieurs mises en forme
   prend celle du début du passage (avertissement), comme dans PowerPoint.
 - PowerPoint : graphiques, SmartArt, masques et dispositions analysés et corrigés
   (voir `docs/FORMAT_SUPPORT.md`) ; graphiques de type récent, catégories à plusieurs
   niveaux et objets incorporés autres que les classeurs de graphiques non analysés ;
-  le débordement d'une zone après correction est une **estimation** (police de mesure
-  générique).
+  le débordement d'une zone après correction est une **estimation** : chaque
+  paragraphe est mesuré avec une police libre aux métriques de sa police (Arial,
+  Helvetica, Times New Roman, Courier New, Calibri, Cambria) ; une autre police est
+  mesurée avec Liberation Sans, et l'interlignage, le crénage et les puces ne sont pas
+  modélisés.
 - Excel : seules les cellules de texte sont analysées ; chaque cellule est corrigée
   séparément, même si son texte figure dans d'autres cellules ; commentaires et notes
   analysés (la copie de compatibilité d'un commentaire en fil n'est corrigée que si

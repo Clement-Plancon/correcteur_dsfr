@@ -13,9 +13,14 @@ estimation des débordements après correction.
 - **Masques et dispositions** : zones de texte fixes (hors espaces réservés, dont le texte n'est
   qu'une invite jamais affichée) des modèles utilisés par la présentation.
 - **Débordement** : estimation du nombre de lignes avant et après correction, à partir de la
-  largeur de la zone, de ses marges et du corps du texte (police de mesure intégrée à Pillow,
-  aucune ressource externe). Une alerte n'est émise que si la correction ajoute des lignes et
-  que le texte dépasse alors la hauteur de la zone sans ajustement automatique.
+  largeur de la zone, de ses marges, du corps et de la police du texte. La police de chaque
+  paragraphe (explicite, héritée du modèle ou du thème de la présentation) est mesurée avec une
+  police **métriquement compatible** installée dans l'image (Liberation pour Arial, Helvetica,
+  Times New Roman et Courier New ; Carlito pour Calibri ; Caladea pour Cambria), en gras si le
+  texte l'est ; une police inconnue est mesurée avec Liberation Sans, et la police intégrée à
+  Pillow sert en dernier recours (aucune ressource externe). Une alerte n'est émise que si la
+  correction ajoute des lignes et que le texte dépasse alors la hauteur de la zone sans
+  ajustement automatique.
 """
 
 from __future__ import annotations
@@ -443,26 +448,56 @@ def _default_size(pkg: Package, part: str, sp: etree._Element, lvl: int) -> floa
     return 18.0
 
 
-_FONTS: dict[int, object] = {}
+_FONTS: dict[tuple[int, str, bool], object] = {}
+FONT_DIRS = ("/usr/share/fonts/truetype/liberation", "/usr/share/fonts/truetype/liberation2",
+             "/usr/share/fonts/truetype/crosextra")
+# Polices courantes → police libre aux mêmes métriques (chasse identique caractère par caractère).
+METRIC_FONTS = {
+    "arial": "LiberationSans", "helvetica": "LiberationSans", "liberation sans": "LiberationSans",
+    "arimo": "LiberationSans", "times new roman": "LiberationSerif", "times": "LiberationSerif",
+    "liberation serif": "LiberationSerif", "tinos": "LiberationSerif", "courier new": "LiberationMono",
+    "courier": "LiberationMono", "liberation mono": "LiberationMono", "cousine": "LiberationMono",
+    "calibri": "Carlito", "carlito": "Carlito", "cambria": "Caladea", "caladea": "Caladea",
+}
 
 
-def _font(size: float):
+def metric_font(face: str | None) -> str:
+    """Famille de mesure (fichier) pour une police nommée dans le document."""
+    return METRIC_FONTS.get((face or "").strip().lower(), "LiberationSans")
+
+
+def _font_file(family: str, bold: bool) -> str | None:
+    import os
+
+    name = f"{family}-{'Bold' if bold else 'Regular'}.ttf"
+    for d in FONT_DIRS:
+        path = os.path.join(d, name)
+        if os.path.isfile(path):
+            return path
+    return None
+
+
+def _font(size: float, face: str | None = None, bold: bool = False):
     from PIL import ImageFont
 
-    k = max(1, round(size))
+    family = metric_font(face) if face is not None else ""
+    k = (max(1, round(size)), family, bold)
     if k not in _FONTS:
-        _FONTS[k] = ImageFont.load_default(size=k)
+        path = _font_file(family, bold) if family else None
+        _FONTS[k] = ImageFont.truetype(path, size=k[0]) if path else ImageFont.load_default(size=k[0])
     return _FONTS[k]
 
 
-def _width(text: str, size: float) -> float:
-    return float(_font(size).getlength(text))
+def _width(text: str, size: float, face: str | None = None, bold: bool = False) -> float:
+    return float(_font(size, face, bold).getlength(text))
 
 
-def text_height(paras: list[tuple[str, float]], box: Box) -> float:
-    """Hauteur estimée (points) d'une suite de paragraphes (texte, corps) dans ``box``."""
+def text_height(paras: list[tuple], box: Box) -> float:
+    """Hauteur estimée (points) d'une suite de paragraphes (texte, corps[, police, gras]) dans ``box``."""
     total = 0.0
-    for text, size in paras:
+    for text, size, *rest in paras:
+        face = rest[0] if rest else None
+        bold = bool(rest[1]) if len(rest) > 1 else False
         lines = 0
         for chunk in text.split("\n"):
             if not box.wrap:
@@ -471,9 +506,9 @@ def text_height(paras: list[tuple[str, float]], box: Box) -> float:
             words = chunk.split(" ")
             cur = 0.0
             n = 1
-            space = _width(" ", size)
+            space = _width(" ", size, face, bold)
             for w in words:
-                ww = _width(w, size)
+                ww = _width(w, size, face, bold)
                 if cur and cur + space + ww > box.width:
                     n += 1
                     cur = ww
@@ -487,15 +522,97 @@ def text_height(paras: list[tuple[str, float]], box: Box) -> float:
     return total
 
 
-def shape_paragraphs(pkg: Package, part: str, sp: etree._Element) -> list[tuple[str, float]]:
-    """Texte et corps (estimé) de chaque paragraphe d'une forme."""
+def _theme_fonts(pkg: Package, part: str) -> dict[str, str]:
+    """Polices du thème (« +mj-lt » : titres, « +mn-lt » : corps) de la présentation."""
+    cur = part
+    master = part if "slideMaster" in part else None
+    for rel_type in ("slideLayout", "slideMaster"):
+        if master:
+            break
+        nxt = next((t for ty, t, ext in rels_by_id(pkg, cur).values() if ty == REL + rel_type and not ext), None)
+        if not nxt or not pkg.has(nxt):
+            break
+        cur = nxt
+        if rel_type == "slideMaster":
+            master = nxt
+    theme = next((t for ty, t, ext in rels_by_id(pkg, master).values() if ty == REL + "theme" and not ext),
+                 None) if master else None
+    out: dict[str, str] = {}
+    if theme and pkg.has(theme):
+        fs = pkg.xml(theme).getroot().find(f".//{q(A, 'fontScheme')}")
+        for key, tag in (("+mj-lt", "majorFont"), ("+mn-lt", "minorFont")):
+            lat = fs.find(f"{q(A, tag)}/{q(A, 'latin')}") if fs is not None else None
+            if lat is not None and lat.get("typeface"):
+                out[key] = lat.get("typeface")
+    return out
+
+
+def _default_font(pkg: Package, part: str, sp: etree._Element, lvl: int) -> tuple[str | None, bool]:
+    """Police et graisse par défaut d'un paragraphe : style de la forme, du modèle, puis du masque."""
+    tag = q(A, f"lvl{lvl + 1}pPr")
+    key = _ph_key(sp)
+    chain = [sp] + (_inherited(pkg, part, key) if key else [])
+    face, bold = None, None
+    for s in chain:
+        lst = s.find(f"{q(PNS, 'txBody')}/{q(A, 'lstStyle')}")
+        d = lst.find(f"{tag}/{q(A, 'defRPr')}") if lst is not None else None
+        if d is None:
+            continue
+        lat = d.find(q(A, "latin"))
+        if face is None and lat is not None and lat.get("typeface"):
+            face = lat.get("typeface")
+        if bold is None and d.get("b") is not None:
+            bold = d.get("b") in ("1", "true")
+    if face is None or bold is None:
+        master = None
+        cur = part
+        for rel_type in ("slideLayout", "slideMaster"):
+            nxt = next((t for ty, t, ext in rels_by_id(pkg, cur).values() if ty == REL + rel_type and not ext),
+                       None)
+            if not nxt or not pkg.has(nxt):
+                break
+            cur = nxt
+            if rel_type == "slideMaster":
+                master = nxt
+        if "slideMaster" in part:
+            master = part
+        styles = pkg.xml(master).getroot().find(q(PNS, "txStyles")) if master else None
+        name = "otherStyle" if key is None else ("titleStyle" if key[0] in ("title", "ctrTitle") else "bodyStyle")
+        st = styles.find(q(PNS, name)) if styles is not None else None
+        d = st.find(f"{tag}/{q(A, 'defRPr')}") if st is not None else None
+        if d is not None:
+            lat = d.find(q(A, "latin"))
+            if face is None and lat is not None and lat.get("typeface"):
+                face = lat.get("typeface")
+            if bold is None and d.get("b") is not None:
+                bold = d.get("b") in ("1", "true")
+    if face is None:
+        face = "+mj-lt" if key is not None and key[0] in ("title", "ctrTitle") else "+mn-lt"
+    return face, bool(bold)
+
+
+def shape_paragraphs(pkg: Package, part: str, sp: etree._Element) -> list[tuple[str, float, str | None, bool]]:
+    """Texte, corps, police et graisse (estimés) de chaque paragraphe d'une forme."""
     from .pptx_adapter import make_para
 
+    theme = _theme_fonts(pkg, part)
     out = []
     for p in sp.iter(q(A, "p")):
         ppr = p.find(q(A, "pPr"))
         lvl = int(ppr.get("lvl", "0")) if ppr is not None else 0
-        sizes = [int(r.get("sz")) / 100 for r in p.iter(q(A, "rPr"), q(A, "endParaRPr")) if r.get("sz")]
+        rprs = list(p.iter(q(A, "rPr"), q(A, "endParaRPr")))
+        sizes = [int(r.get("sz")) / 100 for r in rprs if r.get("sz")]
         size = max(sizes) if sizes else _default_size(pkg, part, sp, min(lvl, 8))
-        out.append((make_para(p).text, size))
+        face, bold = _default_font(pkg, part, sp, min(lvl, 8))
+        run_rprs = [r for r in p.iter(q(A, "rPr"))]
+        faces = [r.find(q(A, "latin")).get("typeface") for r in run_rprs
+                 if r.find(q(A, "latin")) is not None and r.find(q(A, "latin")).get("typeface")]
+        if faces:
+            face = faces[0]
+        bolds = [r.get("b") in ("1", "true") for r in run_rprs if r.get("b") is not None]
+        if bolds:
+            bold = any(bolds)
+        if face and face.startswith("+"):
+            face = theme.get(face[:3] + "-lt", theme.get(face))
+        out.append((make_para(p).text, size, face or "", bold))
     return out

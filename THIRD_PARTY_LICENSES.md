@@ -13,6 +13,7 @@ du fichier de verrouillage au moment de la rédaction).
 | Grammalecte | 2.3.0 | GPL-3.0-or-later (dictionnaire : MPL-2.0) | `grammalecte` | Exécuté dans un conteneur séparé et appelé uniquement par HTTP ; sources jointes au paquet hors ligne (`sources/`) |
 | `services/grammalecte/server.py` | — | GPL-3.0-or-later | `grammalecte` | Service HTTP sans état écrit pour ce projet |
 | Tesseract et `tesseract-ocr-fra` (paquets Debian) | 5.5 (Debian 13) | Apache-2.0 | `api` | Reconnaissance de caractères locale ; appelé en sous-processus |
+| Polices Liberation, Carlito et Caladea (`fonts-liberation`, `fonts-crosextra-carlito`, `fonts-crosextra-caladea`, paquets Debian) | Debian 13 | OFL-1.1 | `api` | Mesure du débordement des zones de texte PowerPoint (métriques d'Arial, Times New Roman, Courier New, Calibri, Cambria) ; non redistribuées hors de l'image |
 | llama.cpp (`llama-server`, sources de llama-cpp-python 0.3.38, empreinte vérifiée) | 0.3.38 | MIT | `ia` (facultatif) | Exécution locale d'un modèle de langue ; compilé sans accès réseau (`LLAMA_CURL=OFF`) |
 | LibreOffice (paquets Debian `*-nogui`) | 26.8 (Debian 13) | MPL-2.0 (composants tiers sous leurs licences, voir `/usr/share/doc` dans l'image) | `convertisseur` (facultatif) | Conversion des anciens formats ; sources publiées par Debian |
 

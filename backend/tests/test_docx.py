@@ -159,3 +159,31 @@ def test_espace_apres_numero_de_note_protegee(tmp_path):
     src = make_docx(tmp_path / "n.docx", extra={"word/footnotes.xml": notes})
     seg = next(s for s in A.extract(src).segments if s.group == "notes")
     assert seg.text == " Une note." and [0, 1] in seg.meta["protected"]
+
+
+def test_titre_corrige_et_sommaire_mis_a_jour_a_l_ouverture(tmp_path):
+    from correcteur.documents.docx_adapter import DocxAdapter
+
+    body = ('<w:p><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \\o "1-3" '
+            '</w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>Rapport anuel</w:t></w:r>'
+            '<w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>'
+            '<w:p><w:pPr><w:pStyle w:val="Heading1"/></w:pPr><w:r><w:t>Rapport anuel</w:t></w:r></w:p>')
+    src = make_docx(tmp_path / "s.docx", body)
+    ex = DocxAdapter().extract(src)
+    titre = next(s for s in ex.segments if s.kind == "titre")
+    out = tmp_path / "o.docx"
+    rep = DocxAdapter().apply(src, {titre.id: [Edit(8, 13, "annuel", "x")]}, out,
+                              {s.id: {"text": s.text, "meta": s.meta, "kind": s.kind} for s in ex.segments})
+    assert rep.applied == ["x"] and any(w.code == "sommaire" for w in rep.warnings)
+    settings = zipfile.ZipFile(out).read("word/settings.xml").decode()
+    assert '<w:updateFields w:val="true"/>' in settings and settings.index("trackRevisions") < settings.index(
+        "updateFields")
+    # Sans sommaire : réglages inchangés.
+    src2 = make_docx(tmp_path / "t.docx", body.split("</w:p>", 1)[1])
+    ex2 = DocxAdapter().extract(src2)
+    t2 = next(s for s in ex2.segments if s.kind == "titre")
+    rep2 = DocxAdapter().apply(src2, {t2.id: [Edit(8, 13, "annuel", "y")]}, tmp_path / "o2.docx",
+                               {s.id: {"text": s.text, "meta": s.meta} for s in ex2.segments})
+    assert not any(w.code == "sommaire" for w in rep2.warnings)
+    assert zipfile.ZipFile(src2).read("word/settings.xml") == zipfile.ZipFile(tmp_path / "o2.docx").read(
+        "word/settings.xml")

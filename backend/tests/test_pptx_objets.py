@@ -121,3 +121,68 @@ def test_rendu_apres_correction(tmp_path):
     for word in ("annuel", "dépenses", "Février", "Service des ressources", "confidentiel"):
         assert word in text, word
     assert "Févier" not in text and "Servise" not in text
+
+
+def test_polices_metriquement_compatibles():
+    from PIL import ImageFont
+
+    from correcteur.documents import pptx_objects as po
+
+    assert po.metric_font("Calibri") == "Carlito" and po.metric_font("Times New Roman") == "LiberationSerif"
+    assert po.metric_font("Police inconnue") == "LiberationSans"
+    carlito = po._font_file("Carlito", False)
+    assert carlito and po._font_file("LiberationSans", True)  # polices installées (image de l'API)
+    texte = "Les dépenses de fonctionnement ont progressé."
+    # Mesure avec la police libre aux mêmes métriques que Calibri ; Calibri est plus étroite qu'Arial.
+    assert po._width(texte, 18, "Calibri") == ImageFont.truetype(carlito, 18).getlength(texte)
+    assert po._width(texte, 18, "Calibri") < po._width(texte, 18, "Arial") < po._width(texte, 18, "Arial", True)
+
+
+def test_police_des_paragraphes_resolue_par_le_theme():
+    import zipfile as zf
+
+    from correcteur.documents import pptx_objects as po
+    from correcteur.documents.package import Package
+
+    with zf.ZipFile(SRC) as z:
+        theme = z.read("ppt/theme/theme1.xml").decode()
+    with Package(SRC) as pkg:
+        root = pkg.xml("ppt/slides/slide1.xml").getroot()
+        paras = [para for sp in root.iter(po.q(po.PNS, "sp")) for para in po.shape_paragraphs(pkg, "ppt/slides/slide1.xml", sp)]
+    faces = {face for _, _, face, _ in paras}
+    # Polices « +mj-lt » / « +mn-lt » remplacées par celles du thème.
+    assert faces and not any(f.startswith("+") for f in faces)
+    assert all(f in theme for f in faces if f)
+
+
+def test_commentaires_de_relecture(tmp_path):
+    rels_old = b'Target="../charts/chart1.xml"/>'
+    rels_new = (b'Target="../charts/chart1.xml"/><Relationship Id="rId8" '
+                b'Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments" '
+                b'Target="../comments/comment1.xml"/><Relationship Id="rId9" '
+                b'Type="http://schemas.microsoft.com/office/2018/10/relationships/comments" '
+                b'Target="../comments/modernComment_1.xml"/>')
+    legacy = ('<?xml version="1.0" encoding="UTF-8"?><p:cmLst xmlns:p="http://schemas.openxmlformats.org/'
+              'presentationml/2006/main"><p:cm authorId="0" idx="1"><p:pos x="10" y="10"/>'
+              '<p:text>Revoir le chifre.</p:text></p:cm></p:cmLst>')
+    modern = ('<?xml version="1.0" encoding="UTF-8"?><p188:cmLst xmlns:a="http://schemas.openxmlformats.org/'
+              'drawingml/2006/main" xmlns:p188="http://schemas.microsoft.com/office/powerpoint/2018/8/main">'
+              '<p188:cm id="{1}" authorId="{2}"><p188:txBody><a:bodyPr/><a:p><a:r><a:t>Titre a revoir</a:t>'
+              '</a:r></a:p></p188:txBody><p188:replyLst><p188:reply id="{3}" authorId="{2}"><p188:txBody>'
+              '<a:bodyPr/><a:p><a:r><a:t>Daccord.</a:t></a:r></a:p></p188:txBody></p188:reply></p188:replyLst>'
+              '</p188:cm></p188:cmLst>')
+    src = _rewrite(SRC, tmp_path / "s.pptx", "ppt/slides/_rels/slide1.xml.rels", rels_old, rels_new)
+    with zipfile.ZipFile(src, "a") as z:
+        z.writestr("ppt/comments/comment1.xml", legacy)
+        z.writestr("ppt/comments/modernComment_1.xml", modern)
+    ex = A.extract(src)
+    com = [(s.text, s.label, s.kind) for s in ex.segments if s.label.startswith("Commentaire")]
+    assert sorted(com) == [("Daccord.", "Commentaire, diapositive 1", "note"),
+                           ("Revoir le chifre.", "Commentaire, diapositive 1", "note"),
+                           ("Titre a revoir", "Commentaire, diapositive 1", "note")]
+    assert "commentaires de relecture" not in ex.not_analyzed
+    _, rep = _apply(src, [("chifre", "chiffre"), ("Daccord", "D’accord")], tmp_path / "o.pptx")
+    assert sorted(rep.applied) == ["Daccord", "chifre"]
+    with zipfile.ZipFile(tmp_path / "o.pptx") as z:
+        assert "<p:text>Revoir le chiffre.</p:text>" in z.read("ppt/comments/comment1.xml").decode()
+        assert "<a:t>D’accord.</a:t>" in z.read("ppt/comments/modernComment_1.xml").decode()

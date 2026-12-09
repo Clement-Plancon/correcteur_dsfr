@@ -37,6 +37,7 @@ PNS = "http://schemas.openxmlformats.org/presentationml/2006/main"
 RNS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 OFFICE_DOC = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"
 REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
+MODERN_COMMENTS = "http://schemas.microsoft.com/office/2018/10/relationships/comments"
 
 
 def a(tag: str) -> str:
@@ -124,7 +125,7 @@ def _shape_info(p: etree._Element) -> tuple[str, str, bool]:
 class Target:
     """Ce qu'un segment désigne dans le paquet."""
 
-    kind: str  # para | label | smart
+    kind: str  # para | label | smart | plain (texte brut d'un commentaire classique)
     part: str
     element: etree._Element | None = None  # paragraphe a:p
     label: po.ChartLabel | None = None
@@ -148,7 +149,8 @@ class PptxAdapter(Adapter):
         ("SmartArt : texte corrigé dans les données et dans le dessin affiché ; masques et dispositions : seules "
          "les zones de texte fixes sont analysées (les invites des espaces réservés ne s’affichent pas)."),
         "Les champs (numéro de diapositive, date) ne sont pas modifiés.",
-        "Le débordement d’une zone de texte après correction est estimé (police de mesure générique) et signalé.",
+        ("Le débordement d’une zone de texte après correction est estimé (polices aux métriques de celles du "
+         "document) et signalé."),
     )
 
     def detect(self, path: Path, head: bytes) -> bool:  # pragma: no cover
@@ -238,6 +240,24 @@ class PptxAdapter(Adapter):
                     return f"Notes de l’orateur, diapositive {n}", "note"
 
                 add_paras(notes, n, group, glabel, notes_label)
+            # Commentaires de relecture : modernes (paragraphes DrawingML, réponses comprises) et classiques.
+            for ty, tgt_part, ext in po.rels_by_id(pkg, slide).values():
+                if ext or not pkg.has(tgt_part):
+                    continue
+                if ty == MODERN_COMMENTS:
+                    add_paras(tgt_part, n, group, glabel,
+                              lambda p, n=n: (f"Commentaire, diapositive {n}", "note"))
+                elif ty == REL + "comments":
+                    for k, cm in enumerate(pkg.xml(tgt_part).getroot().iter(p_("cm"))):
+                        el = cm.find(p_("text"))
+                        if el is None or not (el.text or "").strip():
+                            continue
+                        sid = f"{tgt_part}#cm{k}"
+                        targets[sid] = Target("plain", tgt_part, el)
+                        segs.append(Segment(
+                            id=sid, text=el.text, label=f"Commentaire, diapositive {n}", group=group,
+                            group_label=glabel, kind="note", page=n,
+                            meta={"part": tgt_part, "comment": k, "protected": []}))
         for part in po.templates(pkg, [s for _, s, _ in slides]):
             name = po.template_name(pkg, part)
             add_paras(part, None, "modeles", "Masques et dispositions",
@@ -263,8 +283,6 @@ class PptxAdapter(Adapter):
             not_analyzed.append("objets incorporés")
         if any(n.startswith("ppt/media/") for n in names):
             not_analyzed.append("texte éventuellement présent dans les images et vidéos")
-        if any(n.startswith("ppt/comments") for n in names):
-            not_analyzed.append("commentaires de relecture")
         not_analyzed.append("texte d’invite des espaces réservés des modèles (jamais affiché)")
         hidden = [n for n, _, h in slide_list(pkg) if h]
         if hidden:
@@ -302,6 +320,14 @@ class PptxAdapter(Adapter):
                     rep.skipped += bad
                     if tgt.kind == "label":
                         self._apply_label(pkg, tgt, seg, kept, books, modified, rep)
+                        continue
+                    if tgt.kind == "plain":
+                        new, applied, skipped = apply_edits_to_string(seg.text, kept)
+                        rep.skipped += skipped
+                        if applied:
+                            tgt.element.text = new
+                            rep.applied += applied
+                            modified[tgt.part] = pkg.xml(tgt.part)
                         continue
                     para = make_para(tgt.element)
                     twin = None

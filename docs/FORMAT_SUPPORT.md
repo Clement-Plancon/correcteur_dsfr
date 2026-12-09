@@ -69,7 +69,7 @@ L'interface propose, pour les documents, trois vues des signalements :
 | Markdown (`.md`, `.markdown`) | Oui, hors code, en-tête YAML et HTML brut | Oui | Pris en charge |
 | CSV (`.csv`, `.tsv`) | Cellules textuelles uniquement | Oui, guillemets respectés | Pris en charge |
 | Word (`.docx`) | Corps, tableaux, en-têtes et pieds de page, notes, commentaires, zones de texte | Oui | **Pris en charge, avec limites** |
-| PowerPoint (`.pptx`) | Diapositives (y compris masquées), tableaux, notes de l'orateur | Oui | **Pris en charge, avec limites** |
+| PowerPoint (`.pptx`) | Diapositives (y compris masquées), tableaux, notes de l'orateur, commentaires | Oui | **Pris en charge, avec limites** |
 | Word/PowerPoint avec macros (`.docm`, `.pptm`) | — | — | Refusé par sécurité |
 | Excel (`.xlsx`) | Cellules de texte (jamais formules, nombres, dates, codes), commentaires et notes | Oui | **Pris en charge, avec limites** |
 | Excel avec macros (`.xlsm`) | — | — | Refusé par sécurité |
@@ -95,6 +95,9 @@ Analysé :
 
 Jamais modifié (protégé) :
 - résultats de champs : sommaire, numéros de page, références croisées, dates ;
+  lorsqu'un titre est corrigé dans un document qui contient un sommaire (champ
+  TOC), le fichier corrigé demande au traitement de texte de mettre à jour les
+  champs à l'ouverture (`w:updateFields`, signalé) ;
 - tabulations, sauts de ligne, traits d'union insécables, symboles ;
 - numéros d'appel de notes et l'espace qui les suit ;
 - texte supprimé en suivi des modifications (non analysé).
@@ -135,23 +138,29 @@ Analysé :
   si le dessin n'affiche pas ce texte, la correction n'est pas appliquée ;
 - **masques et dispositions** utilisés : zones de texte fixes (mentions, pieds de page
   rédigés), regroupées sous « Masques et dispositions » ;
-- notes de l'orateur (hors numéro de diapositive, en-tête, pied de page et date).
+- notes de l'orateur (hors numéro de diapositive, en-tête, pied de page et date) ;
+- commentaires de relecture de chaque diapositive : commentaires modernes (avec leurs
+  réponses) et commentaires classiques, étiquetés « Commentaire, diapositive n ».
 
 Jamais modifié (protégé) : champs (numéro de diapositive, date), sauts de ligne.
 
 Non analysé (signalé) : texte d'invite des espaces réservés des modèles (« Cliquez
 pour modifier… », jamais affiché), graphiques de type récent (`chartEx` : cascade,
 compartimentage…), graphiques ou SmartArt placés hors des diapositives, objets
-incorporés autres que les classeurs de graphiques, commentaires de relecture, vidéos.
+incorporés autres que les classeurs de graphiques, vidéos.
 Texte des images : lu par OCR et signalé en lecture seule.
 
 Débordement : après correction, la hauteur du texte de chaque zone modifiée est
-estimée (largeur et marges de la zone, corps du texte hérité du modèle, police de
-mesure générique). Une alerte « débordement » indique la diapositive et la zone
-lorsque la correction ajoute des lignes et que le texte dépasse alors une zone de
-taille fixe ; pour une zone à ajustement automatique, l'information précise que
-PowerPoint réduira le texte. Il s'agit d'une **estimation** : les polices réelles
-peuvent différer.
+estimée (largeur et marges de la zone, corps et police du texte, hérités du modèle
+ou du thème). Chaque paragraphe est mesuré avec une police libre aux **mêmes
+métriques** que sa police (Liberation pour Arial, Helvetica, Times New Roman et
+Courier New ; Carlito pour Calibri ; Caladea pour Cambria ; en gras si le texte
+l'est), installée dans l'image ; une autre police est mesurée avec Liberation Sans.
+Une alerte « débordement » indique la diapositive et la zone lorsque la correction
+ajoute des lignes et que le texte dépasse alors une zone de taille fixe ; pour une
+zone à ajustement automatique, l'information précise que PowerPoint réduira le
+texte. Il s'agit d'une **estimation** : interlignage, crénage, puces et polices non
+couvertes peuvent faire différer le rendu.
 
 Limites :
 - même règle de mise en forme que pour Word lorsqu'une correction couvre plusieurs

@@ -104,6 +104,15 @@ def _owned_iter(p: etree._Element):
         stack.append(iter(el))
 
 
+# Éléments de w:settings placés après w:updateFields (ordre imposé par le schéma).
+AFTER_UPDATE_FIELDS = frozenset({"hdrShapeDefaults", "footnotePr", "endnotePr", "compat", "docVars", "rsids", "mathPr",
+                        "attachedSchema", "themeFontLang", "clrSchemeMapping", "doNotIncludeSubdocsInStats",
+                        "doNotAutoCompressPictures", "forceUpgrade", "captions", "readModeInkLockDown",
+                        "smartTagType", "schemaLibrary", "shapeDefaults", "doNotEmbedSmartTags",
+                        "decimalSymbol", "listSeparator"})
+
+
+
 def build_pieces(p: etree._Element) -> list[Piece]:
     pieces: list[Piece] = []
     pos = 0
@@ -330,6 +339,12 @@ class DocxAdapter(Adapter):
                     if res.warning:
                         fmt_warn += 1
                 modified[seg.meta["part"]] = pkg.xml(seg.meta["part"])
+            titres = [sid for sid in edits if current.get(sid) is not None and current[sid].kind == "titre"]
+            if any(e.suggestion_id in set(rep.applied) for sid in titres for e in edits[sid]) and \
+                    self._request_field_update(pkg, modified):
+                rep.warnings.append(Warning_("sommaire", "Un titre a été corrigé et le document contient un sommaire "
+                                             "(table des matières) : le traitement de texte proposera de mettre à "
+                                             "jour les champs à l’ouverture du fichier.", "information"))
             if suivi and rep.applied:
                 rep.warnings.append(Warning_("suivi", f"{len(rep.applied)} correction(s) enregistrée(s) comme "
                                              f"modifications suivies au nom de « {rev.auteur} » : à accepter ou "
@@ -341,6 +356,31 @@ class DocxAdapter(Adapter):
             pkg.write(out, modified)
         rep.output_name = path.name
         return rep
+
+    def _request_field_update(self, pkg: Package, modified: dict) -> bool:
+        """Demande la mise à jour des champs à l'ouverture si le document contient un sommaire (champ TOC)."""
+        main = text_parts(pkg)[0][0]
+        root = pkg.xml(main).getroot()
+        has_toc = any(re.match(r"\s*TOC\b", t.text or "") for t in root.iter(w("instrText"))) or \
+            any(re.match(r"\s*TOC\b", f.get(w("instr"), "")) for f in root.iter(FLDSIMPLE))
+        if not has_toc or not pkg.has("word/settings.xml"):
+            return False
+        tree = pkg.xml("word/settings.xml")
+        st = tree.getroot()
+        uf = st.find(w("updateFields"))
+        if uf is not None:
+            uf.set(w("val"), "true")
+        else:
+            uf = etree.Element(w("updateFields"))
+            uf.set(w("val"), "true")
+            nxt = next((c for c in st if isinstance(c.tag, str) and (
+                etree.QName(c).localname in AFTER_UPDATE_FIELDS or etree.QName(c).namespace != W)), None)
+            if nxt is not None:
+                nxt.addprevious(uf)
+            else:
+                st.append(uf)
+        modified["word/settings.xml"] = tree
+        return True
 
     def verify(self, out: Path) -> None:
         with Package(out) as pkg:
