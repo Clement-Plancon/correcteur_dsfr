@@ -96,30 +96,33 @@ précision 0,95 / rappel 0,90 sont des cibles de recherche, suivies et publiées
   syntaxique, modèles non génératifs, classement contextuel), fiabilité par règle et par moteur,
   niveaux de confiance calibrés, protocole d'évaluation enrichi (nouveau test indépendant)
 - ⏸ IA locale : vérification ciblée, documents importés (module expérimental ; hors priorité, ADR 0018)
-- 🔶 Style : rouvert en phase 10
-- 🔶 Documents (volume mesuré ; reste reporté, aucune nouvelle fonction) : modifications suivies DOCX, débordements PPTX par polices réelles, grande
-  grille Excel, OpenDocument, EPUB, EML, PDF ; fidélité sur documents volumineux
+- ✅ Style : règles déterministes facultatives (phase 10)
+- ✅ Documents (2026-12-09) : modifications suivies DOCX ; débordements PPTX mesurés avec des polices
+  métriquement compatibles ; grille Excel parcourue par pages ; commentaires XLSX, PPTX et
+  OpenDocument analysés et corrigés ; tables des matières EPUB et ODT synchronisées, sommaire Word
+  mis à jour à l'ouverture ; métadonnées EPUB ; limites restantes dans `docs/LIMITATIONS.md`
 - 🔶 Revue UX/UI et accessibilité (contrôles automatisés, `docs/ACCESSIBILITE.md` ; audit humain à faire) ; ⏸ authentification (révocation, préférences synchronisées)
 - 🔶 Sécurité (témoins réseau, documents piégés ; Debian 13 réel à vérifier), performances (4 vCPU mesuré)
 - 🔶 Profils de déploiement, licences et publication (arbitrage P3), audit final et `docs/RELEASE_REPORT_1.0.0.md` (validation réussie le 2026-12-08)
 
 ## Phase 10 — Moteur linguistique propre et produit complet sans IA générative (ADR 0018)
-- ⬜ Protocole : corpus `test2` d'erreurs grammaticales réelles relu et figé avant le
-  développement ; intervalles de confiance par rééchantillonnage ; mesure par source
+- ✅ Protocole : corpus `test2` d'erreurs grammaticales réelles relu et figé avant le
+  développement ; intervalles de confiance par rééchantillonnage ; mesure par source ; gains
+  confirmés sur `test` et `test2` après gel des optimisations (`docs/BENCHMARKS.md`, critère M3)
 - ✅ Lexique morphologique libre (Grammalecte / Dicollecte 7.7, MPL-2.0), base SQLite
 - ✅ Segmentation et désambiguïsation grammaticale (étiqueteur perceptron contraint par le lexique)
-- 🔶 Règles d'accord (groupe nominal, sujet-verbe, participes), homophones, infinitif / participe
-  (règles G1–G22 en service : accords à distance, participe avec avoir et COD antéposé, adverbes de
-  quantité, coordination avec un pronom, pronominaux, sujets inversés, « tout » adverbe, « ce
-  sont » ; reste notamment le participe après « l' », qui demande le genre de l'antécédent)
+- ✅ Règles d'accord (groupe nominal, sujet-verbe, participes), homophones, infinitif / participe,
+  subjonctif, impératif et locutions (règles G1–G25 figées le 2026-12-09 ; limite connue : le
+  participe après « l' », qui demande le genre de l'antécédent, voir `docs/LIMITATIONS.md`)
 - ✅ Classifieurs de confusion contextuels sans modèle génératif, avec abstention
-- 🔶 Réduction des faux positifs : politique P8 (indices de contexte des mots inconnus : noms
-  propres répétés ou précédés d'un prénom, langue citée, nom scientifique) ; arbitrage entre
-  sources par fiabilité mesurée à poursuivre
+- ✅ Réduction des faux positifs et arbitrage entre les trois moteurs : politiques P1–P9 (P8 :
+  indices de contexte des mots inconnus ; P9 : cascades du moteur propre), fusion normalisée des
+  apostrophes et espaces ; test : précision 0,894, rappel 0,851 (configuration livrée)
 - ✅ Règles stylistiques déterministes facultatives (répétitions, pléonasmes, phrases longues,
   voix passive, jargon administratif)
-- 🔶 Dictionnaires administratifs, scientifiques et techniques enrichis (administratif 219,
-  informatique 175, juridique 58, scientifique 64 entrées ; à poursuivre sur retours d'usage)
+- ✅ Dictionnaires administratifs, scientifiques et techniques enrichis (administratif 219,
+  informatique 175, juridique 58, scientifique 64 entrées ; enrichissement continu sur retours
+  d'usage)
 - ✅ Documents : export DOCX en modifications suivies
 - ✅ Documents : amélioration du traitement PDF (cellules et colonnes séparées, césures tranchées
   par le lexique)

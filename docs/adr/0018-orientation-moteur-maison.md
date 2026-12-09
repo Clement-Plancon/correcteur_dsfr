@@ -51,3 +51,18 @@ Le mainteneur a clarifié l'objectif :
   d'étiquetage dérive d'un corpus arboré dont la licence est indiquée à côté du fichier.
 - Les fonctions reportées par la consigne du 2026-12-08 (modifications suivies DOCX, style,
   préférences synchronisées, sessions) sont rouvertes.
+
+## Résultats (2026-12-09, après gel des optimisations)
+
+Mesures uniques sur les corpus de test, relevées dans `evaluation/results/test.json` et
+`evaluation/results/test2.json` (détail et intervalles de confiance dans `docs/BENCHMARKS.md`) :
+
+- moteur propre seul : précision 0,946 sur `test` et 0,900 sur `test2` (rappel 0,206 et 0,181) ;
+- produit livré (LanguageTool, Grammalecte, moteur propre, politique P1–P9) contre la même
+  configuration sans le moteur propre : `test` +17 vrais positifs pour +1 faux positif (précision
+  0,894, rappel 0,851) ; `test2` +14 vrais positifs pour +6 faux positifs (précision 0,755, rappel
+  0,748) ;
+- coût (critère M5) : démarrage 0,361 s, 105 355 caractères/s, 77,7 Mo, sur 4 cœurs sans GPU
+  (`evaluation/results/moteur_propre_cout.json`).
+
+La cible de recherche 0,95 / 0,90 n'est pas atteinte ; elle reste suivie (`ROADMAP.md`).

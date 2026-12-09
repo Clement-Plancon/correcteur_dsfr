@@ -572,3 +572,23 @@
   « mises à jour indépendantes ») cherché dans tout le lexique ; G7 « liste de révocation »
   (« liste » n'est plus une quantité). Résultat : 0 signalement ; dev et dev2 inchangés (propre
   dev tp 231, dev2 tp 160). Moteur version 14.
+
+## 2026-12-09 (suite) — Gel du moteur propre, mesures finales, documents
+
+- Moteur propre : G23 (homophones grammaticaux), G24 (subjonctif), G25 (impératif, locutions),
+  G16 « et » pour « est » ; politique P9 et normalisation de la fusion. Optimisations figées sur
+  dev / dev2, puis mesure unique de `test` et `test2` (résultats archivés et régénérés) :
+  test complet P 0,894 / R 0,851 (+17 VP, +1 FP par le moteur propre), test2 0,755 / 0,748
+  (+14 VP, +6 FP). Coût M5 : 0,361 s au démarrage, 105 355 caractères/s, 77,7 Mo.
+- Documents : commentaires XLSX (notes, fils), PPTX et ODF ; EPUB (métadonnées, nav et NCX
+  synchronisés) ; table des matières ODT synchronisée ; `w:updateFields` pour le sommaire Word ;
+  débordement PPTX mesuré avec Liberation / Carlito / Caladea (ajoutées à l'image de l'API) ;
+  grille Excel par pages (test de bout en bout sur une feuille de 700 lignes et 78 colonnes).
+  Le test de rendu ODT écarte désormais les titres, dont la correction modifie aussi la table
+  des matières (deuxième zone, vérifiée dans `test_odf`).
+- Sources (P3) : identification des archives Java par SHA-1 ; les dictionnaires sans
+  `-sources.jar` sont joints tels quels (archives de données sans code compilé). Les modules
+  `languagetool-standalone`, `-commandline` et `-tools` n'ont pas de `-sources.jar` ; leur
+  archive amont (étiquette v6.6 sur GitHub) est refusée ici par le mandataire (HTTP 403, deux
+  essais) : à joindre sur le poste de publication.
+

@@ -9,6 +9,23 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- Moteur propre figé (2026-12-09) : homophones grammaticaux (ou/où, c'est/s'est, mais/mes,
+  accord de « quel »), subjonctif après les locutions et adjectifs qui l'exigent, impératif des
+  verbes du premier groupe, locutions figées (G23–G25) ; politique P9 (cascades du moteur propre)
+  et fusion insensible aux variantes d'apostrophe et d'espace. Gain confirmé sur `test` et
+  `test2` (critère M3).
+- Documents : commentaires analysés et corrigés dans Excel (notes et commentaires en fil, copie
+  de compatibilité synchronisée), PowerPoint (commentaires modernes et classiques) et
+  OpenDocument ; titre et description des EPUB ; titres corrigés reportés dans la table des
+  matières EPUB (nav, NCX) et ODT ; sommaire Word mis à jour à l'ouverture après correction d'un
+  titre.
+- Débordement PowerPoint mesuré avec des polices libres métriquement compatibles (Liberation,
+  Carlito, Caladea, installées dans l'image de l'API).
+- Grille des classeurs parcourue par pages (500 lignes × 60 colonnes), qui suit la suggestion
+  sélectionnée ; jusqu'à 100 000 valeurs par classeur.
+- Paquet des sources : archives de dictionnaires sans code jointes telles quelles, archives
+  amont des modules LanguageTool sans `-sources.jar`, nouvelles tentatives sur limitation de
+  débit.
 - Contrôle des fausses alertes sur texte correct (`evaluation/texte_correct.py`, documentation du
   dépôt comme texte témoin).
 - Accords : « ce qui » + verbe au singulier, adjectif après un adverbe d'intensité, nom après un

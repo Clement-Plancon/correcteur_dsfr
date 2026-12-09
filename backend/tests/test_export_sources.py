@@ -68,3 +68,36 @@ def test_limitation_de_debit_reessayee(es, monkeypatch):
 
     monkeypatch.setattr(es.urllib.request, "urlopen", urlopen)
     assert es._get("https://repo1.maven.org/x") == b"ok" and len(appels) == 3
+
+
+def _jar(names):
+    import zipfile
+
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        for n in names:
+            z.writestr(n, b"x")
+    return buf.getvalue()
+
+
+@pytest.mark.parametrize(("noms", "etat"), [(["org/x/fr.dict", "org/x/fr.info"], "joint"),
+                                            (["org/x/Code.class"], "manquant")])
+def test_archive_de_donnees_jointe_telle_quelle(es, tmp_path, monkeypatch, noms, etat):
+    jar = _jar(noms)
+
+    def get(url, essais=6):
+        if url.endswith("-0.7.jar"):
+            return jar
+        if url.endswith("-0.7.jar.sha1"):
+            return hashlib.sha1(jar).hexdigest().encode()
+        raise _404(url)
+
+    monkeypatch.setattr(es, "_get", get)
+    man = es.Manifeste(tmp_path)
+    es._maven_source(man, "org.languagetool", "french-pos-dict", "0.7", "LGPL-2.1-or-later")
+    (e,) = man.entrees
+    assert e["etat"] == etat
+    if etat == "joint":
+        assert "sans code compilé" in e["note"] and e["fichiers"][0]["sha256"] == hashlib.sha256(jar).hexdigest()
+    else:
+        assert not (tmp_path / "maven" / "org.languagetool" / "french-pos-dict-0.7.jar").exists()

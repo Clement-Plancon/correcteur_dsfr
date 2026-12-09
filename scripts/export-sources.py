@@ -87,6 +87,29 @@ def _source_amont(g: str, a: str, v: str) -> tuple[str, str] | None:
 SANS_CODE = {("com.google.guava", "listenablefuture", "9999.0-empty-to-avoid-conflict-with-guava")}
 
 
+def _jar_donnees(man, g: str, a: str, v: str, licence: str) -> bool:
+    """Archive de données sans code compilé (dictionnaires) : l'archive publiée est sa propre forme
+    source ; elle est jointe telle quelle (empreinte SHA-1 du dépôt vérifiée). Faux si elle contient du code."""
+    import io
+    import zipfile
+
+    nom = f"{a}-{v}.jar"
+    url = f"{MAVEN}/{g.replace('.', '/')}/{a}/{v}/{nom}"
+    dest = man.sortie / "maven" / g / nom
+    try:
+        sha1 = _get(url + ".sha1").decode().split()[0].strip()
+        h = _telecharger(url, dest, "sha1", sha1)
+        with zipfile.ZipFile(io.BytesIO(dest.read_bytes())) as z:
+            if any(n.endswith(".class") for n in z.namelist()):
+                dest.unlink()
+                return False
+    except Exception:  # noqa: BLE001 - l'absence reste consignée par l'appelant
+        return False
+    man.ajouter("maven", f"{g}:{a}", v, licence, "joint", [(dest, h)],
+                "pas de -sources.jar : archive de données sans code compilé, jointe telle quelle (sa forme source)")
+    return True
+
+
 def _maven_source(man, g: str, a: str, v: str, licence: str, note: str = "") -> None:
     if (g, a, v) in SANS_CODE:
         man.ajouter("maven", f"{g}:{a}", v, licence, "sans objet", note="archive vide, sans code")
@@ -100,6 +123,8 @@ def _maven_source(man, g: str, a: str, v: str, licence: str, note: str = "") -> 
         return
     except urllib.error.HTTPError as exc:
         erreur: Exception = exc
+        if exc.code == 404 and _source_amont(g, a, v) is None and _jar_donnees(man, g, a, v, licence):
+            return
         if exc.code != 404 or (amont := _source_amont(g, a, v)) is None:
             man.ajouter("maven", f"{g}:{a}", v, licence, "manquant", note=f"{type(exc).__name__}: {exc}"[:160])
             return

@@ -19,46 +19,52 @@ restent des cibles de recherche, elles ne bloquent pas la stabilisation fonction
 
 ## Fait depuis l'orientation
 
-- **Moteur propre** : lexique Dicollecte (MPL-2.0) en SQLite, segmentation, étiqueteur
-  perceptron (UD French-GSD, exactitude 0,975), règles G1–G22 (dont accords à distance,
-  participe avec avoir, adverbes de quantité, homophones structurels, coordination, pronominaux),
-  politiques P7 et P8 des mots inconnus,
-  classifieur de confusions C1 (seuils par mot calibrés sur échantillon réservé), style S1–S3.
-  Troisième source de la fusion, actif par défaut ; sans GPU, 0,6 à 1,4 ms par texte.
-- **Fonctions rouvertes** : F5 style ✅, F6 export Word en modifications suivies ✅, F7 sessions
-  révocables et préférences synchronisées ✅, F8 PDF (césures tranchées par le lexique, cellules et colonnes séparées) ✅.
-- **Dictionnaires** enrichis (+319 termes), contrôle automatique.
-- **Licences** : paquet séparé des sources correspondantes (`scripts/export-sources.py`), étape
-  obligatoire de `validate.sh --release`, obligations par licence (`docs/SOURCES_COPYLEFT.md`).
+- **Moteur propre figé le 2026-12-09** : lexique Dicollecte (MPL-2.0) en SQLite, segmentation,
+  étiqueteur perceptron (UD French-GSD, exactitude 0,975), règles G1–G25 (accords à distance,
+  participe avec avoir, sujets inversés, homophones grammaticaux, subjonctif, impératif,
+  locutions), politiques P1–P9, classifieur de confusions C1 avec abstention, style S1–S3.
+  Troisième source de la fusion, actif par défaut, sans GPU.
+- **Mesure unique après gel** (critères M1–M5 cochés, `docs/RELEASE_CRITERIA.md`) : voir le
+  tableau ci-dessous et `docs/BENCHMARKS.md`.
+- **Fonctions** : F5 style, F6 Word en modifications suivies, F7 sessions et préférences, F8 PDF ;
+  documents : commentaires XLSX, PPTX et ODF, EPUB (métadonnées, nav et NCX), table des matières
+  ODT, sommaire Word mis à jour à l'ouverture, débordement PPTX par polices métriquement
+  compatibles, grille Excel par pages.
+- **Licences (P3)** : paquet séparé des sources (`scripts/export-sources.py`, étape obligatoire
+  de `validate.sh --release`) ; archives Java identifiées par SHA-1, dictionnaires sans code
+  joints tels quels.
 
-## Résultats (dev et dev2 seulement ; test et test2 pas encore mesurés)
+## Résultats (mesure unique du 2026-12-09, configuration livrée « complète »)
 
-Source : `evaluation/results/dev.json`, `dev2-moteur-propre.json` (mesures du 2026-12-09, soir).
+Sources : `evaluation/results/{dev,dev2,test,test2}.json`.
 
-| Corpus | Configuration | P | R | F1 | FP | FN |
-|---|---|---|---|---|---|---|
-| dev | retenue (LT + GL + politique) | 0,918 | 0,884 | 0,901 | 69 | 102 |
-| dev | complète (+ moteur propre) | 0,927 | 0,920 | 0,923 | 64 | 70 |
-| dev | moteur propre seul | 1,000 | 0,259 | 0,411 | 0 | 651 |
-| dev2 | retenue | 0,719 | 0,644 | 0,679 | 161 | 227 |
-| dev2 | complète | 0,739 | 0,688 | 0,713 | 155 | 199 |
-| dev2 | moteur propre seul | 0,994 | 0,248 | 0,397 | 1 | 480 |
+| Corpus | P | R | F0,5 | FP |
+|---|---|---|---|---|
+| dev | 0,937 | 0,933 | 0,936 | 55 |
+| dev2 | 0,743 | 0,696 | — | 154 |
+| test | 0,894 | 0,851 | 0,885 | 111 |
+| test2 | 0,755 | 0,748 | 0,754 | 241 |
+
+Apport du moteur propre (complète contre LT + GL + politique) : test +17 VP / +1 FP, test2 +14 VP
+/ +6 FP. Cible de recherche 0,95 / 0,90 non atteinte.
 
 ## Prochaine tâche exacte
 
-1. Pousser la branche après `validate.sh --full` (démon Docker à relancer après un redémarrage
-   du conteneur de travail ; ne rien committer pendant un push, le hook le refuse désormais).
-2. Moteur propre : participe après « l' » (genre de l'antécédent) ; faux positifs de dev2 restants
-   (mots inconnus en minuscules, typographie des unités), mesurés sur dev / dev2 uniquement.
-3. Fin du développement du moteur : mesure unique de test2 et test (critère M3), puis mise à jour
-   de `BENCHMARKS.md`, de l'ADR 0018 et de la référence `test.json`.
+1. Validation `--full` (hook de push) puis `--release` sur la version finale ; rapport
+   `docs/RELEASE_REPORT_1.0.0.md`.
+2. P3 : joindre sur le poste de publication l'archive amont v6.6 de LanguageTool (modules
+   `languagetool-standalone`, `-commandline`, `-tools`, sans `-sources.jar` sur Maven Central),
+   refusée ici par le mandataire (HTTP 403) ; relancer `scripts/export-sources.py`, qui reprend
+   sans retélécharger.
+3. Après publication : participe après « l' » (genre de l'antécédent), sur dev / dev2 seulement.
 
 ## Blocages et limites de l'environnement
 
-- Collecte complète des sources (Debian, plusieurs gigaoctets ; Maven limité en débit par le
-  mandataire) : à faire sur le poste de publication.
+- GitHub refusé par le mandataire de cet environnement (HTTP 403) : archive amont de
+  LanguageTool non téléchargeable ici (critère P3 non coché).
 - Essais en environnement réel : hôte Debian 13 (confinement), Portainer, Artifactory, audit RGAA
-  humain, Microsoft Word (modifications suivies vérifiées avec LibreOffice).
+  humain, Microsoft Word (modifications suivies et mise à jour du sommaire vérifiées avec
+  LibreOffice ou par lecture du fichier seulement).
 
 ## Reprise
 
