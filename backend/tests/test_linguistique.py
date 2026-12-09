@@ -72,6 +72,15 @@ def test_etiqueteur():
     ("Elles sont parti hier.", "parti", "parties", "G13_ATTRIBUT"),
     ("Les enfants sont fatigué.", "fatigué", "fatigués", "G13_ATTRIBUT"),
     ("La porte est fermé.", "fermé", "fermée", "G13_ATTRIBUT"),
+    # G9 : sujet nominal séparé du verbe par une chaîne de compléments.
+    ("La configuration des différents serveurs de l’infrastructure doivent être revue.",
+     "doivent", "doit", "G9_SUJET_NOMINAL"),
+    ("L’augmentation des concentrations de gaz à effet de serre expliquent le réchauffement.",
+     "expliquent", "explique", "G9_SUJET_NOMINAL"),
+    ("Le nombre de demandes déposées par les entreprises ont doublé.", "ont", "a",
+     "G9_SUJET_NOMINAL"),
+    ("La liste des pièces versées au dossier ont été communiquée.", "ont", "a",
+     "G9_SUJET_NOMINAL"),
 ])
 def test_regle_detecte(texte, mot, proposition, regle):
     trouves = sig(texte)
@@ -113,6 +122,13 @@ def test_regle_detecte(texte, mot, proposition, regle):
     "Les remarques que vous avez faites ont été prises en compte.",  # « faites » participe
     "Nos concurrents excellent aussi.",  # verbe homographe d'un adjectif
     "Le spectacle dure deux heures.",
+    "La liste des pièces versées au dossier a été communiquée.",
+    "Les résultats des analyses menées par le laboratoire montrent une baisse.",
+    "Le directeur des services et ses adjoints sont arrivés.",  # coordination
+    "Un grand nombre de demandes ont été déposées.",  # collectif indéfini : accord libre
+    "L’ensemble des agents ont voté.",  # accord par le sens admis
+    "L’un des agents a signé.",
+    "Le président de la commission des finances a salué le travail.",
 ])
 def test_regle_s_abstient(texte):
     assert sig(texte) == []

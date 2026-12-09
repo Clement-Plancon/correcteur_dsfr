@@ -478,10 +478,53 @@ def _accord_verbe(v: Mot, nb: str) -> list[str]:
     return _proches(v.texte, _uniq([f for f in props if f.lower() != v.bas]))
 
 
+# Avec un déterminant défini, ces noms commandent le singulier (« le nombre de demandes a doublé »,
+# « la liste des pièces a été communiquée ») ; « la plupart », « la majorité » admettent le pluriel.
+SINGULIERS_DEFINIS = {"nombre", "liste", "série", "collection", "quantité"}
+DET_DEFINIS = {"le", "la", "l'", "l’", "ce", "cet", "cette"}
+PREP_COMPLEMENT = {"de", "d'", "du", "des", "à", "au", "aux", "en", "par", "sur", "pour", "dans", "avec", "sans",
+                   "entre", "contre", "sous", "chez", "après", "avant", "selon", "vers"}
+DISTANCE_MAX = 14
+
+
+def _epithete_participe(m: Mot | None) -> bool:
+    """Participe ou adjectif sans lecture de verbe conjugué (« déposées », « versées », « différents »)."""
+    if m is None or m.upos not in ("ADJ", "VERB"):
+        return False
+    vl = m.lect("VER")
+    return bool(m.lect("ADJ") or vl) and not any(a.est_verbe_conjugue for a in vl)
+
+
+def _fin_complements(ph: Phrase, k: int) -> int | None:
+    """Indice du mot qui suit les compléments du nom commençant en ``k`` (``k`` lui-même s'il n'y en
+    a pas) ; None si la suite n'est pas une chaîne de compléments reconnue."""
+    debut = k
+    while True:
+        x = ph[k]
+        if x is None or k - debut > DISTANCE_MAX:
+            return None
+        if _epithete_participe(x) and not _verbe_fini(x):
+            k += 1
+            continue
+        if x.bas not in PREP_COMPLEMENT or x.upos not in ("ADP", "ADP+DET", "DET"):
+            return k
+        k += 1
+        while ph[k] is not None and ph.mots[k].upos == "DET":
+            k += 1
+        while _adjectif(ph[k]) and not _nom(ph[k]):
+            k += 1
+        y = ph[k]
+        if not (_nom(y) or (y is not None and y.upos in ("PROPN", "NUM"))):
+            return None
+        k += 1
+        while y is not None and y.upos == "NUM" and ph[k] is not None and _nom(ph[k]):
+            k += 1  # « de 2 000 euros »
+
+
 def g9_sujet_nominal(ph: Phrase) -> Iterator[Signalement]:
     m = ph.mots
     for i, d in enumerate(m):
-        nb = _nombre_det(d)
+        nb = _nombre_det(d) or ("s" if d.bas in ("l'", "l’") and d.upos == "DET" else "")
         if not nb or d.upos != "DET":
             continue
         p = ph[i - 1]
@@ -490,7 +533,8 @@ def g9_sujet_nominal(ph: Phrase) -> Iterator[Signalement]:
         if not _nom(n):
             continue
         assert n is not None
-        if n.bas in COLLECTIFS or not _accepte(n.lect("NOM"), nombre=nb) or "i" in {x.nombre for x in n.lect("NOM")}:
+        collectif = n.bas in COLLECTIFS and not (n.bas in SINGULIERS_DEFINIS and d.bas in DET_DEFINIS)
+        if collectif or not _accepte(n.lect("NOM"), nombre=nb) or "i" in {x.nombre for x in n.lect("NOM")}:
             continue
         k = i + 2
         while _adjectif(ph[k]) and _accepte(ph.mots[k].lect("ADJ"), nombre=nb):
@@ -513,18 +557,13 @@ def g9_sujet_nominal(ph: Phrase) -> Iterator[Signalement]:
             continue
         if not debut:
             continue
-        # Complément du nom facultatif : de/du/des/d' + (DET)? NOM (ADJ)?
-        if x.bas in ("de", "d'", "du", "des"):
-            k2 = k + 1
-            if ph[k2] is not None and ph.mots[k2].upos == "DET":
-                k2 += 1
-            if not (_nom(ph[k2]) or (ph[k2] is not None and ph.mots[k2].upos == "PROPN")):
-                continue
-            k2 += 1
-            if _adjectif(ph[k2]):
-                k2 += 1
-            x = ph[k2]
-        v = x
+        # Compléments du nom en chaîne : (PRÉP (DET)* (ADJ)* NOM|NOMPROPRE|NUM (ADJ|participe)*)* et
+        # participes épithètes (« les demandes déposées par les entreprises ») ; abstention dès
+        # qu'une virgule, une coordination, un relatif ou un mot d'une autre nature s'intercale.
+        k2 = _fin_complements(ph, k)
+        if k2 is None:
+            continue
+        v = ph[k2]
         if not _verbe_fini(v):
             continue
         assert v is not None

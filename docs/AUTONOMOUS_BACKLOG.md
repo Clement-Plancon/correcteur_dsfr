@@ -60,7 +60,7 @@ Preuves : `docs/AUTONOMOUS_STATE.md` (état courant) et `docs/historique/etat-au
 | 47 | — | Audit final, `validate.sh --release`, `docs/RELEASE_REPORT_1.0.0.md` | E4, Z2 | ✅ validation réussie (0bac50c) ; publication suspendue à l'arbitrage (qualité, P3) |
 | 48 | P0 | Moteur propre : lexique, segmentation, étiqueteur, règles G1–G13, P7 (ADR 0018) | M1, M2 | ✅ en service ; couverture à étendre |
 | 49 | P0 | Classifieur de confusions contextuel sans modèle génératif, avec abstention | M2 | ✅ C1 (perceptron, seuils calibrés sur échantillon réservé) |
-| 50 | P1 | Accords complexes : participe passé avec avoir, accords à distance, sujets inversés | M2 | ⬜ |
+| 50 | P1 | Accords complexes : participe passé avec avoir, accords à distance, sujets inversés | M2 | 🔶 accords à distance (G9) faits ; participe avec avoir et COD antéposé à faire |
 | 51 | P1 | PDF : cellules de tableau et colonnes séparées ; césures par le lexique | F8 | ✅ |
 | 52 | P1 | Dictionnaires administratifs, scientifiques et techniques | M | 🔶 +319 termes, contrôle automatique |
 | 53 | P0 | Mesure unique test2 et test après développement du moteur (M3) | M3 | ⬜ |

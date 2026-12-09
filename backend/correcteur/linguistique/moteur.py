@@ -19,7 +19,7 @@ from .style import REGLES_STYLE
 
 ENGINE = "propre"
 LABEL = "Moteur linguistique intégré"
-VERSION = "3"  # à incrémenter à chaque changement de règles ou de ressources
+VERSION = "4"  # à incrémenter à chaque changement de règles ou de ressources
 LOG = logging.getLogger(__name__)
 _CATS = {"grammaire": Category.GRAMMAIRE, "conjugaison": Category.CONJUGAISON,
          "orthographe": Category.ORTHOGRAPHE, "typographie": Category.TYPOGRAPHIE, "style": Category.STYLE}

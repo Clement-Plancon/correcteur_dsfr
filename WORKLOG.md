@@ -478,3 +478,9 @@
 - PDF (F8) : ligne coupée aux grands écarts horizontaux (> 2 cadratins) → chaque cellule de
   tableau ou colonne juxtaposée devient un paragraphe ; avant, tout un tableau LibreOffice 3 × 4
   était réuni avec le paragraphe suivant (fixture `tableau.pdf`, générateur versionné).
+- Accords à distance (G9) : le sujet nominal est rattaché au verbe à travers une chaîne de
+  compléments (préposition, déterminants, adjectifs, participes épithètes, jusqu'à 14 jetons) ;
+  « le nombre / la liste / la série de… » au singulier défini imposent le singulier, les
+  collectifs indéfinis (« un grand nombre de… ») et « l'ensemble des… » restent libres (accord
+  par le sens admis) ; chaîne non reconnue → abstention. Mesure (moteur propre seul) : dev
+  tp 183 → 189, 0 faux positif ; dev2 inchangé (tp 157, 1 FP). Moteur version 4.
