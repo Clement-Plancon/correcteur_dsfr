@@ -28,6 +28,16 @@ REGLES = [
 ]
 
 
+def _a_des_tests_lents(nom: str) -> bool:
+    """Même définition que tests/conftest.py : module lent, ou test dont le nom cite LibreOffice."""
+    conftest = (BACKEND / "tests" / "conftest.py").read_text(encoding="utf-8")
+    m = re.search(r"_MODULES_LENTS = \{([^}]*)\}", conftest)
+    lents = set(re.findall(r'"(\w+)"', m.group(1))) if m else set()
+    if nom.removesuffix(".py") in lents:
+        return True
+    return re.search(r"def test_\w*libreoffice", (BACKEND / "tests" / nom).read_text(encoding="utf-8")) is not None
+
+
 def main() -> int:
     tests = {p.name for p in (BACKEND / "tests").glob("test_*.py")}
     choisis: set[str] = set()
@@ -42,7 +52,8 @@ def main() -> int:
             if re.search(motif, f):
                 choisis |= tests if cibles == ["*"] else set(cibles)
     for t in sorted(choisis & tests):
-        print(f"tests/{t}")
+        if _a_des_tests_lents(t):  # sinon pytest -m lent ne collecterait rien (code 5)
+            print(f"tests/{t}")
     return 0
 
 

@@ -118,4 +118,5 @@ précision 0,95 / rappel 0,90 sont des cibles de recherche, suivies et publiées
 - ✅ Documents : export DOCX en modifications suivies
 - ⬜ Documents : amélioration du traitement PDF
 - ✅ Préférences synchronisées et gestion des sessions (instances avec authentification)
-- ⬜ Paquet séparé des sources correspondantes des composants tiers (critère P3)
+- 🔶 Paquet séparé des sources correspondantes des composants tiers (critère P3) : script et
+  étape de publication en place ; collecte complète à faire sur le poste de publication

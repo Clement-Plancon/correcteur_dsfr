@@ -62,8 +62,10 @@ de fichiers de résultats versionnés.
 - [x] P2 — Documentation cohérente (README fr/en, FORMAT_SUPPORT, LIMITATIONS,
   ADMINISTRATION, AIRGAP, SECURITY) ; limites restantes listées.
 - [ ] P3 — Sources correspondantes des composants copyleft livrés (LanguageTool, bibliothèques
-  Java LGPL/EPL, paquets Debian, ldap3) jointes au paquet ou offre écrite : seules les sources
-  de Grammalecte sont jointes ; **arbitrage du mainteneur** (`docs/SOURCES_COPYLEFT.md`).
+  Java LGPL/EPL, paquets Debian, ldap3) : paquet de sources séparé retenu (orientation du
+  2026-12-09), produit par `scripts/export-sources.py`, exigé par l'étape `sources` de
+  `validate.sh --release` ; à vérifier de bout en bout sur le poste de publication
+  (`docs/SOURCES_COPYLEFT.md`).
 
 ## 7. Périmètre rouvert par l'audit du 2026-12-07
 

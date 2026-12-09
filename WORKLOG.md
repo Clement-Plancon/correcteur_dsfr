@@ -457,3 +457,16 @@
 - PDF (F8) : tiret ordinaire en fin de ligne tranché par le lexique (césure si seul le mot soudé
   est attesté, trait d'union si seul le composé l'est) au lieu d'être toujours conservé dans le
   texte natif ; supprime les fausses alertes « exem-ple » des PDF justifiés.
+- Validation complète avant poussée : (1) démon Docker arrêté par le redémarrage du conteneur
+  de travail → relancé ; (2) non-régression dev en échec sur `tp` (777 → 775). Cause : P7 classe
+  « à vérifier » deux noms propres en minuscules pour lesquels les moteurs proposaient des mots
+  sans rapport (« vigipirate » → « viviparité »), en échange de 5 faux positifs retirés.
+  Arbitrage accepté et documenté ; référence `dev.json` remplacée par une mesure complète
+  (ancienne : `historique/dev-2026-12-07.json`). P7 conserve en outre toute proposition qui ne
+  diffère que par la casse.
+- Sources correspondantes (P3) : `scripts/export-sources.py` (paquets source Debian, `-sources.jar`
+  Maven, archives Java identifiées par SHA-1, sdist PyPI, archives npm, Grammalecte, archive du
+  projet ; empreintes vérifiées ; manifeste ; mode strict) et étape `sources` de la validation de
+  publication. Essai : Python et npm complets, Maven partiel (limitation de débit du mandataire),
+  Debian vérifié sur échantillon (espace disque insuffisant ici pour la collecte complète).
+  Obligations par licence documentées dans `docs/SOURCES_COPYLEFT.md`.

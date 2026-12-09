@@ -29,6 +29,16 @@ controles_release() {
       'ls "$0"/api-python.cdx.json "$0"/web-npm.cdx.json && [ "$(ls "$0"/image-*.cdx.json | wc -l)" -ge 6 ]' "$sbom"
     etape licences "Inventaire des licences" obligatoire --dans "$DIR" -- \
       backend/.venv/bin/python scripts/inventaire-licences.py "$sbom" --sortie "$RAPPORT/licences.md"
+    # Paquet séparé des sources correspondantes (critère P3) : obligatoire. Répertoire réutilisable
+    # entre deux validations (VALIDATION_SOURCES) : les fichiers déjà vérifiés ne sont pas retéléchargés.
+    if internet_disponible snapshot.debian.org; then
+      etape sources "Paquet des sources correspondantes des composants tiers (toutes sources jointes)" obligatoire \
+        --dans "$DIR" -- python3 scripts/export-sources.py "$sbom" "${VALIDATION_SOURCES:-$RAPPORT/sources}" --strict \
+        --archive "${tar%.tar}-sources.tar"
+    else
+      non_execute sources "Paquet des sources correspondantes des composants tiers" obligatoire \
+        "dépôts de sources injoignables : paquet des sources non produit"
+    fi
     if internet_disponible api.osv.dev; then
       etape audit-images "Audit des images et dépendances livrées (Debian, Java, Python, npm ; base OSV)" en_ligne \
         --dans "$DIR" -- bash -c 'python3 scripts/audit-vulnerabilites.py "$0"/*.cdx.json --sortie "$1/audit-images.json"' \

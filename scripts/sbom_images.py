@@ -73,7 +73,9 @@ def jar_components(image: str, directory: str) -> list[dict]:
         with tempfile.TemporaryDirectory() as tmp:
             subprocess.run(["docker", "cp", f"{cid}:{directory}", tmp], check=True, capture_output=True)
             for jar in sorted(Path(tmp).rglob("*.jar")):
-                digest = hashlib.sha256(jar.read_bytes()).hexdigest()
+                contenu = jar.read_bytes()
+                digest = hashlib.sha256(contenu).hexdigest()
+                sha1 = hashlib.sha1(contenu).hexdigest()  # identification par la recherche Maven Central
                 found = False
                 try:
                     with zipfile.ZipFile(jar) as z:
@@ -96,7 +98,8 @@ def jar_components(image: str, directory: str) -> list[dict]:
                 if not found:  # archive sans métadonnées Maven : nom de fichier et empreinte
                     ref = f"jar:{jar.name}:{digest[:12]}"
                     comps.setdefault(ref, {"type": "library", "name": jar.stem, "bom-ref": ref,
-                                           "hashes": [{"alg": "SHA-256", "content": digest}]})
+                                           "hashes": [{"alg": "SHA-256", "content": digest},
+                                                      {"alg": "SHA-1", "content": sha1}]})
     finally:
         subprocess.run(["docker", "rm", cid], check=False, capture_output=True)
     return list(comps.values())

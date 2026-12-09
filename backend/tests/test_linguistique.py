@@ -153,6 +153,12 @@ def test_p7_faute_probable_reste_erreur_mot_rare_devient_suggestion():
     assert rare.cls.kind == Kind.SUGGESTION and rare.cls.subcategory == "Formation régulière (à vérifier)"
 
 
+def test_p7_majuscule_de_nom_propre_reste_erreur():
+    t = "Le plan vigipirate est renforcé."
+    (c,) = apply_policy(t, [_cand(t, "vigipirate", ["Vigipirate"])], {"languagetool", "grammalecte"})
+    assert c.cls.kind == Kind.ERREUR and c.replacements[0] == "Vigipirate"
+
+
 # --- Style (remarques facultatives) ---------------------------------------------------------
 @pytest.mark.parametrize(("texte", "empan", "proposition", "sous_categorie"), [
     ("Prenez l’ascenseur pour monter en haut.", "monter en haut", "monter", "Pléonasmes"),

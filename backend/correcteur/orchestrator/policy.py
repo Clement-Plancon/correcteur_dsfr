@@ -172,7 +172,10 @@ def _reclassify_unknown(text: str, c: Candidate, multi: bool) -> None:
           and not w.endswith(_FRENCH_ENDINGS)):
         c.cls = Classification(Category.ORTHOGRAPHE, "Mot inconnu (un seul moteur)", Kind.SUGGESTION,
                                Severity.INFORMATION)
-    if ENABLED["P7"] and c.cls.kind == Kind.ERREUR:
+    if ENABLED["P7"] and c.cls.kind == Kind.ERREUR and not (
+            c.replacements and c.replacements[0] != w and c.replacements[0].lower() == w.lower()):
+        # (Une proposition qui ne diffère que par la casse — nom propre écrit en minuscules,
+        # « hallstatt » → « Hallstatt » — vient du dictionnaire des moteurs : faute conservée.)
         from ..linguistique.inconnus import derive_valide, faute_vraisemblable, suggestions_lexique
 
         propres = list(suggestions_lexique(w)) if " " not in w else []

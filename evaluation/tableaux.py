@@ -5,7 +5,8 @@ import json
 import sys
 
 NOMS = {"lt": "LanguageTool seul", "gl": "Grammalecte seul", "union": "Juxtaposition (sans fusion)",
-        "fusion": "Fusion orchestrée", "optimisee": "Configuration retenue (politique et règles)"}
+        "fusion": "Fusion orchestrée", "optimisee": "Configuration retenue (politique et règles)",
+        "propre": "Moteur propre seul", "complete": "Configuration complète (avec moteur propre)"}
 
 
 def f(x, n=3):
