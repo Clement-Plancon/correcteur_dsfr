@@ -66,8 +66,11 @@ def test_etiqueteur():
     ("Quand à moi, je reste.", "Quand", "Quant", "G6_HOMOPHONES"),
     ("Tout les enfants jouent.", "Tout", "Tous", "G6_HOMOPHONES"),
     ("Un grand nombre de personne attend.", "personne", "personnes", "G7_QUANTITE"),
+    ("Elle travaille sans moyens financier.", "moyens financier", "moyens financiers", "G8_NOM_ADJ"),
     ("Pour manges, il faut cuisiner.", "manges", "manger", "G10_INFINITIF"),
     ("Il est rouge, voir écarlate.", "voir", "voire", "G12_HOMOPHONES"),
+    ("Le dossier envoyer par le service est complet.", "envoyer", "envoyé", "G11_INFINITIF_PARTICIPE"),
+    ("Les agents qui travailler ici sont partis.", "travailler", "travaillent", "G11_INFINITIF_PARTICIPE"),
     ("Ce formulaire est a renvoyer.", "a", "à", "G6_HOMOPHONES"),
     ("Elles sont parti hier.", "parti", "parties", "G13_ATTRIBUT"),
     ("Les enfants sont fatigué.", "fatigué", "fatigués", "G13_ATTRIBUT"),
@@ -101,6 +104,15 @@ def test_etiqueteur():
     ("Ses documents-ci doivent être signés.", "Ses", "Ces", "G16_HOMOPHONES"),
     ("Chacun peut donner son avis s’en crainte.", "s’en", "sans", "G16_HOMOPHONES"),
     ("Il a posé le dossier sûr la table.", "sûr", "sur", "G16_HOMOPHONES"),
+    ("Il faut voir si la salle et libre.", "et", "est", "G16_HOMOPHONES"),
+    ("Je crois que le dossier et complet.", "et", "est", "G16_HOMOPHONES"),
+    # G23 : homophones grammaticaux.
+    ("Je ne sais pas ou il habite.", "ou", "où", "G23_HOMOPHONES"),
+    ("Il ne c'est pas trompé.", "c'est", "s’est", "G23_HOMOPHONES"),
+    ("Elle c'est levée tôt.", "c'est", "s’est", "G23_HOMOPHONES"),
+    ("Mais amis arrivent demain.", "Mais", "Mes", "G23_HOMOPHONES"),
+    ("Quelle sont les règles ?", "Quelle", "Quelles", "G23_HOMOPHONES"),
+    ("Quel est la date limite ?", "Quel", "Quelle", "G23_HOMOPHONES"),
     # G17 : coordination avec un pronom, « chacun des », participes des pronominaux.
     ("Ma collègue et moi sont disponibles jeudi.", "sont", "sommes", "G17_COORDINATION"),
     ("Vous et votre équipe sont invités à la présentation.", "sont", "êtes", "G17_COORDINATION"),
@@ -206,6 +218,19 @@ def test_regle_detecte(texte, mot, proposition, regle):
     "La directrice s'est rendu compte de l'erreur.",
     "Les ministres se sont réunis hier.",
     "Je les ai vu partir.",  # participe suivi d'un infinitif
+    "Traité comme une césure et retiré.",  # G16 : comparaison
+    "La maison et le jardin sont vendus.",
+    "Tu viens ou tu restes ?",  # G23 : alternative
+    "Je sais ou je crois savoir.",
+    "Qui c'est ?",
+    "Il dit que c'est fini.",
+    "Mais enfin, que faites-vous ?",
+    "Quels sont les délais ?",
+    "Quelle est la règle ?",
+    "Elle travaille sans moyens financiers.",  # G8 : accord correct
+    "Les traits d'union insécables sont conservés.",  # G8 : l'adjectif qualifie le nom tête
+    "Le dossier envoyé par le service est complet.",  # G11 : participe correct
+    "Il faut le faire valider par la direction.",  # G11 : infinitif après un verbe
     "Je les ai fait venir.",
     "Il les a aidé à partir.",
     "Ces documents, je les ai lus hier.",
@@ -304,3 +329,21 @@ def test_style_repetition_et_phrase_longue():
     assert any(s.regle == "S3_PHRASE_LONGUE" for s in moteur.signalements(longue))
     (c,) = [c for c in moteur.scan(t)]
     assert c.cls.kind == Kind.SUGGESTION and c.cls.subcategory == "Répétitions"
+
+
+# --- C1 : classifieur de confusions d'homophones ----------------------------------------------
+@pytest.mark.parametrize(("texte", "mot", "proposition"), [
+    ("Les enfants on faim.", "on", "ont"),
+    ("Elle a mis sont manteau.", "sont", "son"),
+    ("On a du partir tôt.", "du", "dû"),
+])
+def test_confusion_detection(texte, mot, proposition):
+    assert (mot, [proposition], "C1_CONFUSION") in sig(texte)
+
+
+@pytest.mark.parametrize("texte", [
+    "Les enfants ont faim.", "Elle a mis son manteau.", "On a dû partir tôt.", "Je sais où il habite.",
+    "Il a mangé du pain.", "La Défense est un quartier d'affaires.",
+])
+def test_confusion_abstention(texte):
+    assert [s for s in sig(texte) if s[2] == "C1_CONFUSION"] == []

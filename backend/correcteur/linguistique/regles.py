@@ -986,15 +986,34 @@ def _adj_ou_participe(m: Mot | None) -> bool:
     return (any(a.cat == "ADJ" or a.mode == "ppas" for a in lx) and not any(a.est_verbe_conjugue for a in lx))
 
 
+def _et_pour_est(ph: Phrase, i: int, finis: list[int]) -> bool:
+    """« et » entre un groupe « DET NOM » singulier ouvrant la proposition et un adjectif ou un
+    participe, dans une proposition sans verbe conjugué (« Le service et fermé. », « …si la salle
+    et libre. ») : il manque le verbe « est »."""
+    m = ph.mots
+    debut = next((k + 1 for k in range(i - 1, -1, -1) if m[k].bas in SUBORDONNANTS or m[k].upos == "SCONJ"), 0)
+    fin = next((k for k in range(i + 1, len(m)) if m[k].bas in SUBORDONNANTS or m[k].upos in ("PUNCT", "SCONJ")),
+               len(m))
+    if debut > 0 and m[debut - 1].bas in ("comme", "-", "–", "—", "(", "«"):
+        return False  # « traité comme une césure et retiré » : comparaison, pas une proposition
+    if i != debut + 2 or m[debut].upos != "DET" or _nombre_det(m[debut]) != "s" or not _nom(m[debut + 1]) \
+            or m[debut + 1].texte[:1].isupper() and debut > 0:
+        return False
+    if any(a.cat == "ADJ" for a in lexique().analyser(m[debut + 1].texte)) or not _adj_ou_participe(ph[i + 1]):
+        return False
+    if any(debut <= k < fin for k in finis) or any(m[k].bas == "et" for k in range(i + 1, fin)):
+        return False
+    s2 = ph[i + 2]
+    return s2 is None or i + 2 >= fin or s2.upos in ("ADP", "DET", "ADV", "ADP+DET")
+
+
 def g16_homophones_structure(ph: Phrase) -> Iterator[Signalement]:
     m = ph.mots
     finis = [k for k, x in enumerate(m) if _verbe_fini(x) or _aux(x)]
     for i, x in enumerate(m):
         b, p, s = x.bas, ph[i - 1], ph[i + 1]
         sig = None
-        if b == "et" and not finis and i == 2 and m[0].upos == "DET" and _nom(m[1]) and _adj_ou_participe(s) \
-                and not any(a.cat == "ADJ" for a in lexique().analyser(m[1].texte)) \
-                and _nombre_det(m[0]) == "s" and m[-1].texte in (".", "!"):
+        if b == "et" and _et_pour_est(ph, i, finis):
             sig = ("est", "Il manque le verbe : « est » (être) et non la conjonction « et ».")
         elif b == "est" and p is not None and (p.upos in ("NOUN", "ADJ") or _adj_ou_participe(p)) and s is not None \
                 and (s.upos == "DET" or _adj_ou_participe(s)):
@@ -1323,10 +1342,76 @@ def g22_ce_qui(ph: Phrase) -> Iterator[Signalement]:
                               "Après « ce qui », le verbe se met à la 3e personne du singulier.")
 
 
+# --- G23 : homophones grammaticaux (« ou/où » interrogatif indirect, « c'est/s'est », « mais/mes »,
+# accord de « quel » attribut) ----------------------------------------------------------------
+VERBES_INTERROGATION = {"savoir", "ignorer", "demander", "indiquer", "préciser", "comprendre", "expliquer",
+                        "oublier", "chercher", "montrer", "dire", "deviner", "voir", "vérifier", "rappeler"}
+_NEGATIONS = {"pas", "plus", "jamais", "guère", "point", "bien", "toujours", "vraiment", "même"}
+
+
+def _verbe_interrogation(ph: Phrase, i: int) -> bool:
+    """Le mot avant i (négation ou adverbe sautés) est un verbe d'interrogation indirecte
+    (« je ne sais pas ou il… », « dites-moi ou… »)."""
+    k = i - 1
+    while ph[k] is not None and ph.mots[k].bas in _NEGATIONS:
+        k -= 1
+    v = ph[k]
+    if v is None or v.upos not in ("VERB", "AUX") or v.texte[:1].isupper() and k > 0:
+        return False
+    return any(a.lemme in VERBES_INTERROGATION for a in v.lect("VER"))
+
+
+def g23_homophones_grammaticaux(ph: Phrase) -> Iterator[Signalement]:
+    m = ph.mots
+    for i, x in enumerate(m):
+        b, p, s, s2 = x.bas, ph[i - 1], ph[i + 1], ph[i + 2]
+        sig = None
+        if b == "ou" and s is not None and s.bas in ("il", "elle", "on", "ils", "elles", "je", "j'", "tu", "nous",
+                                                     "vous") \
+                and _verbe_fini(s2) and _verbe_interrogation(ph, i) \
+                and not any(a.lemme in ("croire", "penser", "sembler", "savoir") for a in s2.lect("VER")):
+            sig = ("où", "Interrogation indirecte de lieu : « où » (adverbe), et non « ou » (conjonction).")
+        elif b in ("c'", "c’") and s is not None and s.bas == "est" and p is not None \
+                and p.bas in ("il", "elle", "on", "ne", "qui") and (p.bas != "qui" or _adj_ou_participe(s2)) \
+                and (_adj_ou_participe(s2) or s2 is not None and s2.bas in ("pas", "jamais", "plus", "bien", "déjà")):
+            if p.bas == "ne" and not (ph[i - 2] is not None and ph.mots[i - 2].bas in ("il", "elle", "on")):
+                continue
+            yield Signalement(x.debut, s.fin, [_casse(x.texte, "s’") + "est"], "G23_HOMOPHONES", "grammaire",
+                              "Homophones", "Verbe pronominal : « s’est » (se + être), et non « c’est ».")
+            continue
+        elif b == "mais" and i == 0 and _nom(s) and not s.lect("VER") and not s.lect("ADJ") \
+                and s.upos == "NOUN" and all(a.nombre == "p" for a in s.lect("NOM")) and _verbe_fini(s2):
+            sig = ("mes", "Devant un nom sans déterminant, il faut le possessif « mes ».")
+        elif b in ("quel", "quelle", "quels", "quelles") and (i == 0 or p is not None and p.upos == "PUNCT") \
+                and s is not None and s.bas in ("est", "sont", "était", "étaient", "seront", "sera") \
+                and s2 is not None and s2.upos == "DET":
+            n = ph[i + 3]
+            while _adjectif(n) and not _nom(n):
+                n = ph[ph.mots.index(n) + 1] if n is not None else None
+            if not _nom(n):
+                continue
+            assert n is not None
+            lect = n.lect("NOM")
+            genres = {a.genre for a in lect} - {"e", ""}
+            nombres = {a.nombre for a in lect} - {"i", ""}
+            nb_det = _nombre_det(s2)
+            if nb_det:
+                nombres = {nb_det}
+            if len(genres) != 1 or len(nombres) != 1:
+                continue
+            g, nb = genres.pop(), nombres.pop()
+            forme = "quel" + ("le" if g == "f" else "") + ("s" if nb == "p" else "")
+            if forme != b:
+                sig = (forme, f"« Quel » s’accorde avec le nom « {n.texte} ».")
+        if sig:
+            yield Signalement(x.debut, x.fin, [_casse(x.texte, sig[0])], "G23_HOMOPHONES", "grammaire", "Homophones",
+                              sig[1])
+
+
 REGLES: list[Callable[[Phrase], Iterator[Signalement]]] = [
     g1_det_nom, g2_adj, g3_sujet_verbe, g4_aux_participe, g5_infinitif, g6_homophones, g7_quantite, g8_nom_adj,
     g9_sujet_nominal, g10_infinitif_conjugue, g11_infinitif_participe, g12_homophones, g13_attribut,
     g14_participe_cod, g15_quantite_verbe, g16_homophones_structure,
     g17_coordination_pronominaux, g18_participe_les, g19_sujet_inverse,
-    g20_tout_adverbe, g21_ce_sont, g22_ce_qui,
+    g20_tout_adverbe, g21_ce_sont, g22_ce_qui, g23_homophones_grammaticaux,
 ]
