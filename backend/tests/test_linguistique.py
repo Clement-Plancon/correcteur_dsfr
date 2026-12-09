@@ -115,6 +115,9 @@ def test_etiqueteur():
      "G19_SUJET_INVERSE"),
     ("Parmi les invités figurait les représentants des syndicats.", "figurait", "figuraient",
      "G19_SUJET_INVERSE"),
+    # G20 : « tout » adverbe variable devant un adjectif féminin à initiale consonantique.
+    ("Les filles sont tout surprises de la nouvelle.", "tout", "toutes", "G20_TOUT_ADVERBE"),
+    ("Elle est tout contente.", "tout", "toute", "G20_TOUT_ADVERBE"),
 ])
 def test_regle_detecte(texte, mot, proposition, regle):
     trouves = sig(texte)
@@ -204,6 +207,10 @@ def test_regle_detecte(texte, mot, proposition, regle):
     "Dans ce cas, pousse les cartons.",
     "Dans ce dossier, il manque les pièces.",
     "Au fond du couloir se trouve le bureau.",
+    "Elles sont tout étonnées.",  # devant voyelle : invariable
+    "Elle est tout entière à son travail.",
+    "Ils sont tout petits.",
+    "C'est tout bête.",
 ])
 def test_regle_s_abstient(texte):
     assert sig(texte) == []

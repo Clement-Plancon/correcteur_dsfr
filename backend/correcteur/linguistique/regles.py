@@ -1159,9 +1159,38 @@ def g19_sujet_inverse(ph: Phrase) -> Iterator[Signalement]:
         return
 
 
+# --- G20 : « tout » adverbe devant un adjectif féminin à initiale consonantique (« tout surprises »
+# → « toutes surprises ») ; invariable devant une voyelle ou un h muet (« tout entière ») ----------
+def g20_tout_adverbe(ph: Phrase) -> Iterator[Signalement]:
+    lx = lexique()
+    for i, x in enumerate(ph.mots):
+        if x.bas != "tout":
+            continue
+        p, a = ph[i - 1], ph[i + 1]
+        if a is None or a.texte[:1].isupper() or a.jeton.genre != "mot" or "-" in a.texte:
+            continue
+        if p is None or not (_etre_conjugue(p) or p.bas in ("sont", "restent", "semblent", "paraissent", "était",
+                                                                "étaient", "devenues", "devenue")):
+            continue  # uniquement en emploi attributif après « être » ou un verbe d'état
+        if a.bas[0] in "aàâeéèêiîïoôuùûyh":
+            continue  # devant voyelle ou h (muet ou aspiré : abstention), « tout » reste invariable
+        lects = [b for b in lx.analyser(a.texte) if b.cat == "ADJ" or b.cat == "VER" and b.mode == "ppas"]
+        if not lects:
+            continue
+        genres = {b.genre for b in lects}
+        nombres = {b.nombre for b in lects}
+        if genres != {"f"} or len(nombres) != 1 or nombres <= {"i", ""}:
+            continue
+        forme = "toutes" if nombres == {"p"} else "toute"
+        yield Signalement(x.debut, x.fin, [_casse(x.texte, forme)], "G20_TOUT_ADVERBE", "grammaire",
+                          "Accords en genre et en nombre",
+                          "« Tout » adverbe s'accorde devant un adjectif féminin commençant par une consonne.")
+
+
 REGLES: list[Callable[[Phrase], Iterator[Signalement]]] = [
     g1_det_nom, g2_adj, g3_sujet_verbe, g4_aux_participe, g5_infinitif, g6_homophones, g7_quantite, g8_nom_adj,
     g9_sujet_nominal, g10_infinitif_conjugue, g11_infinitif_participe, g12_homophones, g13_attribut,
     g14_participe_cod, g15_quantite_verbe, g16_homophones_structure,
     g17_coordination_pronominaux, g18_participe_les, g19_sujet_inverse,
+    g20_tout_adverbe,
 ]

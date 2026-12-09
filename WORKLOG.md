@@ -547,3 +547,7 @@
   construction explicite exigée (« du latin », « en anglais »…). Mesure : dev complète FP 67 → 64
   (tp 806 → 808) ; dev2 complète FP 169 → 155, sans perte ; références `dev.json` et
   `dev2-moteur-propre.json` remesurées.
+- G20 : « tout » adverbe après « être » devant un adjectif ou participe exclusivement féminin à
+  initiale consonantique → « toute(s) » ; invariable devant une voyelle, abstention devant « h »
+  (muet ou aspiré) et pour les adjectifs épicènes. Mesure (propre seul) : dev tp 227 → 229, aucun
+  faux positif ; dev2 inchangé. Moteur version 11.
