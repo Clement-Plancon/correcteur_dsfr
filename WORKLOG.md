@@ -556,3 +556,12 @@
   faux positif latent de G9 est apparu sur une phrase correcte (« Ce sont mon frère et ma sœur qui
   viennent » → « vient ») : l'antécédent coordonné de « qui » est désormais exclu. Mesure (propre
   seul) : dev tp 229 → 230, aucun faux positif ; dev2 inchangé. Moteur version 12.
+- G22 « ce qui » + verbe pluriel → singulier ; G2 franchit un adverbe d'intensité (« des
+  propriétés très utile ») ; G1 traite « DET ADJ NOM » quand l'adjectif est exclusivement pluriel
+  et étiqueté adjectif (« les jeunes fille »). Faux positif à l'essai (« les incidents grâce à »)
+  → nom suivi de « à » ou « de » exclu. Contrôle sur la documentation : trois faux positifs
+  antérieurs révélés et corrigés — G1 sur « ne les traite pas » (« les » pronom devant un verbe),
+  G2 sur « l'accord des moteurs stable » (l'adjectif peut qualifier le nom tête du complément) ;
+  ce dernier garde-fou coûte une détection sur dev2 (« interstellaire »), arbitrage retenu.
+  Reste : « Docker les monte » (« docker » est un nom commun du lexique). Mesure (propre seul) :
+  dev tp 230 → 231, aucun faux positif ; dev2 tp 158 → 160. Moteur version 13.

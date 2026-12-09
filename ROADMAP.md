@@ -109,7 +109,7 @@ précision 0,95 / rappel 0,90 sont des cibles de recherche, suivies et publiées
 - ✅ Lexique morphologique libre (Grammalecte / Dicollecte 7.7, MPL-2.0), base SQLite
 - ✅ Segmentation et désambiguïsation grammaticale (étiqueteur perceptron contraint par le lexique)
 - 🔶 Règles d'accord (groupe nominal, sujet-verbe, participes), homophones, infinitif / participe
-  (règles G1–G21 en service : accords à distance, participe avec avoir et COD antéposé, adverbes de
+  (règles G1–G22 en service : accords à distance, participe avec avoir et COD antéposé, adverbes de
   quantité, coordination avec un pronom, pronominaux, sujets inversés, « tout » adverbe, « ce
   sont » ; reste notamment le participe après « l' », qui demande le genre de l'antécédent)
 - ✅ Classifieurs de confusion contextuels sans modèle génératif, avec abstention

@@ -115,6 +115,17 @@ def _flechir(m: Mot, cat: str, nombre: str = "", genre: str = "") -> list[str]:
 
 
 # --- G1 : accord en nombre déterminant – nom -----------------------------------------------
+def _adjectif_pluriel(m: Mot) -> bool:
+    """Adjectif d'après le lexique (quelle que soit l'étiquette), exclusivement pluriel."""
+    if m.texte[:1].isupper() or "-" in m.texte or m.jeton.genre != "mot" or m.upos not in ("ADJ", "NOUN"):
+        return False
+    lects = lexique().analyser(m.texte)
+    adj = [a for a in lects if a.cat == "ADJ"]
+    if m.upos != "ADJ" and any(a.cat == "NOM" for a in lects):
+        return False  # « les incidents grâce à… » : nom possible
+    return bool(adj) and _accepte(adj, nombre="p") and not _accepte(adj, nombre="s")
+
+
 def g1_det_nom(ph: Phrase) -> Iterator[Signalement]:
     for i, d in enumerate(ph.mots):
         n = ph[i + 1]
@@ -128,6 +139,12 @@ def g1_det_nom(ph: Phrase) -> Iterator[Signalement]:
         if prec is not None and prec.bas in SUJETS or d.bas in ("son", "sa", "ses", "ces") and any(
                 a.cat == "VER" for a in lexique().analyser(n.texte)):
             continue  # « ils son partis », « les acquis son inscrits » : homophone (G6), pas un déterminant
+        if d.bas in ("les", "le", "la", "l'", "l’") and prec is not None \
+                and (prec.bas in CLITIQUES | {"ne", "n'", "n’"} or prec.upos in ("PRON", "PROPN", "X")
+                     or prec.texte[:1].isupper() and prec.jeton.genre == "mot"
+                     and (i > 1 or not lexique().existe(prec.bas))) \
+                and any(a.est_verbe_conjugue for a in lexique().analyser(n.texte)):
+            continue  # « ne les traite pas », « Docker les monte » : pronom complément devant un verbe
         suiv = ph[i + 2]
         if suiv is not None and (suiv.texte in ("-", "(") or suiv.bas in ("de", "d'") and nb == "p" and d.bas == "des"):
             continue
@@ -136,9 +153,61 @@ def g1_det_nom(ph: Phrase) -> Iterator[Signalement]:
             continue
         yield Signalement(n.debut, n.fin, props[:3], "G1_DET_NOM", "grammaire", "Accords en genre et en nombre",
                           f"Le nom s'accorde en nombre avec le déterminant « {d.texte} ».")
+    # DET ADJ (ADJ) NOM : adjectifs antéposés accordés avec le déterminant, nom en désaccord
+    # (« quelques vagues souvenir » → « souvenirs »).
+    for i, d in enumerate(ph.mots):
+        nb = _nombre_det(d)
+        if nb != "p" or d.upos != "DET":
+            continue
+        k = i + 1
+        while k <= i + 2 and ph[k] is not None and _adjectif_pluriel(ph.mots[k]):
+            k += 1
+        n = ph[k]
+        if k == i + 1 or not _nom(n):
+            continue
+        assert n is not None
+        if _accepte(n.lect("NOM"), nombre="p") or any(a.cat in ("ADJ", "VER") for a in lexique().analyser(n.texte)):
+            continue
+        suiv = ph[k + 1]
+        if suiv is not None and (suiv.texte in ("-", "(") or suiv.bas in ("à", "de", "d'", "d’")):
+            continue
+        props = _flechir(n, "NOM", nombre="p")
+        if props:
+            yield Signalement(n.debut, n.fin, props[:3], "G1_DET_NOM", "grammaire", "Accords en genre et en nombre",
+                              f"Le nom s'accorde en nombre avec le déterminant « {d.texte} ».")
 
 
 # --- G2 : accord de l'adjectif épithète (avant ou après le nom) -------------------------------
+def _nom_tete(ph: Phrase, i: int) -> Mot | None:
+    """Nom dont le groupe commençant au déterminant i est le complément prépositionnel
+    (« l'accord [des moteurs] », « l'ajout [depuis toutes les flexions] »), s'il existe."""
+    j = i - 1
+    while j >= 0 and (ph.mots[j].upos in ("DET", "ADJ") or ph.mots[j].bas in ("tous", "toutes", "tout", "toute")):
+        j -= 1
+    if j < 0 or not (ph.mots[j].upos in ("ADP", "ADP+DET") or ph.mots[i].bas in ("des", "du") and j == i - 1):
+        return None
+    if ph.mots[i].bas in ("des", "du") and j == i - 1 and ph.mots[j].upos not in ("ADP", "ADP+DET"):
+        j += 1  # « des » contracté : la préposition est le déterminant lui-même
+    for k in range(j - 1, max(-1, j - 4), -1):
+        if _nom(ph[k]):
+            return ph.mots[k]
+        if ph.mots[k].upos in ("VERB", "AUX", "PUNCT"):
+            return None
+    return None
+
+
+def _accord_possible(adj: Mot, nom: Mot) -> bool:
+    for a in nom.lect("NOM"):
+        if a.nombre in ("s", "p") and _accepte(adj.lect("ADJ"), nombre=a.nombre,
+                                               genre=a.genre if a.genre in ("m", "f") else ""):
+            return True
+    return False
+
+
+INTENSIFS = {"très", "trés", "si", "assez", "fort", "extrêmement", "particulièrement", "vraiment", "bien", "peu",
+             "relativement", "parfaitement", "totalement", "entièrement", "hautement"}
+
+
 def g2_adj(ph: Phrase) -> Iterator[Signalement]:
     for i, d in enumerate(ph.mots):
         nb = _nombre_det(d)
@@ -161,13 +230,18 @@ def g2_adj(ph: Phrase) -> Iterator[Signalement]:
             continue  # désaccord de genre déterminant–nom : ambigu
         adjs = [ph.mots[j] for j in range(i + 1, k)]
         apres, suite = ph[k + 1], ph[k + 2]
+        if apres is not None and apres.bas in INTENSIFS and _adjectif(suite):
+            apres, suite = suite, ph[k + 3]  # « des propriétés très utiles »
+        tete = _nom_tete(ph, i)
         # Adjectif postposé, sauf complément ou coordination possibles (« de couleurs rouges », « et »)
         if _adjectif(apres) and not (suite is not None and (suite.bas in ("de", "d'", "et", "ou")
                                                               or suite.upos in ("NOUN", "ADJ"))):
             assert apres is not None
             pers = "3s" if nb == "s" else "3p"
-            if not any(a.cat == "VER" and a.personne == pers for a in lexique().analyser(apres.texte)):
+            if not any(a.cat == "VER" and a.personne == pers for a in lexique().analyser(apres.texte)) \
+                    and not (tete is not None and _accord_possible(apres, tete)):
                 adjs.append(apres)  # sinon « nos concurrents excellent », « le spectacle dure » : verbe possible
+                # (et « l'accord des moteurs stable » : l'adjectif peut qualifier le nom tête « accord »)
         for a in adjs:
             ok_nb = _accepte(a.lect("ADJ"), nombre=nb)
             ok_g = not genre or _accepte(a.lect("ADJ"), nombre=nb, genre=genre)
@@ -1220,10 +1294,33 @@ def g21_ce_sont(ph: Phrase) -> Iterator[Signalement]:
                           f"« {d.texte} {n.texte} » est au singulier : « c’est ».")
 
 
+# --- G22 : « ce qui » sujet impose le singulier (« ce qui portent » → « porte ») -----------------
+def g22_ce_qui(ph: Phrase) -> Iterator[Signalement]:
+    for i, x in enumerate(ph.mots):
+        q = ph[i + 1]
+        if x.bas not in ("ce", "c'") or q is None or q.bas != "qui":
+            continue
+        k = i + 2
+        while ph[k] is not None and ph.mots[k].bas in ("ne", "n'", "n’", "me", "m'", "te", "t'", "se", "s'", "s’",
+                                                     "nous", "vous", "lui", "leur", "y", "en", "le", "la", "l'", "les"):
+            k += 1
+        v = ph[k]
+        if not _verbe_fini(v):
+            continue
+        assert v is not None
+        vl = [a for a in v.lect("VER") if a.est_verbe_conjugue]
+        if not vl or not all(a.personne == "3p" for a in vl):
+            continue
+        props = _accord_verbe(v, "s")
+        if props:
+            yield Signalement(v.debut, v.fin, props[:3], "G22_CE_QUI", "grammaire", "Accord du verbe",
+                              "Après « ce qui », le verbe se met à la 3e personne du singulier.")
+
+
 REGLES: list[Callable[[Phrase], Iterator[Signalement]]] = [
     g1_det_nom, g2_adj, g3_sujet_verbe, g4_aux_participe, g5_infinitif, g6_homophones, g7_quantite, g8_nom_adj,
     g9_sujet_nominal, g10_infinitif_conjugue, g11_infinitif_participe, g12_homophones, g13_attribut,
     g14_participe_cod, g15_quantite_verbe, g16_homophones_structure,
     g17_coordination_pronominaux, g18_participe_les, g19_sujet_inverse,
-    g20_tout_adverbe, g21_ce_sont,
+    g20_tout_adverbe, g21_ce_sont, g22_ce_qui,
 ]

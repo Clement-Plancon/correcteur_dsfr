@@ -120,6 +120,10 @@ def test_etiqueteur():
     ("Elle est tout contente.", "tout", "toute", "G20_TOUT_ADVERBE"),
     # G21 : « ce sont » devant un groupe singulier.
     ("Ce sont mon frère qui m’a conseillé ce livre.", "Ce sont", "C’est", "G21_CE_SONT"),
+    # G22 : « ce qui » ; G1/G2 étendues (adjectif antéposé, intensif).
+    ("Les occlusives sont aspirées, ce qui portent le nombre à dix.", "portent", "porte", "G22_CE_QUI"),
+    ("Il implique de nombreuses propriétés très utile.", "utile", "utiles", "G2_ADJ"),
+    ("Les jeunes fille dansent.", "fille", "filles", "G1_DET_NOM"),
 ])
 def test_regle_detecte(texte, mot, proposition, regle):
     trouves = sig(texte)
@@ -216,6 +220,10 @@ def test_regle_detecte(texte, mot, proposition, regle):
     "Ce sont mon frère et ma sœur qui viennent.",  # antécédent coordonné de « qui » (G9, G21)
     "Ce sont mon père, ma mère et mon frère qui décident.",
     "Ce sont des choses qui arrivent.",
+    "Tout ce qui brille n'est pas or.",
+    "Ils résolvent les incidents grâce à une procédure éprouvée.",
+    "Le modèle masqué ne les traite pas.",  # « les » pronom devant un verbe
+    "La précision par accord des moteurs stable.",  # adjectif rapporté au nom tête
 ])
 def test_regle_s_abstient(texte):
     assert sig(texte) == []
