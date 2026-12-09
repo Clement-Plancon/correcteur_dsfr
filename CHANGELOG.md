@@ -9,6 +9,8 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- Contrôle des fausses alertes sur texte correct (`evaluation/texte_correct.py`, documentation du
+  dépôt comme texte témoin).
 - Accords : « ce qui » + verbe au singulier, adjectif après un adverbe d'intensité, nom après un
   adjectif antéposé pluriel.
 - « Ce sont » devant un groupe singulier → « C’est » (« C’est mon frère qui m’a conseillé »).
@@ -158,6 +160,8 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 - Mesure des options d'orthographe classique / rectifiée (`evaluation/variantes.py`).
 
 ### Corrigé
+- Moteur propre : fausses alertes sur « voir 3.2 », « traits d'union insécables », « mises à jour
+  indépendantes », « liste de révocation ».
 - Moteur propre : « les » pronom devant un verbe (« ne les traite pas ») et adjectif qualifiant
   le nom tête d'un complément (« l'accord des moteurs stable ») ne sont plus signalés.
 - Moteur propre : accord avec l'antécédent de « qui » à tort quand cet antécédent est coordonné

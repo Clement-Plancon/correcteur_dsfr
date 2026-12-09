@@ -565,3 +565,10 @@
   ce dernier garde-fou coûte une détection sur dev2 (« interstellaire »), arbitrage retenu.
   Reste : « Docker les monte » (« docker » est un nom commun du lexique). Mesure (propre seul) :
   dev tp 230 → 231, aucun faux positif ; dev2 tp 158 → 160. Moteur version 13.
+- Protocole : `evaluation/texte_correct.py`, texte témoin sans faute (documentation française du
+  dépôt, 25 575 mots, citations « … » exclues). Quatre fausses alertes de règles antérieures
+  révélées et corrigées : G12 « voir » devant un nombre ou un sigle (« voir 3.2 ») — sauf entre deux
+  nombres (« deux voire trois ») ; G8 nom tête d'une locution (« traits d'union insécables »,
+  « mises à jour indépendantes ») cherché dans tout le lexique ; G7 « liste de révocation »
+  (« liste » n'est plus une quantité). Résultat : 0 signalement ; dev et dev2 inchangés (propre
+  dev tp 231, dev2 tp 160). Moteur version 14.

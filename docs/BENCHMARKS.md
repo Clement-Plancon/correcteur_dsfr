@@ -55,6 +55,13 @@ python3 evaluation/tableaux.py evaluation/results/test.json
 (Hors conteneur, moteurs locaux : `cd backend && uv run python ../evaluation/benchmark.py --split test`.
 Option `--sous-corpus reel|synthetique` pour une seule origine.)
 
+Texte témoin sans faute (fausses alertes du moteur propre) : `cd backend && uv run python
+../evaluation/texte_correct.py` applique le moteur propre à la documentation française du dépôt
+(environ 25 000 mots), hors citations entre guillemets, code et tableaux ; chaque signalement est
+une faute de la documentation ou une fausse alerte à corriger. Le contrôle a révélé des faux
+positifs absents des corpus annotés (« ne les traite pas », « traits d'union insécables », « liste
+de révocation ») ; au 2026-12-09 : 0 signalement.
+
 ## Résultats sur le corpus de test (évaluation finale)
 
 Corpus `test` : 725 éléments, 17031 mots, 1100 erreurs objectives, 97 éléments sans erreur ; mesure du 2026-12-07.

@@ -465,7 +465,9 @@ def g6_homophones(ph: Phrase) -> Iterator[Signalement]:
 # --- G7 : nom au singulier après un nom ou un adverbe de quantité ------------------------------
 QUANTITE = {"nombre", "ensemble", "multitude", "foule", "série", "milliers", "millions", "centaines",
             "dizaines", "douzaines", "milliards", "majorité", "plupart", "beaucoup", "trop", "combien", "nombreux",
-            "tas", "quantité", "quantités", "plusieurs", "liste", "collection"}
+            "tas", "quantité", "quantités", "plusieurs", "collection"}
+# « liste » : collectif pour l'accord du verbe (G9) mais pas une quantité pour G7 (« liste de
+# révocation », « liste d'attente » : complément singulier correct).
 
 
 def g7_quantite(ph: Phrase) -> Iterator[Signalement]:
@@ -513,8 +515,10 @@ def g8_nom_adj(ph: Phrase) -> Iterator[Signalement]:
             continue
         nb = nb_a.pop()
         tete = ph[i - 2]
-        if tete is not None and tete.lect("NOM") and _accepte(tete.lect("NOM"), nombre=nb):
-            continue  # l'adjectif peut qualifier le nom tête (« éléments d'actif amortis »)
+        tete_noms = [x for x in lexique().analyser(tete.texte) if x.cat == "NOM"] if tete is not None else []
+        if tete_noms and _accepte(tete_noms, nombre=nb):
+            continue  # l'adjectif peut qualifier le nom tête (« éléments d'actif amortis », « traits d'union
+            # insécables », « mises à jour indépendantes »), quelle que soit l'étiquette choisie
         noms = _flechir(n, "NOM", nombre=nb)
         genre = next((x.genre for x in n.lect("NOM") if x.genre in ("m", "f")), "")
         adjs = _flechir(a, "ADJ", nombre=nb_n.pop(), genre=genre)
@@ -528,7 +532,7 @@ def g8_nom_adj(ph: Phrase) -> Iterator[Signalement]:
 
 
 # --- G9 : accord du verbe avec un sujet nominal (début de proposition) ou l'antécédent de « qui » --
-COLLECTIFS = QUANTITE | {"partie", "moitié", "totalité", "reste", "tiers", "quart", "couple", "famille", "équipe",
+COLLECTIFS = QUANTITE | {"liste", "partie", "moitié", "totalité", "reste", "tiers", "quart", "couple", "famille", "équipe",
                          "peuple", "population", "personne", "infinité", "poignée", "dizaine", "centaine",
                          "millier", "million", "milliard", "type", "sorte", "genre", "espèce"}
 DEBUT_PROP = {",", ";", ":", "mais", "car", "puis", "donc", "or", "(", "«"}  # « et » : sujets coordonnés
@@ -722,7 +726,9 @@ def g12_homophones(ph: Phrase) -> Iterator[Signalement]:
         b = x.bas
         sig = None
         if b == "voir" and p is not None and s is not None and (p.texte == "," or p.upos in ("ADJ", "NUM", "NOUN")) \
-                and (s.upos in ("ADJ", "NUM", "ADV") or s.bas in ("même", "plus", "parfois", "carrément", "jamais", "des", "un", "une")) \
+                and (s.upos in ("ADJ", "ADV") or s.upos == "NUM" and p.upos == "NUM"  # « deux voire trois »
+                     or s.bas in ("même", "plus", "parfois", "carrément", "jamais", "des", "un", "une")) \
+                and not s.texte.isupper() \
                 and not s.bas.startswith(("ci-", "aussi", "plus")):
             sig = ("voire", "« Voire » (et même) introduit une gradation ; « voir » est le verbe.")
         elif b == "ou" and p is not None and p.upos in ("NOUN", "PROPN") and s is not None \
