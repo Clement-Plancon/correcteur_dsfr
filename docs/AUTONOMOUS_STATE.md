@@ -50,12 +50,13 @@ Apport du moteur propre (complète contre LT + GL + politique) : test +17 VP / +
 
 ## Prochaine tâche exacte
 
-1. Validation `--full` (hook de push) puis `--release` sur la version finale ; rapport
-   `docs/RELEASE_REPORT_1.0.0.md`.
-2. P3 : joindre sur le poste de publication l'archive amont v6.6 de LanguageTool (modules
-   `languagetool-standalone`, `-commandline`, `-tools`, sans `-sources.jar` sur Maven Central),
-   refusée ici par le mandataire (HTTP 403) ; relancer `scripts/export-sources.py`, qui reprend
-   sans retélécharger.
+Version finale poussée (commit `79abc3a`, `--full` réussie). Restent, hors de cet environnement :
+
+1. Poste de publication : compléter le paquet des sources (archive amont v6.6 de LanguageTool,
+   GitHub) et rejouer `scripts/validate.sh --release --source HEAD` (non rejouée ici : 3,9 Go
+   libres sur l'hôte partagé, purge du cache Docker exclue) ; compléter
+   `docs/RELEASE_REPORT_1.0.0.md` ; cocher P3 si l'étape `sources` réussit.
+2. Décision du mainteneur : publication (fusion, étiquette) — aucune sans accord explicite.
 3. Après publication : participe après « l' » (genre de l'antécédent), sur dev / dev2 seulement.
 
 ## Blocages et limites de l'environnement

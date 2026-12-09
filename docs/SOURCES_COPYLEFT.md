@@ -47,18 +47,28 @@ retéléchargés.
 | CC BY-SA 4.0 | modèles du moteur propre (étiqueteur, classifieur de confusions), dérivés d'UD French-GSD et de WiCoPaCo | Attribution, indication des modifications, adaptation sous la même licence ; pas de restriction technique. | Modèles distribués sous CC BY-SA 4.0 (`backend/correcteur/data/modeles/LISEZMOI.md`), scripts d'entraînement publiés. |
 | Apache-2.0, MIT, BSD, ISC | majorité des dépendances Python et npm, Tesseract, llama.cpp | Avis de licence et, pour Apache-2.0, fichier NOTICE conservés ; pas d'obligation de source. | `THIRD_PARTY_LICENSES.md`, licences présentes dans les images ; sources jointes malgré tout. |
 
-## État au 2026-12-09
+## État au 2026-12-09 (collecte complète)
 
-Le script est en place et intégré à la validation de publication. Essai depuis l'environnement de
-développement de la boucle autonome (réseau filtré) :
+Collecte complète lancée depuis l'environnement de développement de la boucle autonome (réseau
+filtré par un mandataire), à partir des nomenclatures des images (`dist/sbom`) :
 
-- dépendances Python (28) et npm (36) : toutes jointes, empreintes vérifiées ;
-- Maven : 67 `-sources.jar` sur 113 obtenus au premier passage ; les autres refusés par limitation
-  de débit (HTTP 429) ou réponses 404 du mandataire réseau de cet environnement — la reprise les
-  complète ; archives sans métadonnées : identification par empreinte vérifiée sur un échantillon ;
-- Debian : chaîne vérifiée sur un échantillon (`zlib`, `base-files`, empreintes correctes) ; la
-  collecte complète (199 paquets source, plusieurs gigaoctets dont LibreOffice et OpenJDK) n'a pas
-  été lancée faute d'espace disque dans cet environnement.
+- **417 sources jointes**, empreintes vérifiées (SHA-256 publiée, SHA-1 du dépôt Maven, ou
+  empreinte calculée et consignée quand l'amont n'en publie aucune) ; 2,3 Go :
+  - dépendances Python (28) et npm (36) ;
+  - paquets source Debian des images (199) ;
+  - archives Java : `-sources.jar` de Maven Central, identification des archives sans
+    métadonnées par leur SHA-1 ; les dictionnaires de LanguageTool (`*-pos-dict`, `ga-dicts`,
+    morfologik ukrainien et tatar de Crimée, grammardb biélorusse) n'ont pas de `-sources.jar` :
+    ce sont des archives de données sans code compilé, jointes telles quelles (leur forme
+    source) ; une archive vide (`listenablefuture`) est notée « sans objet » ;
+- **3 sources manquantes** : `org.languagetool:languagetool-standalone`, `-commandline` et
+  `-tools` 6.6. Maven Central ne publie pas de `-sources.jar` pour ces modules ; leur source est
+  l'archive de l'étiquette `v6.6` du dépôt LanguageTool sur GitHub, que le script télécharge,
+  mais le mandataire de cet environnement refuse GitHub (HTTP 403, plusieurs essais).
 
-Le critère P3 de `docs/RELEASE_CRITERIA.md` est donc **outillé mais pas encore vérifié de bout en
-bout** : il le sera par l'étape `sources` d'une validation `--release` sur le poste de publication.
+Le critère P3 de `docs/RELEASE_CRITERIA.md` **n'est donc pas coché** : sur le poste de
+publication (accès à GitHub), relancer `python3 scripts/export-sources.py <sbom> <sortie>`, qui
+reprend sans retélécharger les fichiers vérifiés et joint l'archive amont ; l'étape `sources` de
+`validate.sh --release` l'exige (`--strict`). Si la version finale ajoute des paquets Debian
+(polices de l'image de l'API, commit `79abc3a70f`), la nomenclature régénérée par `--release` les
+fait entrer dans la collecte.

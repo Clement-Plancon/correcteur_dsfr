@@ -1,8 +1,39 @@
 # Rapport de validation de la version 1.0.0
 
-Date : 2026-12-08. Statut : **validation technique réussie ; version non publiée**. Deux
+Date : 2026-12-08, complété le 2026-12-09 (section 0). Statut : **version non publiée** ;
+validation de publication réussie le 2026-12-08, à rejouer sur la version finale. Deux
 critères attendent une décision du mainteneur (section 4). Aucune fusion vers `main` ni
 aucune publication n'a été faite.
+
+## 0. Version finale du 2026-12-09 (moteur propre figé)
+
+Le présent rapport décrit la validation de publication du 2026-12-08. Depuis, le moteur
+linguistique propre a été figé et les fonctions documentaires terminées (`CHANGELOG.md`). État de
+la version finale, commit `79abc3a70f458e9342dd043044f90c340e468b45` (branche
+`claude/elegant-gates-ot6xq5`, poussée, non fusionnée) :
+
+| Validation | Résultat |
+|---|---|
+| `validate.sh --quick` (chaque commit) | réussie |
+| `validate.sh --full` (hook de push, pile Docker de test, parcours de bout en bout, accessibilité, isolation, non-régression linguistique sur la configuration livrée) | **réussie : 19 contrôles réussis, 0 échec, 1 non exécuté** (shellcheck non installé) |
+| `validate.sh --release` | **non rejouée sur la version finale** (voir ci-dessous) |
+
+`--release` n'a pas été rejouée, pour deux raisons constatées :
+- **espace disque** : 3,9 Go libres sur l'hôte partagé, alors que la validation de publication
+  reconstruit toutes les images sans cache, exporte le paquet hors ligne et l'installe dans un
+  démon isolé ; libérer de la place demanderait de purger le cache de construction Docker de
+  l'hôte, ce qui est exclu sur un hôte partagé ;
+- **critère P3** : l'étape `sources` (stricte) échouerait de toute façon, trois sources
+  manquant (modules LanguageTool dont l'archive amont est sur GitHub, refusé par le mandataire ;
+  `docs/SOURCES_COPYLEFT.md`).
+
+Qualité linguistique de la version finale (mesure unique après gel ; `evaluation/results/`) :
+test P 0,894 / R 0,851 / F0,5 0,885 ; test2 P 0,755 / R 0,748 ; apport du moteur propre : test
++17 VP / +1 FP, test2 +14 VP / +6 FP (critère M3 satisfait ; détail `docs/BENCHMARKS.md`).
+
+À faire sur le poste de publication : `scripts/validate.sh --release --source HEAD` avec
+`VALIDATION_SOURCES` pointant vers une collecte reprise (accès à GitHub nécessaire), puis
+mise à jour de ce rapport.
 
 Tous les chiffres ci-dessous proviennent de fichiers versionnés :
 - `evaluation/results/publication-1.0.0/` : rapport de validation, charge, audit des images,
@@ -164,7 +195,8 @@ Satisfaits :
 
    L'objectif lui-même n'a pas été modifié.
 2. **P3 — sources correspondantes des composants copyleft** (`docs/SOURCES_COPYLEFT.md`).
-   Seules les sources de Grammalecte sont jointes. Deux voies sont possibles :
+   État au 2026-12-08 : seules les sources de Grammalecte étaient jointes (au 2026-12-09 : 417
+   jointes, 3 manquantes, section 0). Deux voies sont possibles :
    - joindre les autres sources (plusieurs centaines de mégaoctets) ;
    - faire une offre écrite, qui exige une adresse de contact du mainteneur. Aucune adresse
      n'a été inventée.
