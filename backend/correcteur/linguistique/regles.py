@@ -888,8 +888,62 @@ def g15_quantite_verbe(ph: Phrase) -> Iterator[Signalement]:
                               f"Après « {q.texte} {de.texte} {n.texte} », le verbe se met au pluriel.")
 
 
+# --- G16 : homophones décidés par la structure de la phrase --------------------------------------
+# « Le dossier et complet » (phrase sans verbe conjugué) → « est » ; « Nous avons reçu le devis est
+# la facture » (proposition déjà pourvue d'un verbe, sans subordonnant) → « et » ; « ces propres »
+# → « ses propres » ; « s'en » devant un nom → « sans » ; « sûr » devant un déterminant → « sur ».
+SUBORDONNANTS = {"que", "qu'", "qu’", "qui", "quant", "lorsqu'", "lorsqu’", "puisqu'", "puisqu’", "quoique", "où", "dont", "quand", "lorsque", "si", "comme", "puisque", "quoi",
+                 "lequel", "laquelle", "lesquels", "lesquelles", ",", ";", ":", "(", "«", "»", "-", "–", "—"}
+
+
+def _adj_ou_participe(m: Mot | None) -> bool:
+    """Adjectif ou participe passé d'après le lexique (toutes lectures, quelle que soit l'étiquette)."""
+    if m is None or m.jeton.genre != "mot" or m.texte[:1].isupper() or m.upos in ("DET", "PRON"):
+        return False
+    lx = lexique().analyser(m.texte)
+    return (any(a.cat == "ADJ" or a.mode == "ppas" for a in lx) and not any(a.est_verbe_conjugue for a in lx))
+
+
+def g16_homophones_structure(ph: Phrase) -> Iterator[Signalement]:
+    m = ph.mots
+    finis = [k for k, x in enumerate(m) if _verbe_fini(x) or _aux(x)]
+    for i, x in enumerate(m):
+        b, p, s = x.bas, ph[i - 1], ph[i + 1]
+        sig = None
+        if b == "et" and not finis and i == 2 and m[0].upos == "DET" and _nom(m[1]) and _adj_ou_participe(s) \
+                and not any(a.cat == "ADJ" for a in lexique().analyser(m[1].texte)) \
+                and _nombre_det(m[0]) == "s" and m[-1].texte in (".", "!"):
+            sig = ("est", "Il manque le verbe : « est » (être) et non la conjonction « et ».")
+        elif b == "est" and p is not None and (p.upos in ("NOUN", "ADJ") or _adj_ou_participe(p)) and s is not None \
+                and (s.upos == "DET" or _adj_ou_participe(s)):
+            avant = [k for k in finis if k < i]
+            if avant and not any(y.bas in SUBORDONNANTS or y.upos in ("SCONJ", "CCONJ", "PUNCT", "SYM")
+                                 or y.upos == "PRON" and y.bas not in SUJETS or y.jeton.genre != "mot"
+                                 for y in m[:i]) and m[avant[-1]].bas != "est" \
+                    and not any(y.bas in ("c'", "c’", "ce", "cela", "ça") for y in m[:avant[-1]]):
+                sig = ("et", "La proposition a déjà son verbe : il faut la conjonction « et ».")
+        elif b == "ces" and s is not None and s.bas == "propres":
+            sig = ("ses", "« Ses propres » : déterminant possessif.")
+        elif b in ("ses", "mes", "tes") and _nom(s) and ph[i + 2] is not None and ph.mots[i + 2].bas in ("-ci", "-là"):
+            sig = ("ces", "Avec « -ci » ou « -là », il faut le déterminant démonstratif « ces ».")
+        elif b == "sûr" and s is not None and s.upos == "DET" and s.bas not in ("que", "qu'") \
+                and (p is None or p.bas not in ("bien", "pas", "très", "si", "tout", "plus", "moins", "aussi")
+                     and not _etre_conjugue(p)):
+            sig = ("sur", "« Sur » (préposition) ; « sûr » signifie « certain ».")
+        if sig:
+            yield Signalement(x.debut, x.fin, [_casse(x.texte, sig[0])], "G16_HOMOPHONES", "grammaire", "Homophones",
+                              sig[1])
+            continue
+        # « s’en » (deux jetons) devant un nom sans lecture verbale → « sans »
+        if b in ("s'", "s’") and s is not None and s.bas == "en":
+            n = ph[i + 2]
+            if _nom(n) and not n.lect("VER") and p is not None and p.upos in ("NOUN", "VERB", "ADJ"):
+                yield Signalement(x.debut, s.fin, [_casse(x.texte, "sans")], "G16_HOMOPHONES", "grammaire",
+                                  "Homophones", "Devant un nom, il faut la préposition « sans ».")
+
+
 REGLES: list[Callable[[Phrase], Iterator[Signalement]]] = [
     g1_det_nom, g2_adj, g3_sujet_verbe, g4_aux_participe, g5_infinitif, g6_homophones, g7_quantite, g8_nom_adj,
     g9_sujet_nominal, g10_infinitif_conjugue, g11_infinitif_participe, g12_homophones, g13_attribut,
-    g14_participe_cod, g15_quantite_verbe,
+    g14_participe_cod, g15_quantite_verbe, g16_homophones_structure,
 ]

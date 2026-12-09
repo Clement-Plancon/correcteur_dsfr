@@ -9,6 +9,7 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- Homophones décidés par la structure de la phrase : et/est, ces/ses, s'en/sans, sûr/sur.
 - Accord du verbe après un adverbe de quantité (« Beaucoup de gens pense » → « pensent »,
   « La plupart des agents est partie » → « sont »).
 - Accord du participe passé avec « avoir » quand le complément d'objet « que » le précède

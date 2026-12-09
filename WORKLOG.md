@@ -502,3 +502,12 @@
   référence locale après le hook). Les deux commits n'avaient passé que la validation rapide ;
   validation complète relancée sur 26f5055. Correction : le hook refuse désormais le push si une
   branche a bougé pendant la validation (`tests/test_hook_pre_push.py`).
+- Homophones structurels (G16) : « et » → « est » dans une phrase sans verbe conjugué ouverte par
+  DET NOM (nom sans lecture adjectivale : « Le rouge et noir » reste correct) ; « est » → « et »
+  quand la proposition a déjà son verbe et qu'aucun subordonnant, pronom relatif ni signe de
+  ponctuation ne précède ; « ces propres » → « ses » ; « ses NOM-ci » → « ces » ; « s'en » + nom
+  → « sans » ; « sûr » + déterminant → « sur ». Faux positifs trouvés et corrigés en cours de
+  route : relative (« Le rapport qu'il a rédigé est clair »), « quant » fautif pour « quand »
+  (dev), flèche « → » dans la documentation. Contrôle complémentaire : 24 000 mots de la
+  documentation du projet, aucun signalement G9/G14/G15/G16. Mesure (propre seul) : dev tp
+  205 → 214, aucun faux positif ; dev2 inchangé. Moteur version 7.

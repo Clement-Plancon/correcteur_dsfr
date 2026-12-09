@@ -93,6 +93,14 @@ def test_etiqueteur():
     ("Peu de communes de la région dispose d'un service.", "dispose", "disposent", "G15_QUANTITE_VERBE"),
     ("La plupart des agents est partie.", "est", "sont", "G15_QUANTITE_VERBE"),
     ("Bon nombre d'agents souhaite partir.", "souhaite", "souhaitent", "G15_QUANTITE_VERBE"),
+    # G16 : homophones décidés par la structure de la phrase.
+    ("Le service et fermé le samedi.", "et", "est", "G16_HOMOPHONES"),
+    ("Nous avons reçu le devis est la facture correspondante.", "est", "et", "G16_HOMOPHONES"),
+    ("Il fait froid est humide depuis lundi.", "est", "et", "G16_HOMOPHONES"),
+    ("Elle a corrigé ces propres erreurs.", "ces", "ses", "G16_HOMOPHONES"),
+    ("Ses documents-ci doivent être signés.", "Ses", "Ces", "G16_HOMOPHONES"),
+    ("Chacun peut donner son avis s’en crainte.", "s’en", "sans", "G16_HOMOPHONES"),
+    ("Il a posé le dossier sûr la table.", "sûr", "sur", "G16_HOMOPHONES"),
 ])
 def test_regle_detecte(texte, mot, proposition, regle):
     trouves = sig(texte)
@@ -156,6 +164,15 @@ def test_regle_detecte(texte, mot, proposition, regle):
     "Beaucoup de gens pensent que c'est faux.",
     "Combien de personnes attend-on ?",
     "Beaucoup de gens que je connais pensent ainsi.",
+    "Le rapport qu'il a rédigé est clair.",
+    "Ce que nous avons vu est la preuve.",
+    "Il pense que le budget est la priorité.",
+    "Le rouge et noir.",
+    "Bien sûr les enfants viendront.",
+    "Il s’en va demain.",
+    "Pour s’en servir, il faut lire la notice.",
+    "Ils sont partis quand la nuit est tombée.",
+    "Le filtre était actif → tout mot à majuscule est protégé.",
 ])
 def test_regle_s_abstient(texte):
     assert sig(texte) == []
