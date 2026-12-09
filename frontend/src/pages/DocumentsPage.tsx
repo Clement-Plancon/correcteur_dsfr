@@ -151,6 +151,7 @@ function SegmentView({ seg, ...marks }: MarkProps & { seg: Segment }) {
 
 /* ---------------------------------------------------------------- vue en grille (classeurs) */
 
+// Fenêtre de la grille affichée d'un coup ; les feuilles plus grandes se parcourent par pages.
 const MAX_GRID_ROWS = 500;
 const MAX_GRID_COLS = 60;
 
@@ -201,14 +202,52 @@ function SheetGrid({
     const c = note(ref);
     if (c && !c.segs.length) c.value = v;
   }
-  const rows = Math.min(maxR, MAX_GRID_ROWS);
-  const cols = Math.min(maxC, MAX_GRID_COLS);
+  const [r0, setR0] = useState(0);
+  const [c0, setC0] = useState(0);
+  // Cellule sélectionnée hors de la fenêtre (depuis la liste des suggestions) : la fenêtre la suit.
+  useEffect(() => {
+    const seg = marks.selected ? segments.find((x) => (suggestions[x.id] ?? []).some((g) => g.id === marks.selected)) : undefined;
+    const m = REF.exec(typeof seg?.meta?.cell === "string" ? seg.meta.cell : "");
+    if (!m) return;
+    const r = Number(m[2]) - 1;
+    const c = colIndex(m[1]) - 1;
+    setR0((v) => (r < v || r >= v + MAX_GRID_ROWS ? Math.floor(r / MAX_GRID_ROWS) * MAX_GRID_ROWS : v));
+    setC0((v) => (c < v || c >= v + MAX_GRID_COLS ? Math.floor(c / MAX_GRID_COLS) * MAX_GRID_COLS : v));
+  }, [marks.selected, segments, suggestions]);
+  const rows = Math.max(0, Math.min(maxR - r0, MAX_GRID_ROWS));
+  const cols = Math.max(0, Math.min(maxC - c0, MAX_GRID_COLS));
+  const paged = maxR > MAX_GRID_ROWS || maxC > MAX_GRID_COLS;
   return (
     <>
-      {(maxR > rows || maxC > cols) && (
-        <p className={fr.cx("fr-text--xs")}>
-          Grille limitée à {MAX_GRID_ROWS} lignes et {MAX_GRID_COLS} colonnes : les autres cellules restent accessibles dans la vue « Texte extrait ».
-        </p>
+      {paged && (
+        <nav className="sheet-grid__pager" aria-label="Parcourir la feuille">
+          <p className={fr.cx("fr-text--xs", "fr-mb-1w")} aria-live="polite">
+            Lignes {r0 + 1} à {r0 + rows} sur {maxR}, colonnes {colLetters(c0 + 1)} à {colLetters(c0 + cols)} sur{" "}
+            {colLetters(maxC)}.
+          </p>
+          <ul className={fr.cx("fr-btns-group", "fr-btns-group--inline", "fr-btns-group--sm")}>
+            <li>
+              <Button priority="tertiary" size="small" disabled={r0 === 0} onClick={() => setR0(Math.max(0, r0 - MAX_GRID_ROWS))}>
+                Lignes précédentes
+              </Button>
+            </li>
+            <li>
+              <Button priority="tertiary" size="small" disabled={r0 + MAX_GRID_ROWS >= maxR} onClick={() => setR0(r0 + MAX_GRID_ROWS)}>
+                Lignes suivantes
+              </Button>
+            </li>
+            <li>
+              <Button priority="tertiary" size="small" disabled={c0 === 0} onClick={() => setC0(Math.max(0, c0 - MAX_GRID_COLS))}>
+                Colonnes précédentes
+              </Button>
+            </li>
+            <li>
+              <Button priority="tertiary" size="small" disabled={c0 + MAX_GRID_COLS >= maxC} onClick={() => setC0(c0 + MAX_GRID_COLS)}>
+                Colonnes suivantes
+              </Button>
+            </li>
+          </ul>
+        </nav>
       )}
       <div className="sheet-grid__wrap">
         <table className="sheet-grid">
@@ -218,16 +257,16 @@ function SheetGrid({
               <td />
               {Array.from({ length: cols }, (_, i) => (
                 <th key={i} scope="col">
-                  {colLetters(i + 1)}
+                  {colLetters(c0 + i + 1)}
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {Array.from({ length: rows }, (_, r) => (
+            {Array.from({ length: rows }, (_, i) => r0 + i).map((r) => (
               <tr key={r}>
                 <th scope="row">{r + 1}</th>
-                {Array.from({ length: cols }, (_, c) => {
+                {Array.from({ length: cols }, (_, i) => c0 + i).map((c) => {
                   const ref = `${colLetters(c + 1)}${r + 1}`;
                   const cell = cells.get(ref);
                   if (!cell) return <td key={c} />;

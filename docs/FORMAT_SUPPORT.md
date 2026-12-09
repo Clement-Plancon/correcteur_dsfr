@@ -54,8 +54,10 @@ L'interface propose, pour les documents, trois vues des signalements :
 - **Grille** (XLSX, ODS) : chaque feuille est présentée en lignes et colonnes, les
   cellules de texte analysées portent leurs signalements, les autres cellules
   affichent leur valeur enregistrée (valeur brute : nombres non formatés, résultat
-  mémorisé des formules) ; affichage limité à 500 lignes et 60 colonnes par feuille,
-  et à 20 000 valeurs par classeur.
+  mémorisé des formules) ; la grille montre 500 lignes et 60 colonnes à la fois et
+  se parcourt par pages (lignes et colonnes suivantes), et suit la cellule de la
+  suggestion sélectionnée ; les valeurs non analysées sont transmises jusqu'à
+  100 000 par classeur (200 caractères au plus chacune).
 - **Texte extrait** : les segments, organisés par emplacement (page, diapositive,
   feuille, cellule…), disponible pour tous les formats.
 
@@ -69,15 +71,15 @@ L'interface propose, pour les documents, trois vues des signalements :
 | Word (`.docx`) | Corps, tableaux, en-têtes et pieds de page, notes, commentaires, zones de texte | Oui | **Pris en charge, avec limites** |
 | PowerPoint (`.pptx`) | Diapositives (y compris masquées), tableaux, notes de l'orateur | Oui | **Pris en charge, avec limites** |
 | Word/PowerPoint avec macros (`.docm`, `.pptm`) | — | — | Refusé par sécurité |
-| Excel (`.xlsx`) | Cellules de texte (jamais formules, nombres, dates, codes) | Oui | **Pris en charge, avec limites** |
+| Excel (`.xlsx`) | Cellules de texte (jamais formules, nombres, dates, codes), commentaires et notes | Oui | **Pris en charge, avec limites** |
 | Excel avec macros (`.xlsm`) | — | — | Refusé par sécurité |
-| OpenDocument texte (`.odt`) | Corps, titres, tableaux, notes, en-têtes et pieds de page, zones de texte | Oui | **Pris en charge, avec limites** |
-| OpenDocument présentation (`.odp`) | Diapositives, tableaux, notes de l'orateur | Oui | **Pris en charge, avec limites** |
-| OpenDocument classeur (`.ods`) | Cellules de texte (jamais formules, nombres, dates, codes) | Oui | **Pris en charge, avec limites** |
+| OpenDocument texte (`.odt`) | Corps, titres, tableaux, notes, commentaires, en-têtes et pieds de page, zones de texte | Oui | **Pris en charge, avec limites** |
+| OpenDocument présentation (`.odp`) | Diapositives, tableaux, notes de l'orateur, commentaires | Oui | **Pris en charge, avec limites** |
+| OpenDocument classeur (`.ods`) | Cellules de texte (jamais formules, nombres, dates, codes), commentaires | Oui | **Pris en charge, avec limites** |
 | Anciens formats Office (`.doc`, `.dot`, `.xls`, `.xlt`, `.ppt`, `.pot`, `.pps`) | Après conversion en DOCX, XLSX, PPTX | Oui, **au format moderne** | **Pris en charge par conversion** (service facultatif) |
 | RTF (`.rtf`) | Après conversion en DOCX | Oui, **au format DOCX** | **Pris en charge par conversion** (service facultatif) |
 | HTML (`.html`, `.htm`, `.xhtml`) | Texte visible (hors code, scripts, attributs) | Oui, source inchangé hors corrections | **Pris en charge, avec limites** |
-| EPUB (`.epub`, sans DRM) | Chapitres XHTML dans l'ordre de lecture (texte visible) | Oui, seuls les caractères corrigés réécrits | **Pris en charge, avec limites** |
+| EPUB (`.epub`, sans DRM) | Chapitres XHTML dans l'ordre de lecture (texte visible), titre et description du livre ; titres reportés dans la table des matières | Oui, seuls les caractères corrigés réécrits | **Pris en charge, avec limites** |
 | Courriel (`.eml`) | Objet, corps texte et HTML (hors texte cité, pièces jointes) | Oui, seule la partie corrigée ré-encodée | **Pris en charge, avec limites** |
 | PDF | Texte des pages (natif, ou lu par OCR pour les pages numérisées), hors en-têtes et pieds de page répétés | **Copie annotée**, ou **correction directe** du texte lorsqu'elle est fiable (le reste annoté) ; texte corrigé, rapport | **Pris en charge, avec limites** |
 | Images (PNG, JPEG, TIFF, WebP) | Texte lu par OCR local (Tesseract) | Non : texte corrigé et rapport | **Pris en charge, avec limites** (si l'OCR est activé) |
@@ -161,14 +163,18 @@ Limites :
 
 Analysé : cellules de texte de toutes les feuilles, dans l'ordre du classeur, y
 compris les feuilles masquées (signalées) ; texte enrichi (plusieurs mises en forme
-dans une cellule) ; cellules à texte « en ligne ».
+dans une cellule) ; cellules à texte « en ligne » ; commentaires : notes classiques
+(le nom d'auteur en tête n'est jamais modifié) et commentaires en fil de discussion
+avec leurs réponses, étiquetés par feuille et cellule. Excel garde de chaque
+commentaire en fil une copie de compatibilité dans les notes classiques : elle n'est
+pas analysée séparément et reçoit la correction quand le texte d'origine y figure
+une seule fois.
 
 Jamais analysé ni modifié : formules et leurs résultats, nombres, dates, booléens,
 sigles et codes en majuscules, identifiants contenant des chiffres, adresses
 électroniques et web, noms des feuilles, texte phonétique.
 
-Non analysé (signalé) : commentaires et notes de cellules, formes et zones de
-texte, graphiques, tableaux croisés dynamiques, objets incorporés.
+Non analysé (signalé) : formes et zones de texte, graphiques, tableaux croisés dynamiques, objets incorporés.
 
 Limites :
 - Excel range un texte répété une seule fois (table des chaînes partagées) ; chaque
@@ -192,13 +198,21 @@ Analysé :
 - ODP : diapositives dans l'ordre, titres, zones de texte et formes, tableaux,
   notes de l'orateur ;
 - ODS : cellules de texte de chaque feuille, avec la même exclusion que pour Excel
-  (formules, nombres, dates, sigles et codes jamais analysés).
+  (formules, nombres, dates, sigles et codes jamais analysés) ;
+- les trois : commentaires (annotations), étiquetés « Commentaire n » avec la
+  cellule ou la diapositive qui les porte, analysés et corrigés.
+
+Table des matières (ODT) : la correction d'un titre est reportée sur chaque entrée
+qui reprend exactement l'ancien titre, éventuellement précédé de sa numérotation et
+suivi de la tabulation et du numéro de page (signalé) ; les autres entrées et les
+autres index (alphabétique, illustrations, bibliographie) gardent leur texte
+jusqu'à leur mise à jour dans la suite bureautique.
 
 Jamais modifié (protégé) : champs (numéros de page, dates, renvois…), espaces
 multiples codés, tabulations, sauts de ligne, appels de notes.
 
 Non analysé (signalé) : tables des matières et index (texte généré), texte supprimé
-en suivi des modifications, commentaires, objets incorporés, pages maîtresses des
+en suivi des modifications, objets incorporés, pages maîtresses des
 présentations. Texte des images : lu par OCR et signalé en lecture seule.
 
 Limites :
@@ -263,11 +277,15 @@ toujours en tête et non compressé) sont recopiées octet pour octet.
 - Refusés : EPUB protégés par DRM (chapitres chiffrés dans `encryption.xml`),
   chapitres contenant des déclarations d'entités. Les polices simplement masquées
   (obfuscation) sont recopiées sans modification.
-- Non analysés : métadonnées (titre, auteur, description), images, attributs
-  (textes alternatifs), titres de fichier (`<title>`).
+- Métadonnées : le titre et la description du livre (`dc:title`,
+  `dc:description` du paquet OPF) sont analysés et corrigés en place ; les autres
+  (auteur, éditeur, sujets) ne sont pas analysés.
+- Non analysés : images, attributs (textes alternatifs), titres de fichier (`<title>`).
 - Une correction qui rendrait un chapitre non bien formé (XML) n'est pas appliquée.
-- La table des matières (`nav`, NCX) n'est pas mise à jour : un titre corrigé
-  dans le chapitre garde son ancienne forme dans la table des matières (signalé).
+- Table des matières (`nav` d'EPUB 3, `toc.ncx` d'EPUB 2) : la correction d'un
+  titre de chapitre est reportée sur chaque entrée dont le libellé reprend exactement
+  l'ancien titre (espaces de début et de fin conservés) ; une entrée rédigée
+  autrement (abrégée, numérotée, complétée) garde sa forme (signalé).
 - Un livre signé (`signatures.xml`) perd la validité de sa signature (signalé).
 
 ## Détail : courriels (EML)

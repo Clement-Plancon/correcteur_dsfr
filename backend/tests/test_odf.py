@@ -40,8 +40,11 @@ def test_odt_extraction(tmp_path):
     ex = OdtAdapter().extract(_odt(tmp_path))
     seg = {s.text: s for s in ex.segments}
     texts = list(seg)
-    # Ni index généré, ni texte supprimé (suivi), ni commentaire ; la note est un segment à part.
-    assert "Rapport anuel 1" not in texts and "Texte suprimé" not in texts and "Commentaire avec faute" not in texts
+    # Ni index généré, ni texte supprimé (suivi) ; la note et le commentaire sont des segments à part.
+    assert not any("\t" in t and "anuel" in t for t in texts) and "Texte suprimé" not in texts
+    assert "Sommaire anuel" not in texts
+    assert seg["Commentaire avec faute"].label == "Commentaire 1" and seg["Commentaire avec faute"].kind == "note"
+    assert seg["Commentaire avec faute"].group == "commentaires"
     assert seg["Il voit les enfant jouer."].kind == "paragraphe"
     assert seg["Une note avec un eror."].label == "Note de bas de page"
     assert seg["Rapport anuel"].kind == "titre"
@@ -53,7 +56,7 @@ def test_odt_extraction(tmp_path):
     assert not seg["Texte\n   mal   normalisé avec une eror."].editable
     codes = {w.code for w in ex.warnings}
     assert {"revisions", "espaces"} <= codes
-    assert "commentaires" in ex.not_analyzed
+    assert "commentaires" not in ex.not_analyzed
 
 
 def test_odt_corrections(tmp_path):
@@ -67,8 +70,9 @@ def test_odt_corrections(tmp_path):
         "Page 3 sur  dix\tfin.": [("3", "4"), ("  ", " ")],
         "Texte\n   mal   normalisé avec une eror.": [("eror", "erreur")],
         "Fin du documment.": [("documment", "document")],
+        "Commentaire avec faute": [("faute", "fautes")],
     }, "odt")
-    assert len(rep.applied) == 6
+    assert len(rep.applied) == 7
     reasons = sorted(s["reason"] for s in rep.skipped)
     assert len(reasons) == 3 and "paragraphe non modifiable" in reasons
     # « enfant » couvre le texte direct (style P1) et un span (style T1) : avertissement de mise en forme.
@@ -81,8 +85,12 @@ def test_odt_corrections(tmp_path):
         assert b.namelist()[0] == "mimetype" and b.getinfo("mimetype").compress_type == zipfile.ZIP_STORED
         assert a.read("META-INF/manifest.xml") == b.read("META-INF/manifest.xml")
         content = b.read("content.xml").decode()
-    # Index, texte supprimé et commentaire intacts ; note et lien conservés.
-    assert "Rapport anuel 1" in content and "Texte suprimé" in content and "Commentaire avec faute" in content
+    # Table des matières : l'entrée numérotée qui reprend le titre reçoit la correction (numéro de page
+    # et tabulation intacts) ; l'entrée rédigée autrement et le titre de l'index restent inchangés.
+    assert "1 Rapport annuel<text:tab/>1" in content and "Rapport anuel détaillé<text:tab/>2" in content
+    assert "Sommaire anuel" in content and any(w.code == "table-matieres" for w in rep.warnings)
+    # Texte supprimé intact ; commentaire corrigé ; note et lien conservés.
+    assert "Texte suprimé" in content and "Commentaire avec fautes" in content
     assert '<text:note-citation>1</text:note-citation>' in content and 'xlink:href="https://exemple.fr"' in content
 
 
@@ -177,3 +185,24 @@ def test_ods_valeurs_pour_la_vue_en_grille(tmp_path):
     # Valeur affichée (texte de la cellule) des nombres, sigles et formules.
     assert ex.meta["cellules"] == {"feuille-1": {"B1": "12,5", "C1": "SNCF", "A4": "Libellé erreurr"}}
     assert {s.group for s in ex.segments} == {"feuille-1"}
+
+
+def test_commentaires_ods_et_odp(tmp_path):
+    ods = ('<office:spreadsheet><table:table table:name="F"><table:table-row>'
+           '<table:table-cell office:value-type="float" office:value="3"><office:annotation>'
+           '<dc:creator>X</dc:creator><text:p>Chifre a vérifier</text:p></office:annotation><text:p>3</text:p>'
+           '</table:table-cell></table:table-row></table:table></office:spreadsheet>')
+    src = make_odf(tmp_path / "c.ods", "ods", _odf_doc(ods).replace(
+        "<office:document-content ", '<office:document-content xmlns:dc="http://purl.org/dc/elements/1.1/" ', 1))
+    ex = OdsAdapter().extract(src)
+    assert [(s.text, s.label) for s in ex.segments] == [
+        ("Chifre a vérifier", "Commentaire 1 (feuille « F », cellule A1)")]
+    out, rep = _apply(OdsAdapter(), tmp_path, src, {"Chifre a vérifier": [("Chifre", "Chiffre")]}, "ods")
+    assert len(rep.applied) == 1
+    assert [s.text for s in OdsAdapter().extract(out).segments] == ["Chiffre a vérifier"]
+    odp = ('<office:presentation><draw:page draw:name="p1"/><draw:page draw:name="p2">'
+           '<office:annotation><text:p>Revoir le titte</text:p></office:annotation></draw:page>'
+           '</office:presentation>')
+    src = make_odf(tmp_path / "p.odp", "odp", _odf_doc(odp))
+    ex = OdpAdapter().extract(src)
+    assert [(s.text, s.label) for s in ex.segments] == [("Revoir le titte", "Commentaire 1 (diapositive 2)")]

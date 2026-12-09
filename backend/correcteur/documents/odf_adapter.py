@@ -3,7 +3,9 @@
 Un paragraphe ODF (``text:p`` / ``text:h``) mêle texte direct, ``text:span``, liens, espaces codés
 (``text:s``), tabulations, sauts de ligne, champs calculés et notes. Il est découpé en morceaux
 (voir ``runs.py``) : texte de l'élément ou « queue » (``tail``) d'un enfant. Seuls ces nœuds texte
-sont réécrits ; champs, espaces codés, notes, cadres et annotations ne sont jamais modifiés.
+sont réécrits ; champs, espaces codés, notes, cadres et annotations ne sont jamais modifiés dans
+le paragraphe qui les porte. Les commentaires (annotations) sont analysés comme des segments à
+part ; un titre corrigé est reporté dans la table des matières quand une entrée le reprend.
 
 ODF normalise les espaces du contenu XML : un paragraphe dont le texte brut contient des retours à
 la ligne, tabulations ou espaces multiples non codés est affiché mais non modifiable.
@@ -46,11 +48,16 @@ CONTAINERS = {q("text", t) for t in ("span", "a", "meta", "ruby", "ruby-base")}
 SKIP_NS = {NS["draw"], "http://www.w3.org/2000/svg", "urn:oasis:names:tc:opendocument:xmlns:dr3d:1.0"}
 SKIP = {q("text", "note"), q("office", "annotation"), q("office", "annotation-end"),
         q("text", "tracked-changes"), q("text", "change"), q("text", "change-start"), q("text", "change-end")}
-# Paragraphes jamais analysés : index générés, texte supprimé (suivi), annotations.
+ANNOTATION = q("office", "annotation")
+# Paragraphes jamais analysés : index générés, texte supprimé (suivi). Les commentaires (annotations)
+# sont analysés comme des segments à part.
 EXCLUDED_ANCESTORS = {q("text", t) for t in ("table-of-content", "alphabetical-index", "illustration-index",
                                              "table-index", "object-index", "user-index", "bibliography",
-                                             "tracked-changes", "index-title")} | {q("office", "annotation")}
-GENERATED_INDEXES = EXCLUDED_ANCESTORS - {q("text", "tracked-changes"), q("office", "annotation")}
+                                             "tracked-changes", "index-title")}
+GENERATED_INDEXES = EXCLUDED_ANCESTORS - {q("text", "tracked-changes")}
+TOC = q("text", "table-of-content")
+# Numérotation éventuelle d'une entrée de table des matières (« 1.2 », « II. », « A) »).
+_TOC_NUM = re.compile(r"(?:[0-9]+(?:\.[0-9]+)*\.?|[IVXLC]+\.|[A-Za-z][.)])[ \t]+")
 _RAW_WS = re.compile(r"[\n\r\t]| {2}")
 
 
@@ -178,6 +185,18 @@ class OdfAdapter(Adapter):
     def start(self, part: str, root: etree._Element, ctx: dict) -> None:
         """Préparation du contexte d'étiquetage avant le parcours des paragraphes d'une partie."""
 
+    def locate_comment(self, part: str, ann: etree._Element, ctx: dict) -> dict | None:
+        """Étiquette d'un paragraphe de commentaire (annotation) ; numérotation par commentaire."""
+        seen = ctx.setdefault("comments", {})
+        if ann not in seen:
+            seen[ann] = len(seen) + 1
+        where = self.comment_anchor(ann, ctx)
+        return {"label": f"Commentaire {seen[ann]}" + (f" ({where})" if where else ""), "group": "commentaires",
+                "group_label": "Commentaires", "kind": "note"}
+
+    def comment_anchor(self, ann: etree._Element, ctx: dict) -> str:
+        return ""
+
     # -- commun --------------------------------------------------------------------------------
     def _check(self, pkg: Package) -> None:
         if pkg.has("META-INF/manifest.xml") and b"encryption-data" in pkg.read("META-INF/manifest.xml"):
@@ -199,7 +218,8 @@ class OdfAdapter(Adapter):
             for idx, p in enumerate(el for el in root.iter(TP, TH)):
                 if _excluded(p):
                     continue
-                loc = self.locate(part, p, ctx)
+                ann = _ancestor(p, {ANNOTATION})
+                loc = self.locate_comment(part, ann, ctx) if ann is not None else self.locate(part, p, ctx)
                 if loc is None:
                     continue
                 para = make_para(p)
@@ -233,8 +253,6 @@ class OdfAdapter(Adapter):
         if any(n.startswith("Pictures/") for n in names):
             not_analyzed.append("texte éventuellement présent dans les images (aucune reconnaissance de caractères)")
         content = pkg.xml("content.xml").getroot()
-        if content.find(f".//{q('office', 'annotation')}") is not None:
-            not_analyzed.append("commentaires")
         if content.find(f".//{q('text', 'tracked-changes')}") is not None:
             warnings.append(Warning_("revisions", "Le document contient des modifications suivies : le texte "
                                      "supprimé n’est pas analysé et les corrections ne sont pas enregistrées comme "
@@ -266,6 +284,7 @@ class OdfAdapter(Adapter):
             current = {s.id: s for s in segs}
             modified: dict[str, etree._ElementTree] = {}
             fmt_warn = 0
+            titles: dict[str, list[Edit]] = {}
             for sid, lst in edits.items():
                 seg = current.get(sid)
                 if seg is None or seg.text != segments.get(sid, {}).get("text"):
@@ -292,7 +311,13 @@ class OdfAdapter(Adapter):
                         continue
                     rep.applied.append(e.suggestion_id)
                     fmt_warn += bool(res.warning)
+                    if seg.kind == "titre":
+                        titles.setdefault(seg.text, []).append(e)
                 modified[part] = pkg.xml(part)
+            synced = self.sync_indexes(pkg, titles, modified)
+            if synced:
+                rep.warnings.append(Warning_("table-matieres", f"{synced} entrée(s) de la table des matières ont "
+                                             "reçu la correction du titre correspondant.", "information"))
             if fmt_warn:
                 rep.warnings.append(Warning_("mise_en_forme", f"{fmt_warn} correction(s) portent sur un passage dont "
                                              "la mise en forme varie : la mise en forme du début du passage a été "
@@ -300,6 +325,34 @@ class OdfAdapter(Adapter):
             pkg.write(out, modified)
         rep.output_name = path.name
         return rep
+
+    def sync_indexes(self, pkg: Package, titles: dict[str, list[Edit]], modified: dict) -> int:
+        """Reporte les titres corrigés dans les tables des matières (texte généré) ; nombre d'entrées."""
+        if not titles or not pkg.has("content.xml"):
+            return 0
+        tree = pkg.xml("content.xml")
+        n = 0
+        for toc in tree.getroot().iter(TOC):
+            for p in toc.iter(TP, TH):
+                if _ancestor(p, {q("text", "index-title")}) is not None:
+                    continue
+                para = make_para(p)
+                text = para.text
+                m = _TOC_NUM.match(text)
+                for skip in ([0, m.end()] if m else [0]):
+                    rest = text[skip:]
+                    old = next((t for t in titles if rest == t or rest.startswith(t + "\t")), None)
+                    if old is None:
+                        continue
+                    done = 0
+                    for e in sorted(titles[old], key=lambda e: e.start, reverse=True):
+                        res = apply_edit(para, e.start + skip, e.end + skip, e.replacement, preserve_space=False)
+                        done += bool(res.applied)
+                    if done:
+                        n += 1
+                        modified["content.xml"] = tree
+                    break
+        return n
 
     def verify(self, out: Path) -> None:
         with Package(out) as pkg:
@@ -312,7 +365,8 @@ class OdtAdapter(OdfAdapter):
     extensions = (".odt",)
     mime = "application/vnd.oasis.opendocument.text"
     limitations = (
-        "Les champs (numéros de page, dates, renvois) et les index générés ne sont pas modifiés.",
+        ("Les champs (numéros de page, dates, renvois) et les index générés ne sont pas modifiés, sauf report "
+        "d’un titre corrigé dans l’entrée de table des matières qui le reprend."),
         "Les espaces multiples codés et les tabulations ne sont jamais modifiés.",
         "Les objets incorporés et le texte des images ne sont pas analysés.",
         "Une correction à cheval sur deux mises en forme prend celle du début du passage (signalé).",
@@ -367,6 +421,13 @@ class OdpAdapter(OdfAdapter):
         "Une correction peut allonger un texte : le débordement éventuel d’une zone n’est pas vérifié.",
     )
 
+    def comment_anchor(self, ann: etree._Element, ctx: dict) -> str:
+        page = _ancestor(ann, {q("draw", "page")})
+        if page is None or page.getparent() is None:
+            return ""
+        n = 1 + sum(1 for sib in page.itersiblings(preceding=True) if sib.tag == q("draw", "page"))
+        return f"diapositive {n}"
+
     def locate(self, part: str, p: etree._Element, ctx: dict) -> dict | None:
         page = _ancestor(p, {q("draw", "page")})
         if page is None:
@@ -404,7 +465,7 @@ class OdsAdapter(OdfAdapter):
 
     # Au-delà, une cellule répétée n'est pas dépliée : elle reste analysée mais non modifiable.
     MAX_UNFOLD = 1000
-    MAX_GRID_VALUES = 20_000
+    MAX_GRID_VALUES = 100_000
 
     @staticmethod
     def _tables(root: etree._Element) -> list[etree._Element]:
@@ -443,7 +504,7 @@ class OdsAdapter(OdfAdapter):
                             for dc in range(rc):
                                 ref = f"{col_name(c + dc + 1)}{r + dr + 1}"
                                 if (group, ref) not in done and budget > 0:
-                                    vals[ref] = text[:500]
+                                    vals[ref] = text[:200]
                                     budget -= 1
                     c += rc
                 r += rr
@@ -512,7 +573,16 @@ class OdsAdapter(OdfAdapter):
                 "kind": "cellule", "extra": {"cell": f"{col_name(c)}{r}", "cells": rr * rc}}
 
     def accept_text(self, text: str, loc: dict) -> bool:
-        return is_textual_cell(text)
+        return is_textual_cell(text) or loc.get("group") == "commentaires"
+
+    def comment_anchor(self, ann: etree._Element, ctx: dict) -> str:
+        cell = _ancestor(ann, {q("table", "table-cell"), q("table", "covered-table-cell")})
+        if cell is None:
+            return ""
+        table = _ancestor(cell, {q("table", "table")})
+        sheet = table.get(q("table", "name"), "") if table is not None else ""
+        r, c, _, _ = cell_position(cell)
+        return f"feuille « {sheet} », cellule {col_name(c)}{r}"
 
     def _inspect(self, pkg: Package, segs: list[Segment]) -> tuple[list[Warning_], list[str]]:
         warnings, not_analyzed = self._common_inspect(pkg, segs)

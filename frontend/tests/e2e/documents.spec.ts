@@ -83,6 +83,31 @@ test("Word : aperçu de la mise en page rendu par LibreOffice", async ({ page, b
   expect(external).toEqual([]); // PDF.js, ses polices et tables : servis localement
 });
 
+test("Excel : grande feuille parcourue par pages, la grille suit la suggestion choisie", async ({ page }) => {
+  await page.goto("/documents");
+  await page.locator('input[type="file"]').setInputFiles(new URL("./grande-grille.xlsx", import.meta.url).pathname);
+  await expect(page.getByText("Prêt")).toBeVisible({ timeout: 60_000 });
+  await page.getByRole("button", { name: /^Ouvrir/ }).click();
+  const grid = page.locator("table.sheet-grid");
+  await expect(grid).toBeVisible();
+  const pager = page.getByRole("navigation", { name: "Parcourir la feuille" });
+  await expect(pager).toContainText("Lignes 1 à 500 sur 700, colonnes A à BH sur BZ.");
+  await expect(pager.getByRole("button", { name: "Lignes précédentes" })).toBeDisabled();
+  await pager.getByRole("button", { name: "Lignes suivantes" }).click();
+  await expect(pager).toContainText("Lignes 501 à 700 sur 700");
+  await expect(grid.getByRole("rowheader", { name: "700" })).toBeVisible();
+  await pager.getByRole("button", { name: "Colonnes suivantes" }).click();
+  await expect(grid.getByRole("columnheader", { name: "BZ" })).toBeVisible();
+  await pager.getByRole("button", { name: "Lignes précédentes" }).click();
+  await pager.getByRole("button", { name: "Colonnes précédentes" }).click();
+  await expect(pager).toContainText("Lignes 1 à 500");
+  // Aller à la dernière suggestion (ligne 700) ramène la fenêtre sur sa cellule.
+  await page.locator(".side-nav").getByRole("button", { name: "Précédent" }).click();
+  await expect(pager).toContainText("Lignes 501 à 700");
+  await expect(grid.getByRole("button", { name: /^eror/ })).toBeVisible();
+  expect(await axeViolations(page)).toEqual([]);
+});
+
 test("Excel : grille par feuille et par cellule, puis mise en page", async ({ page }) => {
   await page.goto("/documents");
   await page.locator('input[type="file"]').setInputFiles(new URL("./exemple.xlsx", import.meta.url).pathname);

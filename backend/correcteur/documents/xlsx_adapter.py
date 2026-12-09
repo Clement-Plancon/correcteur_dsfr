@@ -7,6 +7,12 @@ chaîne est partagée, la chaîne est d'abord dupliquée dans la table et la cel
 copie : une correction ne modifie jamais que la cellule visée. Les cellules à texte en ligne
 (``inlineStr``) sont modifiées sur place.
 
+Les commentaires sont analysés comme des segments à part : notes classiques (``xl/commentsN.xml``,
+dont le nom d'auteur en tête est protégé) et commentaires en fil de discussion
+(``xl/threadedComments/``). Excel garde de chaque commentaire en fil une copie dans les notes
+classiques, pour les versions anciennes : elle n'est pas analysée séparément, et la correction y
+est reportée quand le texte d'origine y figure une seule fois.
+
 Ne sont jamais analysés : cellules contenant une formule (et leur résultat), nombres, dates,
 booléens, sigles et identifiants, noms de feuilles. Seuls les nœuds ``t`` concernés sont réécrits.
 """
@@ -20,7 +26,17 @@ from pathlib import Path
 
 from lxml import etree
 
-from .base import Adapter, ApplyReport, DocumentError, Edit, Extraction, Segment, Warning_, plan_edits
+from .base import (
+    Adapter,
+    ApplyReport,
+    DocumentError,
+    Edit,
+    Extraction,
+    Segment,
+    Warning_,
+    apply_edits_to_string,
+    plan_edits,
+)
 from .docx_adapter import _rels
 from .package import Package
 from .runs import Para, Piece, apply_edit, fmt_key
@@ -31,7 +47,10 @@ RNS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
 REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
 OFFICE_DOC = REL + "officeDocument"
 MAX_CELL = 32767
-MAX_GRID_VALUES = 20_000  # valeurs non textuelles transmises pour la vue en grille
+COMMENTS = REL + "comments"
+THREADED = "http://schemas.microsoft.com/office/2017/10/relationships/threadedComment"
+TC = "http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments"
+MAX_GRID_VALUES = 100_000  # valeurs non textuelles transmises pour la vue en grille (parcourue par pages)
 # Caractères échappés par Excel (_x000D_ …) : le texte qui en contient n'est pas modifié.
 _ESCAPED = re.compile(r"_x[0-9A-Fa-f]{4}_")
 
@@ -65,6 +84,21 @@ def build_pieces(si: etree._Element) -> list[Piece]:
 
 def make_para(si: etree._Element) -> Para:
     return Para(si, build_pieces(si), rebuild=lambda: build_pieces(si))
+
+
+def _note_pieces(text_el: etree._Element) -> list[Piece]:
+    """Morceaux d'une note classique ; le nom d'auteur en tête (« Nom: », en gras) est protégé."""
+    pieces = build_pieces(text_el)
+    first = text_el.find(SR)
+    if pieces and first is not None and pieces[0].node is first.find(ST):
+        rpr = first.find(SRPR)
+        if rpr is not None and rpr.find(s("b")) is not None and pieces[0].text.rstrip().endswith(":"):
+            pieces[0].protected = True
+    return pieces
+
+
+def make_note_para(text_el: etree._Element) -> Para:
+    return Para(text_el, _note_pieces(text_el), rebuild=lambda: _note_pieces(text_el))
 
 
 def col_letters(ref: str) -> str:
@@ -106,7 +140,9 @@ class XlsxAdapter(Adapter):
     reinjection = True
     limitations = (
         "Seules les cellules de texte sont analysées : formules, nombres, dates, sigles et codes ne le sont pas.",
-        "Les commentaires, formes, graphiques, noms de feuilles et en-têtes d’impression ne sont pas analysés.",
+        "Les formes, graphiques, noms de feuilles et en-têtes d’impression ne sont pas analysés.",
+        ("Commentaires : le nom d’auteur des notes n’est jamais modifié ; la copie de compatibilité d’un "
+         "commentaire en fil n’est corrigée que si le texte d’origine y figure une seule fois."),
     )
 
     def detect(self, path: Path, head: bytes) -> bool:  # pragma: no cover
@@ -154,7 +190,74 @@ class XlsxAdapter(Adapter):
                       "shared": idx is not None and uses.get(idx, 0) > 1,
                       "protected": para.protected_ranges()},
             ))
+        self._comment_segments(pkg, sheets, segs, elements)
         return segs, elements
+
+    @staticmethod
+    def _comment_parts(pkg: Package, sheet_part: str) -> tuple[str | None, str | None]:
+        rels = _rels(pkg, sheet_part)
+        legacy = next((t for ty, t in rels if ty == COMMENTS and pkg.has(t)), None)
+        threaded = next((t for ty, t in rels if ty == THREADED and pkg.has(t)), None)
+        return legacy, threaded
+
+    def _comment_segments(self, pkg: Package, sheets: list[dict], segs: list[Segment],
+                          elements: dict[str, tuple]) -> None:
+        """Commentaires de chaque feuille. ``elements[id]`` = (partie, None, nature, élément texte)."""
+        for sh in sheets:
+            legacy, threaded = self._comment_parts(pkg, sh["part"])
+            in_thread: set[str] = set()
+            if threaded:
+                for k, tc in enumerate(pkg.xml(threaded).getroot().iter(f"{{{TC}}}threadedComment")):
+                    ref = tc.get("ref", "")
+                    in_thread.add(ref)
+                    el = tc.find(f"{{{TC}}}text")
+                    text = el.text if el is not None and el.text else ""
+                    if not text.strip() or _ESCAPED.search(text) or len(text) > MAX_CELL:
+                        continue
+                    sid = f"{threaded}#{k}"
+                    reply = " (réponse)" if tc.get("parentId") else ""
+                    elements[sid] = (threaded, None, "thread", el)
+                    segs.append(Segment(
+                        id=sid, text=text, label=f"Commentaire{reply}, feuille « {sh['name']} », cellule {ref}",
+                        group="commentaires", group_label="Commentaires", kind="note",
+                        meta={"part": threaded, "anchor": ref, "protected": []}))
+            if legacy:
+                for k, cm in enumerate(pkg.xml(legacy).getroot().iter(s("comment"))):
+                    ref = cm.get("ref", "")
+                    el = cm.find(s("text"))
+                    if el is None or ref in in_thread:
+                        continue  # copie de compatibilité d'un commentaire en fil : voir ``_sync_legacy``
+                    para = make_note_para(el)
+                    if not any(pc.text.strip() for pc in para.pieces if not pc.protected):
+                        continue
+                    sid = f"{legacy}#{k}"
+                    elements[sid] = (legacy, None, "note", el)
+                    segs.append(Segment(
+                        id=sid, text=para.text, label=f"Note, feuille « {sh['name']} », cellule {ref}",
+                        group="commentaires", group_label="Commentaires", kind="note",
+                        editable=any(pc.kind == "text" and not pc.protected for pc in para.pieces),
+                        meta={"part": legacy, "anchor": ref, "protected": para.protected_ranges()}))
+
+    def _sync_legacy(self, pkg: Package, threaded: str, ref: str, old: str, edits: list[Edit]) -> str | None:
+        """Reporte la correction d'un commentaire en fil dans sa copie de compatibilité ; partie modifiée."""
+        sheet = next((sh["part"] for sh in workbook(pkg)[1]
+                      if self._comment_parts(pkg, sh["part"])[1] == threaded), None)
+        legacy = self._comment_parts(pkg, sheet)[0] if sheet else None
+        if not legacy:
+            return None
+        for cm in pkg.xml(legacy).getroot().iter(s("comment")):
+            el = cm.find(s("text"))
+            if cm.get("ref") != ref or el is None:
+                continue
+            para = make_para(el)
+            if para.text.count(old) != 1:
+                return None
+            at = para.text.index(old)
+            done = False
+            for e in sorted(edits, key=lambda e: e.start, reverse=True):
+                done |= apply_edit(para, e.start + at, e.end + at, e.replacement).applied
+            return legacy if done else None
+        return None
 
     @staticmethod
     def _detach(pkg: Package, shared: str, cell: etree._Element, el: etree._Element) -> etree._Element:
@@ -175,8 +278,6 @@ class XlsxAdapter(Adapter):
         if any(n.startswith("_xmlsignatures/") for n in names):
             warnings.append(Warning_("signature", "Le classeur est signé numériquement : le fichier corrigé ne "
                                      "portera plus de signature valide.", "avertissement"))
-        if any(n.startswith(("xl/comments", "xl/threadedComments/")) for n in names):
-            not_analyzed.append("commentaires et notes de cellules")
         if any(n.startswith("xl/drawings/") for n in names):
             not_analyzed.append("formes, zones de texte et images")
         if any(n.startswith("xl/charts/") for n in names):
@@ -234,7 +335,7 @@ class XlsxAdapter(Adapter):
                     val = (v.text or "") if v is not None else ""
                 if not val:
                     continue
-                vals[ref] = val[:500]
+                vals[ref] = val[:200]
                 budget -= 1
                 if budget <= 0:
                     break
@@ -274,6 +375,9 @@ class XlsxAdapter(Adapter):
                                     for e in lst]
                     continue
                 sheet_part, cell, idx, el = elements[sid]
+                if cell is None:  # commentaire
+                    self._apply_comment(pkg, seg, sheet_part, idx, el, lst, rep, modified)
+                    continue
                 part = shared if idx is not None else sheet_part
                 detached = False
                 if idx is not None and uses_left(idx) > 1:
@@ -304,6 +408,33 @@ class XlsxAdapter(Adapter):
             pkg.write(out, modified)
         rep.output_name = path.name
         return rep
+
+    def _apply_comment(self, pkg: Package, seg: Segment, part: str, nature: str, el: etree._Element,
+                       lst: list[Edit], rep: ApplyReport, modified: dict) -> None:
+        if nature == "thread":
+            new, applied, skipped = apply_edits_to_string(seg.text, lst)
+            rep.skipped += skipped
+            if not applied:
+                return
+            el.text = new
+            rep.applied += applied
+            modified[part] = pkg.xml(part)
+            done = {e.suggestion_id for e in lst if e.suggestion_id in applied}
+            legacy = self._sync_legacy(pkg, part, seg.meta["anchor"], seg.text,
+                                       [e for e in lst if e.suggestion_id in done])
+            if legacy:
+                modified[legacy] = pkg.xml(legacy)
+            return
+        para = make_note_para(el)
+        kept, bad = plan_edits(lst, len(seg.text))
+        rep.skipped += bad
+        for e in kept:
+            res = apply_edit(para, e.start, e.end, e.replacement)
+            if not res.applied:
+                rep.skipped.append({"suggestion_id": e.suggestion_id, "reason": res.reason})
+                continue
+            rep.applied.append(e.suggestion_id)
+        modified[part] = pkg.xml(part)
 
     def verify(self, out: Path) -> None:
         with Package(out) as pkg:

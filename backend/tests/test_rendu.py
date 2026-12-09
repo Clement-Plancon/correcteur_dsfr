@@ -51,8 +51,10 @@ def test_seule_la_zone_corrigee_change_au_rendu(tmp_path, fmt):
     adapter = get_adapter(fmt)
     src = _fixture(fmt, tmp_path)
     ex = adapter.extract(src)
-    # Premier segment visible contenant un mot d'au moins cinq lettres.
+    # Premier segment visible contenant un mot d'au moins cinq lettres. En ODT, un titre corrigé est
+    # aussi reporté dans la table des matières (deuxième zone, vérifiée dans test_odf) : titres écartés.
     seg, m = next((s, m) for s in ex.segments if not s.meta.get("hidden")
+                  and not (fmt == "odt" and s.kind == "titre")
                   for m in [re.search(r"\b[a-zé]{5,}\b", s.text)] if m)
     out = tmp_path / f"corrige.{fmt}"
     segments = {s.id: {"text": s.text, "meta": s.meta} for s in ex.segments}

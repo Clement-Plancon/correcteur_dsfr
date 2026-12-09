@@ -54,8 +54,9 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
   lorsqu'elle est fiable) ; images et pages de PDF numérisées par OCR local
   (Tesseract, si activé). Tous les autres sont **refusés** (archives, messages
   Outlook `.msg`, EPUB protégés par DRM…).
-- EPUB : table des matières non mise à jour ; métadonnées et textes alternatifs non
-  analysés.
+- EPUB : la table des matières ne reçoit la correction d'un titre que si l'entrée
+  reprend exactement l'ancien titre ; seuls le titre et la description parmi les
+  métadonnées sont analysés ; textes alternatifs non analysés.
 - Courriels : texte cité, pièces jointes et en-têtes autres que l'objet non analysés ;
   dans un message à deux versions, une correction de la version HTML n'est reportée
   dans la version texte que si le paragraphe y est identique ; la signature
@@ -80,11 +81,13 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
   le débordement d'une zone après correction est une **estimation** (police de mesure
   générique).
 - Excel : seules les cellules de texte sont analysées ; chaque cellule est corrigée
-  séparément, même si son texte figure dans d'autres cellules ; commentaires, formes
-  et graphiques non analysés.
+  séparément, même si son texte figure dans d'autres cellules ; commentaires et notes
+  analysés (la copie de compatibilité d'un commentaire en fil n'est corrigée que si
+  le texte d'origine y figure une seule fois) ; formes et graphiques non analysés.
 - OpenDocument : un paragraphe contenant des espaces non normalisés dans le fichier
   est analysé mais non modifiable ; les espaces multiples codés ne sont jamais
-  modifiés ; index générés et commentaires non analysés.
+  modifiés ; index générés non analysés (seule l'entrée de table des matières qui
+  reprend exactement un titre corrigé reçoit la correction).
 - Modifications suivies : disponibles pour Word (DOCX, et DOC converti) seulement ; non
   essayées dans Microsoft Word (vérifiées par lecture LibreOffice). PPTX, XLSX et
   OpenDocument : corrections appliquées directement.
@@ -95,8 +98,9 @@ Voir `docs/FORMAT_SUPPORT.md` pour le détail par format. En résumé :
   Microsoft Office ; les passages absents du rendu (texte masqué, notes, cellules hors
   zone d'impression) ne sont pas localisés sur la page. Sans service de conversion,
   seuls les PDF ont un aperçu de mise en page. La grille des classeurs affiche les
-  valeurs brutes (sans format de nombre) et au plus 500 lignes et 60 colonnes par
-  feuille.
+  valeurs brutes (sans format de nombre), par pages de 500 lignes et 60 colonnes ;
+  au-delà de 100 000 valeurs non analysées par classeur, les suivantes n'y figurent
+  pas (les cellules analysées y figurent toujours).
 
 ## Accessibilité
 

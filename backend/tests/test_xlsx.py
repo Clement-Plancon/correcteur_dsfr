@@ -130,3 +130,56 @@ def test_valeurs_pour_la_vue_en_grille(tmp_path):
     # Sigle, nombre et formule (valeur enregistrée) ; les cellules analysées n'y figurent pas.
     assert vals["feuille-1"] == {"B1": "SNCF", "C1": "12.5", "B2": "Les agent x"}
     assert set(vals) == {"feuille-1", "feuille-2"}
+
+
+R_ = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
+COMMENTS1 = (
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+    '<comments xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><authors><author>Agent</author>'
+    '</authors><commentList>'
+    '<comment ref="B2" authorId="0"><text><r><rPr><b/></rPr><t>Agent:</t></r>'
+    '<r><t xml:space="preserve">\nMontant a vérifier avant envoie.</t></r></text></comment>'
+    '<comment ref="C3" authorId="0"><text><t>[Threaded comment]\n\nYour version of Excel allows you to read '
+    'this threaded comment.\n\nComment:\n    Les chifres sont provisoires.</t></text></comment>'
+    '</commentList></comments>')
+THREADED1 = (
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+    '<ThreadedComments xmlns="http://schemas.microsoft.com/office/spreadsheetml/2018/threadedcomments">'
+    '<threadedComment ref="C3" id="{1}" personId="{9}"><text>Les chifres sont provisoires.</text>'
+    '</threadedComment><threadedComment ref="C3" id="{2}" parentId="{1}" personId="{9}">'
+    '<text>Daccord.</text></threadedComment></ThreadedComments>')
+SHEET1_RELS = (
+    '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+    f'<Relationship Id="rId1" Type="{R_}comments" Target="../comments1.xml"/>'
+    '<Relationship Id="rId2" Type="http://schemas.microsoft.com/office/2017/10/relationships/threadedComment" '
+    'Target="../threadedComments/threadedComment1.xml"/></Relationships>')
+
+
+def test_commentaires_et_notes(tmp_path):
+    src = make_xlsx(tmp_path / "c.xlsx", {"xl/comments1.xml": COMMENTS1,
+                                          "xl/threadedComments/threadedComment1.xml": THREADED1,
+                                          "xl/worksheets/_rels/sheet1.xml.rels": SHEET1_RELS})
+    ex = A.extract(src)
+    notes = [s for s in ex.segments if s.group == "commentaires"]
+    # Note classique (auteur protégé), commentaire en fil et sa réponse ; la copie de compatibilité
+    # du commentaire en fil (C3) n'est pas un segment à part.
+    assert [(s.text, s.label) for s in notes] == [
+        ("Les chifres sont provisoires.", "Commentaire, feuille « Synthèse », cellule C3"),
+        ("Daccord.", "Commentaire (réponse), feuille « Synthèse », cellule C3"),
+        ("Agent:\nMontant a vérifier avant envoie.", "Note, feuille « Synthèse », cellule B2")]
+    assert notes[2].meta["protected"] == [[0, 6]] and "anchor" in notes[2].meta and "cell" not in notes[2].meta
+    assert not any("commentaires" in n for n in ex.not_analyzed)
+    out, rep = _apply(tmp_path, src, {
+        "Les chifres sont provisoires.": [("chifres", "chiffres")],
+        "Agent:\nMontant a vérifier avant envoie.": [("envoie", "envoi"), ("Agent", "Agents")],
+    })
+    assert sorted(rep.applied) == ["chifres->chiffres", "envoie->envoi"]
+    assert rep.skipped[0]["suggestion_id"] == "Agent->Agents"
+    with zipfile.ZipFile(out) as z:
+        legacy = z.read("xl/comments1.xml").decode()
+        threaded = z.read("xl/threadedComments/threadedComment1.xml").decode()
+    assert "<text>Les chiffres sont provisoires.</text>" in threaded
+    # Report dans la copie de compatibilité ; auteur intact.
+    assert "Comment:\n    Les chiffres sont provisoires." in legacy and "<t>Agent:</t>" in legacy
+    assert "avant envoi.</t>" in legacy
