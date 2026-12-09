@@ -169,7 +169,8 @@ version ; elles ne bloquent plus la publication.
   (`tests/test_docx_suivi.py`, relecture LibreOffice ; Microsoft Word non essayé).
 - [x] F7 — Préférences et dictionnaire personnel synchronisés côté serveur (instances avec
   authentification), gestion et révocation des sessions, testées (`tests/test_auth.py`).
-- [ ] F8 — PDF : traitement amélioré, limites restantes documentées.
+- [x] F8 — PDF : traitement amélioré (cellules de tableau et colonnes séparées, césures
+  tranchées par le lexique), limites restantes documentées (`docs/FORMAT_SUPPORT.md`).
 
 ### Licences
 - [ ] P3 (voir section 6) — paquet séparé des sources correspondantes des composants tiers,

@@ -475,3 +475,6 @@
   effet) ; termes ambigus avec un mot courant écartés (« Element », « Matrix », « Spring »).
   Nouveau test `test_dictionnaires.py` : il a révélé des défauts antérieurs — doublon « URSSAF »,
   locutions découpées en mots isolés (« in », « Pro », « et » autorisés seuls) — corrigés.
+- PDF (F8) : ligne coupée aux grands écarts horizontaux (> 2 cadratins) → chaque cellule de
+  tableau ou colonne juxtaposée devient un paragraphe ; avant, tout un tableau LibreOffice 3 × 4
+  était réuni avec le paragraphe suivant (fixture `tableau.pdf`, générateur versionné).

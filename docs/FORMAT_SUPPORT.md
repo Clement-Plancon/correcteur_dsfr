@@ -321,8 +321,11 @@ Deux exports (ADR 0010 et 0012) :
   recouvrent du texte natif (PDF déjà océrisé, légende superposée) sont écartés. Ce
   texte est signalé et annoté, jamais réécrit (même en correction directe).
 - Non analysés : petites images, champs de formulaire, annotations existantes, pièces jointes.
-- Tableaux et mises en page en colonnes : les cellules d'une même ligne peuvent être
-  réunies en un paragraphe.
+- Tableaux et mises en page en colonnes : une ligne est coupée aux grands écarts
+  horizontaux (plus de deux fois le corps du texte), si bien que chaque cellule ou colonne
+  forme son propre paragraphe ; seule la suite alignée sous un fragment le prolonge. Un
+  tableau sans espace entre ses cellules (bordures jointives, texte collé) peut encore être
+  réuni en un paragraphe.
 - Tiret ordinaire en fin de ligne : tranché par le lexique du moteur propre — césure
   recollée si seul le mot soudé est attesté (« exem-ple » → « exemple »), trait d'union
   conservé si seul le composé l'est (« porte-monnaie ») ; cas indécidable (mot inconnu

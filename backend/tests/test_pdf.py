@@ -164,3 +164,13 @@ def test_tiret_de_fin_de_ligne_tranche_par_le_lexique(l1, l2, ocr, attendu):
     _join(para, [(c, i) for i, c in enumerate(l1)], ocr)
     _join(para, [(c, 100 + i) for i, c in enumerate(l2)], ocr)
     assert para.text == attendu
+
+
+def test_cellules_de_tableau_separees():
+    # tableau.pdf : LibreOffice, tableau de 3 colonnes × 4 lignes entre deux paragraphes.
+    texts = [s.text for s in A.extract(FIX / "tableau.pdf").segments]
+    assert texts[:4] == ["Tableau de répartition des services.", "Service", "Responsable", "Observation"]
+    assert "Les usagés sont reçus le matin." in texts and "Madame Durand" in texts
+    assert "Le classement est a revoir." in texts
+    assert "Ce paragraphe suit le tableau et reste un paragraphe distinct." in texts
+    assert not any("Archives" in t and len(t) > len("Archives") for t in texts)

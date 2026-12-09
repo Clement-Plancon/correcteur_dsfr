@@ -51,6 +51,7 @@ class Line:
     top: float
     size: float
     group: tuple | None = None  # bloc et paragraphe détectés par l'OCR
+    cellule: bool = False  # fragment d'une ligne coupée à un grand écart (cellule de tableau, colonne)
 
     @property
     def text(self) -> str:
@@ -108,17 +109,34 @@ def _page_lines(page, base: int = 0) -> list[Line]:
         lines: list[Line] = []
         cur: list[tuple[str, int, tuple | None, float]] = []
 
-        def flush() -> None:
-            boxes = [b for _, _, b, _ in cur if b is not None]
-            text_chars = [(c, i) for c, i, _, _ in cur]
+        def emit(part: list, cellule: bool) -> None:
+            boxes = [b for _, _, b, _ in part if b is not None]
+            text_chars = [(c, i) for c, i, _, _ in part]
             if boxes and "".join(c for c, _ in text_chars).strip():
-                sizes = [s for _, _, b, s in cur if b is not None and s > 0]
+                sizes = [s for _, _, b, s in part if b is not None and s > 0]
                 lines.append(Line(
                     chars=text_chars,
                     left=min(b[0] for b in boxes), bottom=min(b[1] for b in boxes),
                     right=max(b[2] for b in boxes), top=max(b[3] for b in boxes),
                     size=statistics.median(sizes) if sizes else max(b[3] for b in boxes) - min(b[1] for b in boxes),
+                    cellule=cellule,
                 ))
+
+        def flush() -> None:
+            # Coupure aux grands écarts horizontaux : cellules d'une même ligne de tableau, colonnes
+            # juxtaposées, numéro aligné à droite. Un espacement de mots justifié reste sous 2 cadratins.
+            sizes = [s for _, _, b, s in cur if b is not None and s > 0]
+            em = statistics.median(sizes) if sizes else 0.0
+            coupes, last_right = [], None
+            for k, (_, _, b, _) in enumerate(cur):
+                if b is None:
+                    continue
+                if last_right is not None and em > 0 and b[0] - last_right > 2.0 * em:
+                    coupes.append(k)
+                last_right = b[2] if last_right is None else max(last_right, b[2])
+            bornes = [0, *coupes, len(cur)]
+            for a, b in itertools.pairwise(bornes):
+                emit(cur[a:b], bool(coupes))
             cur.clear()
 
         i = 0
@@ -184,6 +202,8 @@ def _breaks(prev: Line, ln: Line, right_edge: float, gap_ref: float, para: Para)
     size = max(prev.size, ln.size, 1.0)
     if prev.group != ln.group:
         return True  # OCR : paragraphes distincts pour Tesseract, ou passage du texte natif à une image lue
+    if (prev.cellule or ln.cellule) and not (abs(ln.left - prev.left) < 0.5 * size and ln.top <= prev.bottom + 0.3 * size):
+        return True  # cellule ou colonne : seule la suite alignée sous le fragment précédent le prolonge
     if abs(prev.size - ln.size) > 0.15 * size:
         return True
     if ln.top > prev.top + 0.3 * size:  # remontée : nouvelle colonne ou bloc positionné

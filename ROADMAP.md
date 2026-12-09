@@ -117,7 +117,8 @@ précision 0,95 / rappel 0,90 sont des cibles de recherche, suivies et publiées
 - 🔶 Dictionnaires administratifs, scientifiques et techniques enrichis (administratif 219,
   informatique 175, juridique 58, scientifique 64 entrées ; à poursuivre sur retours d'usage)
 - ✅ Documents : export DOCX en modifications suivies
-- ⬜ Documents : amélioration du traitement PDF
+- ✅ Documents : amélioration du traitement PDF (cellules et colonnes séparées, césures tranchées
+  par le lexique)
 - ✅ Préférences synchronisées et gestion des sessions (instances avec authentification)
 - 🔶 Paquet séparé des sources correspondantes des composants tiers (critère P3) : script et
   étape de publication en place ; collecte complète à faire sur le poste de publication
