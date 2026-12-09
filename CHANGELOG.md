@@ -144,6 +144,8 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 - Mesure des options d'orthographe classique / rectifiée (`evaluation/variantes.py`).
 
 ### Corrigé
+- Hook pre-push : push refusé si la branche a bougé pendant la validation complète (un commit
+  créé pendant la validation pouvait partir sans avoir été validé).
 - Rapports de validation : les valeurs secrètes passées en variables d'environnement (jeton
   d'administration de la pile de test) sont masquées dans les commandes consignées.
 - Validation de publication : l'essai de l'authentification LDAP utilise `ldaps://` (l'API refuse

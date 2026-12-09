@@ -9,10 +9,12 @@ ROOT="$(git rev-parse --show-toplevel)"
 ZERO=0000000000000000000000000000000000000000
 distant="${1:-?}"
 declare -A vus=()
+refs_validees=""
 code=0
 while read -r ref_locale sha_local ref_distante sha_distant; do
   [ "$sha_local" = "$ZERO" ] && { echo "pre-push : suppression de $ref_distante, rien à valider."; continue; }
   commit="$(git rev-parse "$sha_local^{commit}" 2>/dev/null)" || { echo "pre-push : $ref_locale ne désigne pas un commit."; exit 1; }
+  refs_validees+="$ref_locale $commit"$'\n'
   echo "pre-push : $ref_locale ($(git rev-parse --short "$commit")) → $distant $ref_distante"
   if [ "$sha_distant" != "$ZERO" ] && git cat-file -e "$sha_distant" 2>/dev/null; then
     echo "  commits poussés :"; git log --oneline "$sha_distant..$commit" | sed 's/^/    /'
@@ -21,5 +23,15 @@ while read -r ref_locale sha_local ref_distante sha_distant; do
   vus[$commit]=1
   "$ROOT/scripts/validate.sh" --full --source "$commit" || code=1
 done
+# Avec le transport HTTPS, git relit la référence locale après le hook : un commit créé pendant
+# la validation partirait sans avoir été validé. Refuser si une branche a bougé entre-temps.
+while read -r ref sha; do
+  [ -z "$ref" ] && continue
+  actuel="$(git rev-parse -q --verify "$ref^{commit}" 2>/dev/null || true)"
+  if [ -n "$actuel" ] && [ "$actuel" != "$sha" ]; then
+    echo "pre-push : $ref a changé pendant la validation ($(git rev-parse --short "$sha") → $(git rev-parse --short "$actuel")) : push refusé, relancer le push."
+    code=1
+  fi
+done <<< "$refs_validees"
 [ "$code" = 0 ] || echo "pre-push : validation complète en échec : push refusé. Corriger, committer, repousser."
 exit "$code"

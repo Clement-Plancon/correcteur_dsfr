@@ -497,3 +497,8 @@
   franchis comme pour G9, verbe au singulier → pluriel. « Combien » exclu (inversion), nom
   singulier ou indifférent → abstention. Mesure (propre seul) : dev tp 200 → 205, dev2 inchangé,
   aucun faux positif. Moteur version 6.
+- Incident de procédure : un `git push` lancé avant les commits G14 et G15 les a envoyés alors que
+  le hook pre-push n'avait validé que le commit précédent (avec le transport HTTPS, git relit la
+  référence locale après le hook). Les deux commits n'avaient passé que la validation rapide ;
+  validation complète relancée sur 26f5055. Correction : le hook refuse désormais le push si une
+  branche a bougé pendant la validation (`tests/test_hook_pre_push.py`).
