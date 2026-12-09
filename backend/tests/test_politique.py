@@ -93,3 +93,31 @@ def test_participe_invariable_des_pronominaux():
     assert apply_policy(t, [cand(t, "parlé", ["parlées"], engines=("languagetool",), cls=accord)], BOTH) == []
     t2 = "Elles ont parlé hier."
     assert len(apply_policy(t2, [cand(t2, "parlé", ["parlées"], engines=("languagetool",), cls=accord)], BOTH)) == 1
+
+
+def test_p9_cascade_d_une_erreur_confirmee_par_le_moteur_propre():
+    gram = Classification(Category.GRAMMAIRE, "Accord du verbe", Kind.ERREUR, GRAMMALECTE_TYPES["spell"].severity)
+    t = "Les inscriptions sera closes demain."
+    ancre = cand(t, "sera", ["seront"], engines=("languagetool", "grammalecte", "propre"), cls=gram)
+    cascade = cand(t, "closes", ["close"], cls=gram)
+    assert [c.original for c in apply_policy(t, [ancre, cascade], BOTH)] == ["sera"]
+    # Sans ancre du moteur propre, ou loin de l'ancre, le signalement reste.
+    ancre_lt = cand(t, "sera", ["seront"], cls=gram)
+    assert len(apply_policy(t, [ancre_lt, cand(t, "closes", ["close"], cls=gram)], BOTH)) == 2
+    t2 = "Les inscriptions sera bientôt closes."
+    a2 = cand(t2, "sera", ["seront"], engines=("languagetool", "propre"), cls=gram)
+    assert len(apply_policy(t2, [a2, cand(t2, "closes", ["close"], cls=gram)], BOTH)) == 2
+
+
+def test_fusion_ignore_les_variantes_d_apostrophe_et_d_espace():
+    from correcteur.orchestrator.merge import merge_candidates
+    t = "Il c’est blessé."
+    a = cand(t, "c’", ["s’"], engines=("grammalecte",))
+    b = cand(t, "c’est", ["s'est"], engines=("languagetool",))
+    (m,) = merge_candidates(t, [a, b])
+    assert m.agreement == Agreement.UNANIME and m.original == "c’"
+    # Corrections purement typographiques distinctes : comparées telles quelles.
+    t2 = "Il dit l'avis."
+    c1 = cand(t2, "l'", ["l’"], engines=("grammalecte",))
+    c2 = cand(t2, "l'avis", ["l'avis."], engines=("languagetool",))
+    assert len(merge_candidates(t2, [c1, c2])) == 2

@@ -67,6 +67,15 @@ P8 — Indices de contexte pour les mots inconnus (sans IA) : un mot inconnu n'e
 P6 — Participe passé d'un verbe pronominal à complément indirect (« ils se sont
      parlé », « elles se sont téléphoné ») : invariable. Une proposition d'accord
      faite par un moteur est retirée (règle grammaticale, voir regles.py, R8).
+
+P9 — Cascades autour d'une erreur sûre (arbitrage à trois moteurs). Une ancre est une erreur
+     confirmée par le moteur propre (le plus précis des trois, voir docs/BENCHMARKS.md), ou une
+     confusion d'homophones sur un mot grammatical (« on », « ces », « son »…) confirmée par deux
+     moteurs. Un signalement d'accord ou de conjugaison portant sur le seul mot qui suit l'ancre
+     (ou la précède, pour une ancre du moteur propre) est une conséquence de l'erreur (« Ils on
+     terminé » : « terminé » → « terminait ») : il est retiré, même confirmé par LanguageTool et
+     Grammalecte. Les signalements du moteur propre ne sont jamais retirés par P2 (mesure dev
+     et dev2 du 2026-12-09).
 """
 
 from __future__ import annotations
@@ -80,8 +89,9 @@ from .merge import Candidate
 from .regles import invariable_participle
 
 ENABLED = {"P1": True, "P1b": True, "P1c": True, "P2": True, "P3": True, "P5": True, "P6": True, "P7": True,
-           "P8": True}
+           "P8": True, "P9": True}
 CASCADE_WINDOW = 25
+P9_MULTI = True  # P9 s'applique aussi aux signalements confirmés par LanguageTool et Grammalecte
 _SENT_END = re.compile(r"[.!?…]\s")
 _UPPER = re.compile(r"^[A-ZÀ-ÖØ-Þ]{2,10}s?$")
 
@@ -308,7 +318,7 @@ def apply_policy(text: str, cands: list[Candidate], active_engines: set[str]) ->
     for c in cands:
         if (ENABLED["P2"] and multi and c.agreement == Agreement.UNIQUE
                 and c.cls.category in {Category.GRAMMAIRE, Category.CONJUGAISON}
-                and c.cls.subcategory != "Mot inconnu" and "regles" not in c.engines):
+                and c.cls.subcategory != "Mot inconnu" and "regles" not in c.engines and "propre" not in c.engines):
             near = any(
                 a is not c and not (a.start == c.start and a.end == c.end)
                 and min(abs(a.start - c.end), abs(c.start - a.end)) <= CASCADE_WINDOW
@@ -324,4 +334,48 @@ def apply_policy(text: str, cands: list[Candidate], active_engines: set[str]) ->
             c.cls = Classification(Category.TYPOGRAPHIE, "Recommandation typographique", Kind.SUGGESTION,
                                    Severity.INFORMATION)
         out.append(c)
+    if ENABLED["P9"]:
+        out = _cascades_moteur_propre(text, out)
     return out
+
+
+_GRAMMAIRE = {Category.GRAMMAIRE, Category.CONJUGAISON}
+
+
+def _cascades_moteur_propre(text: str, cands: list[Candidate]) -> list[Candidate]:
+    """P9 : un signalement de grammaire collé à une erreur que confirme le moteur propre (« Ils on
+    terminé » : « on » → « ont » ; « terminé » → « terminait ») est une conséquence de cette erreur :
+    le corriger d'abord le fait disparaître. Le moteur propre n'est retenu comme ancre que pour les
+    erreurs grammaticales (précision mesurée la plus élevée, voir docs/BENCHMARKS.md)."""
+    ancres = [a for a in cands if a.cls.kind == Kind.ERREUR and a.cls.subcategory != "Mot inconnu"
+              and ("propre" in a.engines or len(a.engines) > 1 and _sans_apostrophe(a.original) in MOTS_HOMOPHONES)]
+    if not ancres:
+        return cands
+    out = []
+    for c in cands:
+        if (c.cls.category in _GRAMMAIRE and "propre" not in c.engines and "regles" not in c.engines
+                and (P9_MULTI or c.agreement == Agreement.UNIQUE)
+                and any(a is not c and _colle(text, a, c) for a in ancres)):
+            continue
+        out.append(c)
+    return out
+
+
+# Mots grammaticaux sujets aux confusions d'homophones : une erreur sur l'un d'eux, confirmée par
+# deux moteurs, fausse l'analyse du mot qui suit (« Il ces trompé » : « trompé » → « trompés »).
+MOTS_HOMOPHONES = {"on", "ont", "ces", "ses", "c", "s", "se", "ce", "son", "sont", "a", "à", "du", "dû", "la", "là",
+                   "ou", "où", "et", "est", "mais", "mes", "peu", "peut", "sa", "ça", "leur", "leurs", "ni", "n"}
+
+
+def _sans_apostrophe(mot: str) -> str:
+    return mot.lower().rstrip("'’")
+
+
+def _colle(text: str, a: Candidate, c: Candidate) -> bool:
+    """« c » est le mot qui suit l'ancre « a » (ou, pour une ancre du moteur propre, qui la précède).
+    Un signalement de plusieurs mots (« les plus fréquent ») vise un autre groupe : il reste."""
+    if any(ch.isspace() for ch in c.original.strip()):
+        return False
+    if 0 <= c.start - a.end <= 1 and not text[a.end:c.start].strip():
+        return True
+    return "propre" in a.engines and 0 <= a.start - c.end <= 1 and not text[c.end:a.start].strip()

@@ -44,11 +44,29 @@ class Candidate:
         return {s.engine for s in self.sources}
 
 
+_EQUIVALENTS = str.maketrans({"’": "'", "ʼ": "'", "‘": "'", "\u00a0": " ", "\u202f": " ", "\u2009": " "})
+
+
+def _normaliser(s: str) -> str:
+    """Apostrophes et espaces ramenées à une forme unique, pour comparer des corrections qui ne
+    diffèrent que par la typographie (« s’ » / « s' », espace insécable fine ou normale)."""
+    return s.translate(_EQUIVALENTS)
+
+
 def canonical_edits(text: str, c: Candidate) -> set[tuple[int, int, str]]:
-    """Ensemble des modifications minimales absolues proposées par un signalement."""
+    """Ensemble des modifications minimales absolues proposées par un signalement.
+
+    La comparaison ignore les variantes d'apostrophe et d'espace (deux moteurs qui proposent
+    « s’est » et « s'est » signalent le même problème), sauf quand la correction est purement
+    typographique : elle est alors comparée telle quelle."""
     out = set()
+    orig_n = _normaliser(c.original)
     for r in c.replacements:
-        p, s, ins = minimal_edit(c.original, r)
+        r_n = _normaliser(r)
+        if r_n != orig_n and len(r_n) == len(r) and len(orig_n) == len(c.original):
+            p, s, ins = minimal_edit(orig_n, r_n)
+        else:
+            p, s, ins = minimal_edit(c.original, r)
         out.add((c.start + p, c.end - s, ins))
     return out
 

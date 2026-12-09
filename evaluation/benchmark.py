@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import dataclasses
 import json
 import os
 import platform
@@ -42,6 +43,7 @@ sys.path.insert(0, str(HERE.parent / "backend"))
 import httpx
 from corpus_format import Item, load_split
 
+from correcteur.engines.base import EngineRequest, RawMatch
 from correcteur.engines.grammalecte import GrammalecteEngine
 from correcteur.engines.languagetool import LanguageToolEngine
 from correcteur.models import CheckOptions
@@ -96,6 +98,27 @@ def intervalles(par_element: list[tuple[int, int, int]], tirages: int = 1000, gr
         v.sort()
         out[k] = [round(v[int(0.025 * (len(v) - 1))], 4), round(v[int(0.975 * (len(v) - 1))], 4)] if v else []
     return out
+
+
+class MoteurMemorise:
+    """Moteur dont les réponses sont mémorisées par requête (option ``--cache-moteurs``) : la fusion,
+    la politique et le moteur propre sont rejoués à l'identique, sans réinterroger le service."""
+
+    def __init__(self, moteur, cache: dict) -> None:
+        self.moteur, self.cache = moteur, cache
+        self.name, self.label = moteur.name, moteur.label
+
+    async def check(self, req: EngineRequest) -> list[RawMatch]:
+        cle = self.name + "\x00" + json.dumps(dataclasses.asdict(req), ensure_ascii=False, sort_keys=True)
+        if cle not in self.cache:
+            self.cache[cle] = [dataclasses.asdict(m) for m in await self.moteur.check(req)]
+        return [RawMatch(**m) for m in self.cache[cle]]
+
+    async def health(self) -> dict:
+        return await self.moteur.health()
+
+    def __getattr__(self, nom: str):
+        return getattr(self.moteur, nom)
 
 
 def evaluate(items: list[Item], results: dict[str, list[dict]]) -> dict:
@@ -238,6 +261,10 @@ async def main() -> None:
                     help="reel : erreurs humaines réelles (étiquette « humain ») ; synthetique : le reste")
     ap.add_argument("--sans-regles", action="store_true",
                     help="désactiver les règles complémentaires R1 à R11 (mesure de la politique seule)")
+    ap.add_argument("--cache-moteurs", type=Path,
+                    help="mémoriser les réponses brutes de LanguageTool et Grammalecte (fichier JSON) pour "
+                         "rejouer la fusion et la politique sans réinterroger les moteurs ; les latences "
+                         "mesurées avec un cache ne sont pas significatives")
     ap.add_argument("--desactiver", default="", help="règles de politique à désactiver (ex. P7) pour comparaison")
     args = ap.parse_args()
     if args.desactiver:
@@ -260,9 +287,14 @@ async def main() -> None:
               "regles_complementaires": not args.sans_regles,
               "politique_desactivee": report_desactive, "configs": {}}
     dump: dict[str, dict] = {}
+    cache: dict | None = None
     async with httpx.AsyncClient(trust_env=False) as client:
         lt = LanguageToolEngine(lt_url, client)
         gl = GrammalecteEngine(gl_url, client)
+        if args.cache_moteurs:
+            cache = json.loads(args.cache_moteurs.read_text(encoding="utf-8")) if args.cache_moteurs.exists() else {}
+            lt, gl = MoteurMemorise(lt, cache), MoteurMemorise(gl, cache)
+            report["cache_moteurs"] = True
         orch = Orchestrator([lt, gl])
         # Préchauffage (JIT Java, caches). La version de LanguageTool n'est connue qu'après une analyse.
         for it in items[:20]:
@@ -305,6 +337,8 @@ async def main() -> None:
         if args.perf:
             report["performance"] = await perf(orch, items)
             print("performance :", report["performance"])
+    if args.cache_moteurs and cache is not None:
+        args.cache_moteurs.write_text(json.dumps(cache, ensure_ascii=False), encoding="utf-8")
     if args.signalements:
         args.signalements.write_text(json.dumps({"split": args.split, "profile": args.profile, "configs": dump},
                                                 ensure_ascii=False), encoding="utf-8")
