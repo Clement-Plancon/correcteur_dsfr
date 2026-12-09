@@ -1,74 +1,63 @@
 # État de la boucle autonome
 
-Mis à jour à chaque lot de travail. Lots antérieurs : `docs/historique/etat-autonome-2026-12-07.md`.
-Tâches et priorités : `docs/AUTONOMOUS_BACKLOG.md` ; critères de publication : `docs/RELEASE_CRITERIA.md` ;
-rapport de validation : `docs/RELEASE_REPORT_1.0.0.md`.
+Mis à jour à chaque lot de travail. Lots antérieurs : `docs/historique/etat-autonome-2026-12-08.md`
+et `docs/historique/etat-autonome-2026-12-07.md`. Tâches : `docs/AUTONOMOUS_BACKLOG.md` ; critères :
+`docs/RELEASE_CRITERIA.md` (section 8 pour l'orientation actuelle).
+
+## Orientation (2026-12-09)
+
+Correcteur **complet et autonome sans IA générative** (ADR 0018) : moteur linguistique propre
+(lexique libre, étiqueteur, règles, classifieur de confusions, style déterministe) aux côtés de
+LanguageTool et Grammalecte ; le service `ia` reste un module expérimental facultatif, dont
+aucune fonction ni aucun test du produit principal ne dépend. Les cibles P ≥ 0,95 / R ≥ 0,90
+restent des cibles de recherche, elles ne bloquent pas la stabilisation fonctionnelle.
 
 ## Branche et version
 
-- Branche de travail : `claude/elegant-gates-ot6xq5`. La demande de fusion vers `main` est
-  ouverte ; aucune fusion sans accord explicite du mainteneur.
-- Version : 1.0.0 **validée techniquement, non publiée** (statut bêta / candidate). Le dernier
-  commit se lit avec `git log -1`.
+- Branche `claude/elegant-gates-ot6xq5` ; demande de fusion ouverte, aucune fusion ni publication
+  sans accord explicite du mainteneur. Version 1.0.0 non publiée.
 
-## Fait (2026-12-07 et 2026-12-08)
+## Fait depuis l'orientation
 
-- **Validation locale** (`scripts/validate.sh`, hooks), GitHub Actions supprimé ; essais
-  Docker isolés, documentation réconciliée.
-- **Qualité linguistique** :
-  - taxonomie des erreurs manquées ;
-  - méthodes générales évaluées avec un protocole A/B, sans intégration : modèle masqué
-    (ADR 0016), dépendances (ADR 0017), fiabilité par règle ;
-  - niveaux de confiance mesurés et affichés (« Étayé » / « À vérifier »).
-- **Sécurité** :
-  - bibliothèques Java de LanguageTool remplacées et Debian mis à jour (0 vulnérabilité
-    corrigeable) ;
-  - témoin réseau positif dans `verify-airgap.sh` ;
-  - masquage des secrets dans les rapports de validation.
-- **Accessibilité et UX** : tests 320 px, espacement du texte, langue et titres ;
-  `docs/ACCESSIBILITE.md` ; revue visuelle.
-- **Performances** : image LanguageTool corrigée sans régression ; document de 480 000
-  caractères mesuré.
-- **Exploitation** : étiquettes des images des moteurs versionnées ; retour arrière fiable
-  (`scripts/retour-arriere.sh`).
-- **Licences** : sources copyleft recensées (`docs/SOURCES_COPYLEFT.md`), données d'évaluation
-  inventoriées.
+- **Moteur propre** : lexique Dicollecte (MPL-2.0) en SQLite, segmentation, étiqueteur
+  perceptron (UD French-GSD, exactitude 0,975), règles G1–G13, politique P7 des mots inconnus,
+  classifieur de confusions C1 (seuils par mot calibrés sur échantillon réservé), style S1–S3.
+  Troisième source de la fusion, actif par défaut ; sans GPU, 0,6 à 1,4 ms par texte.
+- **Fonctions rouvertes** : F5 style ✅, F6 export Word en modifications suivies ✅, F7 sessions
+  révocables et préférences synchronisées ✅, F8 PDF (césures tranchées par le lexique) 🔶.
+- **Dictionnaires** enrichis (+319 termes), contrôle automatique.
+- **Licences** : paquet séparé des sources correspondantes (`scripts/export-sources.py`), étape
+  obligatoire de `validate.sh --release`, obligations par licence (`docs/SOURCES_COPYLEFT.md`).
 
-## Résultats
+## Résultats (dev et dev2 seulement ; test et test2 pas encore mesurés)
 
-Validation de publication réussie le 2026-12-08 sur `0bac50c` : `validate.sh --release`,
-35 contrôles réussis, 0 échec, 1 facultatif non exécuté (shellcheck absent), 1 730 s.
-Détail : `docs/RELEASE_REPORT_1.0.0.md` et `evaluation/results/publication-1.0.0/`.
+Source : `evaluation/results/dev.json`, `dev-moteur-propre.json`, `dev2-moteur-propre.json`.
 
-Qualité (`evaluation/results/*.json`, configuration `optimisee`), redonnée à l'identique par
-les bancs finaux de la validation :
-
-| Corpus | Éléments | Erreurs | P | R | F0,5 | FP | FN |
-|---|---|---|---|---|---|---|---|
-| dev | 959 | 878 | 0,910 | 0,885 | 0,905 | 77 | 101 |
-| test | 725 | 1 100 | 0,865 | 0,840 | 0,860 | 144 | 176 |
-
-Objectif (P ≥ 0,95, R ≥ 0,90) **non atteint**.
-
-## Blocages (décisions du mainteneur)
-
-- **Objectif de qualité linguistique** : non atteignable sans suradaptation avec les moteurs
-  actuels. Options : bêta avec les mesures publiées, modèle de correction plus lourd ou
-  corpus plus large (`docs/RELEASE_CRITERIA.md`, section 7).
-- **P3, sources copyleft** : soit les joindre au paquet, soit faire une offre écrite, qui
-  exige un contact du mainteneur (`docs/SOURCES_COPYLEFT.md`).
-- **Essais qui demandent un environnement réel** : hôte Debian 13 (confinement), Portainer et
-  Artifactory, audit RGAA humain.
+| Corpus | Configuration | P | R | F1 | FP | FN |
+|---|---|---|---|---|---|---|
+| dev | retenue (LT + GL + politique) | 0,915 | 0,883 | 0,899 | 72 | 103 |
+| dev | complète (+ moteur propre) | 0,921 | 0,893 | 0,907 | 67 | 94 |
+| dev | moteur propre seul | 1,000 | 0,208 | 0,345 | 0 | 695 |
+| dev2 | retenue | 0,684 | 0,644 | 0,663 | 190 | 227 |
+| dev2 | complète | 0,705 | 0,688 | 0,696 | 184 | 199 |
+| dev2 | moteur propre seul | 0,994 | 0,246 | 0,395 | 1 | 481 |
 
 ## Prochaine tâche exacte
 
-Attendre l'arbitrage du mainteneur sur les deux blocages. Aucune tâche du périmètre actuel
-ne reste exécutable sans lui : les tâches 35, 36, 37 et 42 sont reportées, car ce sont de
-nouvelles fonctions. Si la publication est décidée, il faut successivement :
-1. relancer `scripts/validate.sh --release` sur le commit final ;
-2. mettre à jour `CHANGELOG.md` (date) et `publiccode.yml` (`releaseDate`, contacts fournis
-   par le mainteneur) ;
-3. créer l'étiquette et la release, avec l'autorisation du mainteneur.
+1. Pousser la branche après `validate.sh --full` (démon Docker à relancer après un redémarrage
+   du conteneur de travail).
+2. F8 PDF : séparation des cellules de tableau et des colonnes.
+3. Moteur propre : couverture des accords (participe passé avec avoir, accords à distance) et
+   des homophones restants, mesurée sur dev / dev2 uniquement.
+4. Fin du développement du moteur : mesure unique de test2 et test (critère M3), puis mise à jour
+   de `BENCHMARKS.md`, de l'ADR 0018 et de la référence `test.json`.
+
+## Blocages et limites de l'environnement
+
+- Collecte complète des sources (Debian, plusieurs gigaoctets ; Maven limité en débit par le
+  mandataire) : à faire sur le poste de publication.
+- Essais en environnement réel : hôte Debian 13 (confinement), Portainer, Artifactory, audit RGAA
+  humain, Microsoft Word (modifications suivies vérifiées avec LibreOffice).
 
 ## Reprise
 

@@ -45,16 +45,22 @@ Preuves : `docs/AUTONOMOUS_STATE.md` (état courant) et `docs/historique/etat-au
 | 32 | P0 | Qualité : approches générales évaluées (morphologie, dépendances, modèles masqués, classifieur) | Q (objectif) | 🔶 (modèle masqué : ADR 0016, non intégré ; dépendances : ADR 0017, non retenu) |
 | 33 | P1 | Orchestrateur : fiabilité par règle/moteur, niveaux (étayée, à vérifier, style), confiance calibrée | Q | 🔶 (niveaux par accord des moteurs) |
 | 34 | P1 | Protocole : appariement individuel, exactitude des remplacements, intervalles de confiance, validation séparée | Q | ⬜ |
-| 35 | P1 | IA locale : vérification ciblée, documents importés (asynchrone, progression, annulation) | F3 | ⏸ reporté (nouvelle fonction ; consigne du 2026-12-08 : stabilisation seulement) |
-| 36 | P1 | Style : suggestions localisées et facultatives (répétitions, pléonasmes, phrases longues…) | F4 | ⏸ reporté (nouvelle fonction) |
-| 37 | P1 | Documents : DOCX en modifications suivies, PPTX polices réelles, grande grille Excel, ODF, EPUB, EML | C2 | ⏸ reporté (nouvelles fonctions ; limites actuelles documentées dans FORMAT_SUPPORT) |
+| 35 | P1 | IA locale : vérification ciblée, documents importés (asynchrone, progression, annulation) | F3 | ⏸ module expérimental facultatif (orientation du 2026-12-09 : produit principal sans IA générative) |
+| 36 | P1 | Style : suggestions localisées et facultatives (répétitions, pléonasmes, phrases longues…) | F4 | ✅ `linguistique/style.py`, filtré par profil (F5) |
+| 37 | P1 | Documents : DOCX en modifications suivies, PPTX polices réelles, grande grille Excel, ODF, EPUB, EML | C2 | 🔶 DOCX en modifications suivies ✅ (F6) ; autres reportés, limites documentées |
 | 38 | P1 | PDF et OCR : corrections multi-opérateurs, numérisations réalistes | D3, O | 🔶 multi-opérations annotées (testé) ; numérisations dégradées synthétiques testées ; numérisations réelles hors corpus (aucun document confidentiel collecté) |
 | 39 | P1 | Fidélité documentaire avancée (documents volumineux, formules, signatures) | C2 | ✅ volume mesuré ; formules et signatures : comportement testé et documenté |
 | 40 | P1 | Revue UX/UI complète (Playwright, résolutions, plusieurs documents) | C3 | ✅ 320 px testé ; 768–1920 px, clair/sombre revus (2026-12-08) |
 | 41 | P1 | Accessibilité : vérifications manuelles, critères RGAA vérifiés / à auditer | A1, A2 | ✅ `docs/ACCESSIBILITE.md` ; audit humain hors de portée de la boucle |
-| 42 | P1 | Authentification : révocation, désactivation, préférences et dictionnaire synchronisés | F1 | ⏸ reporté (nouvelles fonctions ; comportement actuel documenté) |
+| 42 | P1 | Authentification : révocation, désactivation, préférences et dictionnaire synchronisés | F1 | ✅ sessions côté serveur, désactivation, synchronisation facultative (F7) |
 | 43 | P1 | Sécurité : confinement sur Debian 13, documents malveillants, témoins réseau positifs/négatifs | S1, R3 | 🔶 témoins réseau et documents piégés faits ; Debian 13 réel à vérifier sur hôte |
 | 44 | P1 | Performances : 4 vCPU / 8 Go, profils standard, conversion, OCR, IA | E2 | 🔶 4 vCPU mesuré, image LT corrigée sans régression, document de 480 000 caractères ; 8 Go borné par les limites, non mesuré |
 | 45 | P1 | Profils de déploiement, Portainer, Artifactory, opérations testées | E1 | 🔶 installation, mise à jour, retour arrière, sauvegarde, restauration essayés en démon isolé (2026-12-08) ; Portainer et Artifactory non essayés (aucune instance disponible) |
-| 46 | P1 | Licences et publication (LGPL, GPL, corpus, modèles, DSFR, polices), procédure de release locale | P2, P3 | 🔶 (sources copyleft : arbitrage) |
+| 46 | P1 | Licences et publication (LGPL, GPL, corpus, modèles, DSFR, polices), procédure de release locale | P2, P3 | 🔶 paquet de sources séparé outillé et exigé en release ; collecte complète sur le poste de publication |
 | 47 | — | Audit final, `validate.sh --release`, `docs/RELEASE_REPORT_1.0.0.md` | E4, Z2 | ✅ validation réussie (0bac50c) ; publication suspendue à l'arbitrage (qualité, P3) |
+| 48 | P0 | Moteur propre : lexique, segmentation, étiqueteur, règles G1–G13, P7 (ADR 0018) | M1, M2 | ✅ en service ; couverture à étendre |
+| 49 | P0 | Classifieur de confusions contextuel sans modèle génératif, avec abstention | M2 | ✅ C1 (perceptron, seuils calibrés sur échantillon réservé) |
+| 50 | P1 | Accords complexes : participe passé avec avoir, accords à distance, sujets inversés | M2 | ⬜ |
+| 51 | P1 | PDF : cellules de tableau et colonnes séparées ; césures par le lexique | F8 | 🔶 césures ✅ ; tableaux et colonnes ⬜ |
+| 52 | P1 | Dictionnaires administratifs, scientifiques et techniques | M | 🔶 +319 termes, contrôle automatique |
+| 53 | P0 | Mesure unique test2 et test après développement du moteur (M3) | M3 | ⬜ |
