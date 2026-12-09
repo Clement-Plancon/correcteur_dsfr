@@ -101,6 +101,12 @@ def test_etiqueteur():
     ("Ses documents-ci doivent être signés.", "Ses", "Ces", "G16_HOMOPHONES"),
     ("Chacun peut donner son avis s’en crainte.", "s’en", "sans", "G16_HOMOPHONES"),
     ("Il a posé le dossier sûr la table.", "sûr", "sur", "G16_HOMOPHONES"),
+    # G17 : coordination avec un pronom, « chacun des », participes des pronominaux.
+    ("Ma collègue et moi sont disponibles jeudi.", "sont", "sommes", "G17_COORDINATION"),
+    ("Vous et votre équipe sont invités à la présentation.", "sont", "êtes", "G17_COORDINATION"),
+    ("Chacun des élèves doivent présenter un exposé.", "doivent", "doit", "G17_CHACUN"),
+    ("Les parties se sont engagé à garder le secret.", "engagé", "engagées", "G17_PRONOMINAL"),
+    ("Les élèves se sont inscrit en ligne.", "inscrit", "inscrits", "G17_PRONOMINAL"),
 ])
 def test_regle_detecte(texte, mot, proposition, regle):
     trouves = sig(texte)
@@ -173,6 +179,15 @@ def test_regle_detecte(texte, mot, proposition, regle):
     "Pour s’en servir, il faut lire la notice.",
     "Ils sont partis quand la nuit est tombée.",
     "Le filtre était actif → tout mot à majuscule est protégé.",
+    "Ma collègue et moi sommes disponibles jeudi.",
+    "Pierre et moi partons demain.",
+    "Chacun des élèves doit présenter un exposé.",
+    "Elle s'est lavé les mains.",  # complément d'objet après le participe
+    "Ils se sont parlé longtemps.",  # réfléchi complément indirect
+    "Elles se sont succédé à la tribune.",
+    "Ils se sont demandé si tout irait bien.",
+    "La directrice s'est rendu compte de l'erreur.",
+    "Les ministres se sont réunis hier.",
 ])
 def test_regle_s_abstient(texte):
     assert sig(texte) == []

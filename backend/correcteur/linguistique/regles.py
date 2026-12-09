@@ -942,8 +942,124 @@ def g16_homophones_structure(ph: Phrase) -> Iterator[Signalement]:
                                   "Homophones", "Devant un nom, il faut la préposition « sans ».")
 
 
+# --- G17 : sujets coordonnés avec un pronom, « chacun des », participes des verbes pronominaux -----
+TONIQUES = {"moi": "1", "toi": "2", "vous": "2", "nous": "1"}
+
+
+def _groupe_simple(ph: Phrase, a: int, b: int) -> bool:
+    """Les mots a..b-1 forment un groupe nominal simple (DET (ADJ)* NOM (ADJ)*), un nom propre ou un
+    pronom tonique."""
+    xs = ph.mots[a:b]
+    if len(xs) == 1:
+        return xs[0].bas in TONIQUES or xs[0].upos == "PROPN"
+    if not xs or xs[0].upos != "DET":
+        return False
+    noms = [x for x in xs[1:] if _nom(x)]
+    return len(noms) == 1 and all(_nom(x) or _adjectif(x) for x in xs[1:])
+
+
+def _personne_coordonnee(ph: Phrase, k: int) -> str:
+    """Personne (« 1p », « 2p ») d'un sujet coordonné par « et » qui finit juste avant le mot k et
+    ouvre la proposition, quand l'un des membres est « moi », « toi », « nous » ou « vous »."""
+    m = ph.mots
+    debut = next((j + 1 for j in range(k - 1, -1, -1) if m[j].bas in DEBUT_PROP or m[j].upos == "PUNCT"), 0)
+    ets = [j for j in range(debut, k) if m[j].bas == "et"]
+    if len(ets) != 1:
+        return ""
+    e = ets[0]
+    if not (_groupe_simple(ph, debut, e) and _groupe_simple(ph, e + 1, k)):
+        return ""
+    pers = {TONIQUES[x.bas] for x in m[debut:k] if x.bas in TONIQUES}
+    if not pers:
+        return ""
+    return "1p" if "1" in pers else "2p"
+
+
+# Verbes dont le pronom réfléchi est complément d'objet indirect : participe invariable
+# (« ils se sont parlé », « elles se sont succédé », « ils se sont demandé si… »).
+PRONOMINAUX_COI = {"parler", "plaire", "déplaire", "complaire", "succéder", "téléphoner", "sourire", "nuire", "mentir",
+                   "ressembler", "rendre", "permettre", "demander", "dire", "écrire", "donner", "promettre",
+                   "accorder", "imaginer", "offrir", "envoyer", "poser", "adresser", "échanger", "souhaiter",
+                   "suffire", "convenir", "survivre", "falloir", "laisser", "faire", "acheter", "procurer",
+                   "attribuer", "partager", "reprocher", "rappeler", "figurer", "fixer", "assurer", "réserver"}
+
+
+def g17_coordination_pronominaux(ph: Phrase) -> Iterator[Signalement]:
+    m = ph.mots
+    for k, v in enumerate(m):
+        # a) « Ma collègue et moi sont » → « sommes »
+        if _verbe_fini(v) or _aux(v):
+            pers = _personne_coordonnee(ph, k)
+            vl = [a for a in v.lect("VER") if a.est_verbe_conjugue]
+            if pers and vl and not any(a.personne == pers for a in vl) and any(a.personne == "3p" for a in vl):
+                lx = lexique()
+                props: list[str] = []
+                for a in vl:
+                    if a.personne == "3p":
+                        props += lx.flechir(a.lemme, "VER", mode=a.mode, personne=pers)
+                props = _uniq([_casse(v.texte, f) for f in props if f.lower() != v.bas])
+                if props:
+                    yield Signalement(v.debut, v.fin, props[:2], "G17_COORDINATION", "grammaire", "Accord du verbe",
+                                      "Sujets coordonnés avec « moi » (ou « toi », « vous ») : le verbe se met à la "
+                                      + ("1re" if pers == "1p" else "2e") + " personne du pluriel.")
+                    continue
+        # b) « Chacun des élèves doivent » → « doit »
+        if v.bas in ("chacun", "chacune", "aucun", "aucune") and (k == 0 or m[k - 1].bas in DEBUT_PROP):
+            de = ph[k + 1]
+            if de is None or de.bas not in ("des", "de", "d'", "d’"):
+                continue
+            j = k + 2
+            while ph[j] is not None and ph.mots[j].upos == "DET":
+                j += 1
+            if not _nom(ph[j]):
+                continue
+            k2 = _fin_complements(ph, j + 1)
+            if k2 is None:
+                continue
+            while ph[k2] is not None and ph.mots[k2].bas in ("ne", "n'", "n’"):
+                k2 += 1
+            w = ph[k2]
+            if not _verbe_fini(w):
+                continue
+            assert w is not None
+            props = _accord_verbe(w, "s")
+            if props:
+                yield Signalement(w.debut, w.fin, props[:3], "G17_CHACUN", "grammaire", "Accord du verbe",
+                                  f"Avec « {v.texte} des… », le verbe reste au singulier.")
+            continue
+    # c) « Les parties se sont engagé à » → « engagées »
+    for k, v in enumerate(m):
+        if v.bas not in ("se", "s'", "s’") or not _etre_conjugue(ph[k + 1]):
+            continue
+        suj = _sujet_attribut(ph, k)
+        if suj is None:
+            continue
+        nb, g, texte_sujet = suj
+        t = ph[k + 2]
+        if t is None or t.texte[:1].isupper() or t.jeton.genre != "mot" or "-" in t.texte:
+            continue
+        lect = [a for a in t.lect("VER") if a.mode == "ppas"]
+        if not lect or any(a.lemme in PRONOMINAUX_COI for a in lect):
+            continue
+        suiv = ph[k + 3]
+        if suiv is not None and (suiv.upos in ("DET", "NOUN", "PROPN", "NUM", "SCONJ", "PRON")
+                                 or suiv.bas in ("que", "qu'", "qu’", "si", "combien", "comment", "pourquoi")):
+            continue  # complément d'objet après le participe : le réfléchi est COI
+        if _accepte(lect, nombre=nb, genre=g):
+            continue
+        lx = lexique()
+        props = []
+        for lemme in dict.fromkeys(a.lemme for a in lect):
+            props += lx.flechir(lemme, "VER", genre=g, nombre=nb, mode="ppas")
+        props = _proches(t.texte, _uniq([_casse(t.texte, f) for f in props if f.lower() != t.bas]))
+        if props:
+            yield Signalement(t.debut, t.fin, props[:2], "G17_PRONOMINAL", "grammaire", "Participes passés",
+                              f"Verbe pronominal : le participe s'accorde avec le sujet « {texte_sujet} ».")
+
+
 REGLES: list[Callable[[Phrase], Iterator[Signalement]]] = [
     g1_det_nom, g2_adj, g3_sujet_verbe, g4_aux_participe, g5_infinitif, g6_homophones, g7_quantite, g8_nom_adj,
     g9_sujet_nominal, g10_infinitif_conjugue, g11_infinitif_participe, g12_homophones, g13_attribut,
     g14_participe_cod, g15_quantite_verbe, g16_homophones_structure,
+    g17_coordination_pronominaux,
 ]

@@ -511,3 +511,11 @@
   (dev), flèche « → » dans la documentation. Contrôle complémentaire : 24 000 mots de la
   documentation du projet, aucun signalement G9/G14/G15/G16. Mesure (propre seul) : dev tp
   205 → 214, aucun faux positif ; dev2 inchangé. Moteur version 7.
+- G17 : (a) sujets coordonnés par « et » avec « moi », « toi », « nous » ou « vous », chaque
+  membre étant un groupe nominal simple, un nom propre ou un pronom tonique → 1re ou 2e personne
+  du pluriel ; (b) « chacun / aucun des… » + verbe pluriel → singulier (compléments franchis comme
+  pour G9) ; (c) participe d'un verbe pronominal après « se » + être, accordé avec le sujet, sauf
+  complément d'objet après le participe (« s'est lavé les mains ») et verbes dont le réfléchi est
+  complément indirect (« se sont parlé », « succédé », « demandé si… », « rendu compte »).
+  Validation complète de 26f5055 (G14, G15) réussie. Mesure (propre seul) : dev tp 214 → 224,
+  aucun faux positif ; dev2 inchangé. Moteur version 8.
