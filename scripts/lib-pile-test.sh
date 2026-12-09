@@ -64,7 +64,7 @@ case "${1:-}" in
   banc)
     VERSION="$(sed -n 's/^VERSION=//p' "$ENV_FILE")"
     PROJET="$COMPOSE_PROJECT_NAME" IMAGE="${VALIDATION_PREFIXE}correcteur/api:$VERSION" OUT="$VALIDATION_RAPPORT" \
-      "$ROOT/evaluation/benchmark-docker.sh" --split dev --configs optimisee --output /out/banc-dev.json
+      "$ROOT/evaluation/benchmark-docker.sh" --split dev --configs complete --output /out/banc-dev.json
     python3 "$ROOT/evaluation/non_regression.py" "$VALIDATION_RAPPORT/banc-dev.json"
     ;;
   bancs-finaux)
