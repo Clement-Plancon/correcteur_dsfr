@@ -99,13 +99,13 @@ Corpus `dev` : 959 éléments, 10501 mots, 878 erreurs objectives, 124 élément
 
 | Configuration | Précision | Rappel | F1 | F0.5 | Faux positifs | Manqués | FP / 1000 mots | Éléments corrects signalés à tort | 1ʳᵉ suggestion exacte | Une suggestion exacte | Latence médiane |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| LanguageTool seul | 0,806 | 0,782 | 0,794 | **0,801** | 165 | 191 | 15,71 | 13 | 0,786 | 0,911 | 52,4 ms |
-| Grammalecte seul | 0,762 | 0,782 | 0,772 | **0,766** | 215 | 191 | 20,47 | 6 | 0,795 | 0,908 | 48,1 ms |
-| Juxtaposition (sans fusion) | 0,668 | 0,870 | 0,756 | **0,700** | 380 | 114 | 36,19 | 16 | 0,783 | 0,900 | 56,2 ms |
-| Fusion orchestrée | 0,748 | 0,870 | 0,805 | **0,770** | 257 | 114 | 24,47 | 16 | 0,804 | 0,907 | 56,2 ms |
-| Configuration retenue (politique et règles) | 0,915 | 0,883 | 0,899 | **0,908** | 72 | 103 | 6,86 | 10 | 0,830 | 0,924 | 58,2 ms |
-| Moteur propre seul | 1,000 | 0,208 | 0,345 | **0,568** | 0 | 695 | 0,00 | 0 | 0,962 | 0,967 | 1,3 ms |
-| Configuration complète (avec moteur propre) | 0,921 | 0,893 | 0,907 | **0,915** | 67 | 94 | 6,38 | 10 | 0,832 | 0,923 | 58,1 ms |
+| LanguageTool seul | 0,806 | 0,782 | 0,794 | **0,801** | 165 | 191 | 15,71 | 13 | 0,786 | 0,911 | 52,8 ms |
+| Grammalecte seul | 0,762 | 0,782 | 0,772 | **0,766** | 215 | 191 | 20,47 | 6 | 0,795 | 0,908 | 48,2 ms |
+| Juxtaposition (sans fusion) | 0,668 | 0,870 | 0,756 | **0,700** | 380 | 114 | 36,19 | 16 | 0,783 | 0,900 | 56,3 ms |
+| Fusion orchestrée | 0,748 | 0,870 | 0,805 | **0,770** | 257 | 114 | 24,47 | 16 | 0,804 | 0,907 | 56,1 ms |
+| Configuration retenue (politique et règles) | 0,915 | 0,883 | 0,899 | **0,908** | 72 | 103 | 6,86 | 10 | 0,830 | 0,924 | 58,4 ms |
+| Moteur propre seul | 1,000 | 0,255 | 0,406 | **0,631** | 0 | 654 | 0,00 | 0 | 0,964 | 0,973 | 1,6 ms |
+| Configuration complète (avec moteur propre) | 0,923 | 0,918 | 0,921 | **0,922** | 67 | 72 | 6,38 | 10 | 0,836 | 0,926 | 59,9 ms |
 
 Par origine des textes (erreurs humaines réelles, textes synthétiques) :
 
@@ -121,18 +121,18 @@ Par origine des textes (erreurs humaines réelles, textes synthétiques) :
 | Fusion orchestrée | synthetique | 803 | 0,884 | 0,878 | 0,881 | 76 | 80 |
 | Configuration retenue (politique et règles) | reel | 156 | 0,860 | 0,809 | 0,834 | 29 | 42 |
 | Configuration retenue (politique et règles) | synthetique | 803 | 0,933 | 0,907 | 0,920 | 43 | 61 |
-| Moteur propre seul | reel | 156 | 1,000 | 0,068 | 0,128 | 0 | 205 |
-| Moteur propre seul | synthetique | 803 | 1,000 | 0,255 | 0,407 | 0 | 490 |
-| Configuration complète (avec moteur propre) | reel | 156 | 0,866 | 0,823 | 0,844 | 28 | 39 |
-| Configuration complète (avec moteur propre) | synthetique | 803 | 0,939 | 0,916 | 0,928 | 39 | 55 |
+| Moteur propre seul | reel | 156 | 1,000 | 0,077 | 0,143 | 0 | 203 |
+| Moteur propre seul | synthetique | 803 | 1,000 | 0,315 | 0,479 | 0 | 451 |
+| Configuration complète (avec moteur propre) | reel | 156 | 0,867 | 0,832 | 0,849 | 28 | 37 |
+| Configuration complète (avec moteur propre) | synthetique | 803 | 0,941 | 0,947 | 0,944 | 39 | 35 |
 
 Répartition par catégorie :
 
 | Catégorie | Erreurs | Détectées (LanguageTool seul) | Détectées (Grammalecte seul) | Détectées (Juxtaposition (sans fusion)) | Détectées (Fusion orchestrée) | Détectées (Configuration retenue (politique et règles)) | Détectées (Moteur propre seul) | Détectées (Configuration complète (avec moteur propre)) |
 |---|---|---|---|---|---|---|---|---|
 | conjugaison | 148 | 126 (0,85) | 133 (0,90) | 142 (0,96) | 142 (0,96) | 141 (0,95) | 29 (0,20) | 141 (0,95) |
-| grammaire | 291 | 212 (0,73) | 187 (0,64) | 228 (0,78) | 228 (0,78) | 246 (0,85) | 111 (0,38) | 249 (0,86) |
-| orthographe | 376 | 316 (0,84) | 309 (0,82) | 334 (0,89) | 334 (0,89) | 327 (0,87) | 42 (0,11) | 333 (0,89) |
+| grammaire | 291 | 212 (0,73) | 187 (0,64) | 228 (0,78) | 228 (0,78) | 246 (0,85) | 143 (0,49) | 262 (0,90) |
+| orthographe | 376 | 316 (0,84) | 309 (0,82) | 334 (0,89) | 334 (0,89) | 327 (0,87) | 51 (0,14) | 342 (0,91) |
 | typographie | 63 | 33 (0,52) | 58 (0,92) | 60 (0,95) | 60 (0,95) | 61 (0,97) | 1 (0,02) | 61 (0,97) |
 
 Style (facultatif), configuration retenue : 23 des 33 problèmes annotés couverts, 221 suggestions au total.
@@ -144,7 +144,15 @@ et non subi : la politique P7 (mots inconnus sans proposition proche et fréquen
 vérifier ») retire 5 faux positifs (noms savants et mots étrangers) et 2 détections
 (« hallstatt », « vigipirate », pour lesquels les moteurs proposaient « viviparité » ou
 « biopirate ») ; précision 0,910 → 0,915, rappel 0,885 → 0,883, F0.5 0,905 → 0,908. Corpus dev2
-(`dev2-moteur-propre.json`) : configuration complète F1 0,696 contre 0,663 sans le moteur propre.
+(`dev2-moteur-propre.json`) : configuration complète F1 0,705 (précision 0,722, 169 faux positifs)
+contre 0,672 sans le moteur propre.
+
+Mise à jour du 2026-12-09 (soir), ancienne référence `historique/dev-2026-12-09-g13.json` : règles
+G9 (accords à distance), G14 à G17 (participe avec avoir, adverbes de quantité, homophones
+structurels, coordination et pronominaux) et politique P8 (indices de contexte des mots inconnus).
+Moteur propre seul : rappel 0,208 → 0,255 sans faux positif ; configuration complète : rappel
+0,893 → 0,918, faux positifs inchangés (67), F0.5 0,915 → 0,922 ; dev2 complète : faux positifs
+184 → 169.
 
 ## Lecture des résultats
 

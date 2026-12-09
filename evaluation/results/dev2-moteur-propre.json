@@ -2,10 +2,10 @@
  "split": "dev2",
  "sous_corpus": "tout",
  "profile": "standard",
- "date": "2026-12-08",
+ "date": "2026-12-09",
  "machine": {
   "cpu": 4,
-  "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39",
+  "platform": "Linux-6.18.44-fc-v1401-x86_64-with-glibc2.39",
   "python": "3.13.18"
  },
  "regles_complementaires": true,
@@ -16,13 +16,13 @@
    "words": 12304,
    "gold_objective": 638,
    "tp": 411,
-   "fp": 190,
+   "fp": 175,
    "fn": 227,
-   "precision": 0.6839,
+   "precision": 0.7014,
    "recall": 0.6442,
-   "f1": 0.6634,
-   "f05": 0.6755,
-   "fp_per_1000_words": 15.44,
+   "f1": 0.6716,
+   "f05": 0.6891,
+   "fp_per_1000_words": 14.22,
    "correct_items": 0,
    "correct_items_with_fp": 0,
    "miss_rate": 0.3558,
@@ -30,65 +30,65 @@
    "top1_accuracy": 0.854,
    "ic95": {
     "precision": [
-     0.6416,
-     0.7263
+     0.6598,
+     0.7443
     ],
     "recall": [
      0.6086,
      0.6791
     ],
     "f05": [
-     0.6392,
-     0.7127
+     0.6534,
+     0.724
     ]
    },
    "per_category": {
-    "conjugaison": {
-     "gold": 64,
-     "detected": 40,
-     "top1": 33
-    },
     "orthographe": {
      "gold": 111,
      "detected": 87,
      "top1": 72
     },
-    "typographie": {
-     "gold": 27,
-     "detected": 21,
-     "top1": 12
-    },
     "grammaire": {
      "gold": 436,
      "detected": 263,
      "top1": 234
+    },
+    "conjugaison": {
+     "gold": 64,
+     "detected": 40,
+     "top1": 33
+    },
+    "typographie": {
+     "gold": 27,
+     "detected": 21,
+     "top1": 12
     }
    },
    "precision_par_accord": {
     "divergent": {
      "justes": 16,
-     "faux": 5,
-     "precision": 0.7619
+     "faux": 3,
+     "precision": 0.8421
     },
     "unanime": {
      "justes": 262,
-     "faux": 87,
-     "precision": 0.7507
+     "faux": 78,
+     "precision": 0.7706
     },
     "unique": {
-     "justes": 143,
-     "faux": 98,
-     "precision": 0.5934
+     "justes": 142,
+     "faux": 94,
+     "precision": 0.6017
     }
    },
    "style": {
     "gold": 0,
     "detected": 0,
-    "suggestions": 386
+    "suggestions": 402
    },
    "fp_rules": {
-    "grammalecte:graphspell": 83,
-    "languagetool:FR_SPELLING_RULE": 76,
+    "grammalecte:graphspell": 69,
+    "languagetool:FR_SPELLING_RULE": 64,
     "grammalecte:unit_nbsp_avant_unités1": 13,
     "languagetool:AGREEMENT_POSTPONED_ADJ": 7,
     "languagetool:NORD_SUD": 5,
@@ -168,11 +168,11 @@
    "rule_precision": {
     "languagetool:FR_SPELLING_RULE": {
      "tp": 49,
-     "fp": 76
+     "fp": 64
     },
     "grammalecte:graphspell": {
      "tp": 57,
-     "fp": 83
+     "fp": 69
     },
     "grammalecte:typo_signe_moins": {
      "tp": 1,
@@ -2175,19 +2175,6 @@
      ]
     },
     {
-     "id": "d2g-0119",
-     "original": "Disney’s",
-     "propositions": [
-      "Disney s",
-      "Disney s’",
-      "Disney"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
      "id": "d2g-0122",
      "original": "europaea",
      "propositions": [
@@ -2217,19 +2204,6 @@
       "Diserts",
       "Dicteras",
       "Dicterons"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0124",
-     "original": "bicornis",
-     "propositions": [
-      "bicornes",
-      "bicônes",
-      "bigornais"
      ],
      "regles": [
       "languagetool:FR_SPELLING_RULE",
@@ -2349,19 +2323,6 @@
       "Lycènes"
      ],
      "regles": [
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0161",
-     "original": "Halexander",
-     "propositions": [
-      "Alexander",
-      "Alexandre",
-      "Aleksander"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
       "grammalecte:graphspell"
      ]
     },
@@ -2527,32 +2488,6 @@
      ],
      "regles": [
       "languagetool:AGREEMENT_POSTPONED_ADJ"
-     ]
-    },
-    {
-     "id": "d2g-0253",
-     "original": "Menthon",
-     "propositions": [
-      "Menton",
-      "Menthol",
-      "Mention"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0253",
-     "original": "Menthon",
-     "propositions": [
-      "Menton",
-      "Menthol",
-      "Mention"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
      ]
     },
     {
@@ -2889,18 +2824,6 @@
     },
     {
      "id": "d2g-0370",
-     "original": "base2",
-     "propositions": [
-      "base",
-      "bases",
-      "baser"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE"
-     ]
-    },
-    {
-     "id": "d2g-0370",
      "original": "binary",
      "propositions": [
       "binard",
@@ -3037,31 +2960,6 @@
      ]
     },
     {
-     "id": "d2g-0408",
-     "original": "Hillion",
-     "propositions": [
-      "Billion",
-      "Hélion",
-      "Million"
-     ],
-     "regles": [
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0412",
-     "original": "Guardian",
-     "propositions": [
-      "Gardian",
-      "Gardiane",
-      "Gardians"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
      "id": "d2g-0423",
      "original": " elle",
      "propositions": [
@@ -3069,58 +2967,6 @@
      ],
      "regles": [
       "languagetool:VIRG_NON_TROUVEE"
-     ]
-    },
-    {
-     "id": "d2g-0424",
-     "original": "yong3",
-     "propositions": [
-      "Hong",
-      "Kong",
-      "ONG"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0424",
-     "original": "chun1",
-     "propositions": [
-      "shunt",
-      "Cluny",
-      "chêne"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0424",
-     "original": "wing4",
-     "propositions": [
-      "vingt",
-      "dingo",
-      "king"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0424",
-     "original": "ceon1",
-     "propositions": [
-      "cens",
-      "cent",
-      "ceon ¹"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
      ]
     },
     {
@@ -3684,19 +3530,6 @@
      ]
     },
     {
-     "id": "d2g-0537",
-     "original": "Margaret’s",
-     "propositions": [
-      "Margaret s",
-      "Margaret s’",
-      "Margaret"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
      "id": "d2g-0539",
      "original": "reproduites",
      "propositions": [
@@ -3831,30 +3664,6 @@
      "regles": [
       "languagetool:CE_SE",
       "grammalecte:g2__conf_se_ceux_ce__b1_a1_1"
-     ]
-    },
-    {
-     "id": "d2g-0569",
-     "original": "五",
-     "propositions": [
-      "!",
-      "$",
-      "%"
-     ],
-     "regles": [
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0569",
-     "original": "伍",
-     "propositions": [
-      "!",
-      "$",
-      "%"
-     ],
-     "regles": [
-      "grammalecte:graphspell"
      ]
     },
     {
@@ -4024,21 +3833,21 @@
     }
    ],
    "latency_ms": {
-    "median": 54.6,
-    "p95": 183.0
+    "median": 64.7,
+    "p95": 328.5
    },
    "par_origine": {
     "reel": {
      "items": 447,
      "gold_objective": 638,
      "tp": 411,
-     "fp": 190,
+     "fp": 175,
      "fn": 227,
-     "precision": 0.6839,
+     "precision": 0.7014,
      "recall": 0.6442,
-     "f1": 0.6634,
+     "f1": 0.6716,
      "top1_accuracy": 0.854,
-     "fp_per_1000_words": 15.44
+     "fp_per_1000_words": 14.22
     }
    }
   },
@@ -4047,13 +3856,13 @@
    "words": 12304,
    "gold_objective": 638,
    "tp": 439,
-   "fp": 184,
+   "fp": 169,
    "fn": 199,
-   "precision": 0.7047,
+   "precision": 0.722,
    "recall": 0.6881,
-   "f1": 0.6963,
-   "f05": 0.7013,
-   "fp_per_1000_words": 14.95,
+   "f1": 0.7047,
+   "f05": 0.715,
+   "fp_per_1000_words": 13.74,
    "correct_items": 0,
    "correct_items_with_fp": 0,
    "miss_rate": 0.3119,
@@ -4061,65 +3870,65 @@
    "top1_accuracy": 0.8656,
    "ic95": {
     "precision": [
-     0.6618,
-     0.7483
+     0.6806,
+     0.7635
     ],
     "recall": [
      0.6535,
      0.7235
     ],
     "f05": [
-     0.6641,
-     0.7387
+     0.6785,
+     0.7517
     ]
    },
    "per_category": {
-    "conjugaison": {
-     "gold": 64,
-     "detected": 43,
-     "top1": 36
-    },
     "orthographe": {
      "gold": 111,
      "detected": 87,
      "top1": 72
     },
-    "typographie": {
-     "gold": 27,
-     "detected": 21,
-     "top1": 12
-    },
     "grammaire": {
      "gold": 436,
      "detected": 288,
      "top1": 260
+    },
+    "conjugaison": {
+     "gold": 64,
+     "detected": 43,
+     "top1": 36
+    },
+    "typographie": {
+     "gold": 27,
+     "detected": 21,
+     "top1": 12
     }
    },
    "precision_par_accord": {
     "divergent": {
      "justes": 22,
-     "faux": 5,
-     "precision": 0.8148
+     "faux": 3,
+     "precision": 0.88
     },
     "unanime": {
      "justes": 285,
-     "faux": 86,
-     "precision": 0.7682
+     "faux": 77,
+     "precision": 0.7873
     },
     "unique": {
-     "justes": 143,
-     "faux": 93,
-     "precision": 0.6059
+     "justes": 142,
+     "faux": 89,
+     "precision": 0.6147
     }
    },
    "style": {
     "gold": 0,
     "detected": 0,
-    "suggestions": 390
+    "suggestions": 406
    },
    "fp_rules": {
-    "grammalecte:graphspell": 83,
-    "languagetool:FR_SPELLING_RULE": 76,
+    "grammalecte:graphspell": 69,
+    "languagetool:FR_SPELLING_RULE": 64,
     "grammalecte:unit_nbsp_avant_unités1": 13,
     "languagetool:NORD_SUD": 5,
     "languagetool:VIRG_NON_TROUVEE": 5,
@@ -4198,11 +4007,11 @@
    "rule_precision": {
     "languagetool:FR_SPELLING_RULE": {
      "tp": 49,
-     "fp": 76
+     "fp": 64
     },
     "grammalecte:graphspell": {
      "tp": 57,
-     "fp": 83
+     "fp": 69
     },
     "grammalecte:typo_signe_moins": {
      "tp": 1,
@@ -6022,19 +5831,6 @@
      ]
     },
     {
-     "id": "d2g-0119",
-     "original": "Disney’s",
-     "propositions": [
-      "Disney s",
-      "Disney s’",
-      "Disney"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
      "id": "d2g-0122",
      "original": "europaea",
      "propositions": [
@@ -6064,19 +5860,6 @@
       "Diserts",
       "Dicteras",
       "Dicterons"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0124",
-     "original": "bicornis",
-     "propositions": [
-      "bicornes",
-      "bicônes",
-      "bigornais"
      ],
      "regles": [
       "languagetool:FR_SPELLING_RULE",
@@ -6196,19 +5979,6 @@
       "Lycènes"
      ],
      "regles": [
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0161",
-     "original": "Halexander",
-     "propositions": [
-      "Alexander",
-      "Alexandre",
-      "Aleksander"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
       "grammalecte:graphspell"
      ]
     },
@@ -6364,32 +6134,6 @@
      ],
      "regles": [
       "languagetool:AGREEMENT_POSTPONED_ADJ"
-     ]
-    },
-    {
-     "id": "d2g-0253",
-     "original": "Menthon",
-     "propositions": [
-      "Menton",
-      "Menthol",
-      "Mention"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0253",
-     "original": "Menthon",
-     "propositions": [
-      "Menton",
-      "Menthol",
-      "Mention"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
      ]
     },
     {
@@ -6726,18 +6470,6 @@
     },
     {
      "id": "d2g-0370",
-     "original": "base2",
-     "propositions": [
-      "base",
-      "bases",
-      "baser"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE"
-     ]
-    },
-    {
-     "id": "d2g-0370",
      "original": "binary",
      "propositions": [
       "binard",
@@ -6864,31 +6596,6 @@
      ]
     },
     {
-     "id": "d2g-0408",
-     "original": "Hillion",
-     "propositions": [
-      "Billion",
-      "Hélion",
-      "Million"
-     ],
-     "regles": [
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0412",
-     "original": "Guardian",
-     "propositions": [
-      "Gardian",
-      "Gardiane",
-      "Gardians"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
      "id": "d2g-0423",
      "original": " elle",
      "propositions": [
@@ -6896,58 +6603,6 @@
      ],
      "regles": [
       "languagetool:VIRG_NON_TROUVEE"
-     ]
-    },
-    {
-     "id": "d2g-0424",
-     "original": "yong3",
-     "propositions": [
-      "Hong",
-      "Kong",
-      "ONG"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0424",
-     "original": "chun1",
-     "propositions": [
-      "shunt",
-      "Cluny",
-      "chêne"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0424",
-     "original": "wing4",
-     "propositions": [
-      "vingt",
-      "dingo",
-      "king"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0424",
-     "original": "ceon1",
-     "propositions": [
-      "cens",
-      "cent",
-      "ceon ¹"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
      ]
     },
     {
@@ -7488,19 +7143,6 @@
      ]
     },
     {
-     "id": "d2g-0537",
-     "original": "Margaret’s",
-     "propositions": [
-      "Margaret s",
-      "Margaret s’",
-      "Margaret"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
      "id": "d2g-0539",
      "original": "reproduites",
      "propositions": [
@@ -7635,30 +7277,6 @@
      "regles": [
       "languagetool:CE_SE",
       "grammalecte:g2__conf_se_ceux_ce__b1_a1_1"
-     ]
-    },
-    {
-     "id": "d2g-0569",
-     "original": "五",
-     "propositions": [
-      "!",
-      "$",
-      "%"
-     ],
-     "regles": [
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0569",
-     "original": "伍",
-     "propositions": [
-      "!",
-      "$",
-      "%"
-     ],
-     "regles": [
-      "grammalecte:graphspell"
      ]
     },
     {
@@ -7819,21 +7437,21 @@
     }
    ],
    "latency_ms": {
-    "median": 56.9,
-    "p95": 188.7
+    "median": 68.1,
+    "p95": 304.7
    },
    "par_origine": {
     "reel": {
      "items": 447,
      "gold_objective": 638,
      "tp": 439,
-     "fp": 184,
+     "fp": 169,
      "fn": 199,
-     "precision": 0.7047,
+     "precision": 0.722,
      "recall": 0.6881,
-     "f1": 0.6963,
+     "f1": 0.7047,
      "top1_accuracy": 0.8656,
-     "fp_per_1000_words": 14.95
+     "fp_per_1000_words": 13.74
     }
    }
   },
@@ -7841,58 +7459,58 @@
    "items": 447,
    "words": 12304,
    "gold_objective": 638,
-   "tp": 157,
+   "tp": 158,
    "fp": 1,
-   "fn": 481,
+   "fn": 480,
    "precision": 0.9937,
-   "recall": 0.2461,
-   "f1": 0.3945,
-   "f05": 0.6181,
+   "recall": 0.2476,
+   "f1": 0.3965,
+   "f05": 0.6201,
    "fp_per_1000_words": 0.08,
    "correct_items": 0,
    "correct_items_with_fp": 0,
-   "miss_rate": 0.7539,
-   "correction_accuracy": 0.949,
-   "top1_accuracy": 0.9236,
+   "miss_rate": 0.7524,
+   "correction_accuracy": 0.9494,
+   "top1_accuracy": 0.9241,
    "ic95": {
     "precision": [
-     0.9779,
+     0.9781,
      1.0
     ],
     "recall": [
-     0.2145,
-     0.28
+     0.2156,
+     0.2816
     ],
     "f05": [
-     0.5743,
-     0.6587
+     0.5766,
+     0.661
     ]
    },
    "per_category": {
-    "conjugaison": {
-     "gold": 64,
-     "detected": 17,
-     "top1": 11
-    },
     "orthographe": {
      "gold": 111,
      "detected": 0,
      "top1": 0
     },
+    "grammaire": {
+     "gold": 436,
+     "detected": 141,
+     "top1": 135
+    },
+    "conjugaison": {
+     "gold": 64,
+     "detected": 17,
+     "top1": 11
+    },
     "typographie": {
      "gold": 27,
      "detected": 0,
      "top1": 0
-    },
-    "grammaire": {
-     "gold": 436,
-     "detected": 140,
-     "top1": 134
     }
    },
    "precision_par_accord": {
     "unique": {
-     "justes": 157,
+     "justes": 158,
      "faux": 1,
      "precision": 0.9937
     }
@@ -9809,12 +9427,6 @@
      "categorie": "grammaire"
     },
     {
-     "id": "d2g-0414",
-     "original": "eu",
-     "attendu": "eue",
-     "categorie": "grammaire"
-    },
-    {
      "id": "d2g-0415",
      "original": "celtes",
      "attendu": "Celtes",
@@ -10812,20 +10424,20 @@
     }
    ],
    "latency_ms": {
-    "median": 1.4,
-    "p95": 2.3
+    "median": 2.7,
+    "p95": 4.8
    },
    "par_origine": {
     "reel": {
      "items": 447,
      "gold_objective": 638,
-     "tp": 157,
+     "tp": 158,
      "fp": 1,
-     "fn": 481,
+     "fn": 480,
      "precision": 0.9937,
-     "recall": 0.2461,
-     "f1": 0.3945,
-     "top1_accuracy": 0.9236,
+     "recall": 0.2476,
+     "f1": 0.3965,
+     "top1_accuracy": 0.9241,
      "fp_per_1000_words": 0.08
     }
    }
