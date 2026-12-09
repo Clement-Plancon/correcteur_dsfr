@@ -41,7 +41,15 @@ def test_p8_indices_de_contexte_des_mots_inconnus():
     t = "Bernard de Menthon est né en 923 au château de Menthon."
     assert kind_of(t, cand(t, "Menthon", ["Menton"])) == Kind.SUGGESTION
     t = "Baker consacre son temps libre à sa collection."
-    assert kind_of(t, cand(t, "Baker", ["Baser"])) == Kind.ERREUR  # aucun indice
+    assert kind_of(t, cand(t, "Baker", ["Baser"])) == Kind.SUGGESTION  # sujet sans déterminant
+    t = "Comission du budget : réunion lundi."
+    assert not contexte_nom_propre(t, cand(t, "Comission", ["Commission"]))  # aucun indice
+    t = "Le berger allemand est un chien modéle."
+    assert not contexte_nom_propre(t, cand(t, "modéle", ["modèle"]))  # adjectif, pas une langue
+    t = "La capitale (du latin caput, capitis, tête) est une ville."
+    assert contexte_nom_propre(t, cand(t, "capitis", ["capités"]))
+    t = "Les harmonies des Rolling Stones."
+    assert contexte_nom_propre(t, cand(t, "Rolling", ["Rowling"]))
     t = "Baker consacre son temps libre à sa collection. Plus tard, Baker part."
     assert kind_of(t, cand(t, "Baker", ["Baser"])) == Kind.SUGGESTION  # répété : nom propre
     t = "Diceros bicornis vit en Afrique."

@@ -539,3 +539,11 @@
   de son objet (« Dans ce cas, envoie les documents »). Mesure (propre seul) : dev tp 225 → 227,
   aucun faux positif ; dev2 inchangé ; documentation : aucun signalement hors exemples cités.
   Moteur version 10.
+- P8 étendue (faux positifs restants de dev2) : mot suivant un nom de langue (« du latin caput,
+  capitis »), troisième terme d'un nom scientifique, mot capitalisé en tête de phrase suivi d'un
+  verbe conjugué (sujet sans déterminant : « Baker consacre »), mot capitalisé suivi d'un autre
+  nom propre (« Rolling Stones »), sauf proposition ne rétablissant que l'accent de l'initiale.
+  Premier essai : perte de deux fautes de dev2 (« berger allemand » pris pour un nom de langue) →
+  construction explicite exigée (« du latin », « en anglais »…). Mesure : dev complète FP 67 → 64
+  (tp 806 → 808) ; dev2 complète FP 169 → 155, sans perte ; références `dev.json` et
+  `dev2-moteur-propre.json` remesurées.

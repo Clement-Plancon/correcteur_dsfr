@@ -16,13 +16,13 @@
    "words": 12304,
    "gold_objective": 638,
    "tp": 411,
-   "fp": 175,
+   "fp": 161,
    "fn": 227,
-   "precision": 0.7014,
+   "precision": 0.7185,
    "recall": 0.6442,
-   "f1": 0.6716,
-   "f05": 0.6891,
-   "fp_per_1000_words": 14.22,
+   "f1": 0.6793,
+   "f05": 0.7023,
+   "fp_per_1000_words": 13.09,
    "correct_items": 0,
    "correct_items_with_fp": 0,
    "miss_rate": 0.3558,
@@ -30,16 +30,16 @@
    "top1_accuracy": 0.854,
    "ic95": {
     "precision": [
-     0.6598,
-     0.7443
+     0.6772,
+     0.7625
     ],
     "recall": [
      0.6086,
      0.6791
     ],
     "f05": [
-     0.6534,
-     0.724
+     0.6666,
+     0.7378
     ]
    },
    "per_category": {
@@ -72,23 +72,23 @@
     },
     "unanime": {
      "justes": 262,
-     "faux": 78,
-     "precision": 0.7706
+     "faux": 65,
+     "precision": 0.8012
     },
     "unique": {
      "justes": 142,
-     "faux": 94,
-     "precision": 0.6017
+     "faux": 93,
+     "precision": 0.6043
     }
    },
    "style": {
     "gold": 0,
     "detected": 0,
-    "suggestions": 402
+    "suggestions": 416
    },
    "fp_rules": {
-    "grammalecte:graphspell": 69,
-    "languagetool:FR_SPELLING_RULE": 64,
+    "grammalecte:graphspell": 55,
+    "languagetool:FR_SPELLING_RULE": 51,
     "grammalecte:unit_nbsp_avant_unités1": 13,
     "languagetool:AGREEMENT_POSTPONED_ADJ": 7,
     "languagetool:NORD_SUD": 5,
@@ -168,11 +168,11 @@
    "rule_precision": {
     "languagetool:FR_SPELLING_RULE": {
      "tp": 49,
-     "fp": 64
+     "fp": 51
     },
     "grammalecte:graphspell": {
      "tp": 57,
-     "fp": 69
+     "fp": 55
     },
     "grammalecte:typo_signe_moins": {
      "tp": 1,
@@ -1877,19 +1877,6 @@
      ]
     },
     {
-     "id": "d2g-0012",
-     "original": "Baker",
-     "propositions": [
-      "Baser",
-      "Baver",
-      "Bayer"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
      "id": "d2g-0017",
      "original": "Nord",
      "propositions": [
@@ -2142,19 +2129,6 @@
     },
     {
      "id": "d2g-0107",
-     "original": "Gentile",
-     "propositions": [
-      "Gentille",
-      "Gentilé",
-      "Gentilly"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0107",
      "original": "sont",
      "propositions": [
       "son"
@@ -2175,19 +2149,6 @@
      ]
     },
     {
-     "id": "d2g-0122",
-     "original": "europaea",
-     "propositions": [
-      "Europe",
-      "eutrophe",
-      "eutrophes"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
      "id": "d2g-0123",
      "original": "28 ans",
      "propositions": [
@@ -2204,19 +2165,6 @@
       "Diserts",
       "Dicteras",
       "Dicterons"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0124",
-     "original": "michaeli",
-     "propositions": [
-      "Michael",
-      "Michaël",
-      "Michel"
      ],
      "regles": [
       "languagetool:FR_SPELLING_RULE",
@@ -2289,32 +2237,6 @@
      ]
     },
     {
-     "id": "d2g-0150",
-     "original": "caput",
-     "propositions": [
-      "capot",
-      "canut",
-      "kaputt"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0150",
-     "original": "capitis",
-     "propositions": [
-      "capités",
-      "capites",
-      "wapitis"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
      "id": "d2g-0160",
      "original": "License",
      "propositions": [
@@ -2323,19 +2245,6 @@
       "Lycènes"
      ],
      "regles": [
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0185",
-     "original": "Ioan",
-     "propositions": [
-      "IBAN",
-      "Ilan",
-      "Iran"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
       "grammalecte:graphspell"
      ]
     },
@@ -2566,19 +2475,6 @@
      ],
      "regles": [
       "grammalecte:unit_nbsp_avant_unités1"
-     ]
-    },
-    {
-     "id": "d2g-0285",
-     "original": "Poupi",
-     "propositions": [
-      "Poupe",
-      "Poupin",
-      "Pauli"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
      ]
     },
     {
@@ -3119,19 +3015,6 @@
      ]
     },
     {
-     "id": "d2g-0474",
-     "original": "Bryce",
-     "propositions": [
-      "Brice",
-      "Bruce",
-      "Brise"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
      "id": "d2g-0481",
      "original": "30 ans",
      "propositions": [
@@ -3333,31 +3216,6 @@
      ]
     },
     {
-     "id": "d2g-0499",
-     "original": "Commodus",
-     "propositions": [
-      "Commodes",
-      "Com modus"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0499",
-     "original": "Colonia",
-     "propositions": [
-      "Coloria",
-      "Colonial",
-      "Colonie"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
      "id": "d2g-0504",
      "original": "Bauduin",
      "propositions": [
@@ -3463,19 +3321,6 @@
      ],
      "regles": [
       "languagetool:ESPACE_UNITES"
-     ]
-    },
-    {
-     "id": "d2g-0525",
-     "original": "feste",
-     "propositions": [
-      "faste",
-      "fente",
-      "fête"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
      ]
     },
     {
@@ -3600,18 +3445,6 @@
     },
     {
      "id": "d2g-0553",
-     "original": "Rolling",
-     "propositions": [
-      "Rowling",
-      "Rowing",
-      "Robin"
-     ],
-     "regles": [
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0553",
      "original": "Beatles",
      "propositions": [
       "Beagles",
@@ -3664,19 +3497,6 @@
      "regles": [
       "languagetool:CE_SE",
       "grammalecte:g2__conf_se_ceux_ce__b1_a1_1"
-     ]
-    },
-    {
-     "id": "d2g-0569",
-     "original": "wǔ",
-     "propositions": [
-      "wu",
-      "W",
-      "WC"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
      ]
     },
     {
@@ -3833,21 +3653,21 @@
     }
    ],
    "latency_ms": {
-    "median": 64.7,
-    "p95": 328.5
+    "median": 64.5,
+    "p95": 321.1
    },
    "par_origine": {
     "reel": {
      "items": 447,
      "gold_objective": 638,
      "tp": 411,
-     "fp": 175,
+     "fp": 161,
      "fn": 227,
-     "precision": 0.7014,
+     "precision": 0.7185,
      "recall": 0.6442,
-     "f1": 0.6716,
+     "f1": 0.6793,
      "top1_accuracy": 0.854,
-     "fp_per_1000_words": 14.22
+     "fp_per_1000_words": 13.09
     }
    }
   },
@@ -3856,13 +3676,13 @@
    "words": 12304,
    "gold_objective": 638,
    "tp": 439,
-   "fp": 169,
+   "fp": 155,
    "fn": 199,
-   "precision": 0.722,
+   "precision": 0.7391,
    "recall": 0.6881,
-   "f1": 0.7047,
-   "f05": 0.715,
-   "fp_per_1000_words": 13.74,
+   "f1": 0.7127,
+   "f05": 0.7283,
+   "fp_per_1000_words": 12.6,
    "correct_items": 0,
    "correct_items_with_fp": 0,
    "miss_rate": 0.3119,
@@ -3870,16 +3690,16 @@
    "top1_accuracy": 0.8656,
    "ic95": {
     "precision": [
-     0.6806,
-     0.7635
+     0.6977,
+     0.7814
     ],
     "recall": [
      0.6535,
      0.7235
     ],
     "f05": [
-     0.6785,
-     0.7517
+     0.692,
+     0.7645
     ]
    },
    "per_category": {
@@ -3912,23 +3732,23 @@
     },
     "unanime": {
      "justes": 285,
-     "faux": 77,
-     "precision": 0.7873
+     "faux": 64,
+     "precision": 0.8166
     },
     "unique": {
      "justes": 142,
-     "faux": 89,
-     "precision": 0.6147
+     "faux": 88,
+     "precision": 0.6174
     }
    },
    "style": {
     "gold": 0,
     "detected": 0,
-    "suggestions": 406
+    "suggestions": 420
    },
    "fp_rules": {
-    "grammalecte:graphspell": 69,
-    "languagetool:FR_SPELLING_RULE": 64,
+    "grammalecte:graphspell": 55,
+    "languagetool:FR_SPELLING_RULE": 51,
     "grammalecte:unit_nbsp_avant_unités1": 13,
     "languagetool:NORD_SUD": 5,
     "languagetool:VIRG_NON_TROUVEE": 5,
@@ -4007,11 +3827,11 @@
    "rule_precision": {
     "languagetool:FR_SPELLING_RULE": {
      "tp": 49,
-     "fp": 64
+     "fp": 51
     },
     "grammalecte:graphspell": {
      "tp": 57,
-     "fp": 69
+     "fp": 55
     },
     "grammalecte:typo_signe_moins": {
      "tp": 1,
@@ -5544,19 +5364,6 @@
      ]
     },
     {
-     "id": "d2g-0012",
-     "original": "Baker",
-     "propositions": [
-      "Baser",
-      "Baver",
-      "Bayer"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
      "id": "d2g-0017",
      "original": "Nord",
      "propositions": [
@@ -5809,38 +5616,12 @@
     },
     {
      "id": "d2g-0107",
-     "original": "Gentile",
-     "propositions": [
-      "Gentille",
-      "Gentilé",
-      "Gentilly"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0107",
      "original": "sont",
      "propositions": [
       "son"
      ],
      "regles": [
       "grammalecte:g2__conf_son_sont__b3_a1_1"
-     ]
-    },
-    {
-     "id": "d2g-0122",
-     "original": "europaea",
-     "propositions": [
-      "Europe",
-      "eutrophe",
-      "eutrophes"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
      ]
     },
     {
@@ -5860,19 +5641,6 @@
       "Diserts",
       "Dicteras",
       "Dicterons"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0124",
-     "original": "michaeli",
-     "propositions": [
-      "Michael",
-      "Michaël",
-      "Michel"
      ],
      "regles": [
       "languagetool:FR_SPELLING_RULE",
@@ -5945,32 +5713,6 @@
      ]
     },
     {
-     "id": "d2g-0150",
-     "original": "caput",
-     "propositions": [
-      "capot",
-      "canut",
-      "kaputt"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0150",
-     "original": "capitis",
-     "propositions": [
-      "capités",
-      "capites",
-      "wapitis"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
      "id": "d2g-0160",
      "original": "License",
      "propositions": [
@@ -5979,19 +5721,6 @@
       "Lycènes"
      ],
      "regles": [
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0185",
-     "original": "Ioan",
-     "propositions": [
-      "IBAN",
-      "Ilan",
-      "Iran"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
       "grammalecte:graphspell"
      ]
     },
@@ -6212,19 +5941,6 @@
      ],
      "regles": [
       "grammalecte:unit_nbsp_avant_unités1"
-     ]
-    },
-    {
-     "id": "d2g-0285",
-     "original": "Poupi",
-     "propositions": [
-      "Poupe",
-      "Poupin",
-      "Pauli"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
      ]
     },
     {
@@ -6744,19 +6460,6 @@
      ]
     },
     {
-     "id": "d2g-0474",
-     "original": "Bryce",
-     "propositions": [
-      "Brice",
-      "Bruce",
-      "Brise"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
      "id": "d2g-0481",
      "original": "30 ans",
      "propositions": [
@@ -6958,31 +6661,6 @@
      ]
     },
     {
-     "id": "d2g-0499",
-     "original": "Commodus",
-     "propositions": [
-      "Commodes",
-      "Com modus"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0499",
-     "original": "Colonia",
-     "propositions": [
-      "Coloria",
-      "Colonial",
-      "Colonie"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
-     ]
-    },
-    {
      "id": "d2g-0504",
      "original": "Bauduin",
      "propositions": [
@@ -7076,19 +6754,6 @@
      ],
      "regles": [
       "languagetool:ESPACE_UNITES"
-     ]
-    },
-    {
-     "id": "d2g-0525",
-     "original": "feste",
-     "propositions": [
-      "faste",
-      "fente",
-      "fête"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
      ]
     },
     {
@@ -7213,18 +6878,6 @@
     },
     {
      "id": "d2g-0553",
-     "original": "Rolling",
-     "propositions": [
-      "Rowling",
-      "Rowing",
-      "Robin"
-     ],
-     "regles": [
-      "grammalecte:graphspell"
-     ]
-    },
-    {
-     "id": "d2g-0553",
      "original": "Beatles",
      "propositions": [
       "Beagles",
@@ -7277,19 +6930,6 @@
      "regles": [
       "languagetool:CE_SE",
       "grammalecte:g2__conf_se_ceux_ce__b1_a1_1"
-     ]
-    },
-    {
-     "id": "d2g-0569",
-     "original": "wǔ",
-     "propositions": [
-      "wu",
-      "W",
-      "WC"
-     ],
-     "regles": [
-      "languagetool:FR_SPELLING_RULE",
-      "grammalecte:graphspell"
      ]
     },
     {
@@ -7437,21 +7077,21 @@
     }
    ],
    "latency_ms": {
-    "median": 68.1,
-    "p95": 304.7
+    "median": 66.1,
+    "p95": 286.8
    },
    "par_origine": {
     "reel": {
      "items": 447,
      "gold_objective": 638,
      "tp": 439,
-     "fp": 169,
+     "fp": 155,
      "fn": 199,
-     "precision": 0.722,
+     "precision": 0.7391,
      "recall": 0.6881,
-     "f1": 0.7047,
+     "f1": 0.7127,
      "top1_accuracy": 0.8656,
-     "fp_per_1000_words": 13.74
+     "fp_per_1000_words": 12.6
     }
    }
   },
@@ -10424,8 +10064,8 @@
     }
    ],
    "latency_ms": {
-    "median": 2.7,
-    "p95": 4.8
+    "median": 2.9,
+    "p95": 5.1
    },
    "par_origine": {
     "reel": {

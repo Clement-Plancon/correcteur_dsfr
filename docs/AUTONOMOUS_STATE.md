@@ -37,11 +37,11 @@ Source : `evaluation/results/dev.json`, `dev2-moteur-propre.json` (mesures du 20
 
 | Corpus | Configuration | P | R | F1 | FP | FN |
 |---|---|---|---|---|---|---|
-| dev | retenue (LT + GL + politique) | 0,915 | 0,883 | 0,899 | 72 | 103 |
-| dev | complète (+ moteur propre) | 0,923 | 0,918 | 0,921 | 67 | 72 |
-| dev | moteur propre seul | 1,000 | 0,255 | 0,406 | 0 | 654 |
-| dev2 | retenue | 0,701 | 0,644 | 0,672 | 175 | 227 |
-| dev2 | complète | 0,722 | 0,688 | 0,705 | 169 | 199 |
+| dev | retenue (LT + GL + politique) | 0,918 | 0,884 | 0,901 | 69 | 102 |
+| dev | complète (+ moteur propre) | 0,927 | 0,920 | 0,923 | 64 | 70 |
+| dev | moteur propre seul | 1,000 | 0,259 | 0,411 | 0 | 651 |
+| dev2 | retenue | 0,719 | 0,644 | 0,679 | 161 | 227 |
+| dev2 | complète | 0,739 | 0,688 | 0,713 | 155 | 199 |
 | dev2 | moteur propre seul | 0,994 | 0,248 | 0,397 | 1 | 480 |
 
 ## Prochaine tâche exacte

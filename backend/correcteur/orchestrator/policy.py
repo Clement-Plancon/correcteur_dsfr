@@ -58,7 +58,11 @@ P8 — Indices de contexte pour les mots inconnus (sans IA) : un mot inconnu n'e
      le texte (nom propre cohérent : « Menthon ») ; (c) capitalisé, il suit un mot capitalisé ou
      une particule de nom (« de », « von »…) précédée d'un mot capitalisé (« Bernard de Menthon »,
      « Julian Hernandez ») ; (d) en minuscules avec une terminaison latine, il suit un mot
-     capitalisé inconnu du lexique (binôme scientifique « Diceros bicornis »).
+     capitalisé inconnu du lexique (binôme scientifique « Diceros bicornis »), ou en est le troisième
+     terme ; (e) il suit un nom de langue (« du latin caput, capitis ») ; (f) capitalisé en tête de
+     phrase, il est suivi d'un verbe conjugué (sujet sans déterminant : « Baker consacre ») ;
+     (g) capitalisé, il est suivi d'un autre mot capitalisé qui n'est pas un nom commun
+     (« Rolling Stones »), sauf proposition ne rétablissant que l'accent de l'initiale.
 
 P6 — Participe passé d'un verbe pronominal à complément indirect (« ils se sont
      parlé », « elles se sont téléphoné ») : invariable. Une proposition d'accord
@@ -167,8 +171,27 @@ def optional_typography(text: str, c: Candidate) -> bool:
 
 _PARTICULES = {"de", "d’", "d'", "du", "des", "von", "van", "der", "den", "del", "della", "da", "di", "le", "la", "ibn",
                "ben", "mac", "o’", "o'"}
-_LATIN = ("us", "is", "um", "ae", "ii", "ensis", "oides", "ata", "atus", "ica", "icus", "orum", "arum")
+_LATIN = ("us", "is", "um", "ae", "aea", "ea", "ii", "i", "ensis", "oides", "ata", "atus", "ica", "icus", "orum",
+          "arum", "acea", "ana", "ina")
 _MOT_AVANT = re.compile(r"([\w’'-]+)[\s\u00a0]+$")
+_MOT_APRES = re.compile(r"^[\s\u00a0]+([\w’'-]+)")
+_LANGUES = re.compile(r"(?:\b(?:du|en|le|de l[’']|l[’'])\s*(?:bas |ancien |moyen |vieux )?"
+                      r"(?:latin|grec|anglais|allemand|espagnol|italien|portugais|arabe|hébreu|chinois|japonais|"
+                      r"coréen|russe|breton|occitan|basque|sanskrit|néerlandais|français)|\bpinyin)\b"
+                      r"[^.;:!?()]{0,40}$", re.IGNORECASE)
+
+
+def _mot_suivant(text: str, pos: int) -> str:
+    m = _MOT_APRES.search(text[pos:pos + 80])
+    return m.group(1) if m else ""
+
+
+def _verbe_conjugue(mot: str) -> bool:
+    from ..linguistique.lexique import lexique
+
+    lects = lexique().analyser(mot)
+    return bool(lects) and all(a.est_verbe_conjugue for a in lects if a.cat == "VER") \
+        and any(a.est_verbe_conjugue for a in lects) and not any(a.cat in ("NOM", "ADJ", "DET", "PRO") for a in lects)
 
 
 def _mot_precedent(text: str, pos: int) -> tuple[str, int]:
@@ -200,7 +223,16 @@ def contexte_nom_propre(text: str, c: Candidate) -> bool:
         return True
     if w.endswith(("’s", "'s")) and w[:1].isupper():
         return True
+    if _LANGUES.search(text[max(0, c.start - 60):c.start]):
+        return True  # « du latin caput, capitis », « l'ancien français feste »
     if w[:1].isupper():
+        suivant = _mot_suivant(text, c.end)
+        if _sentence_start(text, c.start) and _verbe_conjugue(suivant):
+            return True  # « Baker consacre… », « Ardour est… » : sujet sans déterminant
+        initiale_seule = bool(c.replacements) and c.replacements[0][1:] == w[1:] and c.replacements[0][0] != w[0]
+        if suivant[:1].isupper() and not _UPPER.match(suivant) and not initiale_seule \
+                and not _nom_commun(suivant):
+            return True  # « Rolling Stones », « Ioan Dragoş »
         if len(re.findall(r"(?<![\w-])" + re.escape(w) + r"(?![\w-])", text)) >= 2:
             return True
         prec, ppos = _mot_precedent(text, c.start)
@@ -213,8 +245,13 @@ def contexte_nom_propre(text: str, c: Candidate) -> bool:
                 return True
         return False
     if w.islower() and w.endswith(_LATIN):
-        prec, _ = _mot_precedent(text, c.start)
-        return prec[:1].isupper() and not lexique().existe(prec) and not lexique().existe(prec.lower())
+        prec, ppos = _mot_precedent(text, c.start)
+        if prec[:1].isupper() and not lexique().existe(prec) and not lexique().existe(prec.lower()):
+            return True
+        # Troisième terme d'un nom scientifique (« Diceros bicornis michaeli »).
+        prec2, _ = _mot_precedent(text, ppos) if ppos >= 0 else ("", -1)
+        return (prec.islower() and prec.endswith(_LATIN) and not lexique().existe(prec)
+                and prec2[:1].isupper() and not lexique().existe(prec2))
     return False
 
 
