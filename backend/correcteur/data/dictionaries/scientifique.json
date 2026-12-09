@@ -55,38 +55,6 @@
    "status": "autorise"
   },
   {
-   "term": "in",
-   "status": "autorise"
-  },
-  {
-   "term": "vitro",
-   "status": "autorise"
-  },
-  {
-   "term": "in",
-   "status": "autorise"
-  },
-  {
-   "term": "vivo",
-   "status": "autorise"
-  },
-  {
-   "term": "in",
-   "status": "autorise"
-  },
-  {
-   "term": "silico",
-   "status": "autorise"
-  },
-  {
-   "term": "et",
-   "status": "autorise"
-  },
-  {
-   "term": "al.",
-   "status": "autorise"
-  },
-  {
    "term": "CNRS",
    "status": "autorise"
   },
@@ -104,6 +72,198 @@
   },
   {
    "term": "ANR",
+   "status": "autorise"
+  },
+  {
+   "term": "miARN",
+   "status": "autorise"
+  },
+  {
+   "term": "siARN",
+   "status": "autorise"
+  },
+  {
+   "term": "NADH",
+   "status": "autorise"
+  },
+  {
+   "term": "NADPH",
+   "status": "autorise"
+  },
+  {
+   "term": "FADH2",
+   "status": "autorise"
+  },
+  {
+   "term": "GTP",
+   "status": "autorise"
+  },
+  {
+   "term": "AMPc",
+   "status": "autorise"
+  },
+  {
+   "term": "RT-PCR",
+   "status": "autorise"
+  },
+  {
+   "term": "qPCR",
+   "status": "autorise"
+  },
+  {
+   "term": "ELISA",
+   "status": "autorise"
+  },
+  {
+   "term": "HPLC",
+   "status": "autorise"
+  },
+  {
+   "term": "GC-MS",
+   "status": "autorise"
+  },
+  {
+   "term": "IRMf",
+   "status": "autorise"
+  },
+  {
+   "term": "EEG",
+   "status": "autorise"
+  },
+  {
+   "term": "EMG",
+   "status": "autorise"
+  },
+  {
+   "term": "SARS-CoV-2",
+   "status": "autorise"
+  },
+  {
+   "term": "COVID-19",
+   "status": "autorise"
+  },
+  {
+   "term": "GIEC",
+   "status": "autorise"
+  },
+  {
+   "term": "IPCC",
+   "status": "autorise"
+  },
+  {
+   "term": "CH4",
+   "status": "autorise"
+  },
+  {
+   "term": "N2O",
+   "status": "autorise"
+  },
+  {
+   "term": "NOx",
+   "status": "autorise"
+  },
+  {
+   "term": "SO2",
+   "status": "autorise"
+  },
+  {
+   "term": "PM10",
+   "status": "autorise"
+  },
+  {
+   "term": "PM2.5",
+   "status": "autorise"
+  },
+  {
+   "term": "COV",
+   "status": "autorise"
+  },
+  {
+   "term": "HAP",
+   "status": "autorise"
+  },
+  {
+   "term": "PCB",
+   "status": "autorise"
+  },
+  {
+   "term": "UICN",
+   "status": "autorise"
+  },
+  {
+   "term": "IFREMER",
+   "status": "autorise"
+  },
+  {
+   "term": "Ifremer",
+   "status": "autorise"
+  },
+  {
+   "term": "IRSN",
+   "status": "autorise"
+  },
+  {
+   "term": "INRIA",
+   "status": "autorise"
+  },
+  {
+   "term": "Inria",
+   "status": "autorise"
+  },
+  {
+   "term": "CNES",
+   "status": "autorise"
+  },
+  {
+   "term": "Cnes",
+   "status": "autorise"
+  },
+  {
+   "term": "Inrae",
+   "status": "autorise"
+  },
+  {
+   "term": "Inserm",
+   "status": "autorise"
+  },
+  {
+   "term": "ITER",
+   "status": "autorise"
+  },
+  {
+   "term": "transcriptomique",
+   "status": "autorise"
+  },
+  {
+   "term": "bioinformatique",
+   "status": "autorise"
+  },
+  {
+   "term": "méta-analyse",
+   "status": "autorise"
+  },
+  {
+   "term": "méta-analyses",
+   "status": "autorise"
+  },
+  {
+   "term": "écotoxicologique",
+   "status": "autorise"
+  },
+  {
+   "term": "in vitro",
+   "status": "autorise"
+  },
+  {
+   "term": "in vivo",
+   "status": "autorise"
+  },
+  {
+   "term": "in silico",
+   "status": "autorise"
+  },
+  {
+   "term": "et al.",
    "status": "autorise"
   }
  ]

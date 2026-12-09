@@ -114,7 +114,8 @@ précision 0,95 / rappel 0,90 sont des cibles de recherche, suivies et publiées
 - ⬜ Réduction des faux positifs : arbitrage entre sources par fiabilité mesurée
 - ✅ Règles stylistiques déterministes facultatives (répétitions, pléonasmes, phrases longues,
   voix passive, jargon administratif)
-- ⬜ Dictionnaires administratifs, scientifiques et techniques enrichis
+- 🔶 Dictionnaires administratifs, scientifiques et techniques enrichis (administratif 219,
+  informatique 175, juridique 58, scientifique 64 entrées ; à poursuivre sur retours d'usage)
 - ✅ Documents : export DOCX en modifications suivies
 - ⬜ Documents : amélioration du traitement PDF
 - ✅ Préférences synchronisées et gestion des sessions (instances avec authentification)

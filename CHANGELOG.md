@@ -9,6 +9,9 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 (voir `docs/RELEASE_CRITERIA.md`, section 7).
 
 ### Ajouté
+- Dictionnaires enrichis : sigles d'administrations et de dispositifs publics, outils et formats
+  informatiques, codes et locutions juridiques, sigles scientifiques (seuls les termes absents du
+  lexique ont été ajoutés) ; contrôle automatique des doublons et des termes masquant un mot courant.
 - Paquet séparé des sources correspondantes des composants tiers (`scripts/export-sources.py`),
   exigé par la validation de publication ; obligations par licence dans `docs/SOURCES_COPYLEFT.md`.
 - PDF : césures par tiret ordinaire recollées d'après le lexique (« exem-ple »).

@@ -291,27 +291,7 @@
    "status": "autorise"
   },
   {
-   "term": "URSSAF",
-   "status": "autorise"
-  },
-  {
-   "term": "France",
-   "status": "autorise"
-  },
-  {
-   "term": "Travail",
-   "status": "autorise"
-  },
-  {
    "term": "Légifrance",
-   "status": "autorise"
-  },
-  {
-   "term": "Chorus",
-   "status": "autorise"
-  },
-  {
-   "term": "Pro",
    "status": "autorise"
   },
   {
@@ -368,6 +348,542 @@
   },
   {
    "term": "susmentionnée",
+   "status": "autorise"
+  },
+  {
+   "term": "AFD",
+   "status": "autorise"
+  },
+  {
+   "term": "AFNOR",
+   "status": "autorise"
+  },
+  {
+   "term": "AMF",
+   "status": "autorise"
+  },
+  {
+   "term": "ANAP",
+   "status": "autorise"
+  },
+  {
+   "term": "ANSM",
+   "status": "autorise"
+  },
+  {
+   "term": "AP-HP",
+   "status": "autorise"
+  },
+  {
+   "term": "ARCOM",
+   "status": "autorise"
+  },
+  {
+   "term": "ARCEP",
+   "status": "autorise"
+  },
+  {
+   "term": "ASN",
+   "status": "autorise"
+  },
+  {
+   "term": "ATIH",
+   "status": "autorise"
+  },
+  {
+   "term": "Bpifrance",
+   "status": "autorise"
+  },
+  {
+   "term": "CARSAT",
+   "status": "autorise"
+  },
+  {
+   "term": "CCAS",
+   "status": "autorise"
+  },
+  {
+   "term": "CDG",
+   "status": "autorise"
+  },
+  {
+   "term": "CEREMA",
+   "status": "autorise"
+  },
+  {
+   "term": "Cerema",
+   "status": "autorise"
+  },
+  {
+   "term": "CESE",
+   "status": "autorise"
+  },
+  {
+   "term": "CGFP",
+   "status": "autorise"
+  },
+  {
+   "term": "CIAS",
+   "status": "autorise"
+  },
+  {
+   "term": "CNAF",
+   "status": "autorise"
+  },
+  {
+   "term": "CNAM",
+   "status": "autorise"
+  },
+  {
+   "term": "CNAV",
+   "status": "autorise"
+  },
+  {
+   "term": "CNFPT",
+   "status": "autorise"
+  },
+  {
+   "term": "CNNUM",
+   "status": "autorise"
+  },
+  {
+   "term": "CPER",
+   "status": "autorise"
+  },
+  {
+   "term": "CRC",
+   "status": "autorise"
+  },
+  {
+   "term": "CTAP",
+   "status": "autorise"
+  },
+  {
+   "term": "DAAF",
+   "status": "autorise"
+  },
+  {
+   "term": "DACS",
+   "status": "autorise"
+  },
+  {
+   "term": "DARES",
+   "status": "autorise"
+  },
+  {
+   "term": "DATAR",
+   "status": "autorise"
+  },
+  {
+   "term": "DDCS",
+   "status": "autorise"
+  },
+  {
+   "term": "DDETS",
+   "status": "autorise"
+  },
+  {
+   "term": "DDETSPP",
+   "status": "autorise"
+  },
+  {
+   "term": "DDFIP",
+   "status": "autorise"
+  },
+  {
+   "term": "DDPP",
+   "status": "autorise"
+  },
+  {
+   "term": "DEETS",
+   "status": "autorise"
+  },
+  {
+   "term": "DGA",
+   "status": "autorise"
+  },
+  {
+   "term": "DGALN",
+   "status": "autorise"
+  },
+  {
+   "term": "DGDDI",
+   "status": "autorise"
+  },
+  {
+   "term": "DGEC",
+   "status": "autorise"
+  },
+  {
+   "term": "DGEFP",
+   "status": "autorise"
+  },
+  {
+   "term": "DGESCO",
+   "status": "autorise"
+  },
+  {
+   "term": "DGFIP",
+   "status": "autorise"
+  },
+  {
+   "term": "DGOS",
+   "status": "autorise"
+  },
+  {
+   "term": "DGPR",
+   "status": "autorise"
+  },
+  {
+   "term": "DGS",
+   "status": "autorise"
+  },
+  {
+   "term": "DGT",
+   "status": "autorise"
+  },
+  {
+   "term": "DIRECCTE",
+   "status": "autorise"
+  },
+  {
+   "term": "DIRM",
+   "status": "autorise"
+  },
+  {
+   "term": "DRFIP",
+   "status": "autorise"
+  },
+  {
+   "term": "DRIAAF",
+   "status": "autorise"
+  },
+  {
+   "term": "DRIEAT",
+   "status": "autorise"
+  },
+  {
+   "term": "DRIEETS",
+   "status": "autorise"
+  },
+  {
+   "term": "DSDEN",
+   "status": "autorise"
+  },
+  {
+   "term": "DSI",
+   "status": "autorise"
+  },
+  {
+   "term": "DSN",
+   "status": "autorise"
+  },
+  {
+   "term": "DUERP",
+   "status": "autorise"
+  },
+  {
+   "term": "EPCI",
+   "status": "autorise"
+  },
+  {
+   "term": "EPLE",
+   "status": "autorise"
+  },
+  {
+   "term": "EPSCP",
+   "status": "autorise"
+  },
+  {
+   "term": "ESMS",
+   "status": "autorise"
+  },
+  {
+   "term": "FCTVA",
+   "status": "autorise"
+  },
+  {
+   "term": "FNADT",
+   "status": "autorise"
+  },
+  {
+   "term": "FPE",
+   "status": "autorise"
+  },
+  {
+   "term": "FPH",
+   "status": "autorise"
+  },
+  {
+   "term": "FPT",
+   "status": "autorise"
+  },
+  {
+   "term": "GHT",
+   "status": "autorise"
+  },
+  {
+   "term": "HATVP",
+   "status": "autorise"
+  },
+  {
+   "term": "IGA",
+   "status": "autorise"
+  },
+  {
+   "term": "IGAS",
+   "status": "autorise"
+  },
+  {
+   "term": "IGF",
+   "status": "autorise"
+  },
+  {
+   "term": "IGESR",
+   "status": "autorise"
+  },
+  {
+   "term": "INRAP",
+   "status": "autorise"
+  },
+  {
+   "term": "INSP",
+   "status": "autorise"
+  },
+  {
+   "term": "LPM",
+   "status": "autorise"
+  },
+  {
+   "term": "MAPTAM",
+   "status": "autorise"
+  },
+  {
+   "term": "MOA",
+   "status": "autorise"
+  },
+  {
+   "term": "MOE",
+   "status": "autorise"
+  },
+  {
+   "term": "NOTRe",
+   "status": "autorise"
+  },
+  {
+   "term": "OFB",
+   "status": "autorise"
+  },
+  {
+   "term": "OFII",
+   "status": "autorise"
+  },
+  {
+   "term": "OFPRA",
+   "status": "autorise"
+  },
+  {
+   "term": "ONF",
+   "status": "autorise"
+  },
+  {
+   "term": "ONISEP",
+   "status": "autorise"
+  },
+  {
+   "term": "OPCO",
+   "status": "autorise"
+  },
+  {
+   "term": "PLUi",
+   "status": "autorise"
+  },
+  {
+   "term": "PPRN",
+   "status": "autorise"
+  },
+  {
+   "term": "RGESN",
+   "status": "autorise"
+  },
+  {
+   "term": "RNCP",
+   "status": "autorise"
+  },
+  {
+   "term": "SCoT",
+   "status": "autorise"
+  },
+  {
+   "term": "SDAGE",
+   "status": "autorise"
+  },
+  {
+   "term": "SDRIF",
+   "status": "autorise"
+  },
+  {
+   "term": "SGAR",
+   "status": "autorise"
+  },
+  {
+   "term": "SGDSN",
+   "status": "autorise"
+  },
+  {
+   "term": "SGPI",
+   "status": "autorise"
+  },
+  {
+   "term": "SIDPC",
+   "status": "autorise"
+  },
+  {
+   "term": "SIRH",
+   "status": "autorise"
+  },
+  {
+   "term": "SRADDET",
+   "status": "autorise"
+  },
+  {
+   "term": "TPME",
+   "status": "autorise"
+  },
+  {
+   "term": "UNEDIC",
+   "status": "autorise"
+  },
+  {
+   "term": "Unédic",
+   "status": "autorise"
+  },
+  {
+   "term": "ZAC",
+   "status": "autorise"
+  },
+  {
+   "term": "ZAN",
+   "status": "autorise"
+  },
+  {
+   "term": "ZFE",
+   "status": "autorise"
+  },
+  {
+   "term": "ZRR",
+   "status": "autorise"
+  },
+  {
+   "term": "ZUS",
+   "status": "autorise"
+  },
+  {
+   "term": "QPV",
+   "status": "autorise"
+  },
+  {
+   "term": "PNRU",
+   "status": "autorise"
+  },
+  {
+   "term": "NPNRU",
+   "status": "autorise"
+  },
+  {
+   "term": "HCERES",
+   "status": "autorise"
+  },
+  {
+   "term": "Hcéres",
+   "status": "autorise"
+  },
+  {
+   "term": "ICPE",
+   "status": "autorise"
+  },
+  {
+   "term": "PCAET",
+   "status": "autorise"
+  },
+  {
+   "term": "PEDT",
+   "status": "autorise"
+  },
+  {
+   "term": "PADD",
+   "status": "autorise"
+  },
+  {
+   "term": "OAP",
+   "status": "autorise"
+  },
+  {
+   "term": "RNIPP",
+   "status": "autorise"
+  },
+  {
+   "term": "NUMEN",
+   "status": "autorise"
+  },
+  {
+   "term": "CRDS",
+   "status": "autorise"
+  },
+  {
+   "term": "IFI",
+   "status": "autorise"
+  },
+  {
+   "term": "DGSCGC",
+   "status": "autorise"
+  },
+  {
+   "term": "CODIR",
+   "status": "autorise"
+  },
+  {
+   "term": "COPIL",
+   "status": "autorise"
+  },
+  {
+   "term": "COMEX",
+   "status": "autorise"
+  },
+  {
+   "term": "CNRACL",
+   "status": "autorise"
+  },
+  {
+   "term": "IRCANTEC",
+   "status": "autorise"
+  },
+  {
+   "term": "RAFP",
+   "status": "autorise"
+  },
+  {
+   "term": "subdélégataire",
+   "status": "autorise"
+  },
+  {
+   "term": "subdélégataires",
+   "status": "autorise"
+  },
+  {
+   "term": "infradépartemental",
+   "status": "autorise"
+  },
+  {
+   "term": "infradépartementale",
+   "status": "autorise"
+  },
+  {
+   "term": "France Travail",
+   "status": "autorise"
+  },
+  {
+   "term": "Chorus Pro",
    "status": "autorise"
   }
  ]

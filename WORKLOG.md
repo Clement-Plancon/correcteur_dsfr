@@ -470,3 +470,8 @@
   publication. Essai : Python et npm complets, Maven partiel (limitation de débit du mandataire),
   Debian vérifié sur échantillon (espace disque insuffisant ici pour la collecte complète).
   Obligations par licence documentées dans `docs/SOURCES_COPYLEFT.md`.
+- Dictionnaires : +319 entrées (sigles administratifs, outils et formats, codes juridiques et
+  locutions latines, sigles scientifiques), retenues seulement si absentes du lexique (sinon sans
+  effet) ; termes ambigus avec un mot courant écartés (« Element », « Matrix », « Spring »).
+  Nouveau test `test_dictionnaires.py` : il a révélé des défauts antérieurs — doublon « URSSAF »,
+  locutions découpées en mots isolés (« in », « Pro », « et » autorisés seuls) — corrigés.
