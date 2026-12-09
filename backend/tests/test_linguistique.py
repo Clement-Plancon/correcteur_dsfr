@@ -113,6 +113,21 @@ def test_etiqueteur():
     ("Mais amis arrivent demain.", "Mais", "Mes", "G23_HOMOPHONES"),
     ("Quelle sont les règles ?", "Quelle", "Quelles", "G23_HOMOPHONES"),
     ("Quel est la date limite ?", "Quel", "Quelle", "G23_HOMOPHONES"),
+    # G24 : subjonctif imposé par la locution.
+    ("Il est nécessaire que tout le monde peut s’exprimer.", "peut", "puisse", "G24_SUBJONCTIF"),
+    ("Il faut que tu viens demain.", "viens", "viennes", "G24_SUBJONCTIF"),
+    ("Bien qu'il est malade, il travaille.", "est", "soit", "G24_SUBJONCTIF"),
+    ("Il faut que les agents sont informés.", "sont", "soient", "G24_SUBJONCTIF"),
+    # G25 : impératif et locutions figées.
+    ("Offres un café à nos invités.", "Offres", "Offre", "G25_IMPERATIF"),
+    ("Envoies le dossier.", "Envoies", "Envoie", "G25_IMPERATIF"),
+    ("Le patient doit rester à jeune.", "à jeune", "à jeun", "G25_LOCUTION"),
+    ("Le jeu d’échec se répand.", "jeu d’échec", "jeu d’échecs", "G25_LOCUTION"),
+    ("Elle est arrivée plutôt que prévu.", "plutôt que prévu", "plus tôt que prévu", "G25_LOCUTION"),
+    ("Quelque soit la décision, nous suivrons.", "Quelque soit", "Quelle que soit", "G25_LOCUTION"),
+    # G10 et G15 : adverbes et pronoms intercalés.
+    ("Il ne peut donc plus évite le combat.", "évite", "éviter", "G10_INFINITIF"),
+    ("Bon nombre d’habitants s’oppose au projet.", "oppose", "opposent", "G15_QUANTITE_VERBE"),
     # G17 : coordination avec un pronom, « chacun des », participes des pronominaux.
     ("Ma collègue et moi sont disponibles jeudi.", "sont", "sommes", "G17_COORDINATION"),
     ("Vous et votre équipe sont invités à la présentation.", "sont", "êtes", "G17_COORDINATION"),
@@ -227,6 +242,16 @@ def test_regle_detecte(texte, mot, proposition, regle):
     "Mais enfin, que faites-vous ?",
     "Quels sont les délais ?",
     "Quelle est la règle ?",
+    "Il faut que nous partions.",  # G24 : subjonctif correct
+    "Je pense que tu viens demain.",  # G24 : indicatif après « penser que »
+    "Il est clair que tu viens.",
+    "Il faut qu'on fasse vite.",
+    "Postes à pourvoir.",  # G25 : titre nominal
+    "Offres d'emploi publiées.",
+    "Tu manges une pomme.",
+    "Donnes-en un peu.",
+    "Il ne peut pas tout dire.",  # G10
+    "Il doit bien le savoir.",
     "Elle travaille sans moyens financiers.",  # G8 : accord correct
     "Les traits d'union insécables sont conservés.",  # G8 : l'adjectif qualifie le nom tête
     "Le dossier envoyé par le service est complet.",  # G11 : participe correct

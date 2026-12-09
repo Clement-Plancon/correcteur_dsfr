@@ -654,6 +654,13 @@ def g9_sujet_nominal(ph: Phrase) -> Iterator[Signalement]:
 
 
 # --- G10 : verbe conjugué après un semi-auxiliaire ou une préposition → infinitif ----------------
+ADVERBES_INTERCALES = {"pas", "plus", "jamais", "donc", "toujours", "vraiment", "bien", "rien", "guère", "point",
+                       "même", "alors", "aussi", "encore", "souvent", "certainement", "également", "désormais",
+                       "parfois", "enfin", "tout", "trop", "mieux", "absolument", "simplement"}
+CLITIQUES_OBJET = {"le", "la", "l'", "l’", "les", "se", "s'", "s’", "y", "en", "lui", "leur", "me", "m'", "m’", "te",
+                   "t'", "t’", "nous", "vous"}
+
+
 def g10_infinitif_conjugue(ph: Phrase) -> Iterator[Signalement]:
     for i, x in enumerate(ph.mots):
         j = i + 1
@@ -662,6 +669,11 @@ def g10_infinitif_conjugue(ph: Phrase) -> Iterator[Signalement]:
                                               for a in x.lect("VER"))
                 and not (_aux(ph[i - 1]) if ph[i - 1] is not None else "")):
             declencheur = x.texte
+            # « il ne peut donc plus éviter » : adverbes et négation entre le modal et l'infinitif
+            while ph[j] is not None and ph.mots[j].bas in ADVERBES_INTERCALES:
+                j += 1
+            while ph[j] is not None and ph.mots[j].bas in CLITIQUES_OBJET and j > i + 1:
+                j += 1
         elif x.bas in ("pour", "sans", "afin") or (x.bas in ("à", "de", "d'") and ph[i - 1] is not None
                                                      and ph.mots[i - 1].upos in ("VERB", "AUX")):
             declencheur = x.texte
@@ -958,7 +970,8 @@ def g15_quantite_verbe(ph: Phrase) -> Iterator[Signalement]:
         k2 = _fin_complements(ph, k + 1)
         if k2 is None:
             continue
-        while ph[k2] is not None and ph.mots[k2].bas in ("ne", "n'", "n’"):
+        while ph[k2] is not None and (ph.mots[k2].bas in ("ne", "n'", "n’") or ph.mots[k2].bas in CLITIQUES_OBJET
+                                      and _verbe_fini(ph[k2 + 1])):
             k2 += 1
         v = ph[k2]
         if not _verbe_fini(v):
@@ -1408,10 +1421,145 @@ def g23_homophones_grammaticaux(ph: Phrase) -> Iterator[Signalement]:
                               sig[1])
 
 
+# --- G24 : subjonctif après les locutions qui l'imposent (« il faut que », « bien que »…) ------
+# Locutions (mots précédant « que », en minuscules) qui imposent le subjonctif.
+LOCUTIONS_SUBJONCTIF = (
+    ("il", "faut"), ("il", "faudra"), ("il", "faudrait"), ("il", "fallait"), ("bien",), ("pour",), ("afin",),
+    ("avant",), ("sans",), ("à", "moins"), ("quoi",), ("jusqu'à", "ce"), ("jusqu’à", "ce"), ("en", "attendant"),
+    ("il", "se", "peut"), ("je", "veux"), ("je", "souhaite"), ("nous", "souhaitons"), ("il", "importe"),
+    ("je", "doute"), ("bien", "qu"), ("pour", "qu"),
+)
+ADJECTIFS_SUBJONCTIF = {"nécessaire", "important", "indispensable", "essentiel", "souhaitable", "urgent", "impératif",
+                        "préférable", "primordial", "obligatoire", "possible", "impossible", "normal", "dommage",
+                        "regrettable", "temps", "utile", "inutile", "vital", "capital"}
+SUJETS_SINGULIERS = {"chacun", "personne", "quelqu'un", "quelqu’un", "rien", "tout", "cela", "ceci", "ça"}
+
+
+def _declenche_subjonctif(ph: Phrase, q: int) -> bool:
+    """Le « que » d'indice q suit une locution qui impose le subjonctif."""
+    av = [ph.mots[k].bas for k in range(max(0, q - 3), q)]
+    for loc in LOCUTIONS_SUBJONCTIF:
+        if tuple(av[-len(loc):]) == loc and (q - len(loc) == 0 or ph.mots[q - len(loc) - 1].bas in DEBUT_PROP
+                                              or ph.mots[q - len(loc) - 1].upos in ("PUNCT", "CCONJ", "ADV")):
+            return True
+    # « il est nécessaire que », « il sera indispensable que »
+    return (len(av) >= 3 and av[-3] == "il" and av[-2] in ("est", "était", "sera", "serait", "semble", "paraît")
+            and av[-1] in ADJECTIFS_SUBJONCTIF)
+
+
+def _sujet_subjonctif(ph: Phrase, k: int) -> tuple[str, int]:
+    """Personne du sujet qui commence au mot k et indice du mot qui le suit ; (« », k) sinon."""
+    x = ph[k]
+    if x is None:
+        return "", k
+    if x.bas in SUJETS:
+        return SUJETS[x.bas], k + 1
+    if x.bas == "tout" and ph[k + 1] is not None and ph.mots[k + 1].bas == "le" and ph[k + 2] is not None \
+            and ph.mots[k + 2].bas == "monde":
+        return "3s", k + 3
+    if x.bas in SUJETS_SINGULIERS:
+        return "3s", k + 1
+    if x.upos == "DET":
+        nb = _nombre_det(x)
+        n = ph[k + 1]
+        if nb and _nom(n) and ph[k + 2] is not None and (_verbe_fini(ph[k + 2]) or ph.mots[k + 2].bas in CLITIQUES):
+            return ("3s" if nb == "s" else "3p"), k + 2
+    return "", k
+
+
+def g24_subjonctif(ph: Phrase) -> Iterator[Signalement]:
+    m = ph.mots
+    lx = lexique()
+    for q, x in enumerate(m):
+        if x.bas not in ("que", "qu'", "qu’") or not _declenche_subjonctif(ph, q):
+            continue
+        pers, k = _sujet_subjonctif(ph, q + 1) if x.bas == "que" else ("", q + 1)
+        if x.bas != "que":  # « qu'il », « qu'elle », « qu'on »
+            s = ph[q + 1]
+            if s is None or s.bas not in ("il", "elle", "on", "ils", "elles"):
+                continue
+            pers, k = SUJETS[s.bas], q + 2
+        if not pers:
+            continue
+        while ph[k] is not None and m[k].bas in CLITIQUES:
+            k += 1
+        v = ph[k]
+        if not _verbe_fini(v):
+            continue
+        assert v is not None
+        lect = [a for a in v.lect("VER") if a.est_verbe_conjugue]
+        if not lect or any(a.mode == "spre" for a in v.lect("VER")):
+            continue  # forme déjà compatible avec le subjonctif (« qu'il évite »)
+        indicatifs = [a for a in lect if a.mode in ("ipre", "ifut") and a.personne == pers]
+        if not indicatifs or not all(a.mode in ("ipre", "ifut", "impe") for a in lect):
+            continue
+        props = _uniq([f for a in indicatifs for f in lx.flechir(a.lemme, "VER", mode="spre", personne=pers)])
+        if props:
+            yield Signalement(v.debut, v.fin, props[:3], "G24_SUBJONCTIF", "conjugaison", "Subjonctif",
+                              "Cette locution impose le subjonctif.")
+
+
+# --- G25 : impératif sans « s » (« Offres un café » → « Offre ») et locutions figées fautives ----
+# Locutions toujours fautives sous cette forme : (mots en minuscules, correction).
+LOCUTIONS_FAUTIVES: tuple[tuple[tuple[str, ...], str, str], ...] = (
+    (("à", "jeune"), "à jeun", "« À jeun » : sans avoir mangé (« jeune » est l’adjectif ou le nom)."),
+    (("jeu", "d'", "échec"), "jeu d’échecs", "Le jeu se nomme « les échecs » : « jeu d’échecs »."),
+    (("jeu", "d’", "échec"), "jeu d’échecs", "Le jeu se nomme « les échecs » : « jeu d’échecs »."),
+    (("en", "raisons", "de"), "en raison de", "Locution invariable : « en raison de »."),
+    (("plutôt", "que", "prévu"), "plus tôt que prévu", "Comparaison de temps : « plus tôt que prévu »."),
+    (("quelque", "soit"), "quel que soit", "« Quel que soit » : « quel » s’accorde avec le sujet de « être »."),
+    (("malgré", "que"), "bien que", ""),  # laissé au style (S1) : jamais signalé ici
+)
+IMPERATIF_E = {"offrir", "ouvrir", "couvrir", "découvrir", "recouvrir", "souffrir", "cueillir", "accueillir",
+               "recueillir", "assaillir", "tressaillir"}
+
+
+def g25_imperatif_locutions(ph: Phrase) -> Iterator[Signalement]:
+    m = ph.mots
+    bas = [x.bas for x in m]
+    for i in range(len(m)):
+        for loc, corr, msg in LOCUTIONS_FAUTIVES:
+            if not msg or tuple(bas[i:i + len(loc)]) != loc:
+                continue
+            if loc[0] == "quelque":
+                d = ph[i + 2]
+                if d is None or d.bas not in ("le", "la", "l'", "l’", "un", "une", "ce", "cet", "cette", "son", "sa",
+                                              "mon", "ma", "ton", "ta", "votre", "notre", "leur"):
+                    continue
+                if d.bas in ("la", "une", "cette", "sa", "ma", "ta"):
+                    corr = "quelle que soit"
+                elif d.bas in ("le", "un", "ce", "cet", "son", "mon", "ton"):
+                    corr = "quel que soit"
+                else:
+                    n = ph[i + 3]
+                    g = {a.genre for a in lexique().analyser(n.texte) if a.cat == "NOM"} if n is not None else set()
+                    if g not in ({"m"}, {"f"}):
+                        continue
+                    corr = "quelle que soit" if g == {"f"} else "quel que soit"
+            debut, fin = m[i].debut, m[i + len(loc) - 1].fin
+            yield Signalement(debut, fin, [_casse(m[i].texte, corr)], "G25_LOCUTION", "grammaire", "Homophones", msg)
+    # Impératif 2e personne du singulier des verbes en -er (et « offrir », « cueillir »…) : sans « s ».
+    if len(m) >= 3 and m[-1].texte in (".", "!"):
+        v, s = m[0], m[1]
+        lect = [a for a in lexique().analyser(v.texte) if a.cat == "VER" and a.est_verbe_conjugue]
+        if (v.bas.endswith("es") and lect and all(a.mode in ("ipre", "spre") and a.personne == "2s" for a in lect)
+                and all(a.lemme.endswith("er") or a.lemme in IMPERATIF_E for a in lect)
+                and (s.upos == "DET" or s.bas in ("à", "au", "aux")
+                     and not any(a.cat == "NOM" for a in lexique().analyser(v.texte)))
+                and s.jeton.genre == "mot"
+                and not any(x.bas in ("tu", "t'", "t’", "-tu") for x in m)):
+            forme = v.texte[:-1]
+            if lexique().existe(forme.lower()):
+                yield Signalement(v.debut, v.fin, [forme], "G25_IMPERATIF", "conjugaison", "Impératif",
+                                  "À l’impératif, les verbes en -er (et « offrir », « cueillir »…) ne prennent pas "
+                                  "de « s » à la 2e personne du singulier (sauf devant « en » et « y »).")
+
+
 REGLES: list[Callable[[Phrase], Iterator[Signalement]]] = [
     g1_det_nom, g2_adj, g3_sujet_verbe, g4_aux_participe, g5_infinitif, g6_homophones, g7_quantite, g8_nom_adj,
     g9_sujet_nominal, g10_infinitif_conjugue, g11_infinitif_participe, g12_homophones, g13_attribut,
     g14_participe_cod, g15_quantite_verbe, g16_homophones_structure,
     g17_coordination_pronominaux, g18_participe_les, g19_sujet_inverse,
     g20_tout_adverbe, g21_ce_sont, g22_ce_qui, g23_homophones_grammaticaux,
+    g24_subjonctif, g25_imperatif_locutions,
 ]
