@@ -1,0 +1,149 @@
+# Correcteur linguistique — déploiement standard (4 conteneurs, 5 avec le profil « conversion »).
+# Démarrage : docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d
+# Seul le service « web » publie un port. Réseaux cloisonnés (voir docs/SECURITY.md) :
+#   front       : web seul, port publié, sans traduction d'adresse sortante (aucun accès Internet)
+#   liaison_api : web ↔ api              (internal: true)
+#   moteurs     : api ↔ LanguageTool, Grammalecte (internal: true)
+#   conversion  : api ↔ convertisseur    (internal: true)
+# Le service web ne peut joindre ni les moteurs ni le convertisseur.
+
+name: correcteur
+
+x-durci: &durci
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "3" }
+
+services:
+  web:
+    <<: *durci
+    image: ${REGISTRY:-}correcteur/web:${VERSION:-1.0.0}
+    build:
+      context: ../frontend
+      args: { BASE_IMAGE: "${BASE_IMAGE:-debian:trixie-slim}", NODE_IMAGE: "${NODE_IMAGE:-node:22-trixie-slim}", VERSION: "${VERSION:-1.0.0}" }
+      secrets: [build_ca]
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:8080"
+    environment:
+      API_UPSTREAM: api:8000
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-50}
+      RATE_LIMIT_CHECK: ${RATE_LIMIT_CHECK:-10r/s}
+      RATE_LIMIT_UPLOAD: ${RATE_LIMIT_UPLOAD:-2r/s}
+      TRUSTED_PROXIES: ${TRUSTED_PROXIES:-}
+    tmpfs: ["/tmp:size=64m,mode=1777"]
+    networks: [front, liaison_api]
+    depends_on:
+      api: { condition: service_healthy }
+    deploy:
+      resources:
+        limits: { cpus: "1", memory: 256m, pids: 200 }
+
+  api:
+    <<: *durci
+    image: ${REGISTRY:-}correcteur/api:${VERSION:-1.0.0}
+    build:
+      context: ../backend
+      args: { BASE_IMAGE: "${BASE_IMAGE:-debian:trixie-slim}", VERSION: "${VERSION:-1.0.0}" }
+      secrets: [build_ca]
+    environment:
+      LANGUAGETOOL_URL: http://languagetool:8010
+      GRAMMALECTE_URL: http://grammalecte:8080
+      INSTANCE_NAME: ${INSTANCE_NAME:-Correcteur}
+      UI_THEME: ${UI_THEME:-dsfr}
+      MAX_TEXT_CHARS: ${MAX_TEXT_CHARS:-500000}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-50}
+      MAX_CONCURRENT_JOBS: ${MAX_CONCURRENT_JOBS:-2}
+      JOB_RETENTION_MINUTES: ${JOB_RETENTION_MINUTES:-60}
+      JOB_TIMEOUT_S: ${JOB_TIMEOUT_S:-900}
+      ENGINE_TIMEOUT_S: ${ENGINE_TIMEOUT_S:-60}
+      CONVERTER_ENABLED: ${CONVERTER_ENABLED:-false}
+      CONVERTER_URL: http://convertisseur:8090
+      OCR_ENABLED: ${OCR_ENABLED:-true}
+      OCR_MAX_PAGES: ${OCR_MAX_PAGES:-50}
+      OCR_PRETRAITEMENT: ${OCR_PRETRAITEMENT:-true}
+      OCR_IMAGES: ${OCR_IMAGES:-true}
+      ADMIN_TOKEN_FILE: /run/secrets/admin_token
+    secrets: [admin_token]
+    volumes:
+      - donnees:/data
+      - travail:/work
+    tmpfs: ["/tmp:size=256m,mode=1777"]
+    networks: [liaison_api, moteurs, conversion]
+    depends_on:
+      languagetool: { condition: service_started }
+      grammalecte: { condition: service_started }
+    deploy:
+      resources:
+        limits: { cpus: "2", memory: 2g, pids: 400 }
+
+  languagetool:
+    <<: *durci
+    image: ${REGISTRY:-}correcteur/languagetool:${LT_VERSION:-6.6}-${VERSION:-1.0.0}
+    build: { context: ../services/languagetool, args: { BASE_IMAGE: "${BASE_IMAGE:-debian:trixie-slim}" } }
+    environment:
+      LT_HEAP: ${LT_HEAP:-1g}
+    # Données n-grammes facultatives (voir docs/adr/0006) :
+    # volumes: ["${NGRAMS_DIR}:/ngrams:ro"]
+    tmpfs: ["/tmp:size=128m,mode=1777"]
+    networks: [moteurs]
+    deploy:
+      resources:
+        limits: { cpus: "2", memory: 2g, pids: 400 }
+
+  grammalecte:
+    <<: *durci
+    image: ${REGISTRY:-}correcteur/grammalecte:${GRAMMALECTE_VERSION:-2.3.0}-${VERSION:-1.0.0}
+    build: { context: ../services/grammalecte, args: { BASE_IMAGE: "${BASE_IMAGE:-debian:trixie-slim}" } }
+    environment:
+      GL_WORKERS: ${GL_WORKERS:-2}
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    networks: [moteurs]
+    deploy:
+      resources:
+        limits: { cpus: "2", memory: 1g, pids: 100 }
+
+  # Conversion des anciens formats (DOC, XLS, PPT, RTF) par LibreOffice — facultatif :
+  # COMPOSE_PROFILES=conversion et CONVERTER_ENABLED=true dans deploy/.env.
+  convertisseur:
+    <<: *durci
+    profiles: [conversion]
+    image: ${REGISTRY:-}correcteur/convertisseur:${VERSION:-1.0.0}
+    build: { context: ../services/convertisseur, args: { BASE_IMAGE: "${BASE_IMAGE:-debian:trixie-slim}" } }
+    environment:
+      CONV_WORKERS: ${CONV_WORKERS:-1}
+      CONV_MAX_BODY_MB: ${MAX_UPLOAD_MB:-50}
+    tmpfs: ["/tmp:size=1g,mode=1777"]
+    networks: [conversion]
+    deploy:
+      resources:
+        limits: { cpus: "2", memory: 1500m, pids: 200 }
+
+networks:
+  front:
+    # Réseau nécessaire à la publication du port (un réseau « internal » ne publie rien) ;
+    # sans traduction d'adresse, les paquets sortants ne sont pas routés vers Internet.
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+    enable_ipv6: false
+  liaison_api:
+    internal: true
+  moteurs:
+    internal: true
+  conversion:
+    internal: true
+
+volumes:
+  donnees: {}
+  travail: {}
+
+secrets:
+  admin_token:
+    file: ${ADMIN_TOKEN_PATH:-./secrets/admin_token}
+  # Construction uniquement : certificat d'un mandataire ou dépôt interne (facultatif).
+  build_ca:
+    # Fichier vide par défaut (ignoré à la construction) ; /dev/null serait refusé par buildx bake.
+    file: ${BUILD_CA_FILE:-./build-ca-vide.pem}

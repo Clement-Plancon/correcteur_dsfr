@@ -1,0 +1,28 @@
+# Corpus de DÉVELOPPEMENT — typographie (texte brut, étiquette typo-brute) et style (suggestions)
+# Données synthétiques rédigées pour le projet — licence CC0-1.0.
+dt-001 | general | typo-brute | Nous avons reçu votre demande[ ,=>,:typographie] merci.
+dt-002 | general | typo-brute | Le dossier est [complet.Il=>complet. Il:typographie] sera transmis demain.
+dt-003 | general | typo-brute | Attention[!!=> !:typographie] La date limite approche.
+dt-004 | general | typo-brute | Pourquoi[??=> ?:typographie] Personne ne le sait.
+dt-005 | general | typo-brute | Il a dit[ :=>~::typographie] tout va bien.
+dt-006 | general | typo-brute | Le[  => :typographie]rapport est prêt.
+dt-007 | general | typo-brute | Elle viendra demain[...=>…:typographie]
+dt-008 | general | typo-brute | Il a répondu ["oui"=>«~oui~»:typographie].
+dt-009 | general | typo-brute | Le budget s’élève à 25[ =>~:typographie]% du total.
+dt-010 | general | typo-brute | Il reste 10[ =>~:typographie]km à parcourir.
+dt-011 | general | typo-brute | Voici la liste[ ;=> ;:typographie] elle est longue.
+dt-012 | general | typo-brute | Réunion à [14h30=>14~h~30:typographie] en salle B.
+dt-013 | general | typo-brute | Le chiffre d’affaires atteint [1500000=>1~500~000:typographie] euros.
+dt-014 | general | typo-brute | Le 1er janvier, le service sera fermé.
+ds-001 | general | pleonasme | Il faut [monter en haut=>monter:style] pour voir le paysage.
+ds-002 | general | pleonasme | [Au jour d’aujourd’hui=>Aujourd’hui:style], le service est ouvert.
+ds-003 | general | pleonasme | Nous devons [prévoir à l’avance=>prévoir:style] les besoins.
+ds-004 | general | pleonasme | Les équipes vont [collaborer ensemble=>collaborer:style] sur ce projet.
+ds-005 | general | pleonasme | C’est difficile, [voire même=>voire:style] impossible.
+ds-006 | general | pleonasme | Il faut [réunir ensemble=>réunir:style] les pièces du dossier.
+ds-007 | general | pleonasme | Nous allons [commencer d’abord=>commencer:style] par l’introduction.
+ds-008 | general | anglicisme | Envoyez-moi un [mail=>courriel:style] avec les pièces jointes.
+ds-009 | general | anglicisme | Merci pour votre [feedback=>retour:style] sur le document.
+ds-010 | general | critique | [Malgré que=>Bien que:style] le temps soit court, nous terminerons.
+ds-011 | general | critique | Il faut [solutionner=>résoudre:style] ce problème rapidement.
+ds-012 | general | pleonasme | Il a [répété deux fois=>répété:style] la même erreur.

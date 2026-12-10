@@ -1,0 +1,7 @@
+node_modules
+dist
+public/dsfr
+public/api-docs/vendor
+src/dsfr
+test-results
+playwright-report

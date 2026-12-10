@@ -1,0 +1,324 @@
+{
+ "split": "dev",
+ "date": "2026-12-07",
+ "modele": "Mistral-7B-Instruct-v0.3-Q4_K_M",
+ "mode": "grammaire",
+ "invite": "1",
+ "echantillon": 4,
+ "elements": 240,
+ "reponses_rejetees_reecriture": 6,
+ "secondes_par_element": {
+  "mediane": 4.66,
+  "p95": 17.82
+ },
+ "jetons_par_seconde": 4.7,
+ "configs": {
+  "moteurs": {
+   "tp": 180,
+   "fp": 19,
+   "fn": 36,
+   "precision": 0.9045,
+   "recall": 0.8333,
+   "f1": 0.8675,
+   "f05": 0.8893,
+   "fp_per_1000_words": 7.17,
+   "top1_accuracy": 0.8056,
+   "correction_accuracy": 0.9222,
+   "correct_items_with_fp": 2,
+   "par_origine": {
+    "reel": {
+     "tp": 40,
+     "fp": 9,
+     "fn": 15,
+     "precision": 0.8163,
+     "recall": 0.7273,
+     "f05": 0.7968
+    },
+    "synthetique": {
+     "tp": 140,
+     "fp": 10,
+     "fn": 21,
+     "precision": 0.9333,
+     "recall": 0.8696,
+     "f05": 0.9198
+    }
+   }
+  },
+  "llm": {
+   "tp": 170,
+   "fp": 64,
+   "fn": 46,
+   "precision": 0.7265,
+   "recall": 0.787,
+   "f1": 0.7556,
+   "f05": 0.7378,
+   "fp_per_1000_words": 24.16,
+   "top1_accuracy": 0.7765,
+   "correction_accuracy": 0.7765,
+   "correct_items_with_fp": 8,
+   "par_origine": {
+    "reel": {
+     "tp": 42,
+     "fp": 29,
+     "fn": 13,
+     "precision": 0.5915,
+     "recall": 0.7636,
+     "f05": 0.6195
+    },
+    "synthetique": {
+     "tp": 128,
+     "fp": 35,
+     "fn": 33,
+     "precision": 0.7853,
+     "recall": 0.795,
+     "f05": 0.7872
+    }
+   },
+   "exemples_faux_positifs": [
+    {
+     "id": "dc-009",
+     "original": "qu’il",
+     "propositions": [
+      "que"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "dc-029",
+     "original": "aviez",
+     "propositions": [
+      "avez"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "dk-022",
+     "original": "qu’il a fallu",
+     "propositions": [
+      "requis"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "dk-026",
+     "original": "qu’",
+     "propositions": [
+      "que "
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "dk-026",
+     "original": "éclore",
+     "propositions": [
+      "éclosent"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "dk-030",
+     "original": "vous",
+     "propositions": [
+      "toi"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "dg2-040",
+     "original": "badger",
+     "propositions": [
+      "badgerer"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "dg2-048",
+     "original": "recrues",
+     "propositions": [
+      "recrutes"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "dg2-144",
+     "original": "candidates",
+     "propositions": [
+      "candidats"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "dg2-144",
+     "original": "se",
+     "propositions": [
+      "ont"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "dg2-184",
+     "original": " ",
+     "propositions": [
+      "-"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "dg2-192",
+     "original": "Vous",
+     "propositions": [
+      "Tu"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "dg2-192",
+     "original": "venez",
+     "propositions": [
+      "viens"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "dg2-268",
+     "original": "écrit",
+     "propositions": [
+      "écrites"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    },
+    {
+     "id": "dg2-280",
+     "original": "convié",
+     "propositions": [
+      "invité"
+     ],
+     "regles": [
+      "llm:llm"
+     ]
+    }
+   ]
+  },
+  "union": {
+   "tp": 206,
+   "fp": 80,
+   "fn": 10,
+   "precision": 0.7203,
+   "recall": 0.9537,
+   "f1": 0.8207,
+   "f05": 0.7574,
+   "fp_per_1000_words": 30.2,
+   "top1_accuracy": 0.8058,
+   "correction_accuracy": 0.9078,
+   "correct_items_with_fp": 9,
+   "par_origine": {
+    "reel": {
+     "tp": 50,
+     "fp": 36,
+     "fn": 5,
+     "precision": 0.5814,
+     "recall": 0.9091,
+     "f05": 0.6266
+    },
+    "synthetique": {
+     "tp": 156,
+     "fp": 44,
+     "fn": 5,
+     "precision": 0.78,
+     "recall": 0.9689,
+     "f05": 0.8117
+    }
+   }
+  },
+  "filtre": {
+   "tp": 143,
+   "fp": 4,
+   "fn": 73,
+   "precision": 0.9728,
+   "recall": 0.662,
+   "f1": 0.7879,
+   "f05": 0.8893,
+   "fp_per_1000_words": 1.51,
+   "top1_accuracy": 0.8042,
+   "correction_accuracy": 0.9371,
+   "correct_items_with_fp": 1,
+   "par_origine": {
+    "reel": {
+     "tp": 32,
+     "fp": 2,
+     "fn": 23,
+     "precision": 0.9412,
+     "recall": 0.5818,
+     "f05": 0.8377
+    },
+    "synthetique": {
+     "tp": 111,
+     "fp": 2,
+     "fn": 50,
+     "precision": 0.9823,
+     "recall": 0.6894,
+     "f05": 0.9054
+    }
+   }
+  },
+  "reclassement": {
+   "tp": 180,
+   "fp": 19,
+   "fn": 36,
+   "precision": 0.9045,
+   "recall": 0.8333,
+   "f1": 0.8675,
+   "f05": 0.8893,
+   "fp_per_1000_words": 7.17,
+   "top1_accuracy": 0.8944,
+   "correction_accuracy": 0.9222,
+   "correct_items_with_fp": 2,
+   "par_origine": {
+    "reel": {
+     "tp": 40,
+     "fp": 9,
+     "fn": 15,
+     "precision": 0.8163,
+     "recall": 0.7273,
+     "f05": 0.7968
+    },
+    "synthetique": {
+     "tp": 140,
+     "fp": 10,
+     "fn": 21,
+     "precision": 0.9333,
+     "recall": 0.8696,
+     "f05": 0.9198
+    }
+   }
+  }
+ }
+}

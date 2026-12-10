@@ -1,0 +1,185 @@
+# Motifs stylistiques du moteur propre (EUPL-1.2, liste rédigée pour le projet).
+# Colonnes (tabulation) : motif | propositions (séparées par « || ») | sous-catégorie | explication
+# Motif : mots séparés par des espaces, comparés sans casse ; « =lemme » en tête accepte toute forme
+# fléchie du verbe (« =monter » : monte, montez, montaient…). Dans les propositions, « $1 », « $2 »…
+# reprennent le texte du 1er, 2e… mot du motif tel qu'il est écrit ; « @verbe » conjugue « verbe »
+# comme le verbe trouvé (« impactent » → « @affecter » → « affectent »).
+# Propositions vides : remarque sans correction proposée.
+# Pléonasmes
+=monter en haut	$1	Pléonasmes	« Monter » implique déjà le mouvement vers le haut.
+=descendre en bas	$1	Pléonasmes	« Descendre » implique déjà le mouvement vers le bas.
+=sortir dehors	$1	Pléonasmes	« Sortir » suffit.
+=entrer dedans	$1	Pléonasmes	« Entrer » suffit.
+=reculer en arrière	$1	Pléonasmes	« Reculer » suffit.
+=prévoir à l'avance	$1	Pléonasmes	« Prévoir » signifie déjà « envisager à l'avance ».
+=prévoir d'avance	$1	Pléonasmes	« Prévoir » signifie déjà « envisager à l'avance ».
+=planifier à l'avance	$1	Pléonasmes	« Planifier » suffit.
+=réserver à l'avance	$1	Pléonasmes	« Réserver » suffit.
+=reporter à plus tard	$1	Pléonasmes	« Reporter » signifie déjà « remettre à plus tard ».
+=remettre à plus tard	$1	Pléonasmes	« Remettre » suffit ici, ou « différer ».
+=ajourner à plus tard	$1	Pléonasmes	« Ajourner » suffit.
+=collaborer ensemble	$1	Pléonasmes	« Collaborer » implique déjà l'idée d'« ensemble ».
+=coopérer ensemble	$1	Pléonasmes	« Coopérer » suffit.
+=réunir ensemble	$1	Pléonasmes	« Réunir » suffit.
+=rassembler ensemble	$1	Pléonasmes	« Rassembler » suffit.
+=unir ensemble	$1	Pléonasmes	« Unir » suffit.
+=joindre ensemble	$1	Pléonasmes	« Joindre » suffit.
+=entraider mutuellement	$1	Pléonasmes	« S'entraider » est déjà réciproque.
+=répéter de nouveau	$1	Pléonasmes	« Répéter » suffit.
+=recommencer à nouveau	$1	Pléonasmes	« Recommencer » suffit.
+=refaire à nouveau	$1	Pléonasmes	« Refaire » suffit.
+=reprendre à nouveau	$1	Pléonasmes	« Reprendre » suffit.
+=avérer vrai	$1 exact	Pléonasmes	« S'avérer » signifie « se révéler vrai ».
+=marcher à pied	$1	Pléonasmes	« Marcher » suffit.
+=voir de ses propres yeux	$1	Pléonasmes	« Voir » suffit.
+=comparer entre eux	$1	Pléonasmes	« Comparer » suffit.
+=comparer entre elles	$1	Pléonasmes	« Comparer » suffit.
+=préparer à l'avance	$1	Pléonasmes	« Préparer » suffit.
+=dédoubler en deux	$1	Pléonasmes	« Dédoubler » suffit.
+=ajouter en plus	$1	Pléonasmes	« Ajouter » suffit.
+=exporter à l'étranger	$1	Pléonasmes	« Exporter » suffit.
+=importer de l'étranger	$1	Pléonasmes	« Importer » suffit.
+=esclaffer de rire	$1	Pléonasmes	« S'esclaffer » suffit.
+au jour d'aujourd'hui	aujourd'hui	Pléonasmes	« Aujourd'hui » contient déjà « jour ».
+panacée universelle	panacée	Pléonasmes	Une panacée est par définition universelle.
+voire même	voire||et même	Pléonasmes	« Voire » contient déjà l'idée de « même ».
+comme par exemple	comme||par exemple	Pléonasmes	« Comme » et « par exemple » font double emploi.
+puis ensuite	puis||ensuite	Pléonasmes	« Puis » et « ensuite » font double emploi.
+et puis ensuite	puis||ensuite	Pléonasmes	Double emploi.
+mais cependant	mais||cependant	Pléonasmes	« Mais » et « cependant » font double emploi.
+mais pourtant	mais||pourtant	Pléonasmes	« Mais » et « pourtant » font double emploi.
+car en effet	car||en effet	Pléonasmes	« Car » et « en effet » font double emploi.
+tous unanimes	unanimes	Pléonasmes	« Unanimes » implique déjà « tous ».
+tout à fait exact	exact	Pléonasmes	« Exact » se suffit.
+petit détail	détail	Pléonasmes	Un détail est par nature petit.
+petits détails	détails	Pléonasmes	Un détail est par nature petit.
+bref résumé	résumé	Pléonasmes	Un résumé est par nature bref.
+brève synthèse	synthèse	Pléonasmes	Une synthèse est par nature brève.
+faux prétexte	prétexte	Pléonasmes	Un prétexte est par nature fallacieux.
+faux prétextes	prétextes	Pléonasmes	Un prétexte est par nature fallacieux.
+hasard imprévu	hasard	Pléonasmes	Le hasard est par nature imprévu.
+=avancer en avant	$1	Pléonasmes	« Avancer » suffit.
+première priorité	priorité	Pléonasmes	Une priorité passe déjà en premier.
+complètement terminé	terminé	Pléonasmes	« Terminé » se suffit.
+totalement gratuit	gratuit	Pléonasmes	« Gratuit » se suffit.
+gratuit et sans frais	gratuit||sans frais	Pléonasmes	Double emploi.
+optimal possible	optimal	Pléonasmes	« Optimal » signifie déjà « le meilleur possible ».
+le plus optimal	optimal	Pléonasmes	« Optimal » est déjà un superlatif.
+la plus optimale	optimale	Pléonasmes	« Optimal » est déjà un superlatif.
+plus optimal	optimal||meilleur	Pléonasmes	« Optimal » est déjà un superlatif.
+plus optimale	optimale||meilleure	Pléonasmes	« Optimal » est déjà un superlatif.
+au grand maximum	au maximum	Pléonasmes	« Maximum » se suffit.
+collaboration mutuelle	collaboration	Pléonasmes	Une collaboration est par nature mutuelle.
+période de temps	période	Pléonasmes	Une période est déjà une durée.
+dune de sable	dune	Pléonasmes	Une dune est faite de sable.
+# Tours critiqués
+malgré que	bien que||quoique	Tours critiqués	« Malgré que » est critiqué, sauf dans « malgré qu'il en ait ».
+malgré qu'il	bien qu'il||quoiqu'il	Tours critiqués	« Malgré que » est critiqué.
+malgré qu'elle	bien qu'elle||quoiqu'elle	Tours critiqués	« Malgré que » est critiqué.
+malgré qu'ils	bien qu'ils||quoiqu'ils	Tours critiqués	« Malgré que » est critiqué.
+malgré qu'on	bien qu'on||quoiqu'on	Tours critiqués	« Malgré que » est critiqué.
+=pallier à	$1	Tours critiqués	« Pallier » est transitif direct : « pallier un manque ».
+au final	finalement||en définitive	Tours critiqués	« Au final » est critiqué ; préférer « finalement ».
+=solutionner	@résoudre	Tours critiqués	« Solutionner » est critiqué ; préférer « résoudre ».
+=baser sur	@fonder sur||@appuyer sur	Tours critiqués	« Baser sur » est critiqué ; préférer « fonder sur ».
+de manière à ce que	de manière que	Tours critiqués	« De manière que » est la forme recommandée.
+de façon à ce que	de façon que	Tours critiqués	« De façon que » est la forme recommandée.
+de sorte à ce que	de sorte que	Tours critiqués	« De sorte que » est la forme correcte.
+=avérer faux	$1 inexact	Tours critiqués	« S'avérer » signifie « se révéler vrai » : « s'avérer faux » est contradictoire.
+en termes de	quant à||pour ce qui est de	Tours critiqués	« En termes de » est souvent un calque ; préférer « pour ce qui est de ».
+au niveau de	en ce qui concerne||pour	Tours critiqués	« Au niveau de » au sens figuré est critiqué.
+par contre	en revanche	Tours critiqués	« Par contre » est critiqué dans un registre soutenu.
+=risquer de gagner	@avoir des chances de gagner	Tours critiqués	« Risquer » s'emploie pour un événement fâcheux.
+ceci dit	cela dit	Tours critiqués	« Cela dit » est la forme recommandée.
+=clôturer la séance	@clore la séance||@lever la séance	Tours critiqués	« Clore » est préférable pour une séance.
+# Anglicismes (équivalents recommandés par la Commission d'enrichissement de la langue française)
+=impacter	@affecter||@toucher	Anglicismes	Anglicisme ; préférer « affecter », « toucher ».
+deadline	date limite||échéance	Anglicismes	Anglicisme ; préférer « date limite » ou « échéance ».
+deadlines	dates limites||échéances	Anglicismes	Anglicisme.
+meeting	réunion	Anglicismes	Anglicisme ; préférer « réunion ».
+meetings	réunions	Anglicismes	Anglicisme ; préférer « réunions ».
+un meeting	une réunion	Anglicismes	Anglicisme ; préférer « réunion ».
+reporting	compte rendu||rapport	Anglicismes	Anglicisme ; préférer « compte rendu » ou « rapport ».
+feedback	retour||avis	Anglicismes	Anglicisme ; préférer « retour » ou « avis ».
+feedbacks	retours||avis	Anglicismes	Anglicisme.
+brainstorming	remue-méninges	Anglicismes	Terme recommandé : « remue-méninges ».
+benchmark	étude comparative||banc d'essai	Anglicismes	Terme recommandé : « étude comparative », « banc d'essai ».
+best practices	bonnes pratiques	Anglicismes	Anglicisme ; préférer « bonnes pratiques ».
+best of	florilège||sélection	Anglicismes	Anglicisme.
+=booster	@stimuler||@relancer	Anglicismes	Anglicisme ; préférer « stimuler », « relancer ».
+=checker	@vérifier	Anglicismes	Anglicisme ; préférer « vérifier ».
+challenge	défi	Anglicismes	Anglicisme ; préférer « défi ».
+challenges	défis	Anglicismes	Anglicisme ; préférer « défis ».
+=challenger	@mettre au défi||@remettre en question	Anglicismes	Anglicisme.
+=dispatcher	@répartir||@distribuer	Anglicismes	Anglicisme ; préférer « répartir ».
+=forwarder	@transférer	Anglicismes	Anglicisme ; préférer « transférer ».
+=updater	@mettre à jour	Anglicismes	Anglicisme ; préférer « mettre à jour ».
+=uploader	@téléverser	Anglicismes	Terme recommandé : « téléverser ».
+=downloader	@télécharger	Anglicismes	Anglicisme ; préférer « télécharger ».
+=liker	@aimer	Anglicismes	Anglicisme.
+=manager	@diriger||@gérer	Anglicismes	Anglicisme employé comme verbe ; préférer « diriger », « gérer ».
+=prioriser	@hiérarchiser	Anglicismes	Calque critiqué ; préférer « hiérarchiser ».
+=scheduler	@planifier	Anglicismes	Anglicisme.
+=implémenter	@mettre en œuvre||@mettre en place	Anglicismes	Calque ; préférer « mettre en œuvre » hors informatique.
+=adresser un problème	@traiter un problème||@résoudre un problème	Anglicismes	Calque de l'anglais « to address ».
+=adresser la question	@traiter la question||@aborder la question	Anglicismes	Calque de l'anglais « to address ».
+=adresser les questions	@traiter les questions||@aborder les questions	Anglicismes	Calque de l'anglais « to address ».
+mail	courriel	Anglicismes	Terme recommandé : « courriel ».
+mails	courriels	Anglicismes	Terme recommandé : « courriels ».
+e-mail	courriel	Anglicismes	Terme recommandé : « courriel ».
+e-mails	courriels	Anglicismes	Terme recommandé : « courriels ».
+email	courriel	Anglicismes	Terme recommandé : « courriel ».
+emails	courriels	Anglicismes	Terme recommandé : « courriels ».
+newsletter	lettre d'information	Anglicismes	Terme recommandé : « lettre d'information ».
+newsletters	lettres d'information	Anglicismes	Terme recommandé : « lettres d'information ».
+digitalisation	numérisation||transformation numérique	Anglicismes	Préférer « numérisation ».
+process	processus||procédé	Anglicismes	Anglicisme ; préférer « processus ».
+timing	calendrier||minutage	Anglicismes	Anglicisme.
+open space	bureau paysager||espace ouvert	Anglicismes	Terme recommandé : « bureau paysager ».
+conf call	téléconférence	Anglicismes	Terme recommandé : « téléconférence ».
+=onboarder	@intégrer	Anglicismes	Anglicisme.
+onboarding	intégration||accueil	Anglicismes	Terme recommandé : « intégration ».
+start-up	jeune pousse	Anglicismes	Terme recommandé : « jeune pousse ».
+startup	jeune pousse	Anglicismes	Terme recommandé : « jeune pousse ».
+startups	jeunes pousses	Anglicismes	Terme recommandé : « jeunes pousses ».
+start-ups	jeunes pousses	Anglicismes	Terme recommandé : « jeunes pousses ».
+cloud	informatique en nuage||nuage	Anglicismes	Terme recommandé : « informatique en nuage ».
+big data	mégadonnées	Anglicismes	Terme recommandé : « mégadonnées ».
+smartphone	téléphone intelligent||ordiphone	Anglicismes	Terme recommandé : « téléphone intelligent ».
+smartphones	téléphones intelligents	Anglicismes	Terme recommandé.
+hashtag	mot-dièse	Anglicismes	Terme recommandé : « mot-dièse ».
+hashtags	mots-dièse	Anglicismes	Terme recommandé : « mots-dièse ».
+fake news	infox||fausse information	Anglicismes	Terme recommandé : « infox ».
+podcast	balado	Anglicismes	Terme recommandé : « balado ».
+webinar	webinaire	Anglicismes	Terme recommandé : « webinaire ».
+webinars	webinaires	Anglicismes	Terme recommandé : « webinaires ».
+crowdfunding	financement participatif	Anglicismes	Terme recommandé : « financement participatif ».
+coworking	cotravail	Anglicismes	Terme recommandé : « cotravail ».
+team building	cohésion d'équipe	Anglicismes	Anglicisme.
+know-how	savoir-faire	Anglicismes	Anglicisme ; préférer « savoir-faire ».
+=performer	@réussir	Anglicismes	Anglicisme.
+input	donnée d'entrée||contribution	Anglicismes	Anglicisme.
+output	résultat||donnée de sortie	Anglicismes	Anglicisme.
+inputs	contributions||données d'entrée	Anglicismes	Anglicisme.
+outputs	résultats||données de sortie	Anglicismes	Anglicisme.
+roadmap	feuille de route	Anglicismes	Terme recommandé : « feuille de route ».
+workshop	atelier	Anglicismes	Anglicisme ; préférer « atelier ».
+workshops	ateliers	Anglicismes	Anglicisme ; préférer « ateliers ».
+# Style administratif : formules lourdes, souvent superflues
+il convient de noter que		Style	Formule souvent superflue ; aller directement au fait.
+il est à noter que		Style	Formule souvent superflue ; aller directement au fait.
+force est de constater que		Style	Formule convenue ; aller directement au fait.
+dans le cadre de	pour||lors de	Style	Formule souvent superflue ; préférer un mot précis.
+à l'heure actuelle	actuellement||aujourd'hui	Style	Formule lourde.
+à l'heure d'aujourd'hui	aujourd'hui||actuellement	Style	Formule lourde et redondante.
+en date du	du	Style	Formule lourde.
+au jour de	le||au	Style	Formule lourde.
+procéder à la vérification	vérifier	Style	Tournure nominale lourde ; préférer le verbe.
+procéder à la modification	modifier	Style	Tournure nominale lourde ; préférer le verbe.
+procéder à la mise en place	mettre en place	Style	Tournure nominale lourde ; préférer le verbe.
+procéder à l'analyse	analyser	Style	Tournure nominale lourde ; préférer le verbe.
+procéder au remplacement	remplacer	Style	Tournure nominale lourde ; préférer le verbe.
+procéder au recrutement	recruter	Style	Tournure nominale lourde ; préférer le verbe.
+effectuer une vérification	vérifier	Style	Tournure nominale lourde ; préférer le verbe.
+effectuer un contrôle	contrôler	Style	Tournure nominale lourde ; préférer le verbe.
+afin de pouvoir	pour||afin de	Style	« Pouvoir » est souvent superflu après « afin de ».

@@ -1,0 +1,23 @@
+{
+  "outil": "evaluation/moteur_propre_cout.py",
+  "version_moteur": "16",
+  "date": "2026-12-09",
+  "machine": {
+    "processeur": "x86_64",
+    "modele": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+    "coeurs": 4,
+    "python": "3.13.18"
+  },
+  "corpus": [
+    "dev",
+    "dev2"
+  ],
+  "elements": 1406,
+  "caracteres": 142756,
+  "signalements": 567,
+  "demarrage_s": 0.361,
+  "duree_s": 1.355,
+  "debit_caracteres_par_s": 105355,
+  "memoire_supplementaire_mo": 77.7,
+  "gpu": false
+}

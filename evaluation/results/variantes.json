@@ -1,0 +1,439 @@
+{
+ "date": "2026-12-05",
+ "synthese": {
+  "toutes:traditionnelle": {
+   "signalees": 0,
+   "par_languagetool": 0,
+   "par_grammalecte": 0,
+   "sur": 30
+  },
+  "toutes:rectifiee": {
+   "signalees": 0,
+   "par_languagetool": 0,
+   "par_grammalecte": 0,
+   "sur": 30
+  },
+  "classique:traditionnelle": {
+   "signalees": 0,
+   "par_languagetool": 0,
+   "par_grammalecte": 0,
+   "sur": 30
+  },
+  "classique:rectifiee": {
+   "signalees": 22,
+   "par_languagetool": 0,
+   "par_grammalecte": 22,
+   "sur": 30
+  },
+  "rectifiee:traditionnelle": {
+   "signalees": 26,
+   "par_languagetool": 0,
+   "par_grammalecte": 26,
+   "sur": 30
+  },
+  "rectifiee:rectifiee": {
+   "signalees": 0,
+   "par_languagetool": 0,
+   "par_grammalecte": 0,
+   "sur": 30
+  }
+ },
+ "paires": [
+  {
+   "traditionnelle": "connaître",
+   "rectifiee": "connaitre",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "paraître",
+   "rectifiee": "paraitre",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "maître",
+   "rectifiee": "maitre",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "boîte",
+   "rectifiee": "boite",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "île",
+   "rectifiee": "ile",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "coût",
+   "rectifiee": "cout",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "goût",
+   "rectifiee": "gout",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "dîner",
+   "rectifiee": "diner",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "flûte",
+   "rectifiee": "flute",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "abîme",
+   "rectifiee": "abime",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "chaîne",
+   "rectifiee": "chaine",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "fraîche",
+   "rectifiee": "fraiche",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "entraîner",
+   "rectifiee": "entrainer",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "piqûre",
+   "rectifiee": "piqure",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "événement",
+   "rectifiee": "évènement",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "réglementaire",
+   "rectifiee": "règlementaire",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "crémerie",
+   "rectifiee": "crèmerie",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "céleri",
+   "rectifiee": "cèleri",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "asseoir",
+   "rectifiee": "assoir",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "relais",
+   "rectifiee": "relai",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [],
+   "rectifiee:traditionnelle": [],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "oignon",
+   "rectifiee": "ognon",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "nénuphar",
+   "rectifiee": "nénufar",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "eczéma",
+   "rectifiee": "exéma",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "imbécillité",
+   "rectifiee": "imbécilité",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "week-end",
+   "rectifiee": "weekend",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "porte-monnaie",
+   "rectifiee": "portemonnaie",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "chauve-souris",
+   "rectifiee": "chauvesouris",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "vingt et un",
+   "rectifiee": "vingt-et-un",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [],
+   "rectifiee:traditionnelle": [],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "aiguë",
+   "rectifiee": "aigüe",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  },
+  {
+   "traditionnelle": "ambiguë",
+   "rectifiee": "ambigüe",
+   "toutes:traditionnelle": [],
+   "toutes:rectifiee": [],
+   "classique:traditionnelle": [],
+   "classique:rectifiee": [
+    "grammalecte"
+   ],
+   "rectifiee:traditionnelle": [
+    "grammalecte"
+   ],
+   "rectifiee:rectifiee": []
+  }
+ ]
+}

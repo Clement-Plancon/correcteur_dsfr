@@ -1,0 +1,37 @@
+# Relecture facultative par modèle de langue local (llama.cpp), voir docs/adr/0008-ia-locale.md :
+#   IA_MODELE_DIR=/chemin/modeles IA_MODELE_FICHIER=Qwen3-4B-Q4_K_M.gguf \
+#     docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.ia.yml --env-file deploy/.env up -d
+# Le modèle (GGUF) est fourni par l'administrateur et monté en lecture seule : rien n'est téléchargé.
+# Le service n'a accès qu'au réseau interne « ia », partagé avec le seul service api.
+services:
+  api:
+    environment:
+      IA_URL: http://ia:8090
+      IA_TIMEOUT_S: ${IA_TIMEOUT_S:-180}
+      IA_MAX_CARACTERES: ${IA_MAX_CARACTERES:-3000}
+    networks: [liaison_api, moteurs, conversion, ia]
+
+  ia:
+    image: ${REGISTRY:-}correcteur/ia:${IA_VERSION:-0.3.38}-${VERSION:-1.0.0}
+    build: { context: ../services/ia, args: { BASE_IMAGE: "${BASE_IMAGE:-debian:trixie-slim}" } }
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    logging:
+      driver: json-file
+      options: { max-size: "10m", max-file: "3" }
+    environment:
+      IA_MODELE: /modele/${IA_MODELE_FICHIER:?Fichier du modèle (GGUF) non défini}
+      IA_THREADS: ${IA_THREADS:-${IA_CPUS:-4}}
+      IA_CONTEXTE: ${IA_CONTEXTE:-4096}
+    volumes: ["${IA_MODELE_DIR:?Répertoire du modèle non défini}:/modele:ro"]
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    networks: [ia]
+    deploy:
+      resources:
+        limits: { cpus: "${IA_CPUS:-4}", memory: "${IA_MEMOIRE:-6g}", pids: 200 }
+
+networks:
+  ia:
+    internal: true

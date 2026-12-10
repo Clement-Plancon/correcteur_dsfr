@@ -1,0 +1,234 @@
+{
+ "split": "dev",
+ "date": "2026-12-07",
+ "modele": "Lucie-7B-Instruct-v1.1-q4_k_m",
+ "mode": "style",
+ "invite": "s1",
+ "echantillon": 1,
+ "elements": 157,
+ "reponses_rejetees_reecriture": 3,
+ "secondes_par_element": {
+  "mediane": 3.73,
+  "p95": 6.86
+ },
+ "jetons_par_seconde": 5.0,
+ "configs": {},
+ "style": {
+  "moteurs": {
+   "annotations_style": 33,
+   "trouvees": 20,
+   "corrigees_premiere_proposition": 18,
+   "modifications_hors_annotation": 3,
+   "dont_phrases_correctes": 3
+  },
+  "llm": {
+   "annotations_style": 33,
+   "trouvees": 12,
+   "corrigees_premiere_proposition": 8,
+   "modifications_hors_annotation": 31,
+   "dont_phrases_correctes": 30
+  }
+ },
+ "exemples": [
+  {
+   "id": "dk-001",
+   "texte": "Madame, Monsieur, j’ai l’honneur de vous informer que votre demande a été acceptée par la commission réunie le 12 mars dernier.",
+   "sortie": "Madame, Monsieur, j' ai l' honneur de vous informer que votre demande a été acceptée par la commission réunie le 12 mars dernier."
+  },
+  {
+   "id": "dk-002",
+   "texte": "Conformément aux dispositions de l’article L. 212-1 du code des relations entre le public et l’administration, la présente décision est signée par son auteur.",
+   "sortie": "Conformément aux dispositions de l' article 212-1 du code des relations entre le public et l' administration, la présente décision est signée par son auteur."
+  },
+  {
+   "id": "dk-003",
+   "texte": "Les pièces justificatives devront être transmises au service instructeur avant le 30 juin 2025, délai de rigueur.",
+   "sortie": "Les pièces justificatives devront être transmises au service instructeur avant le 30 juin 2025, délai de rigueur."
+  },
+  {
+   "id": "dk-004",
+   "texte": "Je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.",
+   "sortie": "Je vous prie d' agréer, Madame, Monsieur, l' expression de mes salutations distinguées."
+  },
+  {
+   "id": "dk-005",
+   "texte": "La DINUM et l’ANSSI ont publié conjointement des recommandations relatives à la sécurité des systèmes d’information.",
+   "sortie": "La DINUM et l' ANSSI ont conjointement publié des recommandations relatives à la sécurité des systèmes d' information."
+  },
+  {
+   "id": "dk-006",
+   "texte": "Le comité de pilotage se réunira chaque trimestre afin d’évaluer l’avancement du programme.",
+   "sortie": "Le comité de pilotage se réunira chaque trimestre pour évaluer l' avancement du programme."
+  },
+  {
+   "id": "dk-007",
+   "texte": "Les agents à temps partiel bénéficient des mêmes droits à formation que les agents à temps complet.",
+   "sortie": "Les agents à temps partiel bénéficient des mêmes droits à formation que les agents à temps plein."
+  },
+  {
+   "id": "dk-009",
+   "texte": "Les échantillons ont été conservés à −80 °C puis analysés par chromatographie en phase liquide.",
+   "sortie": "Les échantillons ont été conservés à -80°C puis analysés par chromatographie en phase liquide."
+  },
+  {
+   "id": "dk-010",
+   "texte": "L’analyse statistique a été réalisée à l’aide d’un test de Student, avec un seuil de significativité fixé à 5 %.",
+   "sortie": "L' analyse statistique a été réalisée à l' aide d' un test de Student, avec un seuil de significativité fixé à 5%."
+  },
+  {
+   "id": "dk-011",
+   "texte": "Les résultats obtenus confirment l’hypothèse selon laquelle la température influe sur la vitesse de réaction.",
+   "sortie": "Les résultats obtenus confirment l' hypothèse selon laquelle la température influe sur la vitesse de réaction."
+  },
+  {
+   "id": "dk-013",
+   "texte": "Le service redémarre automatiquement en cas de défaillance, sans intervention de l’administrateur.",
+   "sortie": "Le service redémarre automatiquement en cas de défaillance, sans intervention de l' administrateur."
+  },
+  {
+   "id": "dk-015",
+   "texte": "Chaque requête est authentifiée au moyen d’un jeton dont la durée de validité est limitée.",
+   "sortie": "Chaque requête est authentifiée au moyen d' un jeton dont la durée de validité est limitée."
+  },
+  {
+   "id": "dk-017",
+   "texte": "Les parties s’engagent à rechercher une solution amiable avant toute action contentieuse.",
+   "sortie": "Les parties s' engagent à rechercher une solution amiable avant toute action contentieuse."
+  },
+  {
+   "id": "dk-018",
+   "texte": "Les poules du couvent couvent.",
+   "sortie": "Les poules couvent au couvent."
+  },
+  {
+   "id": "dk-019",
+   "texte": "Ils se sont succédé à la tête de l’entreprise pendant vingt ans.",
+   "sortie": "Ils se sont succédé à la tête de l' entreprise pendant vingt ans."
+  },
+  {
+   "id": "dk-020",
+   "texte": "Elle s’est permis de faire une remarque.",
+   "sortie": "Elle s' est permis de faire une remarque."
+  },
+  {
+   "id": "dk-022",
+   "texte": "Les efforts qu’il a fallu pour réussir ont été considérables.",
+   "sortie": "Les efforts qu' il a fallu pour réussir ont été considérables."
+  },
+  {
+   "id": "dk-026",
+   "texte": "Les fleurs qu’elle a vues éclore étaient magnifiques.",
+   "sortie": "Les fleurs qu' elle a vues éclore étaient magnifiques."
+  },
+  {
+   "id": "dk-027",
+   "texte": "Les arbres qu’il a vu abattre étaient centenaires.",
+   "sortie": "Les arbres qu' il a vu abattre étaient centenaires."
+  },
+  {
+   "id": "dk-028",
+   "texte": "Il est parti sans qu’on le sache.",
+   "sortie": "Il est parti sans que l' on sache."
+  },
+  {
+   "id": "dk-029",
+   "texte": "Après qu’il est parti, la réunion a continué.",
+   "sortie": "Après qu' il est parti, la réunion a continué."
+  },
+  {
+   "id": "dk-030",
+   "texte": "C’est à vous de décider.",
+   "sortie": "C' est à vous de décider."
+  },
+  {
+   "id": "dk-031",
+   "texte": "Où que vous alliez, vous trouverez de l’aide.",
+   "sortie": "Où que vous alliez, vous trouverez de l' aide."
+  },
+  {
+   "id": "dk-032",
+   "texte": "Les deux tiers des participants ont voté pour.",
+   "sortie": "Les deux tiers des participants ont voté."
+  },
+  {
+   "id": "dk-039",
+   "texte": "Cet évènement aura lieu le weekend prochain.",
+   "sortie": "Cet événement aura lieu le week-end prochain."
+  },
+  {
+   "id": "dk-040",
+   "texte": "Il paraît que la réunion est reportée.",
+   "sortie": "Il semble que la réunion soit reportée."
+  },
+  {
+   "id": "dk-042",
+   "texte": "Nous avons visité un musée consacré à l’histoire de la photographie.",
+   "sortie": "Nous avons visité un musée consacré à l' histoire de la photographie."
+  },
+  {
+   "id": "dk-043",
+   "texte": "Le préfet a pris un arrêté portant restriction provisoire des usages de l’eau.",
+   "sortie": "Le préfet a pris un arrêté portant restriction provisoire des usages de l' eau."
+  },
+  {
+   "id": "dk-045",
+   "texte": "L’ADN a été extrait selon le protocole décrit par Martin et al. (2019).",
+   "sortie": "L' ADN a été extrait selon le protocole décrit par Martin et al. ( 2019)."
+  },
+  {
+   "id": "dk-046",
+   "texte": "L’API renvoie une réponse au format JSON contenant la liste des erreurs détectées.",
+   "sortie": "L' API renvoie une réponse au format JSON contenant la liste des erreurs détectées."
+  },
+  {
+   "id": "dk-050",
+   "texte": "Bien qu’il soit tard, nous poursuivons la discussion.",
+   "sortie": "Bien qu' il soit tard, nous poursuivons la discussion."
+  },
+  {
+   "id": "dg2-236",
+   "texte": "Prenez l’ascenseur pour monter en haut.",
+   "sortie": "Prenez l' ascenseur pour monter en haut."
+  },
+  {
+   "id": "dg2-237",
+   "texte": "Au jour d’aujourd’hui, aucune décision n’a été prise.",
+   "sortie": "Au jour d' aujourd' hui, aucune décision n' a été prise."
+  },
+  {
+   "id": "dg2-238",
+   "texte": "Cette panne risque d’impacter l’ensemble des services.",
+   "sortie": "Cette panne risque d' impacter l' ensemble des services."
+  },
+  {
+   "id": "dg2-239",
+   "texte": "La deadline est fixée à vendredi midi.",
+   "sortie": "La date limite est fixée à vendredi midi."
+  },
+  {
+   "id": "dg2-240",
+   "texte": "Malgré qu’il pleuve, le marché aura lieu.",
+   "sortie": "Malgré qu' il pleuve, le marché aura lieu."
+  },
+  {
+   "id": "dg2-242",
+   "texte": "Les collègues doivent s’entraider mutuellement.",
+   "sortie": "Les collègues doivent s' entraider mutuellement."
+  },
+  {
+   "id": "dg2-243",
+   "texte": "Le comité a reporté à plus tard sa décision.",
+   "sortie": "Le comité a reporté sa décision à plus tard."
+  },
+  {
+   "id": "dg2-244",
+   "texte": "Nous organiserons un meeting lundi avec l’éditeur.",
+   "sortie": "Nous organiserons un meeting lundi avec l' éditeur."
+  },
+  {
+   "id": "dg2-245",
+   "texte": "Pouvez-vous me faire un reporting hebdomadaire ?",
+   "sortie": "Pouvez-vous me fournir un rapport hebdomadaire ?"
+  }
+ ]
+}

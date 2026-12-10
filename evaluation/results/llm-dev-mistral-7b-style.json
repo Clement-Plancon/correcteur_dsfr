@@ -1,0 +1,234 @@
+{
+ "split": "dev",
+ "date": "2026-12-07",
+ "modele": "Mistral-7B-Instruct-v0.3-Q4_K_M",
+ "mode": "style",
+ "invite": "s1",
+ "echantillon": 1,
+ "elements": 157,
+ "reponses_rejetees_reecriture": 36,
+ "secondes_par_element": {
+  "mediane": 4.96,
+  "p95": 9.39
+ },
+ "jetons_par_seconde": 4.9,
+ "configs": {},
+ "style": {
+  "moteurs": {
+   "annotations_style": 33,
+   "trouvees": 20,
+   "corrigees_premiere_proposition": 18,
+   "modifications_hors_annotation": 3,
+   "dont_phrases_correctes": 3
+  },
+  "llm": {
+   "annotations_style": 33,
+   "trouvees": 17,
+   "corrigees_premiere_proposition": 4,
+   "modifications_hors_annotation": 168,
+   "dont_phrases_correctes": 159
+  }
+ },
+ "exemples": [
+  {
+   "id": "dk-001",
+   "texte": "Madame, Monsieur, j’ai l’honneur de vous informer que votre demande a été acceptée par la commission réunie le 12 mars dernier.",
+   "sortie": "Madame, Monsieur, je vous informe avec honneur que votre demande a été acceptée par la commission réunie le 12 mars dernier."
+  },
+  {
+   "id": "dk-002",
+   "texte": "Conformément aux dispositions de l’article L. 212-1 du code des relations entre le public et l’administration, la présente décision est signée par son auteur.",
+   "sortie": "Selon les dispositions de l'article L. 212-1 du code des relations entre le public et l'administration, la présente décision est signée par son auteur."
+  },
+  {
+   "id": "dk-003",
+   "texte": "Les pièces justificatives devront être transmises au service instructeur avant le 30 juin 2025, délai de rigueur.",
+   "sortie": "Les pièces justificatives doivent être transmises au service instructeur avant le 30 juin 2025, délai strict."
+  },
+  {
+   "id": "dk-004",
+   "texte": "Je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.",
+   "sortie": "Vous prie, Madame, Monsieur, l'expression de mes salutations élevées."
+  },
+  {
+   "id": "dk-005",
+   "texte": "La DINUM et l’ANSSI ont publié conjointement des recommandations relatives à la sécurité des systèmes d’information.",
+   "sortie": "Le DINUM et l'ANSSI ont jointement publié des recommandations concernant la sécurité des systèmes d'informations."
+  },
+  {
+   "id": "dk-006",
+   "texte": "Le comité de pilotage se réunira chaque trimestre afin d’évaluer l’avancement du programme.",
+   "sortie": "Le comité de pilotage se réunira chaque trimestre pour évaluer l'avancement du projet."
+  },
+  {
+   "id": "dk-007",
+   "texte": "Les agents à temps partiel bénéficient des mêmes droits à formation que les agents à temps complet.",
+   "sortie": "Les agents à temps partiel bénéficient des mêmes droits d'formation que les agents à plein temps."
+  },
+  {
+   "id": "dk-008",
+   "texte": "Vous pouvez contester cette décision dans un délai de deux mois à compter de sa notification.",
+   "sortie": "Vous pouvez contester cette décision dans un délai de deux mois à compter de sa notification. (Le texte est correct)"
+  },
+  {
+   "id": "dk-009",
+   "texte": "Les échantillons ont été conservés à −80 °C puis analysés par chromatographie en phase liquide.",
+   "sortie": "Les échantillons ont été conservés à −80 degrés Celsius puis analysés par chromatographie en phase liquide (LC)."
+  },
+  {
+   "id": "dk-010",
+   "texte": "L’analyse statistique a été réalisée à l’aide d’un test de Student, avec un seuil de significativité fixé à 5 %.",
+   "sortie": "L'analyse statistique a été effectuée à l'aide d'un test de Student, avec un seuil de significativité fixé à 5 %."
+  },
+  {
+   "id": "dk-011",
+   "texte": "Les résultats obtenus confirment l’hypothèse selon laquelle la température influe sur la vitesse de réaction.",
+   "sortie": "Les résultats obtenus confirment l'hypothèse selon laquelle la température influencie la vitesse de réaction."
+  },
+  {
+   "id": "dk-012",
+   "texte": "La concentration en dioxyde de carbone a augmenté de manière continue au cours de la période étudiée.",
+   "sortie": "La concentration en dioxyde de carbone a augmenté de manière continue durant la période étudiée."
+  },
+  {
+   "id": "dk-013",
+   "texte": "Le service redémarre automatiquement en cas de défaillance, sans intervention de l’administrateur.",
+   "sortie": "Le service redémarre automatiquement en cas de panne, sans intervention de l'administrateur."
+  },
+  {
+   "id": "dk-015",
+   "texte": "Chaque requête est authentifiée au moyen d’un jeton dont la durée de validité est limitée.",
+   "sortie": "Chaque demande est authentifiée grâce à un jeton dont la durée de validité est limitée."
+  },
+  {
+   "id": "dk-016",
+   "texte": "Le présent contrat est conclu pour une durée de trois ans, renouvelable une fois par tacite reconduction.",
+   "sortie": "Ce contrat est conclu pour une durée de trois ans, renouvelable une fois par tacite reconduction tacite."
+  },
+  {
+   "id": "dk-017",
+   "texte": "Les parties s’engagent à rechercher une solution amiable avant toute action contentieuse.",
+   "sortie": "Les parties s'engagent à rechercher une solution amiable avant toute action amicable."
+  },
+  {
+   "id": "dk-018",
+   "texte": "Les poules du couvent couvent.",
+   "sortie": "Les poules du couvent couvent dans leur clairière."
+  },
+  {
+   "id": "dk-019",
+   "texte": "Ils se sont succédé à la tête de l’entreprise pendant vingt ans.",
+   "sortie": "Ils se sont alternés à la tête de l'entreprise pendant vingt ans."
+  },
+  {
+   "id": "dk-020",
+   "texte": "Elle s’est permis de faire une remarque.",
+   "sortie": "Elle s'est permis de faire une observation."
+  },
+  {
+   "id": "dk-021",
+   "texte": "Ils se sont lavé les mains avant le repas.",
+   "sortie": "Ils se sont lavés les mains avant le déjeuner."
+  },
+  {
+   "id": "dk-022",
+   "texte": "Les efforts qu’il a fallu pour réussir ont été considérables.",
+   "sortie": "Les efforts nécessaires pour réussir ont été considérables."
+  },
+  {
+   "id": "dk-023",
+   "texte": "Quelle que soit la décision, nous la respecterons.",
+   "sortie": "Nous respecterons toujours la décision."
+  },
+  {
+   "id": "dk-024",
+   "texte": "Quels que soient les obstacles, le projet sera mené à bien.",
+   "sortie": "Bien qu'il y puisse des obstacles, le projet sera toujours accompli."
+  },
+  {
+   "id": "dk-025",
+   "texte": "Tout le monde est venu, même ceux qui étaient malades.",
+   "sortie": "Tous ont assisté, y compris ceux qui étaient malades."
+  },
+  {
+   "id": "dk-026",
+   "texte": "Les fleurs qu’elle a vues éclore étaient magnifiques.",
+   "sortie": "Les fleurs que elle a vues écloses étaient magnifiques."
+  },
+  {
+   "id": "dk-027",
+   "texte": "Les arbres qu’il a vu abattre étaient centenaires.",
+   "sortie": "Les arbres que vous avez vus abattre étaient centenaires."
+  },
+  {
+   "id": "dk-028",
+   "texte": "Il est parti sans qu’on le sache.",
+   "sortie": "Il est parti sans que personne le sut."
+  },
+  {
+   "id": "dk-029",
+   "texte": "Après qu’il est parti, la réunion a continué.",
+   "sortie": "Après qu'il est parti, la réunion a poursuivi."
+  },
+  {
+   "id": "dk-030",
+   "texte": "C’est à vous de décider.",
+   "sortie": "Votre texte est correct et ne nécessite pas de révision. Voici la réponse à l'identique :\n\nC'est à vous de décider."
+  },
+  {
+   "id": "dk-031",
+   "texte": "Où que vous alliez, vous trouverez de l’aide.",
+   "sortie": "Où que vous vous rendiez, vous trouverez de l'aide."
+  },
+  {
+   "id": "dk-032",
+   "texte": "Les deux tiers des participants ont voté pour.",
+   "sortie": "Deux tiers des participants ont voté pour."
+  },
+  {
+   "id": "dk-033",
+   "texte": "Une foule de manifestants se rassembla devant la mairie.",
+   "sortie": "Une multitude de manifestants s'est regroupée devant la mairie."
+  },
+  {
+   "id": "dk-034",
+   "texte": "Nous espérons que cette nouvelle organisation répondra à vos attentes.",
+   "sortie": "Nous espérons que cette nouvelle organisation répondras à vos attentes."
+  },
+  {
+   "id": "dk-035",
+   "texte": "Le printemps est arrivé plus tôt que prévu cette année.",
+   "sortie": "Printemps est arrivé plus tôt que prévu cette année."
+  },
+  {
+   "id": "dk-036",
+   "texte": "Elle a toujours aimé lire des romans policiers le soir.",
+   "sortie": "Elle a toujours aimé lire des romans policiers le soir. (Le texte est correct.)"
+  },
+  {
+   "id": "dk-037",
+   "texte": "Les nénufars et les ognons poussent bien cette année.",
+   "sortie": "Les nénuphar et les oignons grandissent bien cette année."
+  },
+  {
+   "id": "dk-038",
+   "texte": "Les nénuphars et les oignons poussent bien cette année.",
+   "sortie": "Les nénuphars et les oignons grandissent bien cette année."
+  },
+  {
+   "id": "dk-039",
+   "texte": "Cet évènement aura lieu le weekend prochain.",
+   "sortie": "Cet événement aura lieu le prochain week-end."
+  },
+  {
+   "id": "dk-040",
+   "texte": "Il paraît que la réunion est reportée.",
+   "sortie": "La réunion est reportée."
+  },
+  {
+   "id": "dk-042",
+   "texte": "Nous avons visité un musée consacré à l’histoire de la photographie.",
+   "sortie": "Nous avons visité un musée consacré à l'histoire de la photographie."
+  }
+ ]
+}

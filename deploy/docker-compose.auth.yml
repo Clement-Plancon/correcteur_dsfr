@@ -1,0 +1,43 @@
+# Authentification facultative des utilisateurs (OIDC ou LDAP), voir docs/adr/0014-authentification.md :
+#   docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.auth.yml --env-file deploy/.env up -d
+# Le service api reçoit un réseau supplémentaire pour joindre le fournisseur d'identité ou l'annuaire de
+# l'organisation : limiter ses sorties à ces seules adresses par le pare-feu de l'hôte (voir ADMINISTRATION.md).
+services:
+  api:
+    environment:
+      AUTH_MODE: ${AUTH_MODE:?AUTH_MODE (oidc ou ldap) non défini}
+      SESSION_SECRET_FILE: /run/secrets/session_secret
+      SESSION_HEURES: ${SESSION_HEURES:-10}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      AUTH_GROUPE_ADMIN: ${AUTH_GROUPE_ADMIN:-}
+      AUTH_GROUPE_AUTORISE: ${AUTH_GROUPE_AUTORISE:-}
+      OIDC_EMETTEUR: ${OIDC_EMETTEUR:-}
+      OIDC_CLIENT_ID: ${OIDC_CLIENT_ID:-}
+      OIDC_CLIENT_SECRET_FILE: /run/secrets/auth_secret
+      OIDC_URL_RETOUR: ${OIDC_URL_RETOUR:-}
+      OIDC_PORTEES: ${OIDC_PORTEES:-openid profile email}
+      OIDC_ATTRIBUT_GROUPES: ${OIDC_ATTRIBUT_GROUPES:-groups}
+      LDAP_URL: ${LDAP_URL:-}
+      LDAP_MODELE_DN: ${LDAP_MODELE_DN:-}
+      LDAP_COMPTE_SERVICE: ${LDAP_COMPTE_SERVICE:-}
+      LDAP_MOT_DE_PASSE_SERVICE_FILE: /run/secrets/auth_secret
+      LDAP_BASE: ${LDAP_BASE:-}
+      LDAP_FILTRE: ${LDAP_FILTRE:-(uid={identifiant})}
+      LDAP_ATTRIBUT_NOM: ${LDAP_ATTRIBUT_NOM:-displayName}
+      LDAP_STARTTLS: ${LDAP_STARTTLS:-false}
+      OIDC_CA_FILE: ${AUTH_CA_CONTENEUR:-}
+      LDAP_CA_FILE: ${AUTH_CA_CONTENEUR:-}
+    secrets: [admin_token, session_secret, auth_secret]
+    networks: [liaison_api, moteurs, conversion, identite]
+    volumes:
+      - ${AUTH_CA_FILE:-/dev/null}:/run/auth-ca.pem:ro
+
+networks:
+  identite: {}
+
+secrets:
+  session_secret:
+    file: ${SESSION_SECRET_PATH:-./secrets/session_secret}
+  # Secret du client OIDC, ou mot de passe du compte de service LDAP (fichier vide sinon).
+  auth_secret:
+    file: ${AUTH_SECRET_PATH:-./secrets/auth_secret}

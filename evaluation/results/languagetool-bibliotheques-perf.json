@@ -1,0 +1,11 @@
+{
+ "date": "2026-12-08",
+ "objet": "Effet du remplacement des bibliothèques Java de LanguageTool 6.6 (services/languagetool/bibliotheques.txt) sur les performances",
+ "protocole": "Conteneur LanguageTool seul, --cpus 2 --memory 2g (limites de deploy/docker-compose.yml), requêtes /v2/check language=fr, 4 requêtes simultanées, 50 textes de préchauffage, deux passes sur les 959 textes du corpus dev, durée de la dernière passe, quantiles sur les deux passes ; images mesurées l'une après l'autre sur la même machine (4 vCPU Xeon 2,3 GHz, 16 Go)",
+ "outil": "evaluation/perf_languagetool.py",
+ "resultats": {
+  "image_d_origine": {"requetes": 1918, "duree_derniere_passe_s": 16.7, "p50_s": 0.064, "p95_s": 0.135},
+  "image_corrigee": {"requetes": 1918, "duree_derniere_passe_s": 15.3, "p50_s": 0.056, "p95_s": 0.133}
+ },
+ "conclusion": "Aucune dégradation mesurée ; l'écart est de l'ordre de la variabilité d'une mesure unique. Sorties identiques sur les 959 textes (vérifié lors du remplacement)."
+}

@@ -1,0 +1,37 @@
+# Corpus de DÉVELOPPEMENT — conjugaison (terminaisons, infinitif/participe, modes, irréguliers)
+# Données synthétiques rédigées pour le projet — licence CC0-1.0.
+dc-001 | general | infinitif | Il faut [envoyé=>envoyer:conjugaison] le dossier avant lundi.
+dc-002 | general | infinitif | Je vais [acheté=>acheter:conjugaison] du papier.
+dc-003 | general | infinitif | Nous devons [terminé=>terminer:conjugaison] ce travail.
+dc-004 | general | participe | J’ai [envoyer=>envoyé:conjugaison] le courrier ce matin.
+dc-005 | general | participe | Il a [manger=>mangé:conjugaison] trop vite.
+dc-006 | general | participe | Le dossier a été [envoyer=>envoyé:conjugaison] hier.
+dc-007 | general | participe | Nous avons [décider=>décidé:conjugaison] de reporter la réunion.
+dc-008 | general | subjonctif | Il faut que vous [venez=>veniez:conjugaison] demain.
+dc-009 | general | subjonctif | Bien qu’il [est=>soit:conjugaison] tard, nous continuons.
+dc-010 | general | subjonctif | Je souhaite qu’il [fait=>fasse:conjugaison] attention.
+dc-011 | general | subjonctif | Il est nécessaire que tout le monde [peut=>puisse:conjugaison] s’exprimer.
+dc-012 | general | conditionnel | Si j’[aurais=>avais:conjugaison] su, je serais venu.
+dc-013 | general | irregulier | Ils [croivent=>croient:conjugaison] que tout est réglé.
+dc-014 | general | irregulier | Vous [faisez=>faites:conjugaison] un excellent travail.
+dc-015 | general | irregulier | Vous [disez=>dites:conjugaison] toujours la vérité.
+dc-016 | general | irregulier | Il [résoud=>résout:conjugaison] les problèmes rapidement.
+dc-017 | general | irregulier | Nous [prendront=>prendrons:conjugaison] une décision demain.
+dc-018 | general | irregulier | Il [couru=>courut||a couru:conjugaison] jusqu’à la gare.
+dc-019 | general | terminaison | Tu [mange=>manges:conjugaison] trop vite.
+dc-020 | general | terminaison | Je [finit=>finis:conjugaison] mon rapport ce soir.
+dc-021 | general | terminaison | Il [prends=>prend:conjugaison] le train tous les jours.
+dc-022 | general | terminaison | Je [voulait=>voulais:conjugaison] vous remercier.
+dc-023 | general | terminaison | Nous [étiont=>étions:conjugaison] présents.
+dc-024 | general | terminaison | Ils [partèrent=>partirent:conjugaison] tôt.
+dc-025 | general | imperatif | [Vas=>Va:conjugaison] chercher le dossier.
+dc-026 | general | imperatif | [Manges=>Mange:conjugaison] ta soupe.
+dc-027 | general | terminaison | Elle [appelera=>appellera:conjugaison] demain matin.
+dc-028 | general | terminaison | Nous [envoierons=>enverrons:conjugaison] la convocation.
+dc-029 | general | terminaison | Je [serai=>serais:conjugaison] ravi de vous rencontrer si vous en aviez le temps.
+dc-030 | general | infinitif | Merci de bien vouloir [complété=>compléter:conjugaison] le formulaire.
+dc-031 | general | infinitif | Il est important de [vérifié=>vérifier:conjugaison] les montants.
+dc-032 | general | participe | Les dossiers ont été [traiter=>traités:conjugaison] rapidement.
+dc-033 | general | participe | Elle s’est [renseigner=>renseignée:conjugaison] auprès du service.
+dc-034 | general | terminaison | Il [faudrat=>faudra:conjugaison] prévoir un budget supplémentaire.
+dc-035 | general | terminaison | Vous [pouvé=>pouvez:conjugaison] nous joindre par téléphone.

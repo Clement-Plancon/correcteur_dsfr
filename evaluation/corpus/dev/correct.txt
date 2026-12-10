@@ -1,0 +1,52 @@
+# Corpus de DÉVELOPPEMENT — textes corrects (mesure des faux positifs) et pièges grammaticaux
+# Données synthétiques rédigées pour le projet — licence CC0-1.0.
+dk-001 | administratif | correct | Madame, Monsieur, j’ai l’honneur de vous informer que votre demande a été acceptée par la commission réunie le 12~mars dernier.
+dk-002 | administratif | correct | Conformément aux dispositions de l’article~L.~212-1 du code des relations entre le public et l’administration, la présente décision est signée par son auteur.
+dk-003 | administratif | correct | Les pièces justificatives devront être transmises au service instructeur avant le 30~juin~2025, délai de rigueur.
+dk-004 | administratif | correct | Je vous prie d’agréer, Madame, Monsieur, l’expression de mes salutations distinguées.
+dk-005 | administratif | correct,acronymes | La DINUM et l’ANSSI ont publié conjointement des recommandations relatives à la sécurité des systèmes d’information.
+dk-006 | administratif | correct | Le comité de pilotage se réunira chaque trimestre afin d’évaluer l’avancement du programme.
+dk-007 | administratif | correct | Les agents à temps partiel bénéficient des mêmes droits à formation que les agents à temps complet.
+dk-008 | administratif | correct | Vous pouvez contester cette décision dans un délai de deux mois à compter de sa notification.
+dk-009 | scientifique | correct | Les échantillons ont été conservés à −80~°C puis analysés par chromatographie en phase liquide.
+dk-010 | scientifique | correct | L’analyse statistique a été réalisée à l’aide d’un test de Student, avec un seuil de significativité fixé à 5~%.
+dk-011 | scientifique | correct | Les résultats obtenus confirment l’hypothèse selon laquelle la température influe sur la vitesse de réaction.
+dk-012 | scientifique | correct | La concentration en dioxyde de carbone a augmenté de manière continue au cours de la période étudiée.
+dk-013 | technique | correct | Le service redémarre automatiquement en cas de défaillance, sans intervention de l’administrateur.
+dk-014 | technique | correct | Les journaux techniques ne contiennent aucune donnée personnelle et sont conservés pendant trente jours.
+dk-015 | technique | correct | Chaque requête est authentifiée au moyen d’un jeton dont la durée de validité est limitée.
+dk-016 | juridique | correct | Le présent contrat est conclu pour une durée de trois ans, renouvelable une fois par tacite reconduction.
+dk-017 | juridique | correct | Les parties s’engagent à rechercher une solution amiable avant toute action contentieuse.
+dk-018 | general | correct,piege | Les poules du couvent couvent.
+dk-019 | general | correct,piege | Ils se sont succédé à la tête de l’entreprise pendant vingt ans.
+dk-020 | general | correct,piege | Elle s’est permis de faire une remarque.
+dk-021 | general | correct,piege | Ils se sont lavé les mains avant le repas.
+dk-022 | general | correct,piege | Les efforts qu’il a fallu pour réussir ont été considérables.
+dk-023 | general | correct,piege | Quelle que soit la décision, nous la respecterons.
+dk-024 | general | correct,piege | Quels que soient les obstacles, le projet sera mené à bien.
+dk-025 | general | correct,piege | Tout le monde est venu, même ceux qui étaient malades.
+dk-026 | general | correct,piege | Les fleurs qu’elle a vues éclore étaient magnifiques.
+dk-027 | general | correct,piege | Les arbres qu’il a vu abattre étaient centenaires.
+dk-028 | general | correct,piege | Il est parti sans qu’on le sache.
+dk-029 | general | correct,piege | Après qu’il est parti, la réunion a continué.
+dk-030 | general | correct,piege | C’est à vous de décider.
+dk-031 | general | correct,piege | Où que vous alliez, vous trouverez de l’aide.
+dk-032 | general | correct,piege | Les deux tiers des participants ont voté pour.
+dk-033 | general | correct,piege | Une foule de manifestants se rassembla devant la mairie.
+dk-034 | general | correct | Nous espérons que cette nouvelle organisation répondra à vos attentes.
+dk-035 | general | correct | Le printemps est arrivé plus tôt que prévu cette année.
+dk-036 | general | correct | Elle a toujours aimé lire des romans policiers le soir.
+dk-037 | general | correct,rectifiee | Les nénufars et les ognons poussent bien cette année.
+dk-038 | general | correct,traditionnelle | Les nénuphars et les oignons poussent bien cette année.
+dk-039 | general | correct,rectifiee | Cet évènement aura lieu le weekend prochain.
+dk-040 | general | correct | Il paraît que la réunion est reportée.
+dk-041 | general | correct | Les chiffres du chômage ont baissé au troisième trimestre.
+dk-042 | general | correct | Nous avons visité un musée consacré à l’histoire de la photographie.
+dk-043 | administratif | correct | Le préfet a pris un arrêté portant restriction provisoire des usages de l’eau.
+dk-044 | administratif | correct | La séance est levée à dix-huit heures trente.
+dk-045 | scientifique | correct,acronymes | L’ADN a été extrait selon le protocole décrit par Martin et al. (2019).
+dk-046 | technique | correct,acronymes | L’API renvoie une réponse au format JSON contenant la liste des erreurs détectées.
+dk-047 | general | correct | Je me souviens de cette époque avec beaucoup de nostalgie.
+dk-048 | general | correct | Ses parents lui ont offert un vélo pour son anniversaire.
+dk-049 | general | correct | Il faut que chacun prenne ses responsabilités.
+dk-050 | general | correct | Bien qu’il soit tard, nous poursuivons la discussion.

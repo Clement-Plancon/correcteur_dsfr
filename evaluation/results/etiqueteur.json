@@ -1,0 +1,13 @@
+{
+  "corpus": "UD French-GSD r2.15",
+  "licence": "CC BY-SA 4.0",
+  "exactitude": {
+    "dev": 0.9756,
+    "test": 0.9753
+  },
+  "phrases_entrainement": 14450,
+  "duree_entrainement_s": 79.6,
+  "jetons_par_seconde": 56987,
+  "traits": 77919,
+  "taille_modele_octets": 1045000
+}

@@ -1,0 +1,208 @@
+# Stack Portainer du correcteur — fichier GÉNÉRÉ par scripts/portainer-stack.py depuis
+# deploy/docker-compose.yml : ne pas le modifier à la main.
+# Portainer : Stacks > Add stack > Web editor (ou Upload), coller ce fichier, puis renseigner
+# au moins ADMIN_TOKEN_PATH (chemin ABSOLU, sur l'hôte Docker, du fichier du jeton
+# d'administration) ; les autres variables ont des valeurs par défaut (voir deploy/.env.example).
+# Les images doivent être présentes sur l'hôte (scripts/install-airgap.sh) ou dans le registre
+# interne (REGISTRY). Guide : docs/AIRGAP.md, section Portainer.
+networks:
+  conversion:
+    internal: true
+  front:
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+    enable_ipv6: false
+  liaison_api:
+    internal: true
+  moteurs:
+    internal: true
+secrets:
+  admin_token:
+    file: "${ADMIN_TOKEN_PATH:?chemin absolu du fichier secret sur l'hôte}"
+services:
+  api:
+    cap_drop:
+      - "ALL"
+    depends_on:
+      grammalecte:
+        condition: "service_started"
+      languagetool:
+        condition: "service_started"
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: "2g"
+          pids: 400
+    environment:
+      ADMIN_TOKEN_FILE: "/run/secrets/admin_token"
+      CONVERTER_ENABLED: "${CONVERTER_ENABLED:-true}"
+      CONVERTER_URL: "http://convertisseur:8090"
+      ENGINE_TIMEOUT_S: "${ENGINE_TIMEOUT_S:-60}"
+      GRAMMALECTE_URL: "http://grammalecte:8080"
+      INSTANCE_NAME: "${INSTANCE_NAME:-Correcteur}"
+      JOB_RETENTION_MINUTES: "${JOB_RETENTION_MINUTES:-60}"
+      JOB_TIMEOUT_S: "${JOB_TIMEOUT_S:-900}"
+      LANGUAGETOOL_URL: "http://languagetool:8010"
+      MAX_CONCURRENT_JOBS: "${MAX_CONCURRENT_JOBS:-2}"
+      MAX_TEXT_CHARS: "${MAX_TEXT_CHARS:-500000}"
+      MAX_UPLOAD_MB: "${MAX_UPLOAD_MB:-50}"
+      OCR_ENABLED: "${OCR_ENABLED:-true}"
+      OCR_IMAGES: "${OCR_IMAGES:-true}"
+      OCR_MAX_PAGES: "${OCR_MAX_PAGES:-50}"
+      OCR_PRETRAITEMENT: "${OCR_PRETRAITEMENT:-true}"
+      UI_THEME: "${UI_THEME:-dsfr}"
+    image: "${REGISTRY:-}correcteur/api:${VERSION:-1.0.0}"
+    logging:
+      driver: "json-file"
+      options:
+        max-file: "3"
+        max-size: "10m"
+    networks:
+      conversion: null
+      liaison_api: null
+      moteurs: null
+    read_only: true
+    restart: "unless-stopped"
+    secrets:
+      - source: "admin_token"
+        target: "/run/secrets/admin_token"
+    security_opt:
+      - "no-new-privileges:true"
+    tmpfs:
+      - "/tmp:size=256m,mode=1777"
+    volumes:
+      - source: "donnees"
+        target: "/data"
+        type: "volume"
+        volume: {}
+      - source: "travail"
+        target: "/work"
+        type: "volume"
+        volume: {}
+  convertisseur:
+    cap_drop:
+      - "ALL"
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: "1500m"
+          pids: 200
+    environment:
+      CONV_MAX_BODY_MB: "${MAX_UPLOAD_MB:-50}"
+      CONV_WORKERS: "${CONV_WORKERS:-1}"
+    image: "${REGISTRY:-}correcteur/convertisseur:${VERSION:-1.0.0}"
+    logging:
+      driver: "json-file"
+      options:
+        max-file: "3"
+        max-size: "10m"
+    networks:
+      conversion: null
+    read_only: true
+    restart: "unless-stopped"
+    security_opt:
+      - "no-new-privileges:true"
+    tmpfs:
+      - "/tmp:size=1g,mode=1777"
+  grammalecte:
+    cap_drop:
+      - "ALL"
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: "1g"
+          pids: 100
+    environment:
+      GL_WORKERS: "${GL_WORKERS:-2}"
+    image: "${REGISTRY:-}correcteur/grammalecte:${GRAMMALECTE_VERSION:-2.3.0}-${VERSION:-1.0.0}"
+    logging:
+      driver: "json-file"
+      options:
+        max-file: "3"
+        max-size: "10m"
+    networks:
+      moteurs: null
+    read_only: true
+    restart: "unless-stopped"
+    security_opt:
+      - "no-new-privileges:true"
+    tmpfs:
+      - "/tmp:size=16m,mode=1777"
+  languagetool:
+    cap_drop:
+      - "ALL"
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: "2g"
+          pids: 400
+    environment:
+      LT_HEAP: "${LT_HEAP:-1g}"
+    image: "${REGISTRY:-}correcteur/languagetool:${LT_VERSION:-6.6}-${VERSION:-1.0.0}"
+    logging:
+      driver: "json-file"
+      options:
+        max-file: "3"
+        max-size: "10m"
+    networks:
+      moteurs: null
+    read_only: true
+    restart: "unless-stopped"
+    security_opt:
+      - "no-new-privileges:true"
+    tmpfs:
+      - "/tmp:size=128m,mode=1777"
+  web:
+    cap_drop:
+      - "ALL"
+    depends_on:
+      api:
+        condition: "service_healthy"
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: "256m"
+          pids: 200
+    environment:
+      API_UPSTREAM: "api:8000"
+      MAX_UPLOAD_MB: "${MAX_UPLOAD_MB:-50}"
+      RATE_LIMIT_CHECK: "${RATE_LIMIT_CHECK:-10r/s}"
+      RATE_LIMIT_UPLOAD: "${RATE_LIMIT_UPLOAD:-2r/s}"
+      TRUSTED_PROXIES: "${TRUSTED_PROXIES:-}"
+    image: "${REGISTRY:-}correcteur/web:${VERSION:-1.0.0}"
+    logging:
+      driver: "json-file"
+      options:
+        max-file: "3"
+        max-size: "10m"
+    networks:
+      front: null
+      liaison_api: null
+    ports:
+      - "${WEB_BIND:-127.0.0.1}:${WEB_PORT:-8080}:8080"
+    read_only: true
+    restart: "unless-stopped"
+    security_opt:
+      - "no-new-privileges:true"
+    tmpfs:
+      - "/tmp:size=64m,mode=1777"
+volumes:
+  donnees: {}
+  travail: {}
+x-durci:
+  cap_drop:
+    - "ALL"
+  logging:
+    driver: "json-file"
+    options:
+      max-file: "3"
+      max-size: "10m"
+  read_only: true
+  restart: "unless-stopped"
+  security_opt:
+    - "no-new-privileges:true"

@@ -1,0 +1,715 @@
+{
+ "id": "informatique",
+ "label": "Terminologie informatique",
+ "description": "Termes et sigles techniques de l’informatique.",
+ "profiles": [
+  "scientifique",
+  "professionnel",
+  "personnalise",
+  "standard"
+ ],
+ "source": "Liste rédigée pour le projet (contributeurs du correcteur)",
+ "license": "EUPL-1.2",
+ "entries": [
+  {
+   "term": "API",
+   "status": "autorise"
+  },
+  {
+   "term": "URL",
+   "status": "autorise"
+  },
+  {
+   "term": "URI",
+   "status": "autorise"
+  },
+  {
+   "term": "HTTP",
+   "status": "autorise"
+  },
+  {
+   "term": "HTTPS",
+   "status": "autorise"
+  },
+  {
+   "term": "JSON",
+   "status": "autorise"
+  },
+  {
+   "term": "XML",
+   "status": "autorise"
+  },
+  {
+   "term": "YAML",
+   "status": "autorise"
+  },
+  {
+   "term": "CSV",
+   "status": "autorise"
+  },
+  {
+   "term": "PDF",
+   "status": "autorise"
+  },
+  {
+   "term": "OCR",
+   "status": "autorise"
+  },
+  {
+   "term": "HTML",
+   "status": "autorise"
+  },
+  {
+   "term": "CSS",
+   "status": "autorise"
+  },
+  {
+   "term": "SQL",
+   "status": "autorise"
+  },
+  {
+   "term": "SQLite",
+   "status": "autorise"
+  },
+  {
+   "term": "PostgreSQL",
+   "status": "autorise"
+  },
+  {
+   "term": "MySQL",
+   "status": "autorise"
+  },
+  {
+   "term": "Docker",
+   "status": "autorise"
+  },
+  {
+   "term": "Linux",
+   "status": "autorise"
+  },
+  {
+   "term": "Debian",
+   "status": "autorise"
+  },
+  {
+   "term": "Ubuntu",
+   "status": "autorise"
+  },
+  {
+   "term": "Python",
+   "status": "autorise"
+  },
+  {
+   "term": "JavaScript",
+   "status": "autorise"
+  },
+  {
+   "term": "TypeScript",
+   "status": "autorise"
+  },
+  {
+   "term": "Java",
+   "status": "autorise"
+  },
+  {
+   "term": "GitLab",
+   "status": "autorise"
+  },
+  {
+   "term": "GitHub",
+   "status": "autorise"
+  },
+  {
+   "term": "OIDC",
+   "status": "autorise"
+  },
+  {
+   "term": "LDAP",
+   "status": "autorise"
+  },
+  {
+   "term": "SSO",
+   "status": "autorise"
+  },
+  {
+   "term": "VPN",
+   "status": "autorise"
+  },
+  {
+   "term": "DNS",
+   "status": "autorise"
+  },
+  {
+   "term": "IPv4",
+   "status": "autorise"
+  },
+  {
+   "term": "IPv6",
+   "status": "autorise"
+  },
+  {
+   "term": "TCP",
+   "status": "autorise"
+  },
+  {
+   "term": "UDP",
+   "status": "autorise"
+  },
+  {
+   "term": "TLS",
+   "status": "autorise"
+  },
+  {
+   "term": "SSH",
+   "status": "autorise"
+  },
+  {
+   "term": "LAN",
+   "status": "autorise"
+  },
+  {
+   "term": "WAN",
+   "status": "autorise"
+  },
+  {
+   "term": "SaaS",
+   "status": "autorise"
+  },
+  {
+   "term": "IaaS",
+   "status": "autorise"
+  },
+  {
+   "term": "PaaS",
+   "status": "autorise"
+  },
+  {
+   "term": "CI/CD",
+   "status": "autorise"
+  },
+  {
+   "term": "DevOps",
+   "status": "autorise"
+  },
+  {
+   "term": "frontend",
+   "status": "autorise"
+  },
+  {
+   "term": "backend",
+   "status": "autorise"
+  },
+  {
+   "term": "middleware",
+   "status": "autorise"
+  },
+  {
+   "term": "workflow",
+   "status": "autorise"
+  },
+  {
+   "term": "plugin",
+   "status": "autorise"
+  },
+  {
+   "term": "plugins",
+   "status": "autorise"
+  },
+  {
+   "term": "proxy",
+   "status": "autorise"
+  },
+  {
+   "term": "firewall",
+   "status": "autorise"
+  },
+  {
+   "term": "chatbot",
+   "status": "autorise"
+  },
+  {
+   "term": "Kubernetes",
+   "status": "autorise"
+  },
+  {
+   "term": "Ansible",
+   "status": "autorise"
+  },
+  {
+   "term": "Terraform",
+   "status": "autorise"
+  },
+  {
+   "term": "Podman",
+   "status": "autorise"
+  },
+  {
+   "term": "Portainer",
+   "status": "autorise"
+  },
+  {
+   "term": "Nginx",
+   "status": "autorise"
+  },
+  {
+   "term": "nginx",
+   "status": "autorise"
+  },
+  {
+   "term": "MongoDB",
+   "status": "autorise"
+  },
+  {
+   "term": "MariaDB",
+   "status": "autorise"
+  },
+  {
+   "term": "Elasticsearch",
+   "status": "autorise"
+  },
+  {
+   "term": "OpenSearch",
+   "status": "autorise"
+  },
+  {
+   "term": "Grafana",
+   "status": "autorise"
+  },
+  {
+   "term": "Prometheus",
+   "status": "autorise"
+  },
+  {
+   "term": "Kibana",
+   "status": "autorise"
+  },
+  {
+   "term": "Keycloak",
+   "status": "autorise"
+  },
+  {
+   "term": "OAuth",
+   "status": "autorise"
+  },
+  {
+   "term": "OAuth2",
+   "status": "autorise"
+  },
+  {
+   "term": "OpenID",
+   "status": "autorise"
+  },
+  {
+   "term": "SAML",
+   "status": "autorise"
+  },
+  {
+   "term": "JWT",
+   "status": "autorise"
+  },
+  {
+   "term": "TOTP",
+   "status": "autorise"
+  },
+  {
+   "term": "FIDO2",
+   "status": "autorise"
+  },
+  {
+   "term": "WebAuthn",
+   "status": "autorise"
+  },
+  {
+   "term": "POP3",
+   "status": "autorise"
+  },
+  {
+   "term": "LDAPS",
+   "status": "autorise"
+  },
+  {
+   "term": "NTP",
+   "status": "autorise"
+  },
+  {
+   "term": "NVMe",
+   "status": "autorise"
+  },
+  {
+   "term": "GPU",
+   "status": "autorise"
+  },
+  {
+   "term": "UEFI",
+   "status": "autorise"
+  },
+  {
+   "term": "IoT",
+   "status": "autorise"
+  },
+  {
+   "term": "UX",
+   "status": "autorise"
+  },
+  {
+   "term": "RGESN",
+   "status": "autorise"
+  },
+  {
+   "term": "SBOM",
+   "status": "autorise"
+  },
+  {
+   "term": "CVE",
+   "status": "autorise"
+  },
+  {
+   "term": "CVSS",
+   "status": "autorise"
+  },
+  {
+   "term": "OWASP",
+   "status": "autorise"
+  },
+  {
+   "term": "SIEM",
+   "status": "autorise"
+  },
+  {
+   "term": "EDR",
+   "status": "autorise"
+  },
+  {
+   "term": "XDR",
+   "status": "autorise"
+  },
+  {
+   "term": "DMZ",
+   "status": "autorise"
+  },
+  {
+   "term": "PKI",
+   "status": "autorise"
+  },
+  {
+   "term": "HSM",
+   "status": "autorise"
+  },
+  {
+   "term": "TPM",
+   "status": "autorise"
+  },
+  {
+   "term": "SecNumCloud",
+   "status": "autorise"
+  },
+  {
+   "term": "PSSIE",
+   "status": "autorise"
+  },
+  {
+   "term": "RPO",
+   "status": "autorise"
+  },
+  {
+   "term": "RTO",
+   "status": "autorise"
+  },
+  {
+   "term": "SLA",
+   "status": "autorise"
+  },
+  {
+   "term": "ITIL",
+   "status": "autorise"
+  },
+  {
+   "term": "Gitea",
+   "status": "autorise"
+  },
+  {
+   "term": "Mercurial",
+   "status": "autorise"
+  },
+  {
+   "term": "npm",
+   "status": "autorise"
+  },
+  {
+   "term": "PyPI",
+   "status": "autorise"
+  },
+  {
+   "term": "Node.js",
+   "status": "autorise"
+  },
+  {
+   "term": "Vue.js",
+   "status": "autorise"
+  },
+  {
+   "term": "Webpack",
+   "status": "autorise"
+  },
+  {
+   "term": "Django",
+   "status": "autorise"
+  },
+  {
+   "term": "FastAPI",
+   "status": "autorise"
+  },
+  {
+   "term": "Golang",
+   "status": "autorise"
+  },
+  {
+   "term": "Kotlin",
+   "status": "autorise"
+  },
+  {
+   "term": "PowerShell",
+   "status": "autorise"
+  },
+  {
+   "term": "COBOL",
+   "status": "autorise"
+  },
+  {
+   "term": "MATLAB",
+   "status": "autorise"
+  },
+  {
+   "term": "LaTeX",
+   "status": "autorise"
+  },
+  {
+   "term": "Markdown",
+   "status": "autorise"
+  },
+  {
+   "term": "UTF-8",
+   "status": "autorise"
+  },
+  {
+   "term": "UTF-16",
+   "status": "autorise"
+  },
+  {
+   "term": "Base64",
+   "status": "autorise"
+  },
+  {
+   "term": "SHA-256",
+   "status": "autorise"
+  },
+  {
+   "term": "SHA-1",
+   "status": "autorise"
+  },
+  {
+   "term": "MD5",
+   "status": "autorise"
+  },
+  {
+   "term": "AES",
+   "status": "autorise"
+  },
+  {
+   "term": "ECDSA",
+   "status": "autorise"
+  },
+  {
+   "term": "OpenSSL",
+   "status": "autorise"
+  },
+  {
+   "term": "GnuPG",
+   "status": "autorise"
+  },
+  {
+   "term": "Wireshark",
+   "status": "autorise"
+  },
+  {
+   "term": "VirtualBox",
+   "status": "autorise"
+  },
+  {
+   "term": "VMware",
+   "status": "autorise"
+  },
+  {
+   "term": "Proxmox",
+   "status": "autorise"
+  },
+  {
+   "term": "Hyper-V",
+   "status": "autorise"
+  },
+  {
+   "term": "QEMU",
+   "status": "autorise"
+  },
+  {
+   "term": "KVM",
+   "status": "autorise"
+  },
+  {
+   "term": "systemd",
+   "status": "autorise"
+  },
+  {
+   "term": "journald",
+   "status": "autorise"
+  },
+  {
+   "term": "syslog",
+   "status": "autorise"
+  },
+  {
+   "term": "CentOS",
+   "status": "autorise"
+  },
+  {
+   "term": "RHEL",
+   "status": "autorise"
+  },
+  {
+   "term": "AlmaLinux",
+   "status": "autorise"
+  },
+  {
+   "term": "macOS",
+   "status": "autorise"
+  },
+  {
+   "term": "iOS",
+   "status": "autorise"
+  },
+  {
+   "term": "Chromium",
+   "status": "autorise"
+  },
+  {
+   "term": "Mattermost",
+   "status": "autorise"
+  },
+  {
+   "term": "Jitsi",
+   "status": "autorise"
+  },
+  {
+   "term": "Moodle",
+   "status": "autorise"
+  },
+  {
+   "term": "PeerTube",
+   "status": "autorise"
+  },
+  {
+   "term": "Mastodon",
+   "status": "autorise"
+  },
+  {
+   "term": "WordPress",
+   "status": "autorise"
+  },
+  {
+   "term": "Drupal",
+   "status": "autorise"
+  },
+  {
+   "term": "Joomla",
+   "status": "autorise"
+  },
+  {
+   "term": "Wikidata",
+   "status": "autorise"
+  },
+  {
+   "term": "PostGIS",
+   "status": "autorise"
+  },
+  {
+   "term": "GeoJSON",
+   "status": "autorise"
+  },
+  {
+   "term": "JSON-LD",
+   "status": "autorise"
+  },
+  {
+   "term": "SPARQL",
+   "status": "autorise"
+  },
+  {
+   "term": "XLSX",
+   "status": "autorise"
+  },
+  {
+   "term": "DOCX",
+   "status": "autorise"
+  },
+  {
+   "term": "PPTX",
+   "status": "autorise"
+  },
+  {
+   "term": "ODT",
+   "status": "autorise"
+  },
+  {
+   "term": "ODS",
+   "status": "autorise"
+  },
+  {
+   "term": "ODP",
+   "status": "autorise"
+  },
+  {
+   "term": "EPUB",
+   "status": "autorise"
+  },
+  {
+   "term": "PNG",
+   "status": "autorise"
+  },
+  {
+   "term": "JPEG",
+   "status": "autorise"
+  },
+  {
+   "term": "SVG",
+   "status": "autorise"
+  },
+  {
+   "term": "WebP",
+   "status": "autorise"
+  },
+  {
+   "term": "TIFF",
+   "status": "autorise"
+  },
+  {
+   "term": "MP4",
+   "status": "autorise"
+  },
+  {
+   "term": "WebM",
+   "status": "autorise"
+  },
+  {
+   "term": "cybermalveillance",
+   "status": "autorise"
+  },
+  {
+   "term": "mot-dièse",
+   "status": "autorise"
+  },
+  {
+   "term": "mots-dièses",
+   "status": "autorise"
+  }
+ ]
+}

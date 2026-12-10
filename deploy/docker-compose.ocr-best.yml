@@ -1,0 +1,11 @@
+# Modèle Tesseract « best » (facultatif) : lecture plus juste des mots (WER 0,023 contre 0,031 sur le
+# banc evaluation/results/ocr.json), environ 25 % plus lente. Voir docs/adr/0015-modeles-ocr.md.
+#   TESSDATA_DIR=/chemin/tessdata-best docker compose -f deploy/docker-compose.yml \
+#     -f deploy/docker-compose.ocr-best.yml --env-file deploy/.env up -d
+# TESSDATA_DIR contient fra.traineddata (tessdata_best), osd.traineddata et les dossiers configs/
+# et tessconfigs/ du paquet Debian (/usr/share/tesseract-ocr/5/tessdata/).
+services:
+  api:
+    environment:
+      TESSDATA_PREFIX: /tessdata
+    volumes: ["${TESSDATA_DIR:?Répertoire tessdata non défini}:/tessdata:ro"]

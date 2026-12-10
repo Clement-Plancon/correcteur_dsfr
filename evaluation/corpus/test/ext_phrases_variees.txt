@@ -1,0 +1,204 @@
+# Corpus de TEST (extension) — phrases et paragraphes de domaines variés ; figé avant toute mesure, ne jamais l'utiliser pour ajuster les règles.
+# Données synthétiques rédigées pour le projet — licence CC0-1.0.
+tv-001 | scientifique | accord-gn | Les valeurs [obtenu=>obtenues:grammaire] lors de la deuxième série d'essais sont cohérentes avec le modèle.
+tv-002 | journalisme | accord-sv,distant | Les résultats de l'enquête menée par l'institut [montre=>montrent:grammaire] une hausse du chômage chez les jeunes.
+tv-003 | education | accent | L'[eleve=>élève:orthographe] a présenté un exposé sur la Révolution française.
+tv-004 | journalisme | typo-brute | Le budget atteint [2500000=>2~500~000||2\u202f500\u202f000:typographie] euros, soit une hausse de 3[%=>~%||\u202f%:typographie].
+tv-005 | journalisme | correct,participe,piege | Les pluies qu'il a fallu pour remplir le barrage sont tombées en trois semaines.
+tv-006 | numerique | texte | La migration vers le nouvel hébergeur s'est [déroulé=>déroulée:grammaire] sans incident majeur. Les sauvegardes [on=>ont:orthographe] été vérifiées avant la bascule, et aucune donnée n'a été perdue. Seuls quelques [utilisateur=>utilisateurs:grammaire] ont signalé des lenteurs le premier jour.
+tv-007 | environnement | texte,piege | La France produit environ 70~% de son électricité à partir du nucléaire. Les énergies [renouvelable=>renouvelables:grammaire] progressent, mais leur part reste [inférieur=>inférieure:grammaire] à celle de nos voisins allemands.
+tv-008 | numerique | correct,jargon | Le démon systemd relance automatiquement le service nginx en cas de plantage.
+tv-009 | journalisme | homophone | Le ministre s'est exprimé [quand=>quant:orthographe] à la réforme des retraites.
+tv-010 | scientifique | homophone | L'échantillon a été conservé [a=>à:orthographe] −80~°C pendant six mois.
+tv-011 | technique | texte | Le béton doit sécher au moins 28 jours avant d'atteindre sa résistance nominale. Durant cette période, il [faux=>faut:orthographe] l'humidifier régulièrement pour éviter les [fissure=>fissures:grammaire].
+tv-012 | technique | correct,texte,jargon | Le transistor MOSFET fonctionne comme un interrupteur commandé en tension. Lorsque la tension grille-source dépasse le seuil, le canal devient conducteur.
+tv-013 | sport | accord-gn | L'équipe a remporté ses trois derniers matchs [disputé=>disputés:grammaire] à domicile.
+tv-014 | journalisme | frappe | Le [gouvernment=>gouvernement:orthographe] a présenté son projet de loi de finances.
+tv-015 | culture | homophone | Le roman [quelle=>qu'elle:orthographe] a publié en 2019 a été traduit en douze langues.
+tv-016 | numerique | homophone | L'application [à=>a:orthographe] été mise à jour vers la version 3.2 la semaine dernière.
+tv-017 | environnement | texte | Les océans absorbent environ un quart du CO₂ émis par les activités humaines. Cette absorption entraîne une acidification des eaux qui [menaces=>menace||menacent:grammaire] les récifs coralliens. Les coraux, déjà [fragilisé=>fragilisés:grammaire] par la hausse des températures, [blanchisse=>blanchissent:grammaire] à grande échelle.
+tv-018 | culture | texte | Sorti en 2001, Le Fabuleux Destin d'Amélie Poulain a attiré plus de huit millions de spectateurs en France. Le film [à=>a:orthographe] également connu un grand succès à l'étranger. La musique de Yann Tiersen, [composé=>composée:grammaire] au piano et à l'accordéon, a largement contribué à sa [popularitée=>popularité:orthographe].
+tv-019 | general | homophone | Ce logiciel [peu=>peut:orthographe] être installé sans droits d'administrateur.
+tv-020 | general | correct,piege | Quels qu'aient été ses torts, il mérite d'être entendu.
+tv-021 | environnement | correct,rare | Les châtaigniers et les hêtres sont des feuillus, contrairement aux épicéas.
+tv-022 | environnement | accent | La [biodiversite=>biodiversité:orthographe] des zones humides recule rapidement en Europe.
+tv-023 | sport | typo-brute | Il a couru le 100[ =>~||\u202f:typographie]m en 9,58[ =>~||\u202f:typographie]s.
+tv-024 | technique | frappe | Il faut configurer le pare-feu pour bloquer les [connexoins=>connexions:orthographe] entrantes non autorisées.
+tv-025 | sport | homophone | Les supporteurs étaient [près=>prêts:orthographe] à tout pour obtenir une place.
+tv-026 | culture | accord-gn | Les rideaux [rouge=>rouges:grammaire] du théâtre ont été restaurés.
+tv-027 | education | futur | Les élèves [finirons=>finiront:conjugaison] le chapitre la semaine prochaine.
+tv-028 | general | texte | Le déménagement est prévu samedi matin. Les cartons [doive=>doivent:grammaire] être prêts la veille, et chacun [devras=>devra:conjugaison] étiqueter les siens. N'oubliez pas de résilier l'abonnement [d'electricité=>d'électricité:orthographe].
+tv-029 | numerique | texte | L'[authentificaton=>authentification:orthographe] à deux facteurs réduit fortement le risque de piratage. Même si un mot de passe est dérobé, l'attaquant ne [peux=>peut:conjugaison] pas accéder au compte sans le second facteur. [Cest=>C'est:orthographe] pourquoi cette option est désormais activée par défaut.
+tv-030 | scientifique | accord-gn | Les [protéine=>protéines:grammaire] mal repliées s'accumulent et provoquent la mort des neurones.
+tv-031 | numerique | texte | Une campagne d'hameçonnage vise actuellement les clients de plusieurs banques. Les courriels frauduleux imitent ceux des établissements et [incite=>incitent:grammaire] les victimes à saisir leurs identifiants. Ces messages [contiennes=>contiennent:grammaire] souvent des fautes d'orthographe. [N'ouvrer=>N'ouvrez:conjugaison] jamais une pièce jointe dont vous ne connaissez pas l'origine.
+tv-032 | general | correct,participe,piege | Les enfants, je les ai entendus chanter dans la cour.
+tv-033 | technique | texte | Le véhicule est équipé d'une batterie de 60~kWh qui lui [confére=>confère:orthographe] une autonomie de 450~km. La recharge de 10 à 80~% prend environ trente minutes sur une borne rapide. Les [pneumatique=>pneumatiques:grammaire] ont été conçus pour réduire la résistance au roulement.
+tv-034 | numerique | correct,conditionnel | Si le cache était vidé, les temps de réponse augmenteraient sensiblement.
+tv-035 | sport | correct,texte,participe,piege | La nageuse s'est fixé des objectifs ambitieux pour la saison. Elle s'est entraînée six heures par jour et a amélioré ses chronos de plusieurs dixièmes.
+tv-036 | culture | texte | La cathédrale Notre-Dame de Paris a rouvert ses portes en décembre 2024, plus de cinq ans après l'incendie. Les artisans qui ont [participés=>participé:grammaire] au chantier ont été [salué=>salués:grammaire] pour leur savoir-faire.
+tv-037 | general | homophone | Il ne [sans=>s'en:orthographe] est pas rendu compte.
+tv-038 | sport | texte | Le navigateur a franchi la ligne d'arrivée aux Sables-d'Olonne après 74 jours de mer. Il a affronté des vents violents dans les mers du Sud, [ou=>où:orthographe] son bateau a [faillit=>failli:conjugaison] chavirer. Une foule nombreuse l'attendait [malgrè=>malgré:orthographe] la pluie.
+tv-039 | numerique | accord-gn,infinitif | Les [utilisateur=>utilisateurs:grammaire] doivent [changés=>changer:conjugaison] leur mot de passe tous les quatre-vingt-dix jours.
+tv-040 | general | participe,pronominal | Elle s'est [permise=>permis:grammaire] de modifier le document sans prévenir personne.
+tv-041 | scientifique | homophone | Le laboratoire [ou=>où:orthographe] travaillent les biologistes est équipé d'un microscope électronique.
+tv-042 | journalisme | texte | Le tribunal correctionnel de Lyon a rendu son jugement mardi. Les deux prévenus, [accusé=>accusés:grammaire] d'escroquerie en bande organisée, ont été condamnés à trois ans de prison. Leur avocat [à=>a:orthographe] annoncé qu'il ferait appel.
+tv-043 | numerique | accent | Le serveur de [developpement=>développement:orthographe] redémarre automatiquement chaque nuit après la sauvegarde.
+tv-044 | scientifique | texte | Le chlorure de sodium se dissout facilement dans l'eau. En revanche, sa solubilité [varis=>varie:conjugaison] peu avec la température, contrairement à celle du nitrate de potassium. [Ont=>On:orthographe] peut ainsi séparer les deux sels par refroidissement. Ces propriétés sont [exploités=>exploitées:grammaire] dans les procédés de cristallisation fractionnée.
+tv-045 | sport | participe | Les médailles qu'elle a [remporté=>remportées:grammaire] aux Jeux olympiques sont exposées à la mairie.
+tv-046 | sport | irregulier,futur | Nous [vainquerons=>vaincrons:conjugaison] si nous restons concentrés jusqu'au bout.
+tv-047 | culture | accord-sv,inversion | Que [pense=>pensent:grammaire] les critiques de cette adaptation cinématographique ?
+tv-048 | environnement | correct,texte,pronom-leur | Les zones humides, longtemps considérées comme insalubres, sont aujourd'hui reconnues pour leur rôle écologique. Elles filtrent l'eau, stockent le carbone et abritent une faune très diverse. Leur disparition, qui s'est accélérée au siècle dernier, inquiète les scientifiques.
+tv-049 | journalisme | texte | Le constructeur automobile a annoncé la suppression de 2~000 postes en Europe. Les syndicats, [réuni=>réunis:grammaire] en intersyndicale, [dénonce=>dénoncent:grammaire] une décision brutale. La direction assure que les départs se [ferons=>feront:conjugaison] sur la base du volontariat.
+tv-050 | sport | texte | Menée 6-3, 4-2, la joueuse française a renversé la situation pour s'imposer en trois sets. Elle s'est [qualifié=>qualifiée:grammaire] pour les quarts de finale, où elle [affronteras=>affrontera:conjugaison] la tête de série numéro 2.
+tv-051 | sport | texte | Le nageur toulousain a remporté quatre titres lors des championnats d'Europe. Il [c'est=>s'est:orthographe] imposé sur 200~m quatre nages avec près de deux secondes d'avance. Ses entraîneurs [estime=>estiment:grammaire] qu'il peut encore progresser.
+tv-052 | technique | correct,jargon | Le couple de serrage préconisé est de 25~N·m pour les vis M8.
+tv-053 | numerique | texte | Les tests unitaires doivent être exécutés avant chaque fusion dans la branche principale. Si l'un d'eux échoue, la [requète=>requête:orthographe] de fusion est automatiquement bloquée. Les développeurs [peuve=>peuvent:grammaire] relancer la chaîne d'intégration après avoir [corrigés=>corrigé:grammaire] le code.
+tv-054 | journalisme | correct,texte,participe | Les députés ont adopté le projet de loi en première lecture. Le texte, que plusieurs groupes avaient vivement critiqué, sera examiné par le Sénat le mois prochain.
+tv-055 | culture | typo-brute | Le concert commence à [20h=>20~h||20\u202fh:typographie], les portes ouvrent à [19h30=>19~h~30||19\u202fh\u202f30:typographie].
+tv-056 | numerique | typo-brute | La mise à jour est [terminée.Redémarrez=>terminée. Redémarrez:typographie] l’ordinateur[ ,=>,:typographie] puis reconnectez-vous.
+tv-057 | numerique | correct,texte,jargon | Le conteneur Docker embarque toutes les dépendances de l'application. Il peut être déployé sur n'importe quel hôte disposant d'un moteur compatible. Les images sont signées, puis stockées dans un registre privé.
+tv-058 | education | homophone | La géographie [et=>est:orthographe] enseignée dès l'école primaire.
+tv-059 | scientifique | infinitif | Il faut [laissé=>laisser:conjugaison] refroidir le mélange avant de le filtrer.
+tv-060 | journalisme | texte | Selon l'Insee, le taux d'inflation s'est établi à 2,1~% sur un an en octobre. Les prix de l'énergie ont légèrement [baissés=>baissé:grammaire]. La hausse des prix alimentaires, en revanche, se [poursuivent=>poursuit:grammaire]. Les économistes [s'attende=>s'attendent:grammaire] à une stabilisation au cours des prochains mois.
+tv-061 | education | typo-brute | Les élèves doivent apporter[ :=>~::typographie] une calculatrice, un compas et une règle.
+tv-062 | education | texte | Lors du conseil de classe, les professeurs ont souligné les progrès de [plusieures=>plusieurs:orthographe] élèves. [Neanmoins=>Néanmoins:orthographe], le travail personnel reste [insufisant=>insuffisant:orthographe] pour une partie de la classe.
+tv-063 | education | correct,piege | Ci-joint les copies corrigées. Vous trouverez également ci-jointes les grilles d'évaluation.
+tv-064 | technique | accent | La [deuxieme=>deuxième:orthographe] phase du chantier débutera en mars.
+tv-065 | sport | accord-gn | Les deux [joueuse=>joueuses:grammaire] ont été sélectionnées en équipe de France.
+tv-066 | technique | piege,tout | Les capteurs sont [touts=>tous:orthographe] reliés au même bus de terrain.
+tv-067 | environnement | accent | Les [éoliènnes=>éoliennes:orthographe] en mer produisent une électricité plus régulière.
+tv-068 | scientifique | conditionnel | Si nous chauffions la solution, le précipité se [dissoudra=>dissoudrait:conjugaison] rapidement.
+tv-069 | sport | texte | La skieuse norvégienne a remporté le slalom géant de Sölden avec 0,42~s d'avance. Partie avec le dossard numéro 7, elle a [réalisée=>réalisé:grammaire] la meilleure seconde manche. Les conditions de piste, [excellente=>excellentes:grammaire] le matin, se sont [dégradé=>dégradées:grammaire] l'après-midi.
+tv-070 | environnement | accord-gn | Les [panneau=>panneaux:grammaire] solaires installés sur le toit couvrent 30~% des besoins de l'école.
+tv-071 | education | passe-simple | Napoléon Bonaparte [pris=>prit:conjugaison] le pouvoir en 1799 lors du coup d'État du 18 Brumaire.
+tv-072 | scientifique | correct,piege | Les mitochondries possèdent leur propre ADN, transmis par la mère.
+tv-073 | numerique | correct,jargon | Les requêtes GraphQL sont plus souples que les points de terminaison REST traditionnels.
+tv-074 | scientifique | texte | Le phytoplancton produit une grande partie de l'oxygène atmosphérique. Ces micro-organismes vivent près de la surface, [la ou=>là où:orthographe] la lumière pénètre. Leur [dévelopement=>développement:orthographe] dépend aussi de la [disponibilitée=>disponibilité:orthographe] des nutriments.
+tv-075 | numerique | terminaison | Le navigateur [envoit=>envoie:conjugaison] une requête HTTP au serveur à chaque chargement de page.
+tv-076 | scientifique | texte | L'étude porte sur 1~200 patients suivis pendant cinq ans. Les chercheurs ont [observés=>observé:grammaire] une diminution significative du risque cardiovasculaire chez les participants les plus actifs. Toutefois, les auteurs [reconnaisse=>reconnaissent:grammaire] que l'échantillon n'est pas représentatif de la population générale. Une [analise=>analyse:orthographe] complémentaire est prévue.
+tv-077 | general | correct,participe,piege | Ils se sont succédé à la tribune pendant toute la matinée.
+tv-078 | education | correct,texte,pronom-leur | Les parents d'élèves ont été reçus par la principale. Elle leur a présenté les nouveaux horaires, qu'ils ont trouvés plutôt bien conçus.
+tv-079 | culture | correct,tout,piege | Elle était tout étonnée, puis toute honteuse d'avoir oublié son texte.
+tv-080 | education | texte | Ce matin, les élèves de CM2 ont visité le musée d'histoire naturelle. Ils [on=>ont:orthographe] observé des squelettes de dinosaures et des [fossils=>fossiles:orthographe] vieux de plusieurs millions d'années. De retour en classe, chacun a [écris=>écrit:conjugaison] un court récit de la sortie.
+tv-081 | numerique | frappe | Le [protocol=>protocole:orthographe] TCP garantit la livraison ordonnée des paquets.
+tv-082 | education | participe | Les inscriptions seront [clôturé=>clôturées:grammaire] le 15~juin.
+tv-083 | scientifique | frappe | Les chercheurs ont mesuré la [concentation=>concentration:orthographe] de dioxyde de carbone dans l'échantillon.
+tv-084 | environnement | texte | Le tri des biodéchets est obligatoire pour les ménages depuis janvier 2024. Pourtant, de nombreux habitants [ignore=>ignorent:grammaire] encore cette obligation. Les épluchures et les restes de repas représentent près d'un tiers du contenu de nos [poubeles=>poubelles:orthographe].
+tv-085 | journalisme | pronom-leur | Le gouvernement [leurs=>leur:grammaire] a promis une aide d'urgence.
+tv-086 | sport | correct,accord-gn | Les marathoniennes éthiopiennes ont pris les deux premières places, devant une Kényane.
+tv-087 | journalisme | correct,participe,piege | Ce sont des mesures que le gouvernement a dit vouloir prendre rapidement.
+tv-088 | education | correct,piege | Tout élève qui a terminé peut quitter la salle en silence.
+tv-089 | general | texte | La [bibliothéque=>bibliothèque:orthographe] municipale sera fermée durant tout le mois d'août pour travaux. Les livres empruntés peuvent être rendus dans la boîte de retour [situé=>située:grammaire] à droite de l'entrée. Nous nous excusons pour la [gène=>gêne:orthographe] occasionnée.
+tv-090 | culture | accord-sv,inversion | Dans cette salle [est=>sont:grammaire] exposées les œuvres de jeunesse de l'artiste.
+tv-091 | sport | texte | Samedi, le XV de France a battu l'Irlande 24 à 17 au Stade de France. Les avants français [on=>ont:orthographe] dominé les mêlées pendant toute la [premiére=>première:orthographe] mi-temps. Grâce à cette victoire, les Bleus [reste=>restent:grammaire] invaincus dans le Tournoi des Six Nations.
+tv-092 | environnement | homophone | Il faudra [ce=>se:orthographe] préparer à des étés plus chauds dans la région.
+tv-093 | numerique | texte | Pour se connecter au VPN, l'utilisateur doit installer le client fourni par la DSI. [Ensuitte=>Ensuite:orthographe], il saisit son identifiant et le code à six chiffres affiché par l'application d'authentification. Si la connexion [échou=>échoue:conjugaison], il [faux=>faut:orthographe] vérifier que l'horloge du téléphone est synchronisée.
+tv-094 | environnement | texte | Après deux hivers secs, le niveau des nappes phréatiques reste préoccupant. Les arrêtés de restriction d'eau [concerne=>concernent:grammaire] désormais 60 départements. L'arrosage des jardins et le lavage des voitures [son=>sont:orthographe] interdits entre 8~h et 20~h. Les agriculteurs [craingent=>craignent:conjugaison] pour leurs récoltes.
+tv-095 | journalisme | style | [Au jour d'aujourd'hui=>Aujourd'hui:style], aucune date n'a été fixée pour le scrutin.
+tv-096 | sport | consonne | Le cycliste a [abbandonné=>abandonné:orthographe] lors de la dixième étape.
+tv-097 | environnement | correct,participe,piege | Ces arbres, il les a vus pousser depuis son enfance.
+tv-098 | culture | texte | La bande dessinée franco-belge a connu son âge d'or dans les années 1950. Des auteurs comme Hergé ou Franquin ont [crée=>créé:conjugaison] des personnages devenus [célébres=>célèbres:orthographe] dans le monde entier. Leurs albums se vendent encore à des millions d'[exemplaire=>exemplaires:grammaire].
+tv-099 | culture | accent | Le [théatre=>théâtre:orthographe] municipal accueille une nouvelle mise en scène du Misanthrope.
+tv-100 | journalisme | pluriel | Les [principals=>principaux:orthographe] syndicats appellent à la grève jeudi.
+tv-101 | sport | correct,participe,piege | Les trois heures qu'a duré le match ont paru interminables aux supporteurs.
+tv-102 | scientifique | texte | L'acide chlorhydrique réagit avec le zinc en dégageant du dihydrogène. Cette réaction, [utilisé=>utilisée:grammaire] en travaux pratiques, permet d'illustrer l'oxydoréduction. Les élèves doivent porter des [lunette=>lunettes:grammaire] de protection.
+tv-103 | environnement | texte,piege | Les forêts françaises couvrent près d'un tiers du territoire métropolitain. Cependant, les scolytes, de petits insectes [ravageur=>ravageurs:grammaire], ont [décimés=>décimé:grammaire] des milliers d'hectares d'épicéas dans l'Est. Les forestiers [replante=>replantent:grammaire] des essences plus résistantes à la sécheresse.
+tv-104 | technique | futur | Les ouvriers [pourons=>pourront:conjugaison] reprendre le travail dès que la dalle sera sèche.
+tv-105 | numerique | style,futur | Les équipes vont [collaborer ensemble=>collaborer:style] et [partagerons=>partageront:conjugaison] leurs résultats chaque semaine.
+tv-106 | scientifique | texte | La vitesse de la lumière dans le vide est d'environ 300~000~km/s. Dans l'eau, elle est [réduit=>réduite:grammaire] d'environ un quart. C'est pourquoi une paille plongée dans un verre semble [brisé=>brisée:grammaire].
+tv-107 | journalisme | irregulier | Vous [disez=>dites:conjugaison] que la réforme est nécessaire, mais les chiffres prouvent le contraire.
+tv-108 | technique | texte | Le commutateur principal relie les trois étages du bâtiment. Chaque port [supportent=>supporte:grammaire] un débit de 10~Gbit/s. En cas de panne, un lien de secours prend automatiquement le relais, ce qui [évitte=>évite:orthographe] toute interruption de service.
+tv-109 | culture | correct,nom-propre | Les Rougon-Macquart forment un cycle de vingt romans écrits par Émile Zola entre 1871 et 1893.
+tv-110 | general | correct,pronom-leur,piege | Je leur ai donné les clés hier, et ils me les ont rendues ce matin.
+tv-111 | technique | accent,participe | Les [piéces=>pièces:orthographe] détachées seront [livré=>livrées:grammaire] avant la fin du mois.
+tv-112 | culture | texte | Le recueil Les Fleurs du mal, publié en 1857, valut à Baudelaire un procès retentissant. Six poèmes [fûrent=>furent:conjugaison] censurés et ne [réaparurent=>réapparurent:orthographe] dans le recueil qu'en 1949. Aujourd'hui, l'œuvre est [étudié=>étudiée:grammaire] dans tous les lycées.
+tv-113 | numerique | texte,piege | Les grands modèles de langage sont entraînés sur des corpus de plusieurs milliers de milliards de mots. Leurs réponses, bien que [fluide=>fluides:grammaire], peuvent contenir des erreurs factuelles. Il est donc recommandé que l'utilisateur vérifie les informations importantes. Les [chercheur=>chercheurs:grammaire] travaillent à réduire ces erreurs.
+tv-114 | journalisme | accent | Le [deputé=>député:orthographe] a déposé un amendement au projet de loi.
+tv-115 | education | participe | Les copies que le professeur a [corrigé=>corrigées:grammaire] seront rendues lundi.
+tv-116 | sport | texte | La prochaine édition du Tour de France partira de Barcelone. Les coureurs [parcoureront=>parcourront:conjugaison] près de 3~400~km en trois semaines. Les étapes de montagne, particulièrement [redouté=>redoutées:grammaire], se [concentre=>concentrent:grammaire] dans les Pyrénées et les Alpes.
+tv-117 | numerique | texte | L'entreprise a [décider=>décidé:conjugaison] de migrer ses applications vers un nuage souverain. Les données des clients [resterons=>resteront:conjugaison] hébergées en France, conformément aux exigences du RGPD.
+tv-118 | numerique | homophone | [Quelque soit=>Quelle que soit:orthographe] la configuration du réseau, le chiffrement reste activé par défaut.
+tv-119 | environnement | homophone | [Ses=>Ces:orthographe] dernières années, les épisodes de sécheresse se sont multipliés.
+tv-120 | technique | texte | Avant toute intervention sur l'armoire électrique, il faut [coupé=>couper:conjugaison] l'alimentation générale. Le technicien vérifie ensuite l'absence de tension à l'aide d'un [voltmétre=>voltmètre:orthographe]. Les outils [isolé=>isolés:grammaire] sont obligatoires.
+tv-121 | general | imperatif | [Vas=>Va:conjugaison] chercher les documents à l'accueil, s'il te plaît.
+tv-122 | technique | homophone | [Sa=>Ça||Cela:orthographe] dépend de la charge appliquée sur la poutre.
+tv-123 | general | terminaison | Je vous [envoi=>envoie:conjugaison] le compte rendu de la réunion en pièce jointe.
+tv-124 | numerique | typo-brute | Le fichier fait 250[ =>~||\u202f:typographie]Mo et doit être compressé avant l’envoi.
+tv-125 | culture | correct,texte,quelque | Le musée du Louvre a accueilli près de neuf millions de visiteurs l'an dernier. La Joconde demeure l'œuvre la plus photographiée, devant la Vénus de Milo. Quelque huit cents agents veillent chaque jour à la sécurité des collections.
+tv-126 | culture | texte | Victor Hugo commença Les Misérables en 1845, mais il n'acheva le roman qu'en 1862, pendant son exil à Guernesey. L'œuvre [connu=>connut:conjugaison] un succès immédiat. Les personnages de Jean Valjean et de Javert sont [devenu=>devenus:grammaire] des figures universelles.
+tv-127 | education | accord-gn | La directrice a félicité toutes les classes [participante=>participantes:grammaire].
+tv-128 | scientifique | accent | La [photosynthése=>photosynthèse:orthographe] convertit l'énergie lumineuse en énergie chimique.
+tv-129 | technique | texte | La réaction est conduite dans un réacteur en acier inoxydable à 180~°C. Le catalyseur, à base de nickel, est [régénérer=>régénéré:conjugaison] toutes les 500 heures. Les gaz [produit=>produits:grammaire] sont traités avant d'être rejetés dans l'atmosphère.
+tv-130 | general | style | Nous devons [solutionner=>résoudre:style] ce bogue avant la mise en production.
+tv-131 | scientifique | texte | Le coefficient de corrélation entre les deux variables est de 0,87. Cela ne [signifit=>signifie:conjugaison] pas pour autant qu'il existe un lien de causalité. D'autres facteurs, non [mesuré=>mesurés:grammaire] dans l'étude, pourraient expliquer cette relation.
+tv-132 | numerique | correct,jargon | Le paquet est encapsulé dans une trame Ethernet, puis transmis au routeur via l'interface eth0.
+tv-133 | culture | participe | Les sculptures que le musée a [acquis=>acquises:grammaire] l'an dernier sont exposées au deuxième étage.
+tv-134 | technique | accord-sv | Les mesures de la résistance [varie=>varient:grammaire] avec la température ambiante.
+tv-135 | general | correct,participe,piege | Les deux sœurs se sont téléphoné tous les soirs pendant les vacances.
+tv-136 | numerique | accent | Le [reseau=>réseau:orthographe] local est segmenté en plusieurs VLAN.
+tv-137 | journalisme | conditionnel | Selon nos informations, le ministre [démissionnerais=>démissionnerait:conjugaison] dans les prochains jours.
+tv-138 | journalisme | texte | Le conseil municipal s'est réuni lundi soir pour examiner le budget. Après trois heures de débats, les élus [on=>ont:orthographe] adopté le texte à une courte majorité. L'opposition a dénoncé des [coupe=>coupes:grammaire] budgétaires qui [touche=>touchent:grammaire] d'abord les associations culturelles.
+tv-139 | culture | texte | L'orchestre national a interprété la Neuvième Symphonie de Beethoven devant une salle comble. Le chœur, composé de quatre-vingts choristes, a [impressioné=>impressionné:orthographe] le public. Les applaudissements ont duré plus de dix [minute=>minutes:grammaire].
+tv-140 | journalisme | texte | Le sommet du G20 s'est ouvert lundi au Brésil. Les chefs d'État se sont [réuni=>réunis:grammaire] à Rio de Janeiro pour deux jours de discussions. Le climat et la [fiscalitée=>fiscalité:orthographe] des grandes fortunes [domine=>dominent:grammaire] l'ordre du jour.
+tv-141 | numerique | participe | La base de données que nous avons [migré=>migrée:grammaire] vers PostgreSQL fonctionne correctement.
+tv-142 | general | texte | Madame, je vous remercie pour votre courrier du 3~mars. Votre demande a bien été [enregistré=>enregistrée:grammaire] par nos services. Un conseiller vous [rapelera=>rappellera:conjugaison] dans les meilleurs délais. Nous vous prions d'agréer, Madame, l'expression de nos [salutation=>salutations:grammaire] distinguées.
+tv-143 | journalisme | texte | Météo-France a placé trois départements en vigilance rouge pour pluies-inondations. Des cumuls de 300~mm [son=>sont:orthographe] attendus en moins de 24 heures. Les habitants sont invités à ne pas [prendrent=>prendre:conjugaison] la route.
+tv-144 | general | texte | Pour renouveler votre passeport, vous devez prendre rendez-vous en mairie. Munissez-vous de votre ancien passeport, d'une photo d'identité [récentes=>récente:grammaire] et d'un justificatif de domicile. Le délai de délivrance est actuellement de six [semaine=>semaines:grammaire].
+tv-145 | environnement | consonne | Le [réchaufement=>réchauffement:orthographe] climatique modifie la répartition des espèces marines.
+tv-146 | general | correct,piege | Après qu'il est parti, la réunion a repris dans le calme.
+tv-147 | culture | correct,piege | Les robes vert pomme et les écharpes orange ont fait sensation lors du défilé.
+tv-148 | technique | participe,pronominal | Les deux ingénieurs se sont [rendu=>rendus:grammaire] sur le chantier dès l'aube.
+tv-149 | technique | texte | L'automate programmable pilote la chaîne de conditionnement. En cas d'arrêt d'urgence, [toutes=>tous:grammaire] les convoyeurs s'arrêtent et un message d'alarme s'affiche sur le [pupître=>pupitre:orthographe] de commande.
+tv-150 | journalisme | texte | L'[Assemblé=>Assemblée:orthographe] nationale a examiné hier soir la proposition de loi sur la fin de vie. Les débats, parfois tendus, se sont prolongés [jusqu'a=>jusqu'à:orthographe] deux heures du matin. [Parmis=>Parmi:orthographe] les amendements adoptés figure celui du groupe écologiste.
+tv-151 | environnement | texte | Le parc naturel régional abrite plus de 150 espèces d'oiseaux. Chaque printemps, des bénévoles [compte=>comptent:grammaire] les couples nicheurs le long des berges. Les données [recueilli=>recueillies:grammaire] servent ensuite à évaluer l'état des populations. Depuis 2015, le nombre de hérons cendrés a [diminuer=>diminué:conjugaison] de moitié.
+tv-152 | culture | frappe | Le [réalisatuer=>réalisateur:orthographe] coréen Bong Joon-ho a présidé le jury du festival.
+tv-153 | general | correct,quelque,piege | Les quelque deux cents participants ont reçu un badge à l'entrée.
+tv-154 | scientifique | typo-brute | La température corporelle du patient atteint 39,5[=>~||\u202f:typographie]°C depuis ce matin.
+tv-155 | technique | accord-gn | Les câbles [électrique=>électriques:grammaire] doivent être protégés par une gaine isolante.
+tv-156 | scientifique | accord-gn | Les cellules [souche=>souches:grammaire] sont capables de se différencier en plusieurs types cellulaires.
+tv-157 | culture | texte | Claude Monet peignit de nombreuses séries, dont les célèbres Nymphéas. Ces toiles, [exposé=>exposées:grammaire] au musée de l'Orangerie, attirent des visiteurs du monde entier. Le peintre [travaillai=>travaillait:conjugaison] souvent en plein air.
+tv-158 | sport | homophone | Les joueurs [ce=>se:orthographe] sont entraînés sous la pluie malgré le froid.
+tv-159 | technique | typo-brute | Attention[ !=> !||~!:typographie] La tension dépasse 400~V.
+tv-160 | culture | consonne | Le festival a [acceuilli=>accueilli:orthographe] plus de trente mille spectateurs cette année.
+tv-161 | sport | texte,piege | Les Bleues se sont qualifiées pour la Coupe du monde. Face à la Suède, elles ont fait preuve d'une grande [solidaritée=>solidarité:orthographe] en défense. La sélectionneuse s'est dite fière de ses [joueuse=>joueuses:grammaire].
+tv-162 | numerique | accord-gn | Les [mise=>mises:grammaire] à jour de sécurité sont déployées chaque mardi.
+tv-163 | scientifique | correct,texte,nom-latin | Les levures Saccharomyces cerevisiae fermentent les sucres en produisant de l'éthanol et du dioxyde de carbone. Ce processus, connu depuis l'Antiquité, est à la base de la panification et de la vinification.
+tv-164 | general | accord-sv | C'est moi qui [a=>ai:grammaire] rédigé la note de synthèse.
+tv-165 | environnement | accord-sv,subjonctif | Il faut que les collectivités [puisse=>puissent:grammaire] financer la rénovation thermique des bâtiments.
+tv-166 | education | texte | Parcoursup ouvre en janvier. Les lycéens peuvent formuler jusqu'à dix vœux. Il est préférable qu'ils se [renseigne=>renseignent:grammaire] sur chaque formation avant de valider leur [dossié=>dossier:orthographe].
+tv-167 | numerique | subjonctif | Il est indispensable que chaque utilisateur [choisit=>choisisse:conjugaison] un mot de passe robuste.
+tv-168 | general | homophone | Il [c'est=>s'est:orthographe] aperçu trop tard de son erreur.
+tv-169 | environnement | texte | Le plastique met plusieurs centaines d'années à se dégrader. Une fois dans l'océan, il se fragmente en microplastiques qui [son=>sont:orthographe] ingérés par les poissons. [Ont=>On:orthographe] en retrouve désormais jusque dans les [sédimants=>sédiments:orthographe] des grands fonds.
+tv-170 | technique | texte | Le [diagnostique=>diagnostic:orthographe] de la chaudière a révélé une fuite au niveau de l'échangeur. Le chauffagiste [à=>a:orthographe] recommandé de remplacer la pièce [plutot=>plutôt:orthographe] que de la réparer.
+tv-171 | education | correct,participe,piege | Nous nous sommes souvenus de cette leçon bien des années plus tard.
+tv-172 | journalisme | typo-brute | Le ministre a déclaré[:=>~::typographie] «~Nous tiendrons nos engagements.~»
+tv-173 | general | correct,participe,piege | Elle s'est laissé convaincre par les arguments de son collègue.
+tv-174 | numerique | texte | Le [logiciele=>logiciel:orthographe] de supervision collecte les métriques de chaque serveur toutes les trente secondes. Lorsqu'un seuil est dépassé, une alerte est envoyée [a=>à:orthographe] l'agent d'astreinte par SMS. [Malgrès=>Malgré:orthographe] ces outils, certaines pannes restent difficiles à diagnostiquer.
+tv-175 | scientifique | correct,jargon | La spectrométrie de masse a révélé la présence d'hydrocarbures aromatiques polycycliques dans les sédiments.
+tv-176 | culture | correct,nom-propre | Le chef d'orchestre Gustavo Dudamel a dirigé le Los Angeles Philharmonic pendant plus de quinze ans.
+tv-177 | culture | accent | Le [poete=>poète:orthographe] a lu ses textes devant un public attentif.
+tv-178 | journalisme | participe,pronominal | Les négociations se sont [poursuivi=>poursuivies:grammaire] tard dans la nuit au ministère.
+tv-179 | scientifique | texte | Les anticorps [produit=>produits:grammaire] après la vaccination protègent contre les formes graves de la maladie. Une dose de rappel est [conseillé=>conseillée:grammaire] aux personnes de plus de 65 ans. Les effets [indésirable=>indésirables:grammaire] restent rares et bénins.
+tv-180 | sport | accord-sv,inversion | Au terme de la course [arrive=>arrivent:grammaire] les deux favoris, épuisés.
+tv-181 | scientifique | texte | Dans cet échantillon, la moyenne est de 42,5 et l'écart type de 3,8. L'intervalle de confiance à 95~% [à=>a:orthographe] été calculé par la méthode du bootstrap. Les valeurs [aberrante=>aberrantes:grammaire] ont été [exclu=>exclues:grammaire] de l'analyse.
+tv-182 | numerique | texte | Le site doit respecter le référentiel RGAA. Chaque image porteuse d'information [doivent=>doit:grammaire] avoir une alternative textuelle. Les contrastes de couleur [son=>sont:orthographe] vérifiés à l'aide d'un outil automatique, puis [contrôlé=>contrôlés:grammaire] manuellement.
+tv-183 | education | homophone | Les enseignants [on=>ont:orthographe] reçu les nouveaux programmes de mathématiques.
+tv-184 | environnement | subjonctif | Bien que les émissions [ont=>aient:conjugaison] diminué, l'objectif reste hors d'atteinte.
+tv-185 | scientifique | frappe | Les [enzimes=>enzymes:orthographe] digestives accélèrent l'hydrolyse des protéines.
+tv-186 | scientifique | texte | L'ADN est constitué de deux brins enroulés en double hélice. Chaque brin est formé d'une [succesion=>succession:orthographe] de nucléotides. Les bases azotées [s'apparie=>s'apparient:grammaire] selon des règles précises : l'adénine avec la thymine, la guanine avec la cytosine.
+tv-187 | education | texte | Les étudiants de master doivent rendre leur mémoire avant le 30~juin. Ils [devrons=>devront:conjugaison] ensuite le soutenir devant un jury de trois enseignants. Les dates de soutenance seront [communiqué=>communiquées:grammaire] par courriel.
+tv-188 | journalisme | accord-sv,distant | Les conclusions du rapport rédigé par les inspecteurs de l'éducation [a=>ont:grammaire] été rendues publiques mardi.
+tv-189 | technique | accent | Le technicien a [remplaçé=>remplacé:orthographe] le condensateur défectueux de la carte mère.
+tv-190 | numerique | accord-sv | Chacun des développeurs [doivent=>doit:grammaire] relire le code d'un collègue avant la fusion.
+tv-191 | education | texte | Pour progresser dans une langue étrangère, il est conseillé de pratiquer un peu chaque jour plutôt que de [travaillé=>travailler:conjugaison] plusieurs heures d'affilée une fois par semaine. Les applications [mobile=>mobiles:grammaire] peuvent aider, mais rien ne remplace une conversation avec un locuteur natif.
+tv-192 | education | accord-gn | Les élèves doivent rendre les [exercice=>exercices:grammaire] de la page 42 avant la fin de la séance.
+tv-193 | general | typo-brute | Pourquoi le dossier n’a-t-il pas été transmis[?=> ?||~?:typographie]
+tv-194 | education | texte,pronom-leur | En classe de seconde, les élèves découvrent les fonctions affines. Le professeur leur [demmande=>demande:orthographe] de tracer plusieurs droites. Il est important qu'ils [comprenent=>comprennent:conjugaison] la notion de coefficient directeur avant de passer aux équations. Les exercices [proposé=>proposés:grammaire] en fin de chapitre permettent de vérifier les acquis.
+tv-195 | sport | consonne | Le [marathonnien=>marathonien:orthographe] kényan a battu le record de l'épreuve en 2~h~01.
+tv-196 | general | texte | Chère Claire, je te remercie pour ton invitation. Malheureusement, je ne [pourais=>pourrai||pourrais:conjugaison] pas venir samedi, car nous [seront=>serons:conjugaison] en Bretagne ce week-end-là. [J'espére=>J'espère:orthographe] que nous pourrons nous voir bientôt.
+tv-197 | environnement | accord-gn | Les émissions de gaz à effet de serre ont baissé de 4~% grâce aux [nouvelle=>nouvelles:grammaire] normes industrielles.
+tv-198 | general | irregulier | Je [résouds=>résous:conjugaison] toujours ce type de problème en commençant par les cas simples.
+tv-199 | scientifique | correct,statistique | Les résultats sont significatifs au seuil de 5~%, mais la taille de l'effet reste modeste.
+tv-200 | education | texte | La réforme du baccalauréat a profondément modifié l'organisation du lycée. Désormais, les élèves [choissisent=>choisissent:orthographe] trois spécialités en première. Beaucoup d'enseignants regrettent que les sciences économiques ne [soit=>soient:grammaire] pas davantage valorisées.
+tv-201 | general | frappe | Merci de nous [communiqer=>communiquer:orthographe] vos disponibilités pour la réunion.
+tv-202 | technique | terminaison | Lorsque la pression [atteind=>atteint:conjugaison] le seuil critique, la soupape s'ouvre.

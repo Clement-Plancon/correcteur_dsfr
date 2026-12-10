@@ -1,0 +1,246 @@
+{
+ "id": "juridique",
+ "label": "Terminologie juridique",
+ "description": "Locutions et termes juridiques usuels.",
+ "profiles": [
+  "administratif",
+  "academique",
+  "personnalise"
+ ],
+ "source": "Liste rédigée pour le projet (contributeurs du correcteur)",
+ "license": "EUPL-1.2",
+ "entries": [
+  {
+   "term": "nonobstant",
+   "status": "autorise"
+  },
+  {
+   "term": "susnommé",
+   "status": "autorise"
+  },
+  {
+   "term": "susnommée",
+   "status": "autorise"
+  },
+  {
+   "term": "a contrario",
+   "status": "autorise"
+  },
+  {
+   "term": "in fine",
+   "status": "autorise"
+  },
+  {
+   "term": "de facto",
+   "status": "autorise"
+  },
+  {
+   "term": "de jure",
+   "status": "autorise"
+  },
+  {
+   "term": "erga omnes",
+   "status": "autorise"
+  },
+  {
+   "term": "ultra petita",
+   "status": "autorise"
+  },
+  {
+   "term": "infra petita",
+   "status": "autorise"
+  },
+  {
+   "term": "sui generis",
+   "status": "autorise"
+  },
+  {
+   "term": "ab initio",
+   "status": "autorise"
+  },
+  {
+   "term": "ad hoc",
+   "status": "autorise"
+  },
+  {
+   "term": "ès qualités",
+   "status": "autorise"
+  },
+  {
+   "term": "cocontractant",
+   "status": "autorise"
+  },
+  {
+   "term": "cocontractants",
+   "status": "autorise"
+  },
+  {
+   "term": "attributaire",
+   "status": "autorise"
+  },
+  {
+   "term": "attributaires",
+   "status": "autorise"
+  },
+  {
+   "term": "concédant",
+   "status": "autorise"
+  },
+  {
+   "term": "délégataire",
+   "status": "autorise"
+  },
+  {
+   "term": "délégataires",
+   "status": "autorise"
+  },
+  {
+   "term": "CGCT",
+   "status": "autorise"
+  },
+  {
+   "term": "CJA",
+   "status": "autorise"
+  },
+  {
+   "term": "CRPA",
+   "status": "autorise"
+  },
+  {
+   "term": "CASF",
+   "status": "autorise"
+  },
+  {
+   "term": "CCH",
+   "status": "autorise"
+  },
+  {
+   "term": "CGPPP",
+   "status": "autorise"
+  },
+  {
+   "term": "CJF",
+   "status": "autorise"
+  },
+  {
+   "term": "CMF",
+   "status": "autorise"
+  },
+  {
+   "term": "CPI",
+   "status": "autorise"
+  },
+  {
+   "term": "CESEDA",
+   "status": "autorise"
+  },
+  {
+   "term": "QPC",
+   "status": "autorise"
+  },
+  {
+   "term": "CEDH",
+   "status": "autorise"
+  },
+  {
+   "term": "CJUE",
+   "status": "autorise"
+  },
+  {
+   "term": "TFUE",
+   "status": "autorise"
+  },
+  {
+   "term": "BOFiP",
+   "status": "autorise"
+  },
+  {
+   "term": "EUR-Lex",
+   "status": "autorise"
+  },
+  {
+   "term": "ratione materiae",
+   "status": "autorise"
+  },
+  {
+   "term": "ratione loci",
+   "status": "autorise"
+  },
+  {
+   "term": "ratione temporis",
+   "status": "autorise"
+  },
+  {
+   "term": "ratione personae",
+   "status": "autorise"
+  },
+  {
+   "term": "prima facie",
+   "status": "autorise"
+  },
+  {
+   "term": "lato sensu",
+   "status": "autorise"
+  },
+  {
+   "term": "in limine litis",
+   "status": "autorise"
+  },
+  {
+   "term": "res judicata",
+   "status": "autorise"
+  },
+  {
+   "term": "amicus curiae",
+   "status": "autorise"
+  },
+  {
+   "term": "ad litem",
+   "status": "autorise"
+  },
+  {
+   "term": "ad nutum",
+   "status": "autorise"
+  },
+  {
+   "term": "ex officio",
+   "status": "autorise"
+  },
+  {
+   "term": "ex aequo et bono",
+   "status": "autorise"
+  },
+  {
+   "term": "in solidum",
+   "status": "autorise"
+  },
+  {
+   "term": "per capita",
+   "status": "autorise"
+  },
+  {
+   "term": "contra legem",
+   "status": "autorise"
+  },
+  {
+   "term": "praeter legem",
+   "status": "autorise"
+  },
+  {
+   "term": "secundum legem",
+   "status": "autorise"
+  },
+  {
+   "term": "non bis in idem",
+   "status": "autorise"
+  },
+  {
+   "term": "intuitu personae",
+   "status": "autorise"
+  },
+  {
+   "term": "mutatis mutandis",
+   "status": "autorise"
+  }
+ ]
+}

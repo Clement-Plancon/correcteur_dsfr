@@ -1,0 +1,307 @@
+# Corpus de DÉVELOPPEMENT (extension) — orthographe, homophones, conjugaison
+# Données synthétiques rédigées pour le projet — licence CC0-1.0.
+de-001 | administratif | frappe | Le [language=>langage:orthographe] administratif doit rester accessible à tous les usagers.
+de-002 | general | frappe | Nous sommes face à un véritable [dilemne=>dilemme:orthographe] budgétaire.
+de-003 | education | frappe | Son [résonnement=>raisonnement:orthographe] mathématique est rigoureux et bien présenté.
+de-004 | courriel | frappe | Pourriez-vous m’[appeller=>appeler:orthographe] demain dans la matinée ?
+de-005 | technique | frappe | Chaque [occurence=>occurrence:orthographe] du mot recherché est surlignée dans l’éditeur.
+de-006 | administratif | frappe | La [comission=>commission:orthographe] d’attribution se réunira le 14~mars.
+de-007 | general | frappe | Ce problème est [récurent=>récurrent:orthographe] depuis plusieurs semaines.
+de-008 | technique | frappe | La [connection=>connexion:orthographe] au serveur a échoué à trois reprises.
+de-009 | courriel | frappe | Nous vous remercions de votre [ponctualitée=>ponctualité:orthographe] lors de la visite.
+de-010 | sante | frappe | Le patient présente une [hypertention=>hypertension:orthographe] artérielle modérée.
+de-011 | administratif | frappe | Le [parrainnage=>parrainage:orthographe] des nouveaux agents commencera en septembre.
+de-012 | general | frappe | Elle a traité cette affaire avec beaucoup de [discrètion=>discrétion:orthographe].
+de-013 | technique | frappe | Le [développemment=>développement:orthographe] de l’application a pris trois semaines de retard.
+de-014 | technique | frappe | Le fichier de [configuraton=>configuration:orthographe] se trouve dans le dossier principal.
+de-015 | courriel | frappe | Je reste à votre [disposiiton=>disposition:orthographe] pour tout complément d’information.
+de-016 | administratif | frappe | Les [resources=>ressources:orthographe] humaines sont insuffisantes cette année.
+de-017 | scientifique | frappe | L’[aggrégation=>agrégation:orthographe] des données facilite l’analyse statistique.
+de-018 | juridique | frappe | Le tribunal a rendu son [jugemment=>jugement:orthographe] mardi dernier.
+de-019 | general | frappe | Il est [néccessaire=>nécessaire:orthographe] de prévenir l’équipe avant toute modification.
+de-020 | general | frappe | Nous nous sommes [apperçus=>aperçus:orthographe] d’une erreur dans le tableau.
+de-021 | general | frappe | Le [traffic=>trafic:orthographe] routier est particulièrement dense ce matin.
+de-022 | technique | frappe | L’[addresse=>adresse:orthographe] électronique indiquée dans le formulaire est incorrecte.
+de-023 | juridique | frappe | Cette [exeption=>exception:orthographe] doit rester strictement limitée.
+de-024 | scientifique | frappe | L’[hypotèse=>hypothèse:orthographe] initiale n’a pas été confirmée par l’expérience.
+de-025 | education | frappe | Les élèves ont travaillé le [rytme=>rythme:orthographe] des vers classiques.
+de-026 | general | frappe | Il a été [acceuilli=>accueilli:orthographe] chaleureusement par toute l’équipe.
+de-027 | courriel | frappe | Merci pour votre [acceuil=>accueil:orthographe] lors de notre passage à Rennes.
+de-028 | administratif | frappe | Le [shéma=>schéma:orthographe] directeur sera présenté au prochain conseil.
+de-029 | technique | frappe | Le [logicel=>logiciel:orthographe] doit être mis à jour chaque mois.
+de-030 | general | frappe | Nous avons constaté un [dysfonctionement=>dysfonctionnement:orthographe] du chauffage dans l’aile nord.
+de-031 | administratif | frappe | La [persone=>personne:orthographe] chargée de votre dossier est absente aujourd’hui.
+de-032 | juridique | frappe | Ce document est strictement [confidenciel=>confidentiel:orthographe] et ne doit pas être diffusé.
+de-033 | general | frappe | Le projet a pris une [ampleure=>ampleur:orthographe] inattendue.
+de-034 | sante | frappe | Le médecin lui a prescrit un [antibiothique=>antibiotique:orthographe] pour dix jours.
+de-035 | general | frappe | Il faut [évitter=>éviter:orthographe] les déplacements inutiles pendant les travaux.
+de-036 | general | frappe | Le résultat est [maleureusement=>malheureusement:orthographe] décevant.
+de-037 | education | frappe | Il a fait une [erreure=>erreur:orthographe] de calcul dès la première ligne.
+de-038 | general | frappe | [Apparement=>Apparemment:orthographe], la réunion de demain est annulée.
+de-039 | general | frappe | Elle parle [courrament=>couramment:orthographe] trois langues étrangères.
+de-040 | general | frappe | C’est [évidement=>évidemment:orthographe] une très bonne nouvelle pour tout le service.
+de-041 | administratif | frappe | La [cotisaton=>cotisation:orthographe] annuelle doit être réglée avant février.
+de-042 | technique | frappe | Le [paramêtre=>paramètre:orthographe] de délai est exprimé en secondes.
+de-043 | general | frappe | Nous avons trouvé un [compromi=>compromis:orthographe] acceptable pour les deux parties.
+de-044 | sante | frappe | Le [diagnostique=>diagnostic:orthographe] a été confirmé par une seconde analyse.
+de-045 | general | frappe | Nous avons reçu un [courier=>courrier:orthographe] de la préfecture.
+de-046 | administratif | frappe,accent | La [reunion=>réunion:orthographe] commencera à dix heures [precises=>précises:orthographe].
+de-047 | general | accent | Le [batiment=>bâtiment:orthographe] principal sera rénové l’an prochain.
+de-048 | general | accent | Il faut [etre=>être:orthographe] patient avec les nouveaux outils.
+de-049 | education | accent | Le [diplome=>diplôme:orthographe] vous sera remis lors de la cérémonie de juin.
+de-050 | general | accent | Nous partirons en [fevrier=>février:orthographe] pour le congrès de Lille.
+de-051 | education | accent | Le petit [garcon=>garçon:orthographe] attend ses parents devant l’école.
+de-052 | courriel | accent | Nous avons bien [recu=>reçu:orthographe] votre courrier ce matin.
+de-053 | general | accent | Il est encore très [naif=>naïf:orthographe] pour son âge.
+de-054 | scientifique | accent | Le [mais=>maïs:orthographe] est cultivé dans toute la région depuis des siècles.
+de-055 | general | accent | C’est une [experience=>expérience:orthographe] particulièrement enrichissante.
+de-056 | general | accent | Nous irons au [theatre=>théâtre:orthographe] samedi soir avec des amis.
+de-057 | administratif | accent | Le [chomage=>chômage:orthographe] a légèrement baissé ce trimestre.
+de-058 | general | accent | Il travaille [deja=>déjà:orthographe] sur le prochain projet.
+de-059 | general | accent | La [premiére=>première:orthographe] étape consiste à recenser les besoins.
+de-060 | general | accent | Le village se situe au bord d’une petite [riviére=>rivière:orthographe].
+de-061 | education | accent | La [fète=>fête:orthographe] de l’école aura lieu le dernier samedi de juin.
+de-062 | juridique | accent | Le [procés=>procès:orthographe] s’ouvrira la semaine prochaine devant la cour d’assises.
+de-063 | administratif | accent | Nous devons [elaborer=>élaborer:orthographe] un plan d’action d’ici la fin du mois.
+de-064 | general | accent | La [qualite=>qualité:orthographe] du service s’est nettement améliorée.
+de-065 | general | accent | Mon grand-père est [agé=>âgé:orthographe] de quatre-vingt-dix ans.
+de-066 | technique | accent | Nous allons [creer=>créer:orthographe] un nouveau compte pour chaque stagiaire.
+de-067 | sante | accent | Elle a été transférée à l’[hopital=>hôpital:orthographe] de la ville voisine.
+de-068 | education | accent | Le professeur a [répèté=>répété:orthographe] la consigne deux fois.
+de-069 | general | accent | Nous fêterons [Noel=>Noël:orthographe] en famille cette année.
+de-070 | general | accent | Il faut [reflechir=>réfléchir:orthographe] avant de répondre.
+de-071 | technique | accent | Ce [probleme=>problème:orthographe] sera traité en priorité par l’équipe d’astreinte.
+de-072 | technique | accent | La [securite=>sécurité:orthographe] du réseau a été renforcée après l’incident.
+de-073 | education | accent | L’[eleve=>élève:orthographe] a rendu son devoir avec deux jours d’avance.
+de-074 | courriel | accent | Je vous souhaite une excellente [annee=>année:orthographe] et beaucoup de réussite.
+de-075 | sante | accent | Le [medecin=>médecin:orthographe] reçoit sans rendez-vous le mardi matin.
+de-076 | sante | accent | Le [depistage=>dépistage:orthographe] est gratuit à partir de cinquante ans.
+de-077 | general | accent | Il a [revélé=>révélé:orthographe] le secret à ses collègues.
+de-078 | scientifique | accent | Les [modéles=>modèles:orthographe] climatiques prévoient une hausse des températures.
+de-079 | general | accent | Le [pére=>père:orthographe] de Lucie travaille à la mairie.
+de-080 | general | accent | Elle a acheté une [fenètre=>fenêtre:orthographe] à double vitrage.
+de-081 | general | homophone | Le rapport [à=>a:orthographe] été remis au directeur hier soir.
+de-082 | general | homophone | Nous serons présents [a=>à:orthographe] la réunion de jeudi.
+de-083 | general | homophone | Elle [à=>a:orthographe] toujours su garder son calme en public.
+de-084 | administratif | homophone | Ce formulaire est [a=>à:orthographe] renvoyer avant la fin du mois.
+de-085 | general | homophone | Il y [à=>a:orthographe] trop de bruit dans ce bureau.
+de-086 | administratif | homophone | Le dossier [et=>est:orthographe] complet depuis hier.
+de-087 | general | homophone | Il [et=>est:orthographe] parti sans prévenir personne.
+de-088 | administratif | homophone | Nous avons reçu le devis [est=>et:orthographe] la facture correspondante.
+de-089 | general | homophone | Il fait froid [est=>et:orthographe] humide depuis lundi.
+de-090 | general | homophone | Voulez-vous du thé [où=>ou:orthographe] du café ?
+de-091 | general | homophone | C’est la ville [ou=>où:orthographe] je suis né.
+de-092 | general | homophone | Le jour [ou=>où:orthographe] il est arrivé, il pleuvait à verse.
+de-093 | administratif | homophone | Envoyez le document par courriel [où=>ou:orthographe] par courrier postal.
+de-094 | scientifique | homophone | Les premiers résultats [son=>sont:orthographe] encourageants.
+de-095 | general | homophone | Elle a oublié [sont=>son:orthographe] badge à l’accueil.
+de-096 | education | homophone | Elle a corrigé [ces=>ses:orthographe] propres erreurs avant de rendre la copie.
+de-097 | administratif | homophone | [Ses=>Ces:orthographe] documents-ci doivent être signés aujourd’hui.
+de-098 | general | homophone | [S’est=>C’est:orthographe] une excellente idée.
+de-099 | general | homophone | Il [c’est=>s’est:orthographe] blessé en descendant l’escalier.
+de-100 | education | homophone | Elle [ces=>s’est:orthographe] inscrite au concours de professeur des écoles.
+de-101 | administratif | homophone | [C’est=>Ces:orthographe] dossiers sont prioritaires.
+de-102 | general | homophone | Il [ce=>se:orthographe] lève tôt chaque matin.
+de-103 | general | homophone | [Se=>Ce:orthographe] projet nous tient vraiment à cœur.
+de-104 | general | homophone | Il ne sait pas encore [se=>ce:orthographe] qu’il veut faire.
+de-105 | general | homophone | Posez le colis [la=>là:orthographe], près de la porte.
+de-106 | general | homophone | Il [la=>l’a:orthographe] appelée hier soir pour la rassurer.
+de-107 | general | homophone | Cette question, il ne [la=>l’a:orthographe] jamais posée.
+de-108 | courriel | homophone | Je [leurs=>leur:orthographe] ai envoyé le compte rendu ce matin.
+de-109 | administratif | homophone | Les agents ont présenté [leur=>leurs:orthographe] revendications au directeur.
+de-110 | courriel | homophone | Nous [leurs=>leur:orthographe] avons répondu dans la journée.
+de-111 | general | homophone | [Qu’elle=>Quelle:orthographe] heure est-il ?
+de-112 | general | homophone | Je pense [quelle=>qu’elle:orthographe] viendra demain.
+de-113 | juridique | homophone | Il faut [quelle=>qu’elle:orthographe] signe le contrat avant vendredi.
+de-114 | general | homophone | [Quant=>Quand:orthographe] il arrivera, prévenez-moi.
+de-115 | administratif | homophone | [Quand=>Quant:orthographe] aux frais de déplacement, ils seront remboursés sur justificatif.
+de-116 | general | homophone | [Qu’en=>Quand:orthographe] partez-vous en vacances ?
+de-117 | general | homophone | [Quand=>Qu’en:orthographe] pensez-vous ?
+de-118 | general | homophone | Il [peu=>peut:orthographe] arriver en retard demain.
+de-119 | administratif | homophone | Il reste [peut=>peu:orthographe] de temps avant la clôture des inscriptions.
+de-120 | general | homophone | Il est parti [s’en=>sans:orthographe] dire au revoir.
+de-121 | general | homophone | Il [sans=>s’en:orthographe] est allé discrètement.
+de-122 | general | homophone | Ils [on=>ont:orthographe] terminé l’inventaire hier.
+de-123 | general | homophone | [Ont=>On:orthographe] se retrouve devant la mairie à midi.
+de-124 | general | homophone | Je prendrais [plus tôt=>plutôt:orthographe] le train que la voiture.
+de-125 | general | homophone | Elle est arrivée [plutôt=>plus tôt:orthographe] que prévu.
+de-126 | education | homophone | Il faudrait travailler [d’avantage=>davantage:orthographe] la méthodologie.
+de-127 | administratif | homophone | Cette réforme offre peu [davantages=>d’avantages:orthographe] aux usagers.
+de-128 | general | homophone | Il est temps [dans=>d’en:orthographe] parler avec la direction.
+de-129 | education | homophone | Le [cour=>cours:orthographe] de droit constitutionnel commence à neuf heures.
+de-130 | education | homophone | Les enfants jouent dans la [cours=>cour:orthographe] de récréation.
+de-131 | general | homophone | Nous avons [du=>dû:orthographe] annuler le déplacement à cause de la grève.
+de-132 | general | homophone | Je suis [sur=>sûr:orthographe] de mon choix.
+de-133 | general | homophone | Il a posé le dossier [sûr=>sur:orthographe] la table de réunion.
+de-134 | general | homophone | Le projet est en bonne [voix=>voie:orthographe].
+de-135 | general | homophone | Je suis [près=>prêt:orthographe] à vous aider si besoin.
+de-136 | general | homophone | La mairie se trouve [prêt=>près:orthographe] de la gare.
+de-137 | scientifique | homophone | Ce chiffre est [faut=>faux:orthographe], il faut refaire le calcul.
+de-138 | general | homophone | Il a cassé un [vert=>verre:orthographe] en débarrassant la table.
+de-139 | general | homophone | Il a [tord=>tort:orthographe] de s’inquiéter pour si peu.
+de-140 | juridique | homophone | Le [différent=>différend:orthographe] entre les deux voisins a été réglé à l’amiable.
+de-141 | general | homophone | Il est [sensé=>censé:orthographe] arriver à dix heures.
+de-142 | general | homophone | La [tache=>tâche:orthographe] qui m’a été confiée est complexe.
+de-143 | general | homophone | Il y a une [tâche=>tache:orthographe] d’encre sur la nappe.
+de-144 | general | homophone | [Peut être=>Peut-être:orthographe] viendra-t-il demain.
+de-145 | general | homophone | [Si=>S’y:orthographe] rendre en train est plus simple.
+de-146 | general | homophone | Il est [tant=>temps:orthographe] de partir.
+de-147 | general | homophone | [Temps=>Tant:orthographe] que la pluie tombera, la route restera fermée.
+de-148 | general | homophone | Il [mais=>met:orthographe] toujours trop de sucre dans son café.
+de-149 | general | homophone | [Sa=>Ça:orthographe] ne fait rien, nous recommencerons demain.
+de-150 | general | homophone | Il a laissé [ça=>sa:orthographe] veste au vestiaire.
+de-151 | general | homophone | Je ne [c’est=>sais:orthographe] pas où il est parti.
+de-152 | administratif | homophone | Le [conte=>compte:orthographe] bancaire a été clôturé hier.
+de-153 | general | homophone | Le [pris=>prix:orthographe] de l’abonnement augmentera en janvier.
+de-154 | sante | homophone | Le patient doit rester à [jeune=>jeun:orthographe] avant la prise de sang.
+de-155 | general | homophone | Ils sont partis [quant=>quand:orthographe] la nuit est tombée.
+de-156 | juridique | homophone | La [court=>cour:orthographe] d’appel a confirmé le jugement de première instance.
+de-157 | general | homophone | Il [sait=>s’est:orthographe] rendu compte de son erreur trop tard.
+de-158 | general | homophone | Le directeur [à=>a:orthographe] validé le budget [est=>et:orthographe] le calendrier.
+de-159 | general | homophone | Elle ne sait plus [ou=>où:orthographe] elle a mis son téléphone [est=>et:orthographe] ses clés.
+de-160 | courriel | homophone | Ils [son=>sont:orthographe] arrivés hier [est=>et:orthographe] repartiront lundi.
+de-161 | general | homophone | Chacun [peu=>peut:orthographe] donner son avis [s’en=>sans:orthographe] crainte.
+de-162 | administratif | homophone | Merci de préciser [qu’elle=>quelle:orthographe] option vous avez retenue.
+de-163 | education | homophone | Je n’ai [quand=>qu’en:orthographe] partie compris son explication.
+de-164 | general | homophone | Les deux entreprises [on=>ont:orthographe] fusionné l’an dernier.
+de-165 | education | homophone | Les élèves disent qu’[ont=>on:orthographe] leur a donné trop de devoirs.
+de-166 | general | infinitif | Nous allons [commencé=>commencer:conjugaison] la séance dans cinq minutes.
+de-167 | courriel | infinitif | Merci de bien vouloir [confirmé=>confirmer:conjugaison] votre présence.
+de-168 | administratif | infinitif | Pensez à [signez=>signer:conjugaison] le formulaire en bas de page.
+de-169 | administratif | participe | Les dossiers ont été [classer=>classés:conjugaison] par ordre alphabétique.
+de-170 | general | participe | Il a [oublier=>oublié:conjugaison] son parapluie dans le train.
+de-171 | general | participe | Vous avez [terminer=>terminé:conjugaison] avant tout le monde.
+de-172 | general | terminaison | Vous [pouvé=>pouvez:conjugaison] entrer dès maintenant.
+de-173 | administratif | terminaison | Vous [allé=>allez:conjugaison] recevoir une convocation par courrier.
+de-174 | general | imparfait | Quand j’étais enfant, je [jouer=>jouais:conjugaison] souvent dans ce parc.
+de-175 | general | participe | Je me suis [renseigner=>renseigné||renseignée:conjugaison] auprès de l’accueil.
+de-176 | general | infinitif | Elle est venue [cherché=>chercher:conjugaison] les clés de la salle.
+de-177 | general | infinitif | Sans [hésité=>hésiter:conjugaison], elle a accepté la proposition.
+de-178 | general | terminaison | Je [croit=>crois:conjugaison] que la réunion est maintenue.
+de-179 | general | terminaison | Tu [peut=>peux:conjugaison] passer quand tu veux.
+de-180 | general | terminaison | Il [conclue=>conclut:conjugaison] toujours ses discours par une citation.
+de-181 | courriel | terminaison | J’[envoit=>envoie:conjugaison] le rapport définitif ce soir.
+de-182 | general | irregulier | Il [peind=>peint:conjugaison] des paysages depuis vingt ans.
+de-183 | general | irregulier | Vous [peindez=>peignez:conjugaison] avec beaucoup de talent.
+de-184 | general | irregulier | Elle [cous=>coud:conjugaison] elle-même ses rideaux.
+de-185 | general | irregulier | Ils [coudent=>cousent:conjugaison] des costumes pour le spectacle de fin d’année.
+de-186 | general | irregulier | Elle [acquérit=>acquiert:conjugaison] de l’expérience chaque jour.
+de-187 | administratif | irregulier,participe | L’entreprise a [acquérie=>acquis:conjugaison] un nouveau bâtiment.
+de-188 | general | irregulier | Il [vaint=>vainc:conjugaison] toujours ses adversaires aux échecs.
+de-189 | general | irregulier,futur | Ils [vainquerons=>vaincront:conjugaison] leurs difficultés avec de la patience.
+de-190 | general | irregulier | Je m’[assoie=>assieds||assois:conjugaison] toujours près de la fenêtre.
+de-191 | general | irregulier,participe | Il s’est [assi=>assis:conjugaison] au premier rang.
+de-192 | general | irregulier | Elle s’[asseoit=>assied||assoit:conjugaison] sur le banc pour lire.
+de-193 | technique | irregulier,participe | Ils ont [résout=>résolu:conjugaison] le problème en une heure.
+de-194 | education | irregulier | Je [résouds=>résous:conjugaison] ce genre d’équation sans calculatrice.
+de-195 | technique | irregulier | Ils [résoudent=>résolvent:conjugaison] les incidents rapidement.
+de-196 | general | futur | Demain, je [serais=>serai:conjugaison] au bureau à huit heures.
+de-197 | general | conditionnel | Si j’avais le temps, je [lirai=>lirais:conjugaison] davantage.
+de-198 | courriel | conditionnel | Si vous étiez disponible, je [serai=>serais:conjugaison] ravi de vous rencontrer.
+de-199 | general | futur | Si tu viens, je te [montrerais=>montrerai:conjugaison] le nouveau bureau.
+de-200 | courriel | conditionnel | J’[aimerai=>aimerais:conjugaison] savoir si mon dossier est complet.
+de-201 | general | conditionnel | Si nous avions su, nous [aurons=>aurions:conjugaison] agi autrement.
+de-202 | general | futur,irregulier | Il [courera=>courra:conjugaison] le marathon de Paris en avril.
+de-203 | courriel | futur,irregulier | J’[envoyerai=>enverrai:conjugaison] le colis lundi.
+de-204 | general | futur,irregulier | Vous [voirez=>verrez:conjugaison] le résultat la semaine prochaine.
+de-205 | administratif | futur,irregulier | Il [acquérira=>acquerra:conjugaison] la nationalité française l’an prochain.
+de-206 | general | futur,irregulier | Nous [cueillirons=>cueillerons:conjugaison] les pommes en octobre.
+de-207 | administratif | futur | Les usagers [pouront=>pourront:conjugaison] consulter leur dossier en ligne.
+de-208 | juridique | futur | Elle [jetera=>jettera:conjugaison] un œil au contrat avant la signature.
+de-209 | general | futur | Il [renouvelera=>renouvellera||renouvèlera:conjugaison] son abonnement en mars.
+de-210 | administratif | futur | Nous [employerons=>emploierons:conjugaison] deux saisonniers cet été.
+de-211 | general | conditionnel | Si vous le souhaitez, nous [pourions=>pourrions:conjugaison] décaler la réunion.
+de-212 | general | imparfait | Ils [faisait=>faisaient:conjugaison] du vélo tous les dimanches.
+de-213 | general | imparfait | Je [savait=>savais:conjugaison] que vous viendriez.
+de-214 | general | imparfait | Tu [avait=>avais:conjugaison] raison depuis le début.
+de-215 | general | imparfait | Nous [allion=>allions:conjugaison] souvent à la mer pendant les vacances.
+de-216 | general | passe-simple | Le vieux roi [mouru=>mourut:conjugaison] au printemps suivant.
+de-217 | general | passe-simple | Ils [venirent=>vinrent:conjugaison] nous voir à la tombée de la nuit.
+de-218 | general | passe-simple | Elle [prena=>prit:conjugaison] son manteau et sortit sans un mot.
+de-219 | general | passe-simple | Les soldats [marchairent=>marchèrent:conjugaison] pendant des heures.
+de-220 | general | passe-simple | Il [vena=>vint:conjugaison] à notre rencontre.
+de-221 | general | passe-simple | Ils [répondèrent=>répondirent:conjugaison] sans hésiter.
+de-222 | general | passe-simple | Il [s’asseya=>s’assit:conjugaison] près du feu.
+de-223 | general | passe-simple | Je [voulut=>voulus:conjugaison] partir avant l’orage.
+de-224 | general | passe-simple | Il [conduisa=>conduisit:conjugaison] la voiture jusqu’au village.
+de-225 | general | subjonctif | Bien qu’il [fait=>fasse:conjugaison] beau, nous resterons à l’intérieur.
+de-226 | administratif | subjonctif | Il faut que nous [prenons=>prenions:conjugaison] une décision rapidement.
+de-227 | administratif | subjonctif | Avant que vous [partez=>partiez:conjugaison], signez le registre.
+de-228 | general | subjonctif | Il faut que tu [sais=>saches:conjugaison] la vérité.
+de-229 | general | subjonctif | Je doute qu’il [peut=>puisse:conjugaison] terminer à temps.
+de-230 | technique | subjonctif | Bien que nous [avons=>ayons:conjugaison] tout vérifié, une erreur subsiste.
+de-231 | sante | subjonctif | Il faudrait que vous [voyez=>voyiez:conjugaison] un médecin rapidement.
+de-232 | education | subjonctif | Pour que tout le monde [comprend=>comprenne:conjugaison], parlez lentement.
+de-233 | general | subjonctif | Il faut qu’il [va=>aille:conjugaison] chercher les enfants à l’école.
+de-234 | courriel | subjonctif | Je souhaite que vous [obtenez=>obteniez:conjugaison] satisfaction.
+de-235 | general | subjonctif | Quoiqu’il [est=>soit:conjugaison] malade, il continue de travailler.
+de-236 | general | subjonctif | Il faut que nous [croyons=>croyions:conjugaison] en ce projet.
+de-237 | general | subjonctif | Bien qu’elle [a=>ait:conjugaison] raison, personne ne l’écoute.
+de-238 | general | imperatif | [Mange-en=>Manges-en:conjugaison] un peu, c’est délicieux.
+de-239 | general | imperatif | [Penses=>Pense:conjugaison] à fermer la fenêtre en partant.
+de-240 | general | imperatif | [Va-y=>Vas-y:conjugaison] tout de suite.
+de-241 | courriel | imperatif | [Envoies-moi=>Envoie-moi:conjugaison] le fichier dès que possible.
+de-242 | general | imperatif | [Soit=>Sois:conjugaison] prudent sur la route.
+de-243 | general | imperatif | [Aies=>Aie:conjugaison] confiance en toi.
+de-244 | general | imperatif | [Offres=>Offre:conjugaison] un café à nos invités.
+de-245 | general | imperatif | [Ouvres=>Ouvre:conjugaison] la porte, s’il te plaît.
+de-246 | general | imperatif | [Achète-en=>Achètes-en:conjugaison] deux kilos au marché.
+de-247 | general | terminaison | Ils [prenent=>prennent:conjugaison] le bus chaque matin.
+de-248 | education | terminaison | Nous [mangons=>mangeons:conjugaison] à la cantine le mardi.
+de-249 | administratif | terminaison | Nous [commencons=>commençons:conjugaison] la formation lundi prochain.
+de-250 | general | terminaison | Il [appel=>appelle:conjugaison] le service client tous les jours.
+de-251 | general | terminaison | Elle [jète=>jette:conjugaison] les vieux papiers dans le bac de recyclage.
+de-252 | general | terminaison | Ils [voyent=>voient:conjugaison] le problème différemment.
+de-253 | general | terminaison | Je [veu=>veux:conjugaison] bien vous aider.
+de-254 | general | terminaison | Il [vat=>va:conjugaison] au travail à pied.
+de-255 | general | irregulier | Un cri [romp=>rompt:conjugaison] le silence de la nuit.
+de-256 | general | irregulier | Il [interromp=>interrompt:conjugaison] souvent ses collègues.
+de-257 | general | irregulier | Je [vainc=>vaincs:conjugaison] ma peur peu à peu.
+de-258 | general | irregulier | Il [convaint=>convainc:conjugaison] toujours son auditoire.
+de-259 | scientifique | irregulier | Le sel se [dissoud=>dissout:conjugaison] dans l’eau.
+de-260 | administratif | infinitif | Vous pouvez [téléchargé=>télécharger:conjugaison] le formulaire sur le site.
+de-261 | courriel | futur | Vous [trouverai=>trouverez:conjugaison] ci-joint le compte rendu.
+de-262 | technique | participe | Les données ont été [effacer=>effacées:conjugaison] par erreur.
+de-263 | courriel | infinitif | Il ne faut pas [hésitez=>hésiter:conjugaison] à nous contacter.
+de-264 | courriel | imperatif | N’[hésiter=>hésitez:conjugaison] pas à nous solliciter.
+de-265 | technique | conditionnel | Le technicien [devrais=>devrait||devra:conjugaison] passer demain.
+de-266 | general | conditionnel | Il [faudrais=>faudrait||faudra:conjugaison] prévenir les familles.
+de-267 | administratif | futur | Les participants [devrons=>devront:conjugaison] présenter une pièce d’identité.
+de-268 | technique | futur | Nous [devront=>devrons:conjugaison] reporter la livraison.
+de-269 | courriel | futur | Tu [serra=>seras||serais:conjugaison] informé par courriel.
+de-270 | general | correct,piege | Manges-en encore un peu si tu as faim.
+de-271 | general | correct,piege | Vas-y, nous t’attendons devant la gare.
+de-272 | general | correct,piege,passe-simple | Le chevalier vainquit son adversaire au terme d’un long combat.
+de-273 | general | correct,piege | Elle s’assoit toujours au premier rang, tandis que son frère s’assied au fond.
+de-274 | general | correct,piege | Nous cousions nos costumes nous-mêmes quand nous étions étudiants.
+de-275 | general | correct,piege,subjonctif | Il faut que nous étudiions ce dossier avant que vous ne partiez.
+de-276 | technique | correct,piege | Ils résolvent les incidents grâce à une procédure éprouvée.
+de-277 | administratif | correct,piege | L’entreprise a acquis deux brevets et en acquerra bientôt un troisième.
+de-278 | scientifique | correct,piege | Le comprimé se dissout rapidement dans un verre d’eau.
+de-279 | administratif | correct,piege | Les dépenses que nous avons engagées ont été remboursées.
+de-280 | technique | correct,acronymes | Le serveur HTTP renvoie un code 404 lorsque la ressource demandée n’existe pas.
+de-281 | general | correct,piege | Quant à moi, je pense qu’elle a raison.
+de-282 | general | correct,piege | Où que vous alliez, vous trouverez un bureau de poste.
+de-283 | general | correct,piege | Les fils de la couturière ont acheté des fils de soie.
+de-284 | general | correct,piege | Nous excellons dans ce domaine, mais nos concurrents excellent aussi.
+de-285 | sante | correct | Le patient a été hospitalisé le 2~avril pour une pneumopathie et a quitté l’hôpital dix jours plus tard.
+de-286 | juridique | correct | Le défendeur n’a pas comparu à l’audience du 15~janvier~2026.
+de-287 | scientifique | correct | La solution a été chauffée à 70~°C pendant 15~minutes, puis refroidie à température ambiante.
+de-288 | general | correct,piege,passe-simple | Il eut beau insister, personne ne céda.
+de-289 | general | correct,piege | Il serait temps qu’on s’en aille.
+de-290 | general | correct,piege | Ces livres, je les ai lus en une semaine.
+de-291 | general | correct,piege | Quoi qu’il arrive, nous resterons solidaires.
+de-292 | education | correct | Les élèves de terminale passeront l’épreuve de philosophie le 15~juin.
+de-293 | technique | correct,acronymes | Le module d’authentification s’appuie sur OpenID Connect et sur un annuaire LDAP.
+de-294 | general | correct,piege | C’est plutôt rare qu’il arrive plus tôt que prévu.
+de-295 | general | correct,piege | Il a dû partir, mais la somme due a été réglée.
+de-296 | general | correct,piege | Ses collègues se sont aperçus de l’erreur.
+de-297 | general | correct,piege | La tâche est longue, mais il s’en acquitte sans se plaindre.
+de-298 | administratif | correct | Le dossier complet doit être déposé à la mairie de Saint-Étienne avant le 31~décembre.
+de-299 | general | correct,piege | Les voisins, eux, n’en ont rien su.
+de-300 | general | correct,piege | Peut-être aurions-nous dû les prévenir plus tôt.
+de-301 | general | correct,piege | Je ne sais pas qui a appelé ; renseigne-toi.
+de-302 | general | correct,piege,conditionnel | Si nous l’avions su, nous serions partis la veille.
+de-303 | courriel | correct | Bonjour, je vous confirme ma présence à la réunion de jeudi prochain. Cordialement.
+de-304 | general | correct,piege | Elles se sont téléphoné hier soir et se sont donné rendez-vous.
+de-305 | courriel | correct,piege | Je vous serai reconnaissant de bien vouloir me transmettre ces éléments.

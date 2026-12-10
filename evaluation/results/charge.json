@@ -1,0 +1,244 @@
+{
+ "date": "2026-12-05",
+ "machine": {
+  "processeur": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "coeurs": 4,
+  "memoire_gio": 15.7,
+  "noyau": "6.18.44-fc-v1252"
+ },
+ "moteurs": {
+  "languagetool": true,
+  "grammalecte": true
+ },
+ "scenario": {
+  "texte": "paragraphes de ~600 caractères (corpus de développement), réflexion 2–6 s",
+  "paragraphes_distincts": 13
+ },
+ "paliers": [
+  {
+   "utilisateurs": 5,
+   "duree_s": 65.8,
+   "requetes": 75,
+   "debit_req_s": 1.14,
+   "statuts": {
+    "200": 75
+   },
+   "taux_erreur": 0.0,
+   "latence_s": {
+    "p50": 0.119,
+    "p95": 0.214,
+    "p99": 0.236,
+    "max": 0.241
+   },
+   "conteneurs": {
+    "web": {
+     "cpu_max_pct": 0.2,
+     "mem_max_mib": 6,
+     "cpu_moyen_pct": 0.1
+    },
+    "api": {
+     "cpu_max_pct": 3.17,
+     "mem_max_mib": 49,
+     "cpu_moyen_pct": 1.2
+    },
+    "convertisseur": {
+     "cpu_max_pct": 2.39,
+     "mem_max_mib": 23,
+     "cpu_moyen_pct": 0.1
+    },
+    "grammalecte": {
+     "cpu_max_pct": 34.57,
+     "mem_max_mib": 308,
+     "cpu_moyen_pct": 10.1
+    },
+    "languagetool": {
+     "cpu_max_pct": 54.37,
+     "mem_max_mib": 492,
+     "cpu_moyen_pct": 18.0
+    }
+   }
+  },
+  {
+   "utilisateurs": 10,
+   "duree_s": 65.7,
+   "requetes": 153,
+   "debit_req_s": 2.33,
+   "statuts": {
+    "200": 153
+   },
+   "taux_erreur": 0.0,
+   "latence_s": {
+    "p50": 0.115,
+    "p95": 0.202,
+    "p99": 0.229,
+    "max": 0.914
+   },
+   "conteneurs": {
+    "web": {
+     "cpu_max_pct": 2.41,
+     "mem_max_mib": 6,
+     "cpu_moyen_pct": 0.2
+    },
+    "api": {
+     "cpu_max_pct": 10.95,
+     "mem_max_mib": 49,
+     "cpu_moyen_pct": 2.8
+    },
+    "convertisseur": {
+     "cpu_max_pct": 0.02,
+     "mem_max_mib": 20,
+     "cpu_moyen_pct": 0.0
+    },
+    "grammalecte": {
+     "cpu_max_pct": 40.31,
+     "mem_max_mib": 308,
+     "cpu_moyen_pct": 18.6
+    },
+    "languagetool": {
+     "cpu_max_pct": 55.14,
+     "mem_max_mib": 514,
+     "cpu_moyen_pct": 29.2
+    }
+   }
+  },
+  {
+   "utilisateurs": 20,
+   "duree_s": 65.8,
+   "requetes": 300,
+   "debit_req_s": 4.56,
+   "statuts": {
+    "200": 300
+   },
+   "taux_erreur": 0.0,
+   "latence_s": {
+    "p50": 0.121,
+    "p95": 0.24,
+    "p99": 0.27,
+    "max": 0.301
+   },
+   "conteneurs": {
+    "web": {
+     "cpu_max_pct": 2.49,
+     "mem_max_mib": 6,
+     "cpu_moyen_pct": 0.3
+    },
+    "api": {
+     "cpu_max_pct": 6.4,
+     "mem_max_mib": 49,
+     "cpu_moyen_pct": 3.6
+    },
+    "convertisseur": {
+     "cpu_max_pct": 5.93,
+     "mem_max_mib": 20,
+     "cpu_moyen_pct": 0.3
+    },
+    "grammalecte": {
+     "cpu_max_pct": 65.33,
+     "mem_max_mib": 308,
+     "cpu_moyen_pct": 36.0
+    },
+    "languagetool": {
+     "cpu_max_pct": 98.78,
+     "mem_max_mib": 530,
+     "cpu_moyen_pct": 54.4
+    }
+   }
+  },
+  {
+   "utilisateurs": 40,
+   "duree_s": 65.6,
+   "requetes": 586,
+   "debit_req_s": 8.94,
+   "statuts": {
+    "200": 586
+   },
+   "taux_erreur": 0.0,
+   "latence_s": {
+    "p50": 0.157,
+    "p95": 0.335,
+    "p99": 0.474,
+    "max": 0.558
+   },
+   "conteneurs": {
+    "web": {
+     "cpu_max_pct": 2.8,
+     "mem_max_mib": 6,
+     "cpu_moyen_pct": 0.5
+    },
+    "api": {
+     "cpu_max_pct": 11.98,
+     "mem_max_mib": 52,
+     "cpu_moyen_pct": 6.3
+    },
+    "convertisseur": {
+     "cpu_max_pct": 6.28,
+     "mem_max_mib": 20,
+     "cpu_moyen_pct": 0.3
+    },
+    "grammalecte": {
+     "cpu_max_pct": 114.99,
+     "mem_max_mib": 316,
+     "cpu_moyen_pct": 74.5
+    },
+    "languagetool": {
+     "cpu_max_pct": 165.55,
+     "mem_max_mib": 529,
+     "cpu_moyen_pct": 105.7
+    }
+   }
+  },
+  {
+   "utilisateurs": 80,
+   "duree_s": 65.8,
+   "requetes": 1075,
+   "debit_req_s": 16.33,
+   "statuts": {
+    "200": 1075
+   },
+   "taux_erreur": 0.0,
+   "latence_s": {
+    "p50": 0.44,
+    "p95": 1.233,
+    "p99": 2.029,
+    "max": 3.245
+   },
+   "conteneurs": {
+    "web": {
+     "cpu_max_pct": 1.25,
+     "mem_max_mib": 7,
+     "cpu_moyen_pct": 0.7
+    },
+    "api": {
+     "cpu_max_pct": 15.64,
+     "mem_max_mib": 59,
+     "cpu_moyen_pct": 11.6
+    },
+    "convertisseur": {
+     "cpu_max_pct": 7.25,
+     "mem_max_mib": 20,
+     "cpu_moyen_pct": 0.4
+    },
+    "grammalecte": {
+     "cpu_max_pct": 153.05,
+     "mem_max_mib": 324,
+     "cpu_moyen_pct": 120.4
+    },
+    "languagetool": {
+     "cpu_max_pct": 203.78,
+     "mem_max_mib": 549,
+     "cpu_moyen_pct": 179.5
+    }
+   }
+  }
+ ],
+ "documents": {
+  "documents": 10,
+  "caracteres_par_document": 19358,
+  "statuts": {
+   "pret": 10
+  },
+  "premier_pret_s": 4.2,
+  "dernier_pret_s": 18.6,
+  "non_termines": 0
+ }
+}

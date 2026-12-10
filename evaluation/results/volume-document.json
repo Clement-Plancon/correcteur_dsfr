@@ -1,0 +1,18 @@
+{
+ "date": "2026-12-08",
+ "caracteres": 480132,
+ "paragraphes": 6059,
+ "octets": 217210,
+ "statut": "pret",
+ "analyse_s": 104.4,
+ "segments": 6061,
+ "decisions": 6965,
+ "export_s": 0.6,
+ "appliquees": 6790,
+ "ecartees": 175,
+ "motifs_ecart": {
+  "chevauchement": 175
+ },
+ "paragraphes_exportes": 6059,
+ "conditions": "API lancée hors conteneur (python -m correcteur.main, réglages par défaut, MAX_CONCURRENT_JOBS=2), moteurs LanguageTool 6.6 (image d'origine) et Grammalecte 2.3.0 en conteneurs sans limite de ressources, machine 4 vCPU Xeon 2,3 GHz, 16 Go ; un seul document, aucune autre charge"
+}

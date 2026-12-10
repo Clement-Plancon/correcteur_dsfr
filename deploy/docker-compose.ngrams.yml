@@ -1,0 +1,7 @@
+# Données n-grammes françaises de LanguageTool (facultatives, ~5 Go décompressées) :
+#   NGRAMS_DIR=/chemin/vers/ngrams docker compose -f deploy/docker-compose.yml \
+#     -f deploy/docker-compose.ngrams.yml --env-file deploy/.env up -d
+# NGRAMS_DIR contient le répertoire « fr » (1grams, 2grams, 3grams). Voir docs/adr/0006.
+services:
+  languagetool:
+    volumes: ["${NGRAMS_DIR:?Répertoire des n-grammes non défini}:/ngrams:ro"]

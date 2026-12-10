@@ -1,0 +1,112 @@
+{
+ "split": "dev",
+ "seuils_choisis_sur_A": {
+  "ajout": 8.0,
+  "filtre": 2.5
+ },
+ "A": {
+  "moteurs": {
+   "precision": 0.8968,
+   "recall": 0.903,
+   "f05": 0.898,
+   "tp": 391,
+   "fp": 45,
+   "fn": 42,
+   "top1_accuracy": 0.8414,
+   "correct_items_with_fp": 5
+  },
+  "reclassement": {
+   "precision": 0.8968,
+   "recall": 0.903,
+   "f05": 0.898,
+   "tp": 391,
+   "fp": 45,
+   "fn": 42,
+   "top1_accuracy": 0.8517,
+   "correct_items_with_fp": 5
+  },
+  "filtre": {
+   "precision": 0.9091,
+   "recall": 0.8545,
+   "f05": 0.8976,
+   "tp": 370,
+   "fp": 37,
+   "fn": 63,
+   "top1_accuracy": 0.8459,
+   "correct_items_with_fp": 3
+  },
+  "ajout": {
+   "precision": 0.796,
+   "recall": 0.9099,
+   "f05": 0.8164,
+   "tp": 394,
+   "fp": 101,
+   "fn": 39,
+   "top1_accuracy": 0.8401,
+   "correct_items_with_fp": 16
+  },
+  "ajout+filtre+reclassement": {
+   "precision": 0.8009,
+   "recall": 0.8637,
+   "f05": 0.8127,
+   "tp": 374,
+   "fp": 93,
+   "fn": 59,
+   "top1_accuracy": 0.8529,
+   "correct_items_with_fp": 15
+  }
+ },
+ "B": {
+  "moteurs": {
+   "precision": 0.9234,
+   "recall": 0.8674,
+   "f05": 0.9117,
+   "tp": 386,
+   "fp": 32,
+   "fn": 59,
+   "top1_accuracy": 0.7927,
+   "correct_items_with_fp": 5
+  },
+  "reclassement": {
+   "precision": 0.9234,
+   "recall": 0.8674,
+   "f05": 0.9117,
+   "tp": 386,
+   "fp": 32,
+   "fn": 59,
+   "top1_accuracy": 0.7953,
+   "correct_items_with_fp": 5
+  },
+  "filtre": {
+   "precision": 0.9486,
+   "recall": 0.8292,
+   "f05": 0.922,
+   "tp": 369,
+   "fp": 20,
+   "fn": 76,
+   "top1_accuracy": 0.7886,
+   "correct_items_with_fp": 3
+  },
+  "ajout": {
+   "precision": 0.814,
+   "recall": 0.8854,
+   "f05": 0.8274,
+   "tp": 394,
+   "fp": 90,
+   "fn": 51,
+   "top1_accuracy": 0.7944,
+   "correct_items_with_fp": 15
+  },
+  "ajout+filtre+reclassement": {
+   "precision": 0.8301,
+   "recall": 0.8562,
+   "f05": 0.8352,
+   "tp": 381,
+   "fp": 78,
+   "fn": 64,
+   "top1_accuracy": 0.79,
+   "correct_items_with_fp": 15
+  }
+ },
+ "note": "Première version (2026-12-07) : ajout à partir de toutes les variantes, flexions du lexique comprises ; écartée (faux positifs dus au biais de longueur de la pseudo-vraisemblance). Version retenue : mlm-dev.json."
+}

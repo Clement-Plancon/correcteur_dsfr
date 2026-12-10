@@ -1,0 +1,3073 @@
+{
+ "split": "test",
+ "sous_corpus": "tout",
+ "profile": "standard",
+ "date": "2026-12-07",
+ "machine": {
+  "cpu": 4,
+  "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39",
+  "python": "3.13.18"
+ },
+ "regles_complementaires": true,
+ "configs": {
+  "optimisee": {
+   "items": 725,
+   "words": 17031,
+   "gold_objective": 1100,
+   "tp": 924,
+   "fp": 144,
+   "fn": 176,
+   "precision": 0.8652,
+   "recall": 0.84,
+   "f1": 0.8524,
+   "f05": 0.86,
+   "fp_per_1000_words": 8.46,
+   "correct_items": 97,
+   "correct_items_with_fp": 11,
+   "miss_rate": 0.16,
+   "correction_accuracy": 0.9459,
+   "top1_accuracy": 0.8193,
+   "per_category": {
+    "typographie": {
+     "gold": 54,
+     "detected": 46,
+     "top1": 38
+    },
+    "orthographe": {
+     "gold": 505,
+     "detected": 464,
+     "top1": 362
+    },
+    "grammaire": {
+     "gold": 406,
+     "detected": 301,
+     "top1": 272
+    },
+    "conjugaison": {
+     "gold": 135,
+     "detected": 113,
+     "top1": 85
+    }
+   },
+   "precision_par_accord": {
+    "divergent": {
+     "justes": 41,
+     "faux": 6,
+     "precision": 0.8723
+    },
+    "unanime": {
+     "justes": 695,
+     "faux": 41,
+     "precision": 0.9443
+    },
+    "unique": {
+     "justes": 208,
+     "faux": 97,
+     "precision": 0.682
+    }
+   },
+   "style": {
+    "gold": 9,
+    "detected": 7,
+    "suggestions": 246
+   },
+   "fp_rules": {
+    "grammalecte:graphspell": 49,
+    "languagetool:FR_SPELLING_RULE": 42,
+    "grammalecte:unit_nbsp_avant_unités1": 11,
+    "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": 5,
+    "languagetool:ETRE_VPPA_OU_ADJ": 4,
+    "grammalecte:g2__maj_code__b1_a1_1": 4,
+    "languagetool:NORD_SUD": 3,
+    "grammalecte:g2__conj_on__b1_a1_1": 3,
+    "grammalecte:gv1__ppas_être_accord_sing__b1_a1_1": 3,
+    "languagetool:QUE_AVOIR": 3,
+    "languagetool:A_INFINITIF": 3,
+    "languagetool:D_N": 3,
+    "languagetool:VIRG_NON_TROUVEE": 3,
+    "grammalecte:gv1__ppas_3sg_mas_verbe_état__b4_a1_1": 2,
+    "grammalecte:g3__gn_la_1m__b2_a2_1": 2,
+    "grammalecte:g2__conf_à_a_infinitif__b1_a1_1": 2,
+    "languagetool:TIRET": 2,
+    "languagetool:HEURES": 2,
+    "languagetool:GOLF_GOLFE": 2,
+    "grammalecte:g2__maj_gentilés__b3_a1_1": 2,
+    "languagetool:PAS_DE_TRAIT_UNION": 2,
+    "languagetool:D_N_QUE_R_AVOIR_PPA": 1,
+    "languagetool:MOIS": 1,
+    "grammalecte:g2__maj_mois__b3_a1_1": 1,
+    "languagetool:ACCORD_R_PERS_VERBE": 1,
+    "grammalecte:g2__conf_déterminant_fem_sing_verbe__b4_a4_1": 1,
+    "grammalecte:gv1__conf_verbes_det_verbe_nom__b6_a1_1": 1,
+    "languagetool:AGREEMENT_POSTPONED_ADJ": 1,
+    "grammalecte:g3__gn_l_2m__b1_a2_1": 1,
+    "grammalecte:g2__conf_son_sont__b4_a1_1": 1,
+    "grammalecte:g3__gn_les_2m__b1_a3_1": 1,
+    "grammalecte:g3__gn_det_nom_de_det_nom_adj_mas_sing__b1_a1_1": 1,
+    "languagetool:PRONSUJ_NONVERBE": 1,
+    "languagetool:ACCORD_V_QUESTION2": 1,
+    "grammalecte:g3__gn_det_nom_de_det_nom_adj_fem_sing__b7_a1_1": 1,
+    "languagetool:SE_CE": 1,
+    "grammalecte:g3__conf_ce_se_nom__b1_a1_1": 1,
+    "languagetool:ETAT": 1,
+    "grammalecte:g2__maj_État__b5_a1_1": 1,
+    "grammalecte:g2__conf_différent_différend__b2_a1_1": 1,
+    "languagetool:AUX_ETRE_VCONJ": 1,
+    "languagetool:CHINA": 1,
+    "languagetool:V_QUI_EST": 1,
+    "languagetool:APOS_M": 1,
+    "grammalecte:g2__tu_substantifs__b21_a1_1": 1,
+    "grammalecte:typo_point_collé_à_mot_suivant": 1,
+    "languagetool:AUX_AVOIR_VCONJ": 1,
+    "grammalecte:gv1__ppas_pronom_avoir__b3_a1_1": 1,
+    "languagetool:A_ACCENT_A": 1,
+    "grammalecte:g3__gn_les_1m__b2_a1_1": 1,
+    "grammalecte:typo_points_suspension1": 1,
+    "languagetool:SONT_SON": 1,
+    "grammalecte:g3__gn_pfx_en_2m__b1_a1_1": 1,
+    "grammalecte:g3__gn_start_3m_et__b1_a2_1": 1,
+    "languagetool:CONVAINCANT_CONVAINQUANT": 1,
+    "languagetool:QUI_VCONJ": 1,
+    "grammalecte:gv2__conj_ce_celui_celle__b6_a1_1": 1,
+    "grammalecte:g2__conf_non_verbe_après_préverbes__b5_a3_1": 1,
+    "grammalecte:num_grand_nombre_soudé": 1,
+    "grammalecte:g3__gn_des_2m__b1_a2_1": 1
+   },
+   "rule_precision": {
+    "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1": {
+     "tp": 0,
+     "fp": 5
+    },
+    "grammalecte:gv1__ppas_3sg_mas_verbe_état__b4_a1_1": {
+     "tp": 0,
+     "fp": 2
+    },
+    "languagetool:D_N_QUE_R_AVOIR_PPA": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:FR_SPELLING_RULE": {
+     "tp": 354,
+     "fp": 42
+    },
+    "grammalecte:graphspell": {
+     "tp": 379,
+     "fp": 49
+    },
+    "grammalecte:unit_nbsp_avant_unités1": {
+     "tp": 15,
+     "fp": 11
+    },
+    "languagetool:NORD_SUD": {
+     "tp": 0,
+     "fp": 3
+    },
+    "languagetool:ETRE_VPPA_OU_ADJ": {
+     "tp": 40,
+     "fp": 4
+    },
+    "languagetool:MOIS": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g2__maj_mois__b3_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:ACCORD_R_PERS_VERBE": {
+     "tp": 31,
+     "fp": 1
+    },
+    "grammalecte:g2__conj_on__b1_a1_1": {
+     "tp": 0,
+     "fp": 3
+    },
+    "grammalecte:g3__gn_la_1m__b2_a2_1": {
+     "tp": 1,
+     "fp": 2
+    },
+    "grammalecte:gv1__ppas_être_accord_sing__b1_a1_1": {
+     "tp": 1,
+     "fp": 3
+    },
+    "languagetool:QUE_AVOIR": {
+     "tp": 14,
+     "fp": 3
+    },
+    "languagetool:A_INFINITIF": {
+     "tp": 19,
+     "fp": 3
+    },
+    "grammalecte:g2__conf_à_a_infinitif__b1_a1_1": {
+     "tp": 1,
+     "fp": 2
+    },
+    "grammalecte:g2__conf_déterminant_fem_sing_verbe__b4_a4_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:TIRET": {
+     "tp": 0,
+     "fp": 2
+    },
+    "grammalecte:gv1__conf_verbes_det_verbe_nom__b6_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:D_N": {
+     "tp": 61,
+     "fp": 3
+    },
+    "languagetool:AGREEMENT_POSTPONED_ADJ": {
+     "tp": 50,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_l_2m__b1_a2_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g2__maj_code__b1_a1_1": {
+     "tp": 0,
+     "fp": 4
+    },
+    "grammalecte:g2__conf_son_sont__b4_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_les_2m__b1_a3_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_det_nom_de_det_nom_adj_mas_sing__b1_a1_1": {
+     "tp": 1,
+     "fp": 1
+    },
+    "languagetool:PRONSUJ_NONVERBE": {
+     "tp": 6,
+     "fp": 1
+    },
+    "languagetool:ACCORD_V_QUESTION2": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_det_nom_de_det_nom_adj_fem_sing__b7_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:SE_CE": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__conf_ce_se_nom__b1_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:VIRG_NON_TROUVEE": {
+     "tp": 0,
+     "fp": 3
+    },
+    "languagetool:ETAT": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g2__maj_État__b5_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g2__conf_différent_différend__b2_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:AUX_ETRE_VCONJ": {
+     "tp": 9,
+     "fp": 1
+    },
+    "languagetool:CHINA": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:V_QUI_EST": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:APOS_M": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g2__tu_substantifs__b21_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:HEURES": {
+     "tp": 3,
+     "fp": 2
+    },
+    "grammalecte:typo_point_collé_à_mot_suivant": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:AUX_AVOIR_VCONJ": {
+     "tp": 4,
+     "fp": 1
+    },
+    "grammalecte:gv1__ppas_pronom_avoir__b3_a1_1": {
+     "tp": 4,
+     "fp": 1
+    },
+    "languagetool:GOLF_GOLFE": {
+     "tp": 0,
+     "fp": 2
+    },
+    "languagetool:A_ACCENT_A": {
+     "tp": 3,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_les_1m__b2_a1_1": {
+     "tp": 5,
+     "fp": 1
+    },
+    "grammalecte:typo_points_suspension1": {
+     "tp": 1,
+     "fp": 1
+    },
+    "grammalecte:g2__maj_gentilés__b3_a1_1": {
+     "tp": 0,
+     "fp": 2
+    },
+    "languagetool:SONT_SON": {
+     "tp": 2,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_pfx_en_2m__b1_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:PAS_DE_TRAIT_UNION": {
+     "tp": 1,
+     "fp": 2
+    },
+    "grammalecte:g3__gn_start_3m_et__b1_a2_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:CONVAINCANT_CONVAINQUANT": {
+     "tp": 0,
+     "fp": 1
+    },
+    "languagetool:QUI_VCONJ": {
+     "tp": 4,
+     "fp": 1
+    },
+    "grammalecte:gv2__conj_ce_celui_celle__b6_a1_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g2__conf_non_verbe_après_préverbes__b5_a3_1": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:num_grand_nombre_soudé": {
+     "tp": 0,
+     "fp": 1
+    },
+    "grammalecte:g3__gn_des_2m__b1_a2_1": {
+     "tp": 0,
+     "fp": 1
+    }
+   },
+   "false_negatives": [
+    {
+     "id": "tc-017",
+     "original": "renvoyé",
+     "attendu": "renvoyer",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tc-018",
+     "original": "distribuer",
+     "attendu": "distribué",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tv-007",
+     "original": "inférieur",
+     "attendu": "inférieure",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-011",
+     "original": "fissure",
+     "attendu": "fissures",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-018",
+     "original": "composé",
+     "attendu": "composée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-023",
+     "original": " ",
+     "attendu": " ",
+     "categorie": "typographie"
+    },
+    {
+     "id": "tv-038",
+     "original": "ou",
+     "attendu": "où",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tv-041",
+     "original": "ou",
+     "attendu": "où",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tv-050",
+     "original": "qualifié",
+     "attendu": "qualifiée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-058",
+     "original": "et",
+     "attendu": "est",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tv-060",
+     "original": "poursuivent",
+     "attendu": "poursuit",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-066",
+     "original": "touts",
+     "attendu": "tous",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tv-069",
+     "original": "excellente",
+     "attendu": "excellentes",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-069",
+     "original": "dégradé",
+     "attendu": "dégradées",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-071",
+     "original": "pris",
+     "attendu": "prit",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tv-089",
+     "original": "situé",
+     "attendu": "située",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-090",
+     "original": "est",
+     "attendu": "sont",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-098",
+     "original": "crée",
+     "attendu": "créé",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tv-106",
+     "original": "brisé",
+     "attendu": "brisée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-112",
+     "original": "étudié",
+     "attendu": "étudiée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-113",
+     "original": "fluide",
+     "attendu": "fluides",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-116",
+     "original": "redouté",
+     "attendu": "redoutées",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-117",
+     "original": "décider",
+     "attendu": "décidé",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tv-119",
+     "original": "Ses",
+     "attendu": "Ces",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tv-126",
+     "original": "connu",
+     "attendu": "connut",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tv-131",
+     "original": "mesuré",
+     "attendu": "mesurés",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-138",
+     "original": "touche",
+     "attendu": "touchent",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-140",
+     "original": "domine",
+     "attendu": "dominent",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-151",
+     "original": "diminuer",
+     "attendu": "diminué",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tv-156",
+     "original": "souche",
+     "attendu": "souches",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-180",
+     "original": "arrive",
+     "attendu": "arrivent",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-182",
+     "original": "contrôlé",
+     "attendu": "contrôlés",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-188",
+     "original": "a",
+     "attendu": "ont",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tv-190",
+     "original": "doivent",
+     "attendu": "doit",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-001",
+     "original": "reçu",
+     "attendu": "reçue",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-004",
+     "original": "motivé",
+     "attendu": "motivée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-007",
+     "original": "déplacer",
+     "attendu": "déplacé",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tp-008",
+     "original": "maintenu",
+     "attendu": "maintenue",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-011",
+     "original": "avancé",
+     "attendu": "avancée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-012",
+     "original": "est",
+     "attendu": "soit",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tp-012",
+     "original": "traités",
+     "attendu": "traitées",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-013",
+     "original": "c’est",
+     "attendu": "s’est",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tp-013",
+     "original": "excédant",
+     "attendu": "excédent",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tp-014",
+     "original": "durerons",
+     "attendu": "dureront",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-015",
+     "original": "limitée",
+     "attendu": "limité",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-018",
+     "original": "conclut",
+     "attendu": "conclu",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tp-018",
+     "original": "consécutif",
+     "attendu": "consécutifs",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-019",
+     "original": "chiffre",
+     "attendu": "chiffres",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-021",
+     "original": "financier",
+     "attendu": "financiers",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-022",
+     "original": "rendu",
+     "attendu": "rendus",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-023",
+     "original": "et",
+     "attendu": "est",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tp-027",
+     "original": "facturer",
+     "attendu": "facturé",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tp-028",
+     "original": "écoulé",
+     "attendu": "écoulée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-028",
+     "original": "transmit",
+     "attendu": "transmis",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tp-029",
+     "original": "affecter",
+     "attendu": "affecté",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tp-030",
+     "original": "isolée",
+     "attendu": "isolées",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-031",
+     "original": "transmit",
+     "attendu": "transmis",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tp-032",
+     "original": "affiché",
+     "attendu": "affichés",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-032",
+     "original": "présentent",
+     "attendu": "présente",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-033",
+     "original": "publié",
+     "attendu": "publiés",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-035",
+     "original": "jointe",
+     "attendu": "jointes",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-035",
+     "original": "mentionnée",
+     "attendu": "mentionnées",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-036",
+     "original": "c’est",
+     "attendu": "s’est",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tp-036",
+     "original": "demandés",
+     "attendu": "demandé",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-037",
+     "original": "conjugué",
+     "attendu": "conjuguée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-038",
+     "original": "fournirent",
+     "attendu": "fournir",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tp-038",
+     "original": "tolérer",
+     "attendu": "tolérée",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tp-040",
+     "original": "conseillé",
+     "attendu": "conseiller",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tp-041",
+     "original": "examiné",
+     "attendu": "examinée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-042",
+     "original": "condamnent",
+     "attendu": "condamne",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-044",
+     "original": "inchangée",
+     "attendu": "inchangé",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-045",
+     "original": "perçue",
+     "attendu": "perçues",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-048",
+     "original": "remis",
+     "attendu": "remise",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-050",
+     "original": "peuvent",
+     "attendu": "peut",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-050",
+     "original": "notifiés",
+     "attendu": "notifié",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-051",
+     "original": "livré",
+     "attendu": "livrée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-051",
+     "original": "livré",
+     "attendu": "livrée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-052",
+     "original": "remercié",
+     "attendu": "remerciée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-052",
+     "original": "consacré",
+     "attendu": "consacrées",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-053",
+     "original": "à",
+     "attendu": "a",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tp-053",
+     "original": "jugé",
+     "attendu": "jugée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-060",
+     "original": "doive",
+     "attendu": "doivent",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-061",
+     "original": "ferons",
+     "attendu": "feront",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tp-063",
+     "original": "et",
+     "attendu": "est",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tp-065",
+     "original": "choisit",
+     "attendu": "choisi",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tp-068",
+     "original": "d’avantage",
+     "attendu": "davantage",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tp-068",
+     "original": "Ses",
+     "attendu": "Ces",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tp-069",
+     "original": "créer",
+     "attendu": "créé",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tp-070",
+     "original": "s’en",
+     "attendu": "sans",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tp-071",
+     "original": "ce",
+     "attendu": "se",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tp-076",
+     "original": "“c’est",
+     "attendu": "« c’est",
+     "categorie": "typographie"
+    },
+    {
+     "id": "tp-076",
+     "original": "tous”",
+     "attendu": "tous »",
+     "categorie": "typographie"
+    },
+    {
+     "id": "tp-111",
+     "original": "où",
+     "attendu": "ou",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tp-112",
+     "original": "et",
+     "attendu": "est",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tp-114",
+     "original": "à",
+     "attendu": "a",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0017",
+     "original": "exilé",
+     "attendu": "exilée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0020",
+     "original": "elle",
+     "attendu": "elles",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0029",
+     "original": "élevée",
+     "attendu": "élevé",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0041",
+     "original": "illustrent",
+     "attendu": "illustre",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0041",
+     "original": "verte",
+     "attendu": "vert",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0046",
+     "original": "sortit",
+     "attendu": "sortie",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0047",
+     "original": "correction",
+     "attendu": "corrections",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0057",
+     "original": "India",
+     "attendu": "Inde",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0058",
+     "original": "unes",
+     "attendu": "une",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0061",
+     "original": "visuel",
+     "attendu": "visuelle",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0062",
+     "original": "ans",
+     "attendu": "dans",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0063",
+     "original": "loin",
+     "attendu": "lion",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0069",
+     "original": "physiques",
+     "attendu": "physique",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0089",
+     "original": "jouait",
+     "attendu": "joué",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tw-0090",
+     "original": "de",
+     "attendu": "des",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0103",
+     "original": "d’autre",
+     "attendu": "d’autres",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0109",
+     "original": "allemands",
+     "attendu": "Allemands",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0119",
+     "original": "indifférences",
+     "attendu": "indifférence",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0124",
+     "original": "élancé",
+     "attendu": "élancée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0127",
+     "original": "avait",
+     "attendu": "n’avait",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0128",
+     "original": "repartir",
+     "attendu": "répartir",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0135",
+     "original": "créé",
+     "attendu": "crée",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tw-0135",
+     "original": "aboli",
+     "attendu": "abolit",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tw-0138",
+     "original": "baptisé",
+     "attendu": "baptisée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0138",
+     "original": "sinistrés",
+     "attendu": "sinistrées",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0150",
+     "original": "détectée",
+     "attendu": "détectés",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0152",
+     "original": "satyriques",
+     "attendu": "satiriques",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0164",
+     "original": "localisées",
+     "attendu": "localisés",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0167",
+     "original": "dérivée",
+     "attendu": "dérivé",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0171",
+     "original": "connu",
+     "attendu": "connue",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0175",
+     "original": "bataillons",
+     "attendu": "bataillon",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0176",
+     "original": "commencés",
+     "attendu": "commencé",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0178",
+     "original": "affaiblit",
+     "attendu": "affaiblie",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0190",
+     "original": "ou",
+     "attendu": "où",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0190",
+     "original": "exact",
+     "attendu": "exacte",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0200",
+     "original": "est",
+     "attendu": "sont",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0202",
+     "original": "parfait",
+     "attendu": "parfaits",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0205",
+     "original": "coup",
+     "attendu": "coût",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0208",
+     "original": "décédée",
+     "attendu": "décédé",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0215",
+     "original": "graphique",
+     "attendu": "graphiques",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0220",
+     "original": " ",
+     "attendu": " ",
+     "categorie": "typographie"
+    },
+    {
+     "id": "tw-0220",
+     "original": "cultivé",
+     "attendu": "cultivée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0227",
+     "original": "rebaptisé",
+     "attendu": "rebaptisée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0228",
+     "original": "a",
+     "attendu": "à",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0232",
+     "original": "mené",
+     "attendu": "menée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0238",
+     "original": "resserre",
+     "attendu": "resserrent",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0238",
+     "original": "diminue",
+     "attendu": "diminuent",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0243",
+     "original": "Ossètie",
+     "attendu": "Ossétie",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0244",
+     "original": "envoyée",
+     "attendu": "envoyer",
+     "categorie": "conjugaison"
+    },
+    {
+     "id": "tw-0251",
+     "original": "certains",
+     "attendu": "certaine",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0255",
+     "original": "constante",
+     "attendu": "constantes",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0258",
+     "original": "6000",
+     "attendu": "6 000",
+     "categorie": "typographie"
+    },
+    {
+     "id": "tw-0261",
+     "original": "distingue",
+     "attendu": "distinguent",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0268",
+     "original": "près",
+     "attendu": "prêt",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0273",
+     "original": "dessinée",
+     "attendu": "dessiné",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0280",
+     "original": " ",
+     "attendu": " ",
+     "categorie": "typographie"
+    },
+    {
+     "id": "tw-0281",
+     "original": "XVIIème",
+     "attendu": "XVIIe",
+     "categorie": "typographie"
+    },
+    {
+     "id": "tw-0292",
+     "original": "subsiste",
+     "attendu": "subsistent",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0295",
+     "original": "versant",
+     "attendu": "versants",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0303",
+     "original": "Devenu",
+     "attendu": "Devenus",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0311",
+     "original": "implémentées",
+     "attendu": "implémentés",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0311",
+     "original": "celle",
+     "attendu": "celles",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0314",
+     "original": "concentrations",
+     "attendu": "concentration",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0317",
+     "original": "Mondiale",
+     "attendu": "mondiale",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0317",
+     "original": "acquièrent",
+     "attendu": "acquiert",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0318",
+     "original": "Aztèques",
+     "attendu": "aztèques",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0323",
+     "original": "Russe",
+     "attendu": "russe",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0323",
+     "original": "Général",
+     "attendu": "général",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0329",
+     "original": "faite",
+     "attendu": "fait",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0331",
+     "original": "chaire",
+     "attendu": "chair",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0334",
+     "original": "Ile",
+     "attendu": "Île",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0342",
+     "original": "issue",
+     "attendu": "issu",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0353",
+     "original": "italienne",
+     "attendu": "italien",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0362",
+     "original": "VIIIesiècle",
+     "attendu": "VIIIe siècle",
+     "categorie": "typographie"
+    },
+    {
+     "id": "tw-0365",
+     "original": "me",
+     "attendu": "de",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0378",
+     "original": "refusé",
+     "attendu": "refusée",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0383",
+     "original": "ashkénaze",
+     "attendu": "ashkénazes",
+     "categorie": "grammaire"
+    },
+    {
+     "id": "tw-0387",
+     "original": "sénat",
+     "attendu": "Sénat",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0392",
+     "original": "L’occasion",
+     "attendu": "l’occasion",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0394",
+     "original": "contrôle",
+     "attendu": "contrôlée",
+     "categorie": "orthographe"
+    },
+    {
+     "id": "tw-0404",
+     "original": "écoule",
+     "attendu": "écoulent",
+     "categorie": "grammaire"
+    }
+   ],
+   "false_positives": [
+    {
+     "id": "to-013",
+     "original": "encourageants",
+     "propositions": [
+      "encourageant"
+     ],
+     "regles": [
+      "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1"
+     ]
+    },
+    {
+     "id": "to-014",
+     "original": "rendue",
+     "propositions": [
+      "rendu"
+     ],
+     "regles": [
+      "grammalecte:gv1__ppas_3sg_mas_verbe_état__b4_a1_1"
+     ]
+    },
+    {
+     "id": "tv-005",
+     "original": "fallu",
+     "propositions": [],
+     "regles": [
+      "languagetool:D_N_QUE_R_AVOIR_PPA"
+     ]
+    },
+    {
+     "id": "tv-008",
+     "original": "systemd",
+     "propositions": [
+      "système",
+      "distend",
+      "systèmes"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tv-011",
+     "original": "28 jours",
+     "propositions": [
+      "28 jours"
+     ],
+     "regles": [
+      "grammalecte:unit_nbsp_avant_unités1"
+     ]
+    },
+    {
+     "id": "tv-038",
+     "original": "74 jours",
+     "propositions": [
+      "74 jours"
+     ],
+     "regles": [
+      "grammalecte:unit_nbsp_avant_unités1"
+     ]
+    },
+    {
+     "id": "tv-038",
+     "original": "Sud",
+     "propositions": [
+      "sud"
+     ],
+     "regles": [
+      "languagetool:NORD_SUD"
+     ]
+    },
+    {
+     "id": "tv-045",
+     "original": "exposées",
+     "propositions": [
+      "exposés"
+     ],
+     "regles": [
+      "languagetool:ETRE_VPPA_OU_ADJ"
+     ]
+    },
+    {
+     "id": "tv-071",
+     "original": "Brumaire",
+     "propositions": [
+      "brumaire"
+     ],
+     "regles": [
+      "languagetool:MOIS",
+      "grammalecte:g2__maj_mois__b3_a1_1"
+     ]
+    },
+    {
+     "id": "tv-080",
+     "original": "observé",
+     "propositions": [
+      "observait",
+      "observe",
+      "observa"
+     ],
+     "regles": [
+      "languagetool:ACCORD_R_PERS_VERBE",
+      "grammalecte:g2__conj_on__b1_a1_1"
+     ]
+    },
+    {
+     "id": "tv-089",
+     "original": "la",
+     "propositions": [
+      "le"
+     ],
+     "regles": [
+      "grammalecte:g3__gn_la_1m__b2_a2_1"
+     ]
+    },
+    {
+     "id": "tv-090",
+     "original": "exposées",
+     "propositions": [
+      "exposée"
+     ],
+     "regles": [
+      "languagetool:ETRE_VPPA_OU_ADJ",
+      "grammalecte:gv1__ppas_être_accord_sing__b1_a1_1"
+     ]
+    },
+    {
+     "id": "tv-094",
+     "original": "interdits",
+     "propositions": [
+      "interdit"
+     ],
+     "regles": [
+      "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1"
+     ]
+    },
+    {
+     "id": "tv-101",
+     "original": "duré",
+     "propositions": [],
+     "regles": [
+      "languagetool:QUE_AVOIR"
+     ]
+    },
+    {
+     "id": "tv-103",
+     "original": "Est",
+     "propositions": [
+      "est"
+     ],
+     "regles": [
+      "languagetool:NORD_SUD"
+     ]
+    },
+    {
+     "id": "tv-117",
+     "original": "a",
+     "propositions": [
+      "à"
+     ],
+     "regles": [
+      "languagetool:A_INFINITIF",
+      "grammalecte:g2__conf_à_a_infinitif__b1_a1_1"
+     ]
+    },
+    {
+     "id": "tv-122",
+     "original": "dépend",
+     "propositions": [
+      "dépendue"
+     ],
+     "regles": [
+      "grammalecte:g2__conf_déterminant_fem_sing_verbe__b4_a4_1"
+     ]
+    },
+    {
+     "id": "tv-129",
+     "original": "500 heures",
+     "propositions": [
+      "500 heures"
+     ],
+     "regles": [
+      "grammalecte:unit_nbsp_avant_unités1"
+     ]
+    },
+    {
+     "id": "tv-132",
+     "original": "eth0",
+     "propositions": [
+      "eth",
+      "eth ⁰",
+      "Ath"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tv-138",
+     "original": "adopté",
+     "propositions": [
+      "adopte",
+      "adoptait",
+      "adopta"
+     ],
+     "regles": [
+      "grammalecte:g2__conj_on__b1_a1_1"
+     ]
+    },
+    {
+     "id": "tv-143",
+     "original": "pluies-inondations",
+     "propositions": [
+      "pluies inondations",
+      "pluie-inondations",
+      "pluies-inondation"
+     ],
+     "regles": [
+      "languagetool:TIRET"
+     ]
+    },
+    {
+     "id": "tv-143",
+     "original": "attendus",
+     "propositions": [
+      "attendu"
+     ],
+     "regles": [
+      "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1"
+     ]
+    },
+    {
+     "id": "tv-143",
+     "original": "24 heures",
+     "propositions": [
+      "24 heures"
+     ],
+     "regles": [
+      "grammalecte:unit_nbsp_avant_unités1"
+     ]
+    },
+    {
+     "id": "tv-151",
+     "original": "a",
+     "propositions": [
+      "à"
+     ],
+     "regles": [
+      "languagetool:A_INFINITIF",
+      "grammalecte:g2__conf_à_a_infinitif__b1_a1_1"
+     ]
+    },
+    {
+     "id": "tv-166",
+     "original": "Parcoursup",
+     "propositions": [
+      "Parcouru",
+      "Parcourue",
+      "Parcourus"
+     ],
+     "regles": [
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tv-169",
+     "original": "ingérés",
+     "propositions": [
+      "ingéré"
+     ],
+     "regles": [
+      "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1"
+     ]
+    },
+    {
+     "id": "tv-169",
+     "original": "retrouve",
+     "propositions": [
+      "retrouvé",
+      "retrouvée"
+     ],
+     "regles": [
+      "grammalecte:gv1__conf_verbes_det_verbe_nom__b6_a1_1"
+     ]
+    },
+    {
+     "id": "tv-176",
+     "original": "le Los",
+     "propositions": [
+      "la Los Angeles",
+      "les Los Angeles"
+     ],
+     "regles": [
+      "languagetool:D_N"
+     ]
+    },
+    {
+     "id": "tv-179",
+     "original": "65 ans",
+     "propositions": [
+      "65 ans"
+     ],
+     "regles": [
+      "grammalecte:unit_nbsp_avant_unités1"
+     ]
+    },
+    {
+     "id": "tv-181",
+     "original": "bootstrap",
+     "propositions": [
+      "boosta",
+      "boostas",
+      "boostera"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tv-182",
+     "original": "vérifiés",
+     "propositions": [
+      "vérifié"
+     ],
+     "regles": [
+      "grammalecte:g3__gn_mon_ton_son_1m__b1_a4_1"
+     ]
+    },
+    {
+     "id": "tv-188",
+     "original": "rendues",
+     "propositions": [
+      "rendue",
+      "rendu"
+     ],
+     "regles": [
+      "languagetool:ETRE_VPPA_OU_ADJ",
+      "grammalecte:gv1__ppas_être_accord_sing__b1_a1_1"
+     ]
+    },
+    {
+     "id": "tv-196",
+     "original": "week",
+     "propositions": [
+      "geek",
+      "weed"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE"
+     ]
+    },
+    {
+     "id": "tv-196",
+     "original": "week-end-là",
+     "propositions": [],
+     "regles": [
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tp-005",
+     "original": "stables",
+     "propositions": [
+      "stable"
+     ],
+     "regles": [
+      "grammalecte:gv1__ppas_être_accord_sing__b1_a1_1"
+     ]
+    },
+    {
+     "id": "tp-007",
+     "original": "munie",
+     "propositions": [
+      "muni"
+     ],
+     "regles": [
+      "languagetool:AGREEMENT_POSTPONED_ADJ",
+      "grammalecte:g3__gn_l_2m__b1_a2_1"
+     ]
+    },
+    {
+     "id": "tp-010",
+     "original": "code",
+     "propositions": [
+      "Code"
+     ],
+     "regles": [
+      "grammalecte:g2__maj_code__b1_a1_1"
+     ]
+    },
+    {
+     "id": "tp-013",
+     "original": "réunie",
+     "propositions": [
+      "réuni"
+     ],
+     "regles": [
+      "grammalecte:gv1__ppas_3sg_mas_verbe_état__b4_a1_1"
+     ]
+    },
+    {
+     "id": "tp-015",
+     "original": "sont",
+     "propositions": [
+      "son"
+     ],
+     "regles": [
+      "grammalecte:g2__conf_son_sont__b4_a1_1"
+     ]
+    },
+    {
+     "id": "tp-023",
+     "original": "infections",
+     "propositions": [
+      "infectés"
+     ],
+     "regles": [
+      "grammalecte:g3__gn_les_2m__b1_a3_1"
+     ]
+    },
+    {
+     "id": "tp-030",
+     "original": "canicule",
+     "propositions": [],
+     "regles": [
+      "grammalecte:g3__gn_det_nom_de_det_nom_adj_mas_sing__b1_a1_1"
+     ]
+    },
+    {
+     "id": "tp-031",
+     "original": "été",
+     "propositions": [
+      "était",
+      "est",
+      "fut"
+     ],
+     "regles": [
+      "languagetool:PRONSUJ_NONVERBE",
+      "grammalecte:g2__conj_on__b1_a1_1"
+     ]
+    },
+    {
+     "id": "tp-031",
+     "original": "pourra vous",
+     "propositions": [
+      "pourrez-vous",
+      "pourrons-nous"
+     ],
+     "regles": [
+      "languagetool:ACCORD_V_QUESTION2"
+     ]
+    },
+    {
+     "id": "tp-034",
+     "original": "code",
+     "propositions": [
+      "Code"
+     ],
+     "regles": [
+      "grammalecte:g2__maj_code__b1_a1_1"
+     ]
+    },
+    {
+     "id": "tp-053",
+     "original": "Bêta",
+     "propositions": [],
+     "regles": [
+      "grammalecte:g3__gn_det_nom_de_det_nom_adj_fem_sing__b7_a1_1"
+     ]
+    },
+    {
+     "id": "tp-055",
+     "original": "se",
+     "propositions": [
+      "ce"
+     ],
+     "regles": [
+      "languagetool:SE_CE",
+      "grammalecte:g3__conf_ce_se_nom__b1_a1_1"
+     ]
+    },
+    {
+     "id": "tp-065",
+     "original": " vous",
+     "propositions": [
+      ", vous"
+     ],
+     "regles": [
+      "languagetool:VIRG_NON_TROUVEE"
+     ]
+    },
+    {
+     "id": "tp-073",
+     "original": "état",
+     "propositions": [
+      "État"
+     ],
+     "regles": [
+      "languagetool:ETAT",
+      "grammalecte:g2__maj_État__b5_a1_1"
+     ]
+    },
+    {
+     "id": "tp-080",
+     "original": "code",
+     "propositions": [
+      "Code"
+     ],
+     "regles": [
+      "grammalecte:g2__maj_code__b1_a1_1"
+     ]
+    },
+    {
+     "id": "tp-083",
+     "original": "transmis",
+     "propositions": [
+      "transmise",
+      "transmises"
+     ],
+     "regles": [
+      "languagetool:QUE_AVOIR"
+     ]
+    },
+    {
+     "id": "tp-095",
+     "original": "code",
+     "propositions": [
+      "Code"
+     ],
+     "regles": [
+      "grammalecte:g2__maj_code__b1_a1_1"
+     ]
+    },
+    {
+     "id": "tp-096",
+     "original": "différend",
+     "propositions": [
+      "différent"
+     ],
+     "regles": [
+      "grammalecte:g2__conf_différent_différend__b2_a1_1"
+     ]
+    },
+    {
+     "id": "tp-101",
+     "original": "ont",
+     "propositions": [
+      "eu"
+     ],
+     "regles": [
+      "languagetool:AUX_ETRE_VCONJ"
+     ]
+    },
+    {
+     "id": "tw-0001",
+     "original": "nomenclatura",
+     "propositions": [
+      "nomenklatura",
+      "nomenclature",
+      "nomenklaturas"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0003",
+     "original": "China",
+     "propositions": [
+      "Chine"
+     ],
+     "regles": [
+      "languagetool:CHINA"
+     ]
+    },
+    {
+     "id": "tw-0003",
+     "original": "Airlines",
+     "propositions": [
+      "Airaines",
+      "Airains",
+      "Carlines"
+     ],
+     "regles": [
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0010",
+     "original": "Alalia",
+     "propositions": [
+      "Laly",
+      "Lamia",
+      "A allia"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0016",
+     "original": "aiguillonneur",
+     "propositions": [
+      "aiguillonner",
+      "aiguillonnera",
+      "aiguillonne ru"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0016",
+     "original": "aiguillonneurs",
+     "propositions": [
+      "aiguillonner",
+      "aiguillonnera",
+      "aiguillonneras"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0023",
+     "original": "cebalriens",
+     "propositions": [
+      "césariens",
+      "césarien",
+      "sea-lines"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0023",
+     "original": "Sud",
+     "propositions": [
+      "sud"
+     ],
+     "regles": [
+      "languagetool:NORD_SUD"
+     ]
+    },
+    {
+     "id": "tw-0032",
+     "original": "soka",
+     "propositions": [
+      "saura",
+      "soda",
+      "sofa"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0032",
+     "original": "gakkai",
+     "propositions": [
+      "gamay",
+      "garai",
+      "gavai"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0033",
+     "original": "Antonín",
+     "propositions": [
+      "Antonin",
+      "Antonia",
+      "Antonina"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0039",
+     "original": "imprimés",
+     "propositions": [
+      "imprimées"
+     ],
+     "regles": [
+      "languagetool:V_QUI_EST"
+     ]
+    },
+    {
+     "id": "tw-0046",
+     "original": "Madonna",
+     "propositions": [
+      "M’adonna",
+      "Adonna",
+      "Madone"
+     ],
+     "regles": [
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0046",
+     "original": " on",
+     "propositions": [
+      ", on"
+     ],
+     "regles": [
+      "languagetool:VIRG_NON_TROUVEE"
+     ]
+    },
+    {
+     "id": "tw-0050",
+     "original": "germano",
+     "propositions": [
+      "germant",
+      "Sermano",
+      "germa no"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE"
+     ]
+    },
+    {
+     "id": "tw-0059",
+     "original": "n augmente",
+     "propositions": [
+      "n'augmente"
+     ],
+     "regles": [
+      "languagetool:APOS_M"
+     ]
+    },
+    {
+     "id": "tw-0082",
+     "original": "abandonné",
+     "propositions": [
+      "abandonner"
+     ],
+     "regles": [
+      "languagetool:A_INFINITIF"
+     ]
+    },
+    {
+     "id": "tw-0083",
+     "original": "château fort",
+     "propositions": [
+      "château-fort"
+     ],
+     "regles": [
+      "grammalecte:g2__tu_substantifs__b21_a1_1"
+     ]
+    },
+    {
+     "id": "tw-0089",
+     "original": "Garry",
+     "propositions": [
+      "Gary",
+      "Barry",
+      "Gard"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0089",
+     "original": "auxerrois",
+     "propositions": [
+      "aunerais",
+      "axerais",
+      "axerons"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0112",
+     "original": "angoumoise",
+     "propositions": [
+      "Angoumois"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0113",
+     "original": "cyanotypes",
+     "propositions": [
+      "linotypes",
+      "canotiez",
+      "syntypes"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0117",
+     "original": "23h00",
+     "propositions": [
+      "23 h 00",
+      "23:00"
+     ],
+     "regles": [
+      "languagetool:HEURES"
+     ]
+    },
+    {
+     "id": "tw-0117",
+     "original": "00h30",
+     "propositions": [
+      "00 h 30",
+      "00:30"
+     ],
+     "regles": [
+      "languagetool:HEURES"
+     ]
+    },
+    {
+     "id": "tw-0125",
+     "original": " .",
+     "propositions": [
+      ". ",
+      "."
+     ],
+     "regles": [
+      "grammalecte:typo_point_collé_à_mot_suivant"
+     ]
+    },
+    {
+     "id": "tw-0125",
+     "original": "deb",
+     "propositions": [
+      "DEA",
+      "de",
+      "der"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0136",
+     "original": "reste",
+     "propositions": [
+      "resté",
+      "restée",
+      "restés"
+     ],
+     "regles": [
+      "languagetool:AUX_AVOIR_VCONJ",
+      "grammalecte:gv1__ppas_pronom_avoir__b3_a1_1"
+     ]
+    },
+    {
+     "id": "tw-0143",
+     "original": "paramecium",
+     "propositions": [
+      "paramnésique",
+      "paramnésiques",
+      "lawrencium"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0143",
+     "original": "cryptophyte",
+     "propositions": [
+      "surprofit",
+      "surprofits",
+      "tryptophane"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0158",
+     "original": "Murcins",
+     "propositions": [
+      "Murins",
+      "Murrhins"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE"
+     ]
+    },
+    {
+     "id": "tw-0164",
+     "original": "Chiapas",
+     "propositions": [
+      "Chiadas",
+      "Chialas",
+      "Chipas"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0167",
+     "original": "cabo",
+     "propositions": [
+      "CAO",
+      "CaB₆",
+      "cabot"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0175",
+     "original": "Compans",
+     "propositions": [
+      "Compas",
+      "Sampans",
+      "Somans"
+     ],
+     "regles": [
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0180",
+     "original": "Atlantis",
+     "propositions": [
+      "Atlantes",
+      "Alentis",
+      "Allants"
+     ],
+     "regles": [
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0181",
+     "original": "intra",
+     "propositions": [
+      "entra",
+      "infra",
+      "INRA"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE"
+     ]
+    },
+    {
+     "id": "tw-0189",
+     "original": "Agaricus",
+     "propositions": [
+      "Agarics",
+      "Agaric us",
+      "Agar écus"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0189",
+     "original": "xanthoderma",
+     "propositions": [
+      "xanthoderme",
+      "xanthodermes",
+      "cathedra"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0191",
+     "original": "23 ans",
+     "propositions": [
+      "23 ans"
+     ],
+     "regles": [
+      "grammalecte:unit_nbsp_avant_unités1"
+     ]
+    },
+    {
+     "id": "tw-0198",
+     "original": "38 ans",
+     "propositions": [
+      "38 ans"
+     ],
+     "regles": [
+      "grammalecte:unit_nbsp_avant_unités1"
+     ]
+    },
+    {
+     "id": "tw-0202",
+     "original": "disjointes",
+     "propositions": [
+      "disjoints"
+     ],
+     "regles": [
+      "languagetool:ETRE_VPPA_OU_ADJ"
+     ]
+    },
+    {
+     "id": "tw-0218",
+     "original": "Golfe",
+     "propositions": [
+      "golfe"
+     ],
+     "regles": [
+      "languagetool:GOLF_GOLFE"
+     ]
+    },
+    {
+     "id": "tw-0218",
+     "original": "Golfe",
+     "propositions": [
+      "golfe"
+     ],
+     "regles": [
+      "languagetool:GOLF_GOLFE"
+     ]
+    },
+    {
+     "id": "tw-0232",
+     "original": "la",
+     "propositions": [
+      "le"
+     ],
+     "regles": [
+      "languagetool:D_N",
+      "grammalecte:g3__gn_la_1m__b2_a2_1"
+     ]
+    },
+    {
+     "id": "tw-0233",
+     "original": "abbatia",
+     "propositions": [
+      "abatis",
+      "abattis",
+      "abattit"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0233",
+     "original": "abba",
+     "propositions": [
+      "AABA",
+      "Aba",
+      "ABB"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0244",
+     "original": "à",
+     "propositions": [
+      "a"
+     ],
+     "regles": [
+      "languagetool:A_ACCENT_A"
+     ]
+    },
+    {
+     "id": "tw-0248",
+     "original": "AA",
+     "propositions": [
+      "AAS"
+     ],
+     "regles": [
+      "grammalecte:g3__gn_les_1m__b2_a1_1"
+     ]
+    },
+    {
+     "id": "tw-0250",
+     "original": "Planiol",
+     "propositions": [
+      "Planions",
+      "Planoir",
+      "Lannion"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0251",
+     "original": "technosphère",
+     "propositions": [
+      "techno sphère"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0251",
+     "original": "technosphère",
+     "propositions": [
+      "techno sphère"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0255",
+     "original": "...",
+     "propositions": [
+      "…"
+     ],
+     "regles": [
+      "grammalecte:typo_points_suspension1"
+     ]
+    },
+    {
+     "id": "tw-0256",
+     "original": "Lorraine",
+     "propositions": [
+      "lorraine"
+     ],
+     "regles": [
+      "grammalecte:g2__maj_gentilés__b3_a1_1"
+     ]
+    },
+    {
+     "id": "tw-0259",
+     "original": "Payette",
+     "propositions": [
+      "Palette",
+      "Paletté",
+      "Payée"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0261",
+     "original": "dynastes-hercules",
+     "propositions": [
+      "dynastes hercules",
+      "dynastes-hercule"
+     ],
+     "regles": [
+      "languagetool:TIRET"
+     ]
+    },
+    {
+     "id": "tw-0261",
+     "original": "sont vert",
+     "propositions": [
+      "sont verts",
+      "sont vertes",
+      "son vert"
+     ],
+     "regles": [
+      "languagetool:SONT_SON"
+     ]
+    },
+    {
+     "id": "tw-0268",
+     "original": "officielle",
+     "propositions": [
+      "officiel"
+     ],
+     "regles": [
+      "grammalecte:g3__gn_pfx_en_2m__b1_a1_1"
+     ]
+    },
+    {
+     "id": "tw-0272",
+     "original": "co-fondé",
+     "propositions": [
+      "cofondé",
+      "cofonde",
+      "cofonda"
+     ],
+     "regles": [
+      "languagetool:PAS_DE_TRAIT_UNION",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0275",
+     "original": "Assimilée",
+     "propositions": [
+      "Assimilé"
+     ],
+     "regles": [
+      "grammalecte:g3__gn_start_3m_et__b1_a2_1"
+     ]
+    },
+    {
+     "id": "tw-0276",
+     "original": "24 ans",
+     "propositions": [
+      "24 ans"
+     ],
+     "regles": [
+      "grammalecte:unit_nbsp_avant_unités1"
+     ]
+    },
+    {
+     "id": "tw-0280",
+     "original": "Suisse",
+     "propositions": [
+      "suisse"
+     ],
+     "regles": [
+      "grammalecte:g2__maj_gentilés__b3_a1_1"
+     ]
+    },
+    {
+     "id": "tw-0287",
+     "original": "Belkaïd",
+     "propositions": [
+      "Bêlai",
+      "Bêlais",
+      "Bêlait"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0299",
+     "original": "provoquant",
+     "propositions": [
+      "provocant"
+     ],
+     "regles": [
+      "languagetool:CONVAINCANT_CONVAINQUANT"
+     ]
+    },
+    {
+     "id": "tw-0307",
+     "original": "Chan",
+     "propositions": [
+      "Khan",
+      "Char",
+      "Chah"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0311",
+     "original": "sont",
+     "propositions": [
+      "est"
+     ],
+     "regles": [
+      "languagetool:QUI_VCONJ",
+      "grammalecte:gv2__conj_ce_celui_celle__b6_a1_1"
+     ]
+    },
+    {
+     "id": "tw-0311",
+     "original": "Component",
+     "propositions": [
+      "Composent",
+      "Pomponnent",
+      "Camionnent"
+     ],
+     "regles": [
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0312",
+     "original": "Hammon",
+     "propositions": [
+      "Hameau",
+      "Hameaux",
+      "Ramon"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0316",
+     "original": "Katrina",
+     "propositions": [
+      "Karina",
+      "Katherina"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE"
+     ]
+    },
+    {
+     "id": "tw-0318",
+     "original": "13 jours",
+     "propositions": [
+      "13 jours"
+     ],
+     "regles": [
+      "grammalecte:unit_nbsp_avant_unités1"
+     ]
+    },
+    {
+     "id": "tw-0318",
+     "original": "260 jours",
+     "propositions": [
+      "260 jours"
+     ],
+     "regles": [
+      "grammalecte:unit_nbsp_avant_unités1"
+     ]
+    },
+    {
+     "id": "tw-0318",
+     "original": "20 mois",
+     "propositions": [
+      "20 mois"
+     ],
+     "regles": [
+      "grammalecte:unit_nbsp_avant_unités1"
+     ]
+    },
+    {
+     "id": "tw-0326",
+     "original": "fille-mère",
+     "propositions": [
+      "fille mère"
+     ],
+     "regles": [
+      "languagetool:PAS_DE_TRAIT_UNION"
+     ]
+    },
+    {
+     "id": "tw-0333",
+     "original": "Bud",
+     "propositions": [
+      "Bad",
+      "Baud",
+      "Bu"
+     ],
+     "regles": [
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0338",
+     "original": " il",
+     "propositions": [
+      ", il"
+     ],
+     "regles": [
+      "languagetool:VIRG_NON_TROUVEE"
+     ]
+    },
+    {
+     "id": "tw-0341",
+     "original": "canelé",
+     "propositions": [
+      "cannelle",
+      "cannelé",
+      "cannèle"
+     ],
+     "regles": [
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0341",
+     "original": "canelé",
+     "propositions": [
+      "cannelle",
+      "cannelé",
+      "cannèle"
+     ],
+     "regles": [
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0342",
+     "original": "Ventoux",
+     "propositions": [
+      "Ventaux",
+      "Venteux",
+      "Ventrus"
+     ],
+     "regles": [
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0347",
+     "original": "asthenos",
+     "propositions": [
+      "Athènes",
+      "astreins",
+      "sthènes"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0348",
+     "original": "Coronis",
+     "propositions": [
+      "Coronas",
+      "Corons",
+      "Corrois"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE",
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0353",
+     "original": "le top",
+     "propositions": [
+      "la top"
+     ],
+     "regles": [
+      "languagetool:D_N"
+     ]
+    },
+    {
+     "id": "tw-0365",
+     "original": "520ST",
+     "propositions": [
+      "520 ST"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE"
+     ]
+    },
+    {
+     "id": "tw-0365",
+     "original": "RAM",
+     "propositions": [
+      "RAME",
+      "RAMENT",
+      "RAMES"
+     ],
+     "regles": [
+      "grammalecte:g2__conf_non_verbe_après_préverbes__b5_a3_1"
+     ]
+    },
+    {
+     "id": "tw-0369",
+     "original": "4He",
+     "propositions": [
+      "4 Hé",
+      "4 De",
+      "4 Le"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE"
+     ]
+    },
+    {
+     "id": "tw-0369",
+     "original": "mc²",
+     "propositions": [
+      "MC",
+      "MCi",
+      "Mcd"
+     ],
+     "regles": [
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0385",
+     "original": "12126",
+     "propositions": [
+      "12 126"
+     ],
+     "regles": [
+      "grammalecte:num_grand_nombre_soudé"
+     ]
+    },
+    {
+     "id": "tw-0385",
+     "original": "re",
+     "propositions": [
+      "ré",
+      "de",
+      "le"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE"
+     ]
+    },
+    {
+     "id": "tw-0395",
+     "original": "华",
+     "propositions": [
+      "!",
+      "$",
+      "%"
+     ],
+     "regles": [
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0395",
+     "original": "華",
+     "propositions": [
+      "!",
+      "$",
+      "%"
+     ],
+     "regles": [
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0407",
+     "original": "guerres",
+     "propositions": [],
+     "regles": [
+      "grammalecte:g3__gn_des_2m__b1_a2_1"
+     ]
+    },
+    {
+     "id": "tw-0408",
+     "original": "Strikers",
+     "propositions": [
+      "Strikes",
+      "Striges",
+      "Stryges"
+     ],
+     "regles": [
+      "grammalecte:graphspell"
+     ]
+    },
+    {
+     "id": "tw-0410",
+     "original": "arverne",
+     "propositions": [
+      "arrière",
+      "adverse",
+      "avéré"
+     ],
+     "regles": [
+      "languagetool:FR_SPELLING_RULE"
+     ]
+    },
+    {
+     "id": "tk-018",
+     "original": "dormi",
+     "propositions": [],
+     "regles": [
+      "languagetool:QUE_AVOIR"
+     ]
+    }
+   ],
+   "latency_ms": {
+    "median": 60.7,
+    "p95": 168.1
+   },
+   "par_origine": {
+    "reel": {
+     "items": 296,
+     "gold_objective": 427,
+     "tp": 346,
+     "fp": 90,
+     "fn": 81,
+     "precision": 0.7936,
+     "recall": 0.8103,
+     "f1": 0.8019,
+     "top1_accuracy": 0.7601,
+     "fp_per_1000_words": 11.45
+    },
+    "synthetique": {
+     "items": 429,
+     "gold_objective": 673,
+     "tp": 578,
+     "fp": 54,
+     "fn": 95,
+     "precision": 0.9146,
+     "recall": 0.8588,
+     "f1": 0.8858,
+     "top1_accuracy": 0.8547,
+     "fp_per_1000_words": 5.89
+    }
+   }
+  }
+ },
+ "engines": {
+  "languagetool": "6.6",
+  "grammalecte": "2.3.0"
+ }
+}

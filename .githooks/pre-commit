@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Hook versionné, installé par scripts/setup-dev.sh (git config core.hooksPath .githooks).
+# Valide le contenu indexé, c'est-à-dire exactement ce que le commit enregistrera : les
+# modifications non indexées de l'arbre de travail ne peuvent ni masquer ni provoquer un échec.
+# Ne jamais contourner par --no-verify (voir AGENTS.md).
+set -euo pipefail
+ROOT="$(git rev-parse --show-toplevel)"
+if git diff --cached --quiet; then exit 0; fi   # rien d'indexé (commit vide ou --amend du message)
+echo "pre-commit : validation rapide du contenu indexé (scripts/validate.sh --quick --source index)"
+exec "$ROOT/scripts/validate.sh" --quick --source index

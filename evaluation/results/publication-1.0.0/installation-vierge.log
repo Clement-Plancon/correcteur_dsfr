@@ -1,0 +1,106 @@
+» Vérification de l'empreinte du paquet, comme sur le serveur après transfert
+» Démarrage d'un démon Docker privé, vide et sans réseau
+✓ Démon isolé prêt : 29.9.3, aucune image, aucune route réseau
+» Installation de correcteur-1.0.0-rc2.tar (projet « correcteur-vierge », sans Internet)
+» Vérification des sommes de contrôle
+✓ Paquet intègre
+» Chargement de correcteur_api_1.0.0-rc2.tar
+» Chargement de correcteur_convertisseur_1.0.0-rc2.tar
+» Chargement de correcteur_grammalecte_2.3.0-1.0.0-rc2.tar
+» Chargement de correcteur_languagetool_6.6-1.0.0-rc2.tar
+» Chargement de correcteur_web_1.0.0-rc2.tar
+! deploy/.env créé depuis l'exemple : à relire.
+✓ Jeton d'administration créé : <essai>/installation/correcteur-1.0.0-rc2/deploy/secrets/admin_token (à conserver dans un coffre-fort)
+✓ Clé de session créée : <essai>/installation/correcteur-1.0.0-rc2/deploy/secrets/session_secret
+» Démarrage
+» Attente de la disponibilité des services (2 min max)
+✓ Tous les conteneurs sont « healthy »
+✓ Interface servie (http://127.0.0.1:8080)
+✓ En-tête CSP présent
+✓ Analyse de bout en bout (accord détecté)
+✓ Aucun moteur en mode dégradé
+✓ Texte analysé absent des journaux de tous les conteneurs
+✓ Réseau « liaison_api » sans sortie (internal: true)
+✓ Réseau « moteurs » sans sortie (internal: true)
+✓ Réseau « conversion » sans sortie (internal: true)
+✓ Réseau « front » sans traduction d'adresse sortante
+✓ Service api rattaché à ses seuls réseaux (conversion liaison_api moteurs)
+✓ Service convertisseur rattaché à ses seuls réseaux (conversion)
+✓ Service grammalecte rattaché à ses seuls réseaux (moteurs)
+✓ Service languagetool rattaché à ses seuls réseaux (moteurs)
+✓ Service web rattaché à ses seuls réseaux (front liaison_api)
+✓ Échec effectif d'une connexion sortante depuis api
+✓ Échec effectif d'une connexion sortante depuis convertisseur
+✓ Échec effectif d'une connexion sortante depuis grammalecte
+✓ Échec effectif d'une connexion sortante depuis languagetool
+✓ Échec effectif d'une connexion sortante depuis web
+! Témoin positif non concluant : l'hôte lui-même ne joint pas Internet (attendu sur un serveur hors ligne) ; les échecs de connexion ci-dessus ne démontrent alors que l'absence de route, l'isolement configuré reste vérifié par les réseaux « internal »
+✓ Le service web ne joint ni les moteurs ni le convertisseur
+✓ Contrôle : le service web joint l'API
+✓ Sous-processus documentaire confiné (secrets et base inaccessibles)
+✓ Service api exécuté sans privilège (uid ≠ 0)
+✓ Service convertisseur exécuté sans privilège (uid ≠ 0)
+✓ Service grammalecte exécuté sans privilège (uid ≠ 0)
+✓ Service languagetool exécuté sans privilège (uid ≠ 0)
+✓ Service web exécuté sans privilège (uid ≠ 0)
+✓ Aucune référence à une ressource distante dans l'interface
+✓ Seul le service web publie un port
+✓ Vérification réussie.
+» Données témoin : dictionnaire et entrée (aucun texte d'utilisateur)
+» Mise à jour 1.0.0-rc2 → paquet courant
+» Sauvegarde préalable
+» Copie cohérente de la base SQLite
+✓ Sauvegarde : <essai>/installation/correcteur-1.0.0-rc2/sauvegardes/correcteur-20261210-093002.tar.gz
+» Attente de la disponibilité des services (2 min max)
+✓ Tous les conteneurs sont « healthy »
+✓ Interface servie (http://127.0.0.1:8080)
+✓ En-tête CSP présent
+✓ En-têtes de sécurité complets : /
+✓ En-têtes de sécurité complets : /assets/index
+✓ En-têtes de sécurité complets : /api/v1/health
+✓ Analyse de bout en bout (accord détecté)
+✓ Aucun moteur en mode dégradé
+✓ Texte analysé absent des journaux de tous les conteneurs
+✓ Réseau « liaison_api » sans sortie (internal: true)
+✓ Réseau « moteurs » sans sortie (internal: true)
+✓ Réseau « conversion » sans sortie (internal: true)
+✓ Réseau « front » sans traduction d'adresse sortante
+✓ Service api rattaché à ses seuls réseaux (conversion liaison_api moteurs)
+✓ Service convertisseur rattaché à ses seuls réseaux (conversion)
+✓ Service grammalecte rattaché à ses seuls réseaux (moteurs)
+✓ Service languagetool rattaché à ses seuls réseaux (moteurs)
+✓ Service web rattaché à ses seuls réseaux (front liaison_api)
+✓ Échec effectif d'une connexion sortante depuis api
+✓ Échec effectif d'une connexion sortante depuis convertisseur
+✓ Échec effectif d'une connexion sortante depuis grammalecte
+✓ Échec effectif d'une connexion sortante depuis languagetool
+✓ Échec effectif d'une connexion sortante depuis web
+! Témoin positif non concluant : l'hôte lui-même ne joint pas Internet (attendu sur un serveur hors ligne) ; les échecs de connexion ci-dessus ne démontrent alors que l'absence de route, l'isolement configuré reste vérifié par les réseaux « internal »
+✓ Le service web ne joint ni les moteurs ni le convertisseur
+✓ Contrôle : le service web joint l'API
+✓ Sous-processus documentaire confiné (secrets et base inaccessibles)
+✓ Service api exécuté sans privilège (uid ≠ 0)
+✓ Service convertisseur exécuté sans privilège (uid ≠ 0)
+✓ Service grammalecte exécuté sans privilège (uid ≠ 0)
+✓ Service languagetool exécuté sans privilège (uid ≠ 0)
+✓ Service web exécuté sans privilège (uid ≠ 0)
+✓ Aucune référence à une ressource distante dans l'interface
+✓ Seul le service web publie un port
+✓ Vérification réussie.
+✓ Mise à jour 1.0.0-rc2 → 1.0.0 terminée. Retour arrière : scripts/retour-arriere.sh (depuis <essai>/installation/correcteur-1.0.0-rc2).
+✓ Mise à jour réussie, données conservées
+» Tests de bout en bout sur l'installation
+  50 passed (1.2m)
+» Parcours de tous les formats sur l'installation
+» Redémarrage complet
+! Témoin positif non concluant : l'hôte lui-même ne joint pas Internet (attendu sur un serveur hors ligne) ; les échecs de connexion ci-dessus ne démontrent alors que l'absence de route, l'isolement configuré reste vérifié par les réseaux « internal »
+✓ Redémarrage : services sains, données conservées
+» Sauvegarde puis restauration
+! Clé de session de la sauvegarde restaurée (comptes de la base) : les sessions ouvertes sont fermées.
+✓ Sauvegarde et restauration : dictionnaire et clé de session retrouvés
+» Retour arrière vers 1.0.0-rc2
+! Témoin positif non concluant : l'hôte lui-même ne joint pas Internet (attendu sur un serveur hors ligne) ; les échecs de connexion ci-dessus ne démontrent alors que l'absence de route, l'isolement configuré reste vérifié par les réseaux « internal »
+✓ Retour arrière : version 1.0.0-rc2 en service, données conservées
+» Désinstallation
+✓ Désinstallation : aucun conteneur, volume ni réseau restant
+✓ Installation vierge réussie à partir de correcteur-1.0.0.tar (démon isolé, sans Internet)

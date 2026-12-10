@@ -1,0 +1,217 @@
+{
+  "sources": {
+    "UD French-GSD r2.15 train": "CC BY-SA 4.0",
+    "WiCoPaCo phrases.csv (after, compartiment dev)": "CC BY-SA"
+  },
+  "sha256_wicopaco": "acba5bf2229ce6c9c754ebc0a9853c1122630744a00d71b8a8e575d63c0eb14c",
+  "plafond": 30000,
+  "taux_fausses_alertes_vise": 0.001,
+  "plancher": 10.0,
+  "min_occurrences": 50,
+  "phrases_apprentissage": 96337,
+  "phrases_reservees": 10919,
+  "ensembles": {
+    "a/à": {
+      "occurrences_reservees": 9318,
+      "seuils": {
+        "a": 54.956,
+        "à": 45.332
+      },
+      "fausses_alertes": 9,
+      "taux_fausses_alertes": 0.00097,
+      "rappel_substitutions": 0.1427,
+      "exemples": 48868
+    },
+    "ce/se": {
+      "occurrences_reservees": 2365,
+      "seuils": {
+        "ce": 49.314,
+        "se": 54.88
+      },
+      "fausses_alertes": 2,
+      "taux_fausses_alertes": 0.00085,
+      "rappel_substitutions": 0.2964,
+      "exemples": 20652
+    },
+    "ces/ses": {
+      "occurrences_reservees": 1127,
+      "seuils": {
+        "ces": 54.972,
+        "ses": 39.742
+      },
+      "fausses_alertes": 1,
+      "taux_fausses_alertes": 0.00089,
+      "rappel_substitutions": 0.0524,
+      "exemples": 10175
+    },
+    "du/dû": {
+      "occurrences_reservees": 4931,
+      "seuils": {
+        "du": 10.0,
+        "dû": null
+      },
+      "fausses_alertes": 0,
+      "taux_fausses_alertes": 0.0,
+      "rappel_substitutions": 0.0034,
+      "exemples": 30215
+    },
+    "et/est": {
+      "occurrences_reservees": 14265,
+      "seuils": {
+        "et": 45.21,
+        "est": 44.972
+      },
+      "fausses_alertes": 15,
+      "taux_fausses_alertes": 0.00105,
+      "rappel_substitutions": 0.3716,
+      "exemples": 60000
+    },
+    "la/là": {
+      "occurrences_reservees": 11816,
+      "seuils": {
+        "la": 10.0,
+        "là": 10.0
+      },
+      "fausses_alertes": 0,
+      "taux_fausses_alertes": 0.0,
+      "rappel_substitutions": 0.9983,
+      "exemples": 30452
+    },
+    "leur/leurs": {
+      "occurrences_reservees": 614,
+      "seuils": {
+        "leur": 30.468,
+        "leurs": 53.026
+      },
+      "fausses_alertes": 0,
+      "taux_fausses_alertes": 0.0,
+      "rappel_substitutions": 0.0831,
+      "exemples": 5759
+    },
+    "mais/mes": {
+      "occurrences_reservees": 644,
+      "seuils": {
+        "mais": 10.0,
+        "mes": null
+      },
+      "fausses_alertes": 0,
+      "taux_fausses_alertes": 0.0,
+      "rappel_substitutions": 0.0031,
+      "exemples": 6517
+    },
+    "on/ont": {
+      "occurrences_reservees": 1220,
+      "seuils": {
+        "on": 22.86,
+        "ont": 19.27
+      },
+      "fausses_alertes": 0,
+      "taux_fausses_alertes": 0.0,
+      "rappel_substitutions": 0.923,
+      "exemples": 11597
+    },
+    "ou/où": {
+      "occurrences_reservees": 1587,
+      "seuils": {
+        "ou": 38.538,
+        "où": 38.456
+      },
+      "fausses_alertes": 2,
+      "taux_fausses_alertes": 0.00126,
+      "rappel_substitutions": 0.4392,
+      "exemples": 14956
+    },
+    "peu/peut": {
+      "occurrences_reservees": 617,
+      "seuils": {
+        "peu": 38.962,
+        "peut": 27.548
+      },
+      "fausses_alertes": 1,
+      "taux_fausses_alertes": 0.00162,
+      "rappel_substitutions": 0.6402,
+      "exemples": 5324
+    },
+    "près/prêt": {
+      "occurrences_reservees": 151,
+      "seuils": {
+        "près": 10.0,
+        "prêt": null
+      },
+      "fausses_alertes": 0,
+      "taux_fausses_alertes": 0.0,
+      "rappel_substitutions": 0.0199,
+      "exemples": 1397
+    },
+    "quel/quelle/quels/quelles": {
+      "occurrences_reservees": 41,
+      "seuils": {
+        "quel": null,
+        "quelle": null,
+        "quels": null,
+        "quelles": null
+      },
+      "fausses_alertes": 0,
+      "taux_fausses_alertes": 0.0,
+      "rappel_substitutions": 0.0,
+      "exemples": 330
+    },
+    "sa/ça": {
+      "occurrences_reservees": 929,
+      "seuils": {
+        "sa": 12.92,
+        "ça": null
+      },
+      "fausses_alertes": 0,
+      "taux_fausses_alertes": 0.0,
+      "rappel_substitutions": 0.0043,
+      "exemples": 8739
+    },
+    "son/sont": {
+      "occurrences_reservees": 2938,
+      "seuils": {
+        "son": 51.176,
+        "sont": 38.198
+      },
+      "fausses_alertes": 2,
+      "taux_fausses_alertes": 0.00068,
+      "rappel_substitutions": 0.6321,
+      "exemples": 25752
+    },
+    "sur/sûr": {
+      "occurrences_reservees": 1656,
+      "seuils": {
+        "sur": 10.0,
+        "sûr": null
+      },
+      "fausses_alertes": 0,
+      "taux_fausses_alertes": 0.0,
+      "rappel_substitutions": 0.003,
+      "exemples": 14563
+    },
+    "tout/tous": {
+      "occurrences_reservees": 492,
+      "seuils": {
+        "tout": 35.916,
+        "tous": 48.778
+      },
+      "fausses_alertes": 1,
+      "taux_fausses_alertes": 0.00203,
+      "rappel_substitutions": 0.2175,
+      "exemples": 4415
+    },
+    "voir/voire": {
+      "occurrences_reservees": 147,
+      "seuils": {
+        "voir": 19.83,
+        "voire": null
+      },
+      "fausses_alertes": 1,
+      "taux_fausses_alertes": 0.0068,
+      "rappel_substitutions": 0.0884,
+      "exemples": 1358
+    }
+  },
+  "taille_modele_octets": 902399,
+  "duree_s": 143
+}

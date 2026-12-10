@@ -1,0 +1,37 @@
+# Corpus de TEST — textes corrects et paragraphes réalistes multi-erreurs (figé avant toute mesure)
+# Données synthétiques rédigées pour le projet — licence CC0-1.0.
+tk-001 | administratif | correct | Par courrier du 4~avril, vous avez sollicité le renouvellement de votre autorisation d’occupation temporaire du domaine public.
+tk-002 | administratif | correct | Après examen de votre dossier, j’ai le regret de vous informer que votre demande ne peut recevoir une suite favorable.
+tk-003 | administratif | correct | Les crédits ouverts au titre du présent programme sont répartis entre les services déconcentrés selon les modalités fixées par arrêté.
+tk-004 | administratif | correct,acronymes | Le RGAA définit les modalités techniques d’accessibilité des services en ligne de l’État.
+tk-005 | administratif | correct | La présente circulaire abroge et remplace celle du 2~février~2018.
+tk-006 | administratif | correct | Le directeur départemental est chargé de l’exécution du présent arrêté, qui sera publié au recueil des actes administratifs.
+tk-007 | scientifique | correct | Les participants ont été répartis aléatoirement en deux groupes de taille comparable.
+tk-008 | scientifique | correct | Une corrélation significative a été observée entre l’âge des patients et la durée d’hospitalisation.
+tk-009 | scientifique | correct,acronymes | Le séquençage de l’ARN a permis d’identifier trois variants jusqu’alors inconnus.
+tk-010 | scientifique | correct | Ces observations devront être confirmées par des études portant sur des effectifs plus importants.
+tk-011 | technique | correct | La sauvegarde est effectuée chaque nuit et conservée pendant quatorze jours sur un support distinct.
+tk-012 | technique | correct,acronymes | Le serveur web transmet les requêtes à l’API par l’intermédiaire d’un réseau interne non exposé.
+tk-013 | technique | correct | En cas d’échec de la mise à jour, la version précédente est restaurée automatiquement.
+tk-014 | juridique | correct | Tout litige relatif à l’exécution du présent marché relève de la compétence du tribunal administratif.
+tk-015 | juridique | correct | Le titulaire ne peut céder tout ou partie du marché sans l’accord préalable et écrit du pouvoir adjudicateur.
+tk-016 | general | correct,piege | Les livres que j’ai lus cet été m’ont beaucoup plu.
+tk-017 | general | correct,piege | Elles se sont téléphoné toute la soirée.
+tk-018 | general | correct,piege | Les heures qu’il a dormi ne lui ont pas suffi.
+tk-019 | general | correct,piege | La musicienne que j’ai entendue jouer était remarquable.
+tk-020 | general | correct,piege | Quelles que soient vos raisons, prévenez-nous à l’avance.
+tk-021 | general | correct,piege | Les nouvelles qu’on nous a annoncées sont rassurantes.
+tk-022 | general | correct,piege | Ils ont fait construire une maison au bord du lac.
+tk-023 | general | correct,piege | C’est moi qui ai rédigé ce compte rendu.
+tk-024 | general | correct,piege | La plupart des élèves ont réussi l’examen.
+tk-025 | general | correct,piege | Ni le directeur ni son adjoint ne sera présent.
+tk-026 | general | correct | Nous vous remercions de l’intérêt que vous portez à notre action.
+tk-027 | general | correct | Le train de dix heures a été supprimé en raison d’un mouvement social.
+tk-028 | general | correct | Il pleuvait si fort que nous avons dû annuler la sortie.
+tk-029 | general | correct | Il faut payer la facture d’électricité avant le douze.
+tk-030 | general | correct | Je vous serais reconnaissant de bien vouloir me faire parvenir votre réponse.
+tx-001 | administratif | texte | Madame, suite à votre [demmande=>demande:orthographe] du 3~mai, je vous informe que les [document=>documents:grammaire] manquants doivent être [transmit=>transmis:grammaire] au service avant la fin du mois.
+tx-002 | administratif | texte | Les agents qui [souhaite=>souhaitent:grammaire] participer à la formation doivent s’inscrire auprès de leur responsable. Il [à=>a:orthographe] été décidé de limiter le nombre de places.
+tx-003 | scientifique | texte | Les mesures [effectué=>effectuées:grammaire] en laboratoire montrent une [augmentaion=>augmentation:orthographe] de la température moyenne.
+tx-004 | technique | texte | Le logiciel [doivent=>doit:grammaire] être redémarré après chaque mise à jour. Les utilisateurs [peuve=>peuvent:conjugaison] consulter la documentation en ligne.
+tx-005 | general | texte | Hier, nous [somme=>sommes:grammaire] allés au musée. Les tableaux que nous avons [vu=>vus:grammaire] étaient magnifiques, mais la salle était bondée.

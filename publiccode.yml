@@ -1,0 +1,72 @@
+# Métadonnées pour les catalogues de logiciels publics (https://yml.publiccode.tools)
+publiccodeYmlVersion: "0.4"
+name: Correcteur
+url: https://github.com/Clement-Plancon/correcteur_dsfr
+landingURL: https://github.com/Clement-Plancon/correcteur_dsfr
+softwareVersion: 1.0.0
+# Date de préparation de la version (non publiée : voir docs/RELEASE_CRITERIA.md).
+releaseDate: "2026-12-05"
+developmentStatus: beta
+softwareType: standalone/web
+platforms:
+  - web
+  - linux
+categories:
+  - word-processor
+  - content-management
+usedBy: []
+roadmap: https://github.com/Clement-Plancon/correcteur_dsfr/blob/main/ROADMAP.md
+legal:
+  license: EUPL-1.2
+maintenance:
+  type: community
+  # Aucun contact publié : à renseigner par le mainteneur.
+  contacts: []
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - fr
+dependsOn:
+  open:
+    - name: LanguageTool
+      versionMin: "6.6"
+      optional: false
+    - name: Grammalecte
+      versionMin: "2.3.0"
+      optional: false
+    - name: Docker Engine
+      versionMin: "24.0"
+      optional: false
+description:
+  fr:
+    localisedName: Correcteur
+    genericName: Correcteur orthographique et grammatical
+    shortDescription: >-
+      Correction du français (orthographe, grammaire, typographie, style) sur le
+      réseau interne des administrations, sans Internet ni service externe.
+    longDescription: >-
+      Correcteur est une application web libre de correction linguistique du
+      français destinée aux administrations et organisations qui ne peuvent pas
+      transmettre leurs textes à un service en ligne. Elle combine les moteurs
+      LanguageTool et Grammalecte, fusionne leurs résultats et les présente dans
+      une interface conforme au système de design de l'État (DSFR). Elle corrige
+      des documents Word, PowerPoint, Excel, OpenDocument et HTML en ne réécrivant
+      que le texte corrigé, ce qui préserve la mise en forme dans la plupart des
+      cas (limites détaillées dans docs/FORMAT_SUPPORT.md) ; l'original n'est
+      jamais modifié. L'application s'installe avec Docker Compose sur un serveur sans
+      accès à Internet ; elle n'utilise aucune ressource distante, aucune
+      télémétrie et ne conserve ni ne journalise les textes analysés. Les
+      performances linguistiques sont mesurées sur un corpus annoté avec
+      séparation stricte entre développement et test, et publiées.
+    features:
+      - Correction orthographique, grammaticale et typographique ; suggestions de style facultatives
+      - Fusion de deux moteurs libres avec provenance des signalements
+      - Correction de documents DOCX, PPTX, XLSX, ODT, ODP, ODS, EPUB, EML, HTML, Markdown, CSV et TXT par réécriture ciblée du seul texte corrigé (limites documentées)
+      - Formats DOC, XLS, PPT et RTF par conversion locale (LibreOffice, profil facultatif)
+      - PDF en copie annotée, en texte, en rapport ou par correction directe lorsque c'est fiable
+      - Images et PDF numérisés par OCR local (texte en lecture seule)
+      - Dictionnaires personnels et d'instance ; définitions et antonymes (lexique facultatif)
+      - Authentification facultative OpenID Connect ou LDAP
+      - Relecture facultative par modèle de langue local (sans accès externe)
+      - Fonctionnement entièrement hors ligne, sans télémétrie
+      - Interface conforme au DSFR
