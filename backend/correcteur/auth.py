@@ -31,6 +31,7 @@ import json
 import os
 import secrets
 import time
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlencode
@@ -114,6 +115,19 @@ class User:
     groups: list[str]
     admin: bool
     sid: str = ""  # identifiant de session (porté par le cookie signé)
+
+
+def identifiant_canonique(ident: str, cfg: AuthSettings) -> str:
+    """Forme canonique d'un identifiant de compte.
+
+    Les annuaires LDAP comparent les identifiants sans tenir compte de la casse : « Alice » et
+    « alice » désignent le même compte, qui doit avoir une seule empreinte (blocage, sessions,
+    préférences). Les sujets OIDC sont des valeurs opaques comparées à l'identique.
+    """
+    ident = ident.strip()
+    if cfg.mode == "ldap":
+        return unicodedata.normalize("NFC", ident).casefold()
+    return ident
 
 
 def compte_id(sub: str, cfg: AuthSettings) -> str:
@@ -330,7 +344,7 @@ def ldap_login(username: str, password: str, cfg: AuthSettings, server=None) -> 
                 c.unbind()
             except Exception:  # noqa: BLE001, S110 - fermeture au mieux
                 pass
-    return make_user(username, name, groups, cfg)
+    return make_user(identifiant_canonique(username, cfg), name, groups, cfg)
 
 
 class LoginThrottle:

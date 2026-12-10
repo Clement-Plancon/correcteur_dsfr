@@ -26,6 +26,10 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 - Paquet des sources : archives de dictionnaires sans code jointes telles quelles, archives
   amont des modules LanguageTool sans `-sources.jar`, nouvelles tentatives sur limitation de
   débit.
+- Stack Portainer autonome `deploy/portainer/correcteur-stack.yml`, générée depuis
+  `deploy/docker-compose.yml` par `scripts/portainer-stack.py` (sans construction ni chemin
+  relatif ; variantes avec compléments) et vérifiée par `verifier-configurations.sh`.
+- ShellCheck (niveau avertissement) obligatoire pour `validate.sh --release`.
 - Contrôle des fausses alertes sur texte correct (`evaluation/texte_correct.py`, documentation du
   dépôt comme texte témoin).
 - Accords : « ce qui » + verbe au singulier, adjectif après un adverbe d'intensité, nom après un
@@ -177,6 +181,23 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
 - Mesure des options d'orthographe classique / rectifiée (`evaluation/variantes.py`).
 
 ### Corrigé
+- Audit indépendant du 2026-12-10 :
+  - LDAP : identifiants comparés sans tenir compte de la casse ; un compte désactivé ne se
+    reconnecte plus en changeant la casse de son identifiant ;
+  - fichiers déposés mis en attente sur le volume de travail (et non dans le `/tmp` en mémoire
+    de 256 Mo, qui débordait avec plusieurs envois de 50 Mo) ;
+  - restauration : la clé de session de la sauvegarde est remise avec la base (sinon les
+    comptes désactivés étaient réactivés) ; le conteneur de l'API est recréé ;
+  - nouvelle analyse d'un document par la file des traitements (concurrence limitée,
+    annulation, échec signalé au lieu d'un document bloqué « en analyse ») ;
+  - exports d'un même document sérialisés ;
+  - option `ocr-best` : `TESSDATA_PREFIX` transmis au sous-processus et lisible sous Landlock ;
+  - limites de ressources appliquées dans le sous-processus (plus de `preexec_fn`, non sûr
+    dans un processus à plusieurs fils) ; avertissement au démarrage sans Landlock ;
+  - en-têtes de sécurité nginx présents sur toutes les réponses (page, ressources, API) ;
+    `X-Forwarded-For` et `-Proto` fixés sur toutes les routes de l'API ;
+  - `limit` négatif refusé sur la liste des entrées d'un dictionnaire.
+- Scripts shell : 16 avertissements ShellCheck corrigés.
 - Moteur propre : fausses alertes sur « voir 3.2 », « traits d'union insécables », « mises à jour
   indépendantes », « liste de révocation ».
 - Moteur propre : « les » pronom devant un verbe (« ne les traite pas ») et adjectif qualifiant
@@ -248,6 +269,9 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
   de chaque format affichées.
 
 ### Retiré
+- Image LanguageTool : modules non chargés par le serveur HTTP (interface graphique, ligne de
+  commande, outils, bibliothèques de test), absents de son `Class-Path`. Ils ne sont plus
+  livrés, ni donc soumis à la fourniture de leurs sources.
 - Intégration continue GitHub Actions (`.github/workflows/ci.yml`) : remplacée par la
   validation locale ; GitHub ne sert plus qu'au versionnage et à la distribution.
 - Réglages `LLM_ENABLED` / `LLM_URL` et indicateur `features.llm` de l'API : aucune

@@ -592,3 +592,24 @@
   archive amont (étiquette v6.6 sur GitHub) est refusée ici par le mandataire (HTTP 403, deux
   essais) : à joindre sur le poste de publication.
 
+
+## 2026-12-10 — Finalisation 1.0.0 : sources, ShellCheck, audit, Portainer
+
+- Sources (P3) : les trois modules LanguageTool sans source disponible ici
+  (`languagetool-standalone`, `-commandline`, `-tools`) ne figurent pas dans le `Class-Path` du
+  manifeste de `languagetool-server.jar` ; ils sont retirés de l'image avec les autres archives
+  hors de ce `Class-Path` (bibliothèques de test, `jcommander`, `morfologik-tools`,
+  `commons-io`, `commons-collections4`, scripts `testrules`). Le retrait échoue à la construction
+  si l'une d'elles devient nécessaire au serveur. Image reconstruite et essayée hors réseau :
+  saine, « Les enfant mange une pommes. » → deux signalements D_N ; nomenclature : 258 composants,
+  plus aucun des trois modules.
+- ShellCheck 0.9.0 installé (paquet Debian) : 16 avertissements corrigés (directives de shell des
+  bibliothèques, `cd` non protégés, tableau `$d[`, variables lues par `eval`, `ls | grep`).
+  Contrôle au niveau avertissement, obligatoire en mode `--release`.
+- Audit indépendant du code (relecture sans les conclusions de l'auteur) : 12 constats, tous
+  traités (voir CHANGELOG, « Corrigé ») ; tests ajoutés pour chacun sauf la documentation des
+  limites d'authentification (docs/SECURITY.md). Suite backend : 487 tests réussis.
+- Portainer : `deploy/docker-compose.yml` n'est pas déployable tel quel (contextes de
+  construction, chemins relatifs des secrets). `scripts/portainer-stack.py` en dérive
+  `deploy/portainer/correcteur-stack.yml` ; `verifier-configurations.sh` vérifie qu'il est à jour
+  et valide, seul et avec chaque complément.

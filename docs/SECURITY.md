@@ -73,6 +73,10 @@ unique puis vérifie qu'il n'apparaît dans les journaux d'aucun conteneur.
    l'exécution sur un hôte Debian 13 réel reste à faire : lancer `verify-airgap.sh`
    après installation, qui signale un confinement absent ou partiel
    (`SANDBOX_CONFINEMENT=requis` refuse alors de traiter les documents).
+   Avec la valeur par défaut `auto`, un noyau sans Landlock laisse les traitements non
+   confinés (limites de ressources seules) : l'API l'écrit dans son journal au démarrage
+   et `GET /api/v1/admin/status` l'indique. Les limites de ressources sont appliquées au
+   début du sous-processus, avant le confinement et toute lecture du document.
 5. **Fichiers de travail** : répertoire propre à chaque tâche (droits `0700`, masque
    `077`), supprimé à la demande, à l'annulation, en cas d'échec, après
    `JOB_RETENTION_MINUTES` d'inactivité et au redémarrage ; répertoires orphelins
@@ -104,7 +108,18 @@ qui porte le certificat et, le cas échéant, l'authentification (SSO). Le servi
 native facultative (OpenID Connect ou LDAP) peut aussi être activée : cookie de session signé
 (HMAC-SHA-256, `HttpOnly`, `Secure`, `SameSite=Lax`), PKCE pour OIDC, LDAPS ou StartTLS
 obligatoires, tentatives limitées, aucun mot de passe conservé (voir ADMINISTRATION.md et
-l'ADR 0014).
+l'ADR 0014). Identifiants LDAP comparés sans tenir compte de la casse (comme l'annuaire) :
+la désactivation d'un compte vaut pour toutes ses graphies.
+
+Limites connues de l'authentification native :
+
+- la limitation des tentatives par identifiant (20 tentatives en 5 minutes) permet à un tiers
+  de bloquer pendant 5 minutes la connexion d'un compte dont il connaît l'identifiant
+  (compromis retenu contre la recherche de mots de passe) ;
+- le rôle d'administrateur est porté par la session : un compte retiré du groupe
+  d'administration le conserve jusqu'à l'expiration de la session (`SESSION_HEURES`,
+  10 h par défaut), sauf fermeture de ses sessions (désactivation du compte ou
+  « Fermer toutes les sessions » dans l'administration).
 
 ## 6. Chaîne d'approvisionnement
 

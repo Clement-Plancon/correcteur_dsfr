@@ -21,14 +21,12 @@ import shutil
 import sys
 import time
 from dataclasses import dataclass, field
-from functools import partial
 from pathlib import Path
 
 from ..documents.base import DocumentError
 from ..documents.convert import LEGACY, conversion_warning, convert
 from ..documents.detect import sniff
 from ..documents.registry import get_adapter
-from ..documents.sandbox import limit_resources
 from ..models import CheckOptions, DocLocation
 
 LOG = logging.getLogger(__name__)
@@ -61,6 +59,7 @@ class Job:
     proc: asyncio.subprocess.Process | None = None
     cancelled: bool = False
     source_format: str = ""  # format historique converti avant analyse (doc, xls, ppt, rtf)
+    reanalyse: bool = False  # nouvelle analyse demandée (extraction conservée)
 
     def touch(self, **kw) -> None:
         for k, v in kw.items():
@@ -98,6 +97,7 @@ class JobManager:
         self.workers: list[asyncio.Task] = []
         self.cleaner: asyncio.Task | None = None
         self._preview_locks: dict[str, asyncio.Lock] = {}
+        self._export_locks: dict[str, asyncio.Lock] = {}
 
     # ------------------------------------------------------------- cycle de vie
     async def start(self) -> None:
@@ -143,6 +143,14 @@ class JobManager:
     def enqueue(self, job: Job) -> None:
         self.queue.put_nowait(job.id)
 
+    def reanalyze(self, job: Job, options: CheckOptions) -> None:
+        """Nouvelle analyse avec d'autres options, par la file des traitements (limite de
+        concurrence, annulation, gestion des erreurs) ; l'extraction est réutilisée."""
+        job.options = options
+        job.reanalyse = True
+        job.touch(status="en_attente", step="En attente de traitement", progress=0.0, error="")
+        self.enqueue(job)
+
     async def cancel(self, job: Job) -> None:
         job.cancelled = True
         await self._kill(job)
@@ -167,6 +175,8 @@ class JobManager:
 
     # -------------------------------------------------------------- traitement
     async def run_sandbox(self, job: Job, args: list[str], timeout: int | None = None) -> None:
+        mem = int(os.environ.get("SANDBOX_MEMORY_MB", "1536"))
+        cpu = int(os.environ.get("SANDBOX_CPU_S", str(self.settings.job_timeout_s)))
         env = {"PATH": "/usr/bin:/bin", "LANG": "C.UTF-8", "PYTHONPATH": os.pathsep.join(sys.path),
                "HOME": str(job.dir), "TMPDIR": str(job.dir), "PYTHONDONTWRITEBYTECODE": "1",
                # Reconnaissance de caractères : réglages et cache des pages lues (réutilisé à l'export).
@@ -176,13 +186,14 @@ class JobManager:
                "OCR_PRETRAITEMENT": "true" if self.settings.ocr_preprocess else "false",
                "OCR_IMAGES": "true" if self.settings.ocr_images else "false",
                "OCR_PAGE_TIMEOUT_S": os.environ.get("OCR_PAGE_TIMEOUT_S", "180"),
-               "SANDBOX_CONFINEMENT": self.settings.sandbox_confinement}
-        mem = int(os.environ.get("SANDBOX_MEMORY_MB", "1536"))
-        cpu = int(os.environ.get("SANDBOX_CPU_S", str(self.settings.job_timeout_s)))
+               "SANDBOX_CONFINEMENT": self.settings.sandbox_confinement,
+               "SANDBOX_LIMITES": f"{mem},{cpu},{self.settings.max_upload_mb * 4 + 100}"}
+        if os.environ.get("TESSDATA_PREFIX"):  # modèles OCR choisis à l'installation (ocr-best)
+            env["TESSDATA_PREFIX"] = os.environ["TESSDATA_PREFIX"]
         job.proc = await asyncio.create_subprocess_exec(
             sys.executable, "-I", "-m", "correcteur.documents.sandbox", *args,
             cwd=str(job.dir), env=env, stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.PIPE,
-            preexec_fn=partial(limit_resources, mem, cpu, self.settings.max_upload_mb * 4 + 100),
+            start_new_session=True,
         )
         try:
             _, err = await asyncio.wait_for(job.proc.communicate(), timeout or self.settings.job_timeout_s)
@@ -213,7 +224,11 @@ class JobManager:
                 continue
             job.task = asyncio.current_task()
             try:
-                await self._process(job)
+                if job.reanalyse:
+                    job.reanalyse = False
+                    await self.analyze(job)
+                else:
+                    await self._process(job)
             except asyncio.CancelledError:
                 if not job.cancelled:
                     raise
@@ -229,8 +244,12 @@ class JobManager:
                 self._purge_files(job)
             job.task = None
 
+    def export_lock(self, job: Job) -> asyncio.Lock:
+        return self._export_locks.setdefault(job.id, asyncio.Lock())
+
     def _purge_files(self, job: Job) -> None:
         self._preview_locks.pop(job.id, None)
+        self._export_locks.pop(job.id, None)
         shutil.rmtree(job.dir, ignore_errors=True)
 
     async def _process(self, job: Job) -> None:

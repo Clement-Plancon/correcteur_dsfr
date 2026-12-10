@@ -95,5 +95,55 @@ def test_expiration_orphelins_et_redemarrage(tmp_path):
         (tmp_path / "work" / "jobs" / "abandon").mkdir()
     with _client(tmp_path):
         assert not (tmp_path / "work" / "jobs" / "abandon").exists()
-    assert os.listdir(tmp_path / "work") in ([], ["jobs"])
+    assert sorted(os.listdir(tmp_path / "work")) in ([], ["envois"], ["envois", "jobs"], ["jobs"])
+    assert not _files(tmp_path / "work" / "envois")
 
+
+
+def test_envois_mis_en_attente_sur_le_volume_de_travail(tmp_path):
+    """Les fichiers déposés transitent par WORK_DIR/envois (disque), pas par le tmpfs /tmp."""
+    import tempfile
+
+    avant = tempfile.gettempdir()
+    envois = tmp_path / "work" / "envois"
+    envois.mkdir(parents=True)
+    (envois / "reste-d-un-arret-brutal").write_bytes(b"x")
+    with _client(tmp_path) as c:
+        assert tempfile.gettempdir() == str(envois)
+        assert stat.S_IMODE(envois.stat().st_mode) == 0o700
+        assert not (envois / "reste-d-un-arret-brutal").exists()
+        gros = b"x" * (2 * 1024 * 1024)  # au-delà du seuil en mémoire de Starlette (1 Mo)
+        r = c.post("/api/v1/documents", files={"files": ("a.txt", gros)})
+        assert r.status_code == 201
+        assert not [f for f in envois.iterdir() if f.is_file()]  # fichier d'attente supprimé
+    assert tempfile.gettempdir() == avant
+
+
+def test_reanalyse_par_la_file_et_export_unique(tmp_path):
+    """Nouvelle analyse : passe par la file des traitements (en attente puis prêt) ; un échec
+    interne ne laisse pas le document bloqué en « analyse »."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    with _client(tmp_path) as c:
+        j, h = _upload(c, "a.txt", b"Il sont parti.")
+        assert _wait(c, j, h)["status"] == "pret"
+        r = c.post(f"/api/v1/documents/{j['id']}/analyze", headers=h, json={"options": {"profile": "standard"}})
+        assert r.status_code == 200 and r.json()["status"] in ("en_attente", "analyse", "pret")
+        assert _wait(c, j, h)["status"] == "pret"
+        # Exports simultanés du même document : sérialisés, chacun complet.
+        corps = {"kind": "texte", "decisions": []}
+        with ThreadPoolExecutor(4) as ex:
+            codes = list(ex.map(lambda _: c.post(f"/api/v1/documents/{j['id']}/export", headers=h, json=corps).status_code,
+                                range(4)))
+        assert codes == [200] * 4
+        state = c.app.state.app
+        job = state.jobs.jobs[j["id"]]
+        assert state.jobs.export_lock(job) is state.jobs.export_lock(job)
+
+        async def panne(*a, **k):
+            raise RuntimeError("panne simulée")
+
+        state.orchestrator.check = panne
+        c.post(f"/api/v1/documents/{j['id']}/analyze", headers=h, json={"options": {}})
+        st = _wait(c, j, h)
+        assert st["status"] == "erreur" and "panne" not in st.get("error", "")

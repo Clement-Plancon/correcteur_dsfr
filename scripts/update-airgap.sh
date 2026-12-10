@@ -7,7 +7,7 @@ source "$(dirname "$0")/lib.sh"
 need docker
 CUR="${1:?Indiquez le répertoire de l’installation actuelle}"
 [ -f "$CUR/deploy/.env" ] || die "Installation introuvable : $CUR/deploy/.env"
-cd "$ROOT"
+cd "$ROOT" || exit 1
 sha256sum --quiet -c SHA256SUMS || die "Paquet altéré ou incomplet."
 info "Sauvegarde préalable"
 ENV_FILE="$CUR/deploy/.env" COMPOSE_FILE="$CUR/deploy/docker-compose.yml" "$CUR/scripts/backup.sh"

@@ -62,9 +62,41 @@ registre interne (Artifactory, Harbor…) : `REGISTRY=registre.interne/ scripts/
 
 ### Portainer
 
-Créer une *stack* à partir de `deploy/docker-compose.yml`, renseigner les variables
-de `deploy/.env` et créer le secret `admin_token` (fichier d'une ligne). Les images
-doivent être présentes sur l'hôte ou dans le registre interne.
+Portainer déploie une *stack* à partir d'un seul fichier, sans le reste du dépôt : utiliser
+`deploy/portainer/correcteur-stack.yml` (fourni dans le paquet), et non
+`deploy/docker-compose.yml`, qui contient des contextes de construction et des chemins
+relatifs. Ce fichier est généré depuis `deploy/docker-compose.yml` par
+`scripts/portainer-stack.py` ; `scripts/validate.sh` vérifie qu'il est à jour et valide.
+
+1. Sur l'hôte Docker, charger les images (`scripts/install-airgap.sh`, ou `docker load -i`
+   de chaque fichier de `images/`) ou les pousser dans le registre interne.
+2. Créer le jeton d'administration dans un fichier d'une ligne, lisible par l'utilisateur
+   `10001` des conteneurs, par exemple :
+
+   ```bash
+   sudo install -d -m 0755 /opt/correcteur
+   ```
+
+   ```bash
+   head -c 32 /dev/urandom | base64 | tr -d '/+=\n' | sudo tee /opt/correcteur/admin_token >/dev/null && sudo chmod 0444 /opt/correcteur/admin_token
+   ```
+
+3. Dans Portainer : *Stacks › Add stack › Web editor* (ou *Upload*), coller le fichier, puis
+   dans *Environment variables* renseigner au moins `ADMIN_TOKEN_PATH=/opt/correcteur/admin_token`.
+   Les autres variables ont les valeurs par défaut de `deploy/.env.example` (copiables avec
+   *Load variables from .env file*) ; `REGISTRY` si les images viennent d'un registre interne,
+   `WEB_BIND` et `WEB_PORT` pour l'exposition.
+4. *Deploy the stack*. Le service `web` publie seul un port (`127.0.0.1:8080` par défaut).
+
+Le fichier inclut le convertisseur LibreOffice. Sans lui, ou avec une fonction facultative
+(authentification, lexique…), générer une variante depuis le paquet ou le dépôt :
+`scripts/portainer-stack.py --sans-conversion --complement auth --sortie stack.yml`. Les
+fichiers secrets et répertoires des compléments sont alors exigés en chemins absolus
+(`SESSION_SECRET_PATH`, `AUTH_SECRET_PATH`, `LEXIQUE_DIR`…). Les scripts de mise à jour, de
+sauvegarde et de vérification (sections 3 à 5) supposent une installation par
+`scripts/install-airgap.sh` ; avec Portainer, mettre à jour en chargeant les nouvelles images
+puis en changeant `VERSION` dans les variables de la stack (*Update the stack*), et sauvegarder
+le volume `donnees` de la stack.
 
 ### Exposition
 
@@ -123,26 +155,29 @@ scripts/restore.sh /chemin/sauvegardes/correcteur-AAAAMMJJ-HHMMSS.tar.gz
 ```
 
 La restauration demande confirmation, arrête l'API, remplace la base puis
-redémarre ; les secrets absents ou vides sont restaurés, jamais ceux qui existent. Les
+redémarre ; les secrets absents ou vides sont restaurés, jamais ceux qui existent, sauf la clé
+de session : elle est remise avec la base, dont les comptes (désactivations, sessions,
+préférences) sont désignés par une empreinte calculée avec cette clé. Les
 archives de sauvegarde contiennent les secrets (jeton d'administration, clé de session,
 secret OIDC ou mot de passe du compte LDAP) :
 les conserver avec des droits restreints (créées en mode 600).
 
 ## 6. Licences et sources
 
-Le paquet contient les sources du service Grammalecte (GPL-3.0-or-later).
-LibreOffice (MPL-2.0, service facultatif `convertisseur`) provient des paquets
-Debian 13, dont les sources sont publiées par Debian.
-LanguageTool (LGPL-2.1-or-later) est distribué sous forme binaire officielle ; ses
-sources correspondantes sont celles de la version 6.6 publiée par le projet
-LanguageTool et doivent être fournies sur demande aux destinataires du paquet.
+Le paquet contient les sources du service Grammalecte (GPL-3.0-or-later), les nomenclatures
+logicielles (`sbom/`) et l'inventaire des licences. Les sources correspondantes de tous les
+composants tiers livrés sous licence à réciprocité (paquets Debian des images, bibliothèques
+Java de LanguageTool, LibreOffice…) forment un paquet séparé, produit par
+`scripts/export-sources.py` et décrit dans [SOURCES_COPYLEFT.md](SOURCES_COPYLEFT.md).
 Voir [THIRD_PARTY_LICENSES.md](../THIRD_PARTY_LICENSES.md).
 
 ## Essai d'installation vierge (poste de construction)
 
 `scripts/test-installation-vierge.sh airgap-bundle/correcteur-X.Y.Z.tar` rejoue une
-installation complète à partir du paquet : suppression des images locales, extraction
-dans un répertoire vide, `install-airgap.sh` sous un autre nom de projet, vérification,
-puis désinstallation. `E2E=1` ajoute les tests de bout en bout, `FORMATS=1` le parcours
-de tous les formats.
-
+installation complète à partir du paquet dans un démon Docker privé, vide et sans aucune route
+réseau : les images ne peuvent provenir que du paquet, et rien n'est arrêté, supprimé ni modifié
+sur le démon Docker de l'hôte. Extraction dans un répertoire vide, `install-airgap.sh`,
+vérification, puis nettoyage du démon privé. `E2E=1` ajoute les tests de bout en bout,
+`FORMATS=1` le parcours de tous les formats, `OPERATIONS=1` le redémarrage, la sauvegarde, la
+restauration, la mise à jour et le retour arrière ; `PAQUET_PRECEDENT=chemin.tar` installe
+d'abord la version précédente puis met à jour vers ce paquet.

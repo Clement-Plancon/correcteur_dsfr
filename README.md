@@ -70,7 +70,8 @@ L'interface est alors servie sur `http://127.0.0.1:8080` : placer devant le
 mandataire inverse HTTPS de l'organisation. Installation hors ligne, mise à jour,
 sauvegarde : [docs/AIRGAP.md](docs/AIRGAP.md). Exploitation :
 [docs/ADMINISTRATION.md](docs/ADMINISTRATION.md). Portainer : importer
-`deploy/docker-compose.yml` comme « stack » avec les variables de `deploy/.env`.
+`deploy/portainer/correcteur-stack.yml` comme « stack » et renseigner `ADMIN_TOKEN_PATH`
+(voir [docs/AIRGAP.md](docs/AIRGAP.md), section Portainer).
 
 ## Architecture
 

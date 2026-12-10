@@ -86,7 +86,7 @@ async def list_dictionaries(state: AppState = Depends(get_state)) -> list[dict]:
 
 
 @router.get("/dictionaries/{did}/entries", tags=["dictionnaires"])
-async def list_entries(did: str, search: str = Query("", max_length=100), limit: int = Query(200, le=2000),
+async def list_entries(did: str, search: str = Query("", max_length=100), limit: int = Query(200, ge=1, le=2000),
                        offset: int = Query(0, ge=0), state: AppState = Depends(get_state)) -> dict:  # noqa: B008
     if not state.db.get_dictionary(did):
         raise HTTPException(404, "Dictionnaire introuvable.")

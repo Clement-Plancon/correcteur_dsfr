@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import logging
+import tempfile
 import time
 from contextlib import asynccontextmanager
+from pathlib import Path
 from urllib.parse import urlsplit
 
 import httpx
@@ -53,6 +55,27 @@ def build_state(settings: Settings, client: httpx.AsyncClient) -> AppState:
 PUBLIC_PATHS = ("/api/v1/health", "/api/v1/config", "/api/v1/auth/")
 
 
+def _repertoire_des_envois(work_dir: Path) -> None:
+    """Fichiers déposés mis en attente sur le volume de travail, et non dans /tmp.
+
+    Starlette écrit chaque fichier d'un envoi multipart dans un fichier temporaire avant que la
+    route ne s'exécute. Dans l'image, /tmp est un tmpfs de taille réduite compté dans la mémoire
+    du conteneur : quelques envois simultanés de 50 Mo le rempliraient (erreur 500). Le répertoire
+    est vidé au démarrage (restes d'un arrêt brutal) ; il n'est jamais journalisé.
+    """
+    d = work_dir / "envois"
+    try:
+        d.mkdir(parents=True, exist_ok=True, mode=0o700)
+        d.chmod(0o700)
+        for f in d.iterdir():
+            if f.is_file():
+                f.unlink(missing_ok=True)
+    except OSError:
+        LOG.warning("répertoire des envois indisponible : fichiers temporaires dans /tmp")
+        return
+    tempfile.tempdir = str(d)
+
+
 def create_app(settings: Settings | None = None) -> FastAPI:
     settings = settings or get_settings()
     if problems := settings.auth.problems():
@@ -64,6 +87,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         async with httpx.AsyncClient(trust_env=False, limits=httpx.Limits(max_connections=50)) as client:
             state = build_state(settings, client)
             app.state.app = state
+            tempdir_precedent = tempfile.tempdir
+            _repertoire_des_envois(settings.work_dir)
             from .jobs.manager import JobManager
             state.jobs = JobManager(state)
             await state.jobs.start()
@@ -71,11 +96,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 await state.orchestrator.health()  # récupère les versions des moteurs
             except Exception:  # noqa: BLE001
                 LOG.warning("moteurs non joignables au démarrage : mode dégradé possible")
+            from .documents.confinement import abi_version
+
+            if settings.sandbox_confinement == "auto" and abi_version() < 1:
+                # Sans Landlock, un défaut d'un analyseur de documents donnerait accès aux autres
+                # fichiers du conteneur : l'administrateur doit le savoir (voir docs/SECURITY.md).
+                LOG.warning("confinement Landlock indisponible sur ce noyau : traitements documentaires "
+                            "non confinés (SANDBOX_CONFINEMENT=requis pour les refuser)")
             LOG.info("API prête (version %s)", __version__)
             try:
                 yield
             finally:
                 await state.jobs.stop()
+                tempfile.tempdir = tempdir_precedent
 
     app = FastAPI(
         title="Correcteur — API",

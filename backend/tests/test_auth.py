@@ -255,3 +255,28 @@ def test_sans_authentification_inchange(tmp_path):
         assert c.get("/api/v1/auth/session").json() == {"mode": "aucune", "connecte": True, "nom": None,
                                                         "admin": False}
         assert c.post("/api/v1/auth/ldap", json={"identifiant": "a", "mot_de_passe": "b"}).status_code == 404
+
+
+def test_ldap_identifiant_insensible_a_la_casse(tmp_path, monkeypatch):
+    """Un compte LDAP désactivé ne se reconnecte pas en changeant la casse de son identifiant."""
+    ldap_cfg = AuthSettings(**LDAP_CFG)
+    assert auth.identifiant_canonique(" Marie ", ldap_cfg) == "marie"
+    assert auth.identifiant_canonique("ÉLODIE", ldap_cfg) == "élodie"
+    oidc = AuthSettings(mode="oidc", session_secret=SECRET)
+    assert auth.identifiant_canonique("AbC", oidc) == "AbC"  # sujet OIDC opaque, comparé à l'identique
+    # Annuaire simulé : liaison acceptée quelle que soit la casse saisie, comme un annuaire réel.
+    import correcteur.api.auth as auth_api
+
+    def faux_annuaire(u, p, cfg):
+        if u.strip().lower() != "paul" or p != "autre":
+            raise AuthError("Identifiant ou mot de passe incorrect.")
+        return auth.make_user(auth.identifiant_canonique(u, cfg), "Paul", [], cfg)
+
+    monkeypatch.setattr(auth_api, "ldap_login", faux_annuaire)
+    monkeypatch.setattr(auth_api, "_throttle", auth.LoginThrottle(limit=50))
+    with _client(tmp_path, ldap_cfg, admin_token="jeton-admin-de-test-assez-long") as c:
+        h = {"Authorization": "Bearer jeton-admin-de-test-assez-long"}
+        assert c.post("/api/v1/admin/comptes/desactiver", json={"identifiant": "Paul"}, headers=h).status_code == 200
+        for ident in ("paul", "PAUL", "pAuL "):
+            r = c.post("/api/v1/auth/ldap", json={"identifiant": ident, "mot_de_passe": "autre"})
+            assert r.status_code == 401 and "désactivé" in r.json()["detail"], ident

@@ -17,8 +17,15 @@ done
 check "Tous les conteneurs sont « healthy »" '[ "$(compose ps --format "{{.Health}}" | grep -vc "^healthy$")" = 0 ]'
 check "Interface servie ($BASE)" 'curl -fsS -o /dev/null "$BASE/"'
 check "En-tête CSP présent" 'curl -fsSI "$BASE/" | grep -qi "content-security-policy"'
+# Chaque type de réponse (page, ressource statique, API) porte tous les en-têtes de sécurité.
+ASSET="$(curl -fsS "$BASE/" | grep -o '/assets/[^"]*\.js' | head -n 1)"
+for chemin in / "$ASSET" /api/v1/health; do
+  check "En-têtes de sécurité complets : ${chemin%%-*}" \
+    "h=\$(curl -fsS -D - -o /dev/null '$BASE$chemin' | tr 'A-Z' 'a-z'); for e in content-security-policy x-content-type-options x-frame-options referrer-policy permissions-policy cross-origin-opener-policy cross-origin-resource-policy; do echo \"\$h\" | grep -q \"^\$e:\" || exit 1; done"
+done
 # Texte témoin unique : il ne doit apparaître dans aucun journal.
 TEMOIN="Temoin$(date +%s)$RANDOM"
+# shellcheck disable=SC2034 # lue par check (eval)
 resp=$(curl -fsS -X POST "$BASE/api/v1/check" -H 'Content-Type: application/json' \
   -d '{"text":"Les enfant jouent dans le jardin '"$TEMOIN"'.","options":{}}' || true)
 check "Analyse de bout en bout (accord détecté)" 'echo "$resp" | grep -q "enfants"'
@@ -33,6 +40,7 @@ done
 check "Réseau « front » sans traduction d'adresse sortante" \
   '[ "$(docker network inspect "${PROJECT}_front" -f "{{index .Options \"com.docker.network.bridge.enable_ip_masquerade\"}}")" = false ]'
 SERVICES="$(compose ps --format '{{.Service}}' | sort | tr '\n' ' ')"
+# shellcheck disable=SC2034 # lue par check (eval)
 INTERNES="$(echo "$SERVICES" | tr ' ' '\n' | grep -vx 'web' | grep -v '^$' | tr '\n' ' ')"
 attendus() {
   case "$1" in

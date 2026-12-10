@@ -164,16 +164,30 @@ def test_document_texte_binaire_deguise(tmp_path):
 def test_sous_processus_isole_borne_en_memoire(tmp_path):
     """Le sous-processus de traitement a une limite d'espace d'adressage : une allocation
     démesurée échoue au lieu de saturer le serveur."""
+    import os
     import subprocess
     import sys
-    from functools import partial
 
-    from correcteur.documents.sandbox import limit_resources
-
-    code = "b = bytearray(2 * 1024 ** 3)"
-    r = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, timeout=60, check=False,
-                       preexec_fn=partial(limit_resources, 256, 30, 10))
+    code = ("from correcteur.documents.sandbox import limit_resources; limit_resources(256, 30, 10, False); "
+            "b = bytearray(2 * 1024 ** 3)")
+    r = subprocess.run([sys.executable, "-c", code], capture_output=True, timeout=60, check=False,
+                       env={"PYTHONPATH": os.pathsep.join(sys.path), "PATH": "/usr/bin:/bin"})
     assert r.returncode != 0 and b"MemoryError" in r.stderr
+
+
+def test_limites_appliquees_par_le_sous_processus(monkeypatch, tmp_path):
+    """Les limites sont appliquées au début du sous-processus (SANDBOX_LIMITES), avant le
+    confinement et toute lecture du document (pas de preexec_fn dans l'API multi-fil)."""
+    from correcteur.documents import confinement, sandbox
+
+    appels = []
+    monkeypatch.setattr(sandbox, "limit_resources", lambda *a, **k: appels.append(("limites", a, k)))
+    monkeypatch.setattr(confinement, "apply_from_env", lambda d: appels.append(("confinement",)) or 1)
+    monkeypatch.setenv("SANDBOX_LIMITES", "1536,900,300")
+    monkeypatch.chdir(tmp_path)
+    sandbox.main(["extract", "txt", "absent", "sortie.json"])
+    assert appels[0] == ("limites", (1536, 900, 300), {"new_session": False})
+    assert appels[1] == ("confinement",)
 
 
 def test_messages_d_erreur_sans_contenu(tmp_path):

@@ -90,6 +90,7 @@ api() {  # méthode chemin [données]
 
 if [ -n "${PAQUET_PRECEDENT:-}" ] || [ "${OPERATIONS:-0}" = 1 ]; then
   info "Données témoin : dictionnaire et entrée (aucun texte d'utilisateur)"
+  # shellcheck disable=SC1112  # apostrophe typographique voulue (libellé Unicode)
   api POST /api/v1/admin/dictionaries '{"id":"essai-vierge","label":"Essai d’installation"}' >/dev/null
   api POST /api/v1/admin/dictionaries/essai-vierge/entries '[{"term":"Zorglubien"}]' >/dev/null
   temoin_present() { api GET "/api/v1/dictionaries/essai-vierge/entries" 2>/dev/null | grep -q Zorglubien; }
@@ -130,10 +131,16 @@ if [ "${OPERATIONS:-0}" = 1 ]; then
   [ "$(stat -c %a "$TRAVAIL/sauvegardes")" = 700 ] || die "Répertoire de sauvegarde lisible par d'autres."
   api DELETE /api/v1/admin/dictionaries/essai-vierge >/dev/null
   temoin_present && die "Suppression témoin sans effet."
+  # Clé de session régénérée (comme après une réinstallation) : la restauration doit remettre celle
+  # de la sauvegarde, qui désigne les comptes de la base.
+  inst "$INST" 'rm -f deploy/secrets/session_secret && head -c 48 /dev/urandom | base64 | tr -d "/+=\n" > deploy/secrets/session_secret' \
+    || die "Préparation de la restauration en échec."
   inst "$INST" "echo o | scripts/restore.sh '$ARCH'" >/dev/null || die "Restauration en échec."
   inst "$INST" 'compose up -d --wait --wait-timeout 180 >/dev/null' || die "Redémarrage après restauration en échec."
   temoin_present || die "Restauration sans effet."
-  ok "Sauvegarde et restauration : dictionnaire retrouvé"
+  inst "$INST" "tar -xzOf '$ARCH' ./session_secret | cmp -s - deploy/secrets/session_secret" \
+    || die "Restauration : clé de session de la sauvegarde non remise."
+  ok "Sauvegarde et restauration : dictionnaire et clé de session retrouvés"
 
   if [ -n "${PAQUET_PRECEDENT:-}" ]; then
     info "Retour arrière vers $VERSION_PRECEDENTE"

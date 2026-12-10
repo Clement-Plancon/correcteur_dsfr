@@ -37,7 +37,7 @@ done
 if [ "$MODE" != quick ] && { [ "$SOURCE" = worktree ] || [ "$SOURCE" = index ]; }; then
   echo "Les modes --full et --release valident un commit : committez d'abord (--source COMMIT)." >&2; exit 2
 fi
-cd "$ROOT"
+cd "$ROOT" || exit 1
 
 # ---------------------------------------------------------------- identification de la source
 case "$SOURCE" in
@@ -157,11 +157,13 @@ controles_rapides() {
   etape secrets "Détection de secrets" obligatoire --dans "$DIR" -- \
     python3 scripts/detecter-secrets.py --liste "$RAPPORT/fichiers.txt"
   etape config "Configurations (Compose, scripts, JSON)" obligatoire --dans "$DIR" -- scripts/verifier-configurations.sh
+  # Facultative en mode rapide ou complet si l'outil manque ; obligatoire pour une publication.
+  if [ "$MODE" = release ]; then CAT_SC=obligatoire; else CAT_SC=facultatif; fi
   if command -v shellcheck >/dev/null 2>&1; then
-    etape shellcheck "Analyse des scripts shell (shellcheck)" facultatif --dans "$DIR" -- \
-      bash -c 'shellcheck -S error scripts/*.sh .githooks/* evaluation/*.sh'
+    etape shellcheck "Analyse des scripts shell (shellcheck)" obligatoire --dans "$DIR" -- \
+      bash -c 'shellcheck -S warning scripts/*.sh .githooks/* evaluation/*.sh services/*/*.sh'
   else
-    non_execute shellcheck "Analyse des scripts shell (shellcheck)" facultatif "shellcheck non installé"
+    non_execute shellcheck "Analyse des scripts shell (shellcheck)" "$CAT_SC" "shellcheck non installé"
   fi
   etape ruff "Analyse statique Python (ruff)" obligatoire --dans "$DIR/backend" -- \
     uv run --frozen ruff check correcteur tests ../scripts ../evaluation
@@ -222,7 +224,8 @@ else
   if ! docker info >/dev/null 2>&1; then
     non_execute pile "Pile Docker de test" obligatoire "démon Docker inaccessible"
   else
-    export COMPOSE_PROJECT_NAME="correcteur-val-$(echo "$COURT" | tr -cd 'a-z0-9')-$$"
+    COMPOSE_PROJECT_NAME="correcteur-val-$(echo "$COURT" | tr -cd 'a-z0-9')-$$"
+    export COMPOSE_PROJECT_NAME
     export VALIDATION_PREFIXE="validation.local/${TREE:0:12}/"
     export VALIDATION_RAPPORT="$RAPPORT" VALIDATION_MODE="$MODE" VALIDATION_ENV_SOURCE="$ROOT/deploy/.env"
     PILE_ACTIVE=1
@@ -244,7 +247,7 @@ else
       PW=(env E2E_BASE_URL="$BASE" E2E_ADMIN_TOKEN="$(cat "$DIR/deploy/secrets/admin_token")")
       [ -z "${PW_CHROMIUM_PATH:-}" ] && [ -x /opt/pw-browsers/chromium ] && PW+=(PW_CHROMIUM_PATH=/opt/pw-browsers/chromium)
       [ -n "${PW_CHROMIUM_PATH:-}" ] && PW+=(PW_CHROMIUM_PATH="$PW_CHROMIUM_PATH")
-      mapfile -t SPECS < <(cd "$DIR/frontend" && ls tests/e2e/*.spec.ts | grep -v accessibilite)
+      SPECS=(); for s in "$DIR"/frontend/tests/e2e/*.spec.ts; do case "$s" in *accessibilite*) ;; *) SPECS+=("tests/e2e/${s##*/}");; esac; done
       etape e2e "Parcours de bout en bout (Playwright)" obligatoire --dans "$DIR/frontend" -- \
         "${PW[@]}" npx playwright test --trace off --reporter=line "${SPECS[@]}"
       etape axe "Accessibilité automatisée (axe, Playwright)" obligatoire --dans "$DIR/frontend" -- \

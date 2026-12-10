@@ -21,14 +21,17 @@ import sys
 from pathlib import Path
 
 
-def limit_resources(mem_mb: int, cpu_s: int, fsize_mb: int) -> None:
-    """Appelé dans le processus enfant juste avant l'exécution (preexec_fn)."""
+def limit_resources(mem_mb: int, cpu_s: int, fsize_mb: int, new_session: bool = True) -> None:
+    """Limites du processus courant : appelé au début du sous-processus (variable SANDBOX_LIMITES),
+    avant toute lecture du document. Pas de preexec_fn : il n'est pas sûr dans l'API, qui utilise
+    des fils d'exécution (interblocage possible entre fork et exec)."""
     resource.setrlimit(resource.RLIMIT_AS, (mem_mb * 1024 * 1024, mem_mb * 1024 * 1024))
     resource.setrlimit(resource.RLIMIT_CPU, (cpu_s, cpu_s + 5))
     resource.setrlimit(resource.RLIMIT_FSIZE, (fsize_mb * 1024 * 1024, fsize_mb * 1024 * 1024))
     resource.setrlimit(resource.RLIMIT_NOFILE, (256, 256))
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-    os.setsid()
+    if new_session:
+        os.setsid()
 
 
 def _write_json(path: str, data: dict) -> None:
@@ -43,6 +46,9 @@ def main(argv: list[str]) -> int:
     # courant) reste accessible en écriture ; aucune connexion réseau (voir confinement.py).
     from .confinement import apply_from_env
 
+    if lim := os.environ.get("SANDBOX_LIMITES"):  # mémoire Mo, processeur s, taille de fichier Mo
+        mem, cpu, fsize = (int(x) for x in lim.split(","))
+        limit_resources(mem, cpu, fsize, new_session=False)  # session créée par l'API (start_new_session)
     if apply_from_env(os.getcwd()) == 0 and os.environ.get("SANDBOX_CONFINEMENT") == "requis":
         return 7
     from .base import DocumentError, Edit

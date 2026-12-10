@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Démon Docker privé et vide, dans un espace de noms réseau sans aucune route (à sourcer).
 #
 # Sert aux essais qui exigent un démon vierge (installation à partir du paquet hors ligne) sans
@@ -37,8 +38,7 @@ fcntl.ioctl(s, 0x8914, struct.pack("16sH", b"lo", flags | 1))
 PY
   (nohup unshare --net --fork sh -c "python3 '$d/lo.py' && exec dockerd --data-root '$d/data' --exec-root '$d/x' \
       --pidfile '$d/pid' --host 'unix://$d/s' --cgroup-parent correcteur-demon-isole" > "$d/dockerd.log" 2>&1 &)
-  local i
-  for i in $(seq 60); do
+  for _ in $(seq 60); do
     docker -H "unix://$d/s" info >/dev/null 2>&1 && break
     sleep 1
   done
@@ -56,16 +56,16 @@ dans_ns() { nsenter --net="/proc/$DEMON_ISOLE_PID/ns/net" -- "$@"; }
 
 demon_isole_arreter() {
   [ -n "$DEMON_ISOLE_DIR" ] && [ -d "$DEMON_ISOLE_DIR" ] || return 0
-  local d="$DEMON_ISOLE_DIR" i
+  local d="$DEMON_ISOLE_DIR"
   if [ -n "$DEMON_ISOLE_PID" ] && kill -0 "$DEMON_ISOLE_PID" 2>/dev/null; then
     { docker -H "unix://$d/s" ps -aq 2>/dev/null || true; } | xargs -r docker -H "unix://$d/s" rm -f >/dev/null 2>&1 || true
     kill "$DEMON_ISOLE_PID" 2>/dev/null || true
-    for i in $(seq 30); do kill -0 "$DEMON_ISOLE_PID" 2>/dev/null || break; sleep 1; done
+    for _ in $(seq 30); do kill -0 "$DEMON_ISOLE_PID" 2>/dev/null || break; sleep 1; done
     kill -9 "$DEMON_ISOLE_PID" 2>/dev/null || true
   fi
   # Points de montage éventuellement laissés par une interruption brutale (sous ce répertoire seulement).
   # (Jamais d'échec ici : « set -e » de l'appelant interromprait le nettoyage.)
-  { grep -o " $d[^ ]*" /proc/mounts || true; } | sort -r | while read -r m; do umount -l "$m" 2>/dev/null || true; done
+  { grep -o " ${d}[^ ]*" /proc/mounts || true; } | sort -r | while read -r m; do umount -l "$m" 2>/dev/null || true; done
   rm -rf "$d" || true
   DEMON_ISOLE_DIR="" DEMON_ISOLE_PID=""
   unset DOCKER_HOST

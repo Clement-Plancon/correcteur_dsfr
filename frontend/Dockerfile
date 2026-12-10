@@ -25,6 +25,7 @@ RUN apt-get update && apt-get upgrade -y \
  && groupadd --system --gid 10001 correcteur \
  && useradd --system --uid 10001 --gid correcteur --home-dir /nonexistent --shell /usr/sbin/nologin correcteur
 COPY nginx/nginx.conf.template /etc/nginx/correcteur.conf.template
+COPY nginx/entetes-securite.conf /etc/nginx/entetes-securite.conf
 COPY nginx/entrypoint.sh /usr/local/bin/entrypoint.sh
 COPY --from=build /src/dist /usr/share/correcteur
 ENV API_UPSTREAM=api:8000 MAX_UPLOAD_MB=50 WEB_PORT=8080 RATE_LIMIT_CHECK=10r/s RATE_LIMIT_UPLOAD=2r/s

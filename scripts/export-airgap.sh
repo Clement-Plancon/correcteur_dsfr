@@ -24,6 +24,7 @@ sort -u -o "$OUT/images/liste.txt" "$OUT/images/liste.txt"
 cp -r "$ROOT/dist/sbom" "$OUT/sbom"
 mkdir -p "$OUT/deploy"
 cp "$ROOT"/deploy/docker-compose*.yml "$ROOT/deploy/.env.example" "$ROOT/deploy/build-ca-vide.pem" "$OUT/deploy/"
+cp -r "$ROOT/deploy/portainer" "$OUT/deploy/"
 cp -r "$ROOT/scripts" "$OUT/"
 cp -r "$ROOT/docs" "$OUT/"
 cp "$ROOT/LICENSE" "$ROOT/README.md" "$OUT/" 2>/dev/null || true

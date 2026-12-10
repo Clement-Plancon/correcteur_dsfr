@@ -4,7 +4,7 @@
 # Variables : REGISTRY=registre.interne/ pour pousser les images dans un registre interne (Artifactory…).
 source "$(dirname "$0")/lib.sh"
 need docker
-cd "$ROOT"
+cd "$ROOT" || exit 1
 info "Vérification des sommes de contrôle"
 sha256sum --quiet -c SHA256SUMS || die "Paquet altéré ou incomplet."
 ok "Paquet intègre"

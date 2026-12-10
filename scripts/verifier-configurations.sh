@@ -7,7 +7,7 @@
 #   scripts/verifier-configurations.sh            (depuis la racine du dépôt ou d'un instantané)
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-cd "$ROOT"
+cd "$ROOT" || exit 1
 fail=0
 ko() { printf 'ÉCHEC : %s\n' "$*"; fail=1; }
 
@@ -28,6 +28,8 @@ IA_MODELE_FICHIER=modele.gguf
 LEXIQUE_DIR=$tmp/lexique
 NGRAMS_DIR=$tmp/ngrams
 TESSDATA_DIR=$tmp/tessdata
+AUTH_SECRET_PATH=$tmp/secrets/auth_secret
+SESSION_SECRET_PATH=$tmp/secrets/session_secret
 EOF2
   mkdir -p "$tmp/secrets"
   base=(-f deploy/docker-compose.yml)
@@ -48,6 +50,16 @@ EOF2
     tous+=(-f "$c")
   done
   verif "configuration complète (tous les compléments)" "${base[@]}" "${tous[@]}"
+  # Stack Portainer : à jour par rapport à deploy/docker-compose.yml, valide et autonome
+  # (aucun chemin relatif ni contexte de construction), y compris avec chaque complément.
+  python3 scripts/portainer-stack.py --verifier >/dev/null || ko "stack Portainer non régénérée (scripts/portainer-stack.py)"
+  verif "stack Portainer" -f deploy/portainer/correcteur-stack.yml
+  grep -q 'build:\|\./' deploy/portainer/correcteur-stack.yml && ko "stack Portainer : construction ou chemin relatif"
+  for c in deploy/docker-compose.*.yml; do
+    n="$(basename "$c" .yml)"; n="${n#docker-compose.}"
+    python3 scripts/portainer-stack.py --complement "$n" --sortie "$tmp/stack-$n.yml" >/dev/null \
+      && verif "stack Portainer + $n" -f "$tmp/stack-$n.yml" || ko "stack Portainer + $n"
+  done
 else
   echo "docker compose absent : fichiers Compose non vérifiés."
   exit 77

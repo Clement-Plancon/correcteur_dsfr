@@ -139,8 +139,7 @@ async def reanalyze(jid: str, body: Reanalyze, x_document_token: str | None = He
     job = job_or_404(state, jid, x_document_token)
     if job.status not in {"pret"}:
         raise HTTPException(409, "Le document doit être analysé avant de relancer l’analyse.")
-    job.options = body.options
-    await state.jobs.analyze(job)
+    state.jobs.reanalyze(job, body.options)
     return job.public()
 
 
@@ -184,6 +183,13 @@ def _stem(name: str) -> str:
 async def export(jid: str, body: ExportRequest, x_document_token: str | None = Header(None),
                  state: AppState = Depends(get_state)) -> dict:  # noqa: B008
     job = job_or_404(state, jid, x_document_token)
+    # Un export à la fois par document : fichiers de travail (edits.json, export.bin) et
+    # sous-processus partagés (un double clic produirait sinon un mélange des décisions).
+    async with state.jobs.export_lock(job):
+        return await _export(state, job, body)
+
+
+async def _export(state: AppState, job, body: ExportRequest) -> dict:
     if job.status != "pret":
         raise HTTPException(409, "L’analyse n’est pas terminée.")
     edits = _group(body.decisions)

@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Contrôles propres au mode release (sourcé par scripts/validate.sh après les contrôles complets).
 # Variables reprises de validate.sh : DIR (instantané), RAPPORT, BASE, COMPOSE_PROJECT_NAME,
 # VALIDATION_PREFIXE. Données des fonctions facultatives (fournies par l'exploitant, jamais

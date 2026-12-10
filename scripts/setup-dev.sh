@@ -21,7 +21,7 @@ for c in soffice tesseract; do
   command -v "$c" >/dev/null 2>&1 && ok "$c présent (tests documentaires et OCR)" \
     || ko "$c absent : tests correspondants ignorés, donc validation complète en échec (apt install libreoffice-nogui tesseract-ocr-fra)"
 done
-command -v shellcheck >/dev/null 2>&1 && ok "shellcheck présent" || echo "  shellcheck absent (facultatif)"
+command -v shellcheck >/dev/null 2>&1 && ok "shellcheck présent" || echo "  shellcheck absent (requis pour --release : apt-get install shellcheck)"
 
 verifier_hooks() {
   local p; p="$(git config --get core.hooksPath || true)"

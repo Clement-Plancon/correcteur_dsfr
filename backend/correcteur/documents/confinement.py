@@ -132,8 +132,13 @@ def apply_from_env(work_dir: str) -> int:
     mode = os.environ.get("SANDBOX_CONFINEMENT", "auto")
     if mode == "desactive":
         return 0
+    lecture = READ_ONLY
+    # Modèles Tesseract installés hors de /usr (deploy/docker-compose.ocr-best.yml) : lecture seule.
+    tessdata = os.environ.get("TESSDATA_PREFIX", "")
+    if os.path.isabs(tessdata) and os.path.isdir(tessdata):
+        lecture = (*READ_ONLY, os.path.realpath(tessdata))
     try:
-        abi = confine(work_dir)
+        abi = confine(work_dir, lecture)
     except OSError:
         abi = 0
     if abi == 0 and mode == "requis":

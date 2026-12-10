@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Fonctions des validations locales (à sourcer depuis scripts/validate.sh).
 #
 # Chaque contrôle est une « étape » : identifiant, libellé, catégorie, commande. Son résultat

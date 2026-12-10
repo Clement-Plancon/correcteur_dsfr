@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 # Fonctions communes aux scripts d'exploitation (à sourcer).
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

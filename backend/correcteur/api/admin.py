@@ -72,12 +72,12 @@ class Identifiant(BaseModel):
 
 
 def _compte(state: AppState, identifiant: str) -> str:
-    from ..auth import compte_id
+    from ..auth import compte_id, identifiant_canonique
 
     cfg = state.settings.auth
     if not cfg.enabled:
         raise HTTPException(404, "L’authentification n’est pas activée sur cette instance.")
-    ident = identifiant.strip()
+    ident = identifiant_canonique(identifiant, cfg)
     if not ident or len(ident) > 256:
         raise HTTPException(400, "Identifiant invalide.")
     return compte_id(ident, cfg)

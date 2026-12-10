@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Cohérence du numéro de version entre tous les endroits où il figure.
 set -uo pipefail
-ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT" || exit 1
 declare -A v
 v[backend/pyproject.toml]="$(sed -n 's/^version = "\(.*\)"/\1/p' backend/pyproject.toml | head -n 1)"
 v[backend/correcteur/__init__.py]="$(sed -n 's/^__version__ = "\(.*\)"/\1/p' backend/correcteur/__init__.py)"

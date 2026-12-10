@@ -23,6 +23,19 @@ RUN set -eu; grep -v '^#' /bibliotheques.txt | while read -r nom groupe artefact
       [ -f "/opt/languagetool/libs/${nom}.jar" ] || { echo "libs/${nom}.jar absent de LanguageTool"; exit 1; }; \
       cp "$f" "/opt/languagetool/libs/${nom}.jar"; \
     done
+# Modules absents du Class-Path du serveur HTTP (interface graphique, ligne de commande,
+# outils, tests) : jamais chargés par HTTPServer, donc non livrés. Leur retrait est vérifié :
+# l'étape échoue si l'un d'eux figure dans le manifeste de languagetool-server.jar.
+RUN set -eu; cd /opt/languagetool; \
+    unzip -p languagetool-server.jar META-INF/MANIFEST.MF | tr -d '\r' | sed ':a;N;$!ba;s/\n //g' \
+      | sed -n 's/^Class-Path: //p' | tr ' ' '\n' > /tmp/classpath; \
+    for j in languagetool.jar languagetool-commandline.jar testrules.sh testrules.bat \
+             libs/languagetool-tools.jar libs/languagetool-core-tests.jar libs/junit.jar \
+             libs/hamcrest-core.jar libs/jcommander.jar libs/morfologik-tools.jar \
+             libs/commons-io.jar libs/commons-collections4.jar; do \
+      if grep -qxF "$j" /tmp/classpath; then echo "$j requis par le serveur"; exit 1; fi; \
+      rm "$j"; \
+    done
 # Remarque : les ressources des autres langues ne peuvent pas être retirées,
 # LanguageTool instancie toutes les langues au démarrage (essai documenté dans WORKLOG.md).
 
