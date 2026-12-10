@@ -613,3 +613,18 @@
   construction, chemins relatifs des secrets). `scripts/portainer-stack.py` en dérive
   `deploy/portainer/correcteur-stack.yml` ; `verifier-configurations.sh` vérifie qu'il est à jour
   et valide, seul et avec chaque complément.
+- Validation `--release` sur `d5475c7` : sources complètes (415 composants, 414 jointes,
+  0 manquante, 1 sans objet), mais audit des images en échec (9 vulnérabilités glibc dans
+  l'image `ia`, reconstruite depuis le cache : `build.sh` ne lui transmettait pas `--no-cache`)
+  et installation vierge en échec (disque plein). Corrigés : `--no-cache` transmis ; archive
+  des sources produite après l'installation vierge.
+- Validation `--full` sur `1bf1dba` (hook de push) : 20 réussis, 0 échec, 0 non exécuté.
+- Validation `--release` sur `1bf1dba` : 35 réussis (audit des images : 0 corrigeable ;
+  sources complètes ; cinq fonctions facultatives) ; installation vierge de nouveau en échec
+  par manque de disque (cache de construction Docker de l'hôte partagé : 41 Go, +5 Go par
+  reconstruction sans cache, non purgé), retour arrière non exécuté. Le même script
+  d'installation vierge, exécuté seul sur le paquet produit, réussit : mise à jour depuis
+  1.0.0-rc2, 50 tests de bout en bout, tous les formats, redémarrage, sauvegarde et
+  restauration (clé de session comprise), retour arrière, désinstallation
+  (`evaluation/results/publication-1.0.0/installation-vierge.log`). E4 non coché d'un seul
+  tenant ; rapport réécrit (`docs/RELEASE_REPORT_1.0.0.md`).

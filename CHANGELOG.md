@@ -198,6 +198,11 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
     `X-Forwarded-For` et `-Proto` fixés sur toutes les routes de l'API ;
   - `limit` négatif refusé sur la liste des entrées d'un dictionnaire.
 - Scripts shell : 16 avertissements ShellCheck corrigés.
+- Construction : `scripts/build.sh --no-cache` reconstruit aussi l'image facultative `ia` sans
+  cache (sa couche de mises à jour Debian restait celle du cache : glibc en retard d'un
+  correctif de sécurité).
+- Validation de publication : l'archive des sources est produite après l'installation vierge,
+  pour ne pas cumuler leur occupation disque.
 - Moteur propre : fausses alertes sur « voir 3.2 », « traits d'union insécables », « mises à jour
   indépendantes », « liste de révocation ».
 - Moteur propre : « les » pronom devant un verbe (« ne les traite pas ») et adjectif qualifiant

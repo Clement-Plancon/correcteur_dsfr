@@ -27,11 +27,11 @@
 
 | Image | Paquets Debian | Bibliothèques Java | Composants identifiés |
 |---|---|---|---|
-| image-correcteur_api_1.0.0.cdx.json | 163 | 0 | — |
+| image-correcteur_api_1.0.0.cdx.json | 164 | 0 | — |
 | image-correcteur_convertisseur_1.0.0.cdx.json | 262 | 0 | — |
 | image-correcteur_grammalecte_2.3.0-1.0.0.cdx.json | 92 | 0 | Grammalecte 2.3.0 (GPL-3.0-or-later) |
 | image-correcteur_ia_0.3.38-1.0.0.cdx.json | 102 | 0 | llama.cpp (sources de llama-cpp-python) 0.3.38 (MIT) |
-| image-correcteur_languagetool_6.6-1.0.0.cdx.json | 111 | 113 | LanguageTool 6.6 (LGPL-2.1-or-later) |
+| image-correcteur_languagetool_6.6-1.0.0.cdx.json | 111 | 108 | LanguageTool 6.6 (LGPL-2.1-or-later) |
 | image-correcteur_web_1.0.0.cdx.json | 114 | 0 | — |
 
 Paquets Debian : licences dans `/usr/share/doc/<paquet>/copyright` de chaque image (archive Debian, logiciels libres). Bibliothèques Java : livrées dans l'archive officielle de LanguageTool.

@@ -103,7 +103,7 @@ précision 0,95 / rappel 0,90 sont des cibles de recherche, suivies et publiées
   mis à jour à l'ouverture ; métadonnées EPUB ; limites restantes dans `docs/LIMITATIONS.md`
 - 🔶 Revue UX/UI et accessibilité (contrôles automatisés, `docs/ACCESSIBILITE.md` ; audit humain à faire) ; ⏸ authentification (révocation, préférences synchronisées)
 - 🔶 Sécurité (témoins réseau, documents piégés ; Debian 13 réel à vérifier), performances (4 vCPU mesuré)
-- 🔶 Profils de déploiement, licences et publication (arbitrage P3), audit final et `docs/RELEASE_REPORT_1.0.0.md` (validation réussie le 2026-12-08)
+- 🔶 Profils de déploiement (stack Portainer essayée), licences (P3 atteint), audit final et `docs/RELEASE_REPORT_1.0.0.md` (2026-12-10 : `--release` à rejouer d'un seul tenant, installation vierge réussie séparément)
 
 ## Phase 10 — Moteur linguistique propre et produit complet sans IA générative (ADR 0018)
 - ✅ Protocole : corpus `test2` d'erreurs grammaticales réelles relu et figé avant le
@@ -127,5 +127,5 @@ précision 0,95 / rappel 0,90 sont des cibles de recherche, suivies et publiées
 - ✅ Documents : amélioration du traitement PDF (cellules et colonnes séparées, césures tranchées
   par le lexique)
 - ✅ Préférences synchronisées et gestion des sessions (instances avec authentification)
-- 🔶 Paquet séparé des sources correspondantes des composants tiers (critère P3) : script et
-  étape de publication en place ; collecte complète à faire sur le poste de publication
+- ✅ Paquet séparé des sources correspondantes des composants tiers (critère P3) : 414 sources
+  jointes, 0 manquante (validation `--release` du 2026-12-10)

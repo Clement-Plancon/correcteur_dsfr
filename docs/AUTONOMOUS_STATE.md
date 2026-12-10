@@ -48,24 +48,36 @@ Sources : `evaluation/results/{dev,dev2,test,test2}.json`.
 Apport du moteur propre (complète contre LT + GL + politique) : test +17 VP / +1 FP, test2 +14 VP
 / +6 FP. Cible de recherche 0,95 / 0,90 non atteinte.
 
+## Finalisation 1.0.0 (2026-12-10)
+
+- Audit indépendant du code : 12 constats traités (LDAP sensible à la casse, fichiers déposés
+  hors volume de travail, clé de session non restaurée, réanalyse hors file, exports
+  concurrents, modèles OCR hors `/usr`, `preexec_fn`, avertissement Landlock, en-têtes nginx).
+- ShellCheck installé, 16 remarques corrigées, contrôle obligatoire en `--release`.
+- Stack Portainer générée (`deploy/portainer/`), essayée sur un vrai Portainer CE 2.45.5.
+- Modules LanguageTool inutiles au serveur retirés : sources complètes (P3 coché : 414 jointes,
+  0 manquante).
+- Validation `--release` sur `1bf1dba` : 35 réussis ; installation vierge en échec par manque de
+  disque (cache de construction de l'hôte partagé, non purgeable) ; le même script exécuté seul
+  sur le paquet produit réussit (mise à jour depuis 1.0.0-rc2, sauvegarde, restauration, retour
+  arrière, désinstallation). E4 non coché d'un seul tenant (`docs/RELEASE_REPORT_1.0.0.md`).
+
 ## Prochaine tâche exacte
 
-Version finale poussée (commit `79abc3a`, `--full` réussie). Restent, hors de cet environnement :
-
-1. Poste de publication : compléter le paquet des sources (archive amont v6.6 de LanguageTool,
-   GitHub) et rejouer `scripts/validate.sh --release --source HEAD` (non rejouée ici : 3,9 Go
-   libres sur l'hôte partagé, purge du cache Docker exclue) ; compléter
-   `docs/RELEASE_REPORT_1.0.0.md` ; cocher P3 si l'étape `sources` réussit.
-2. Décision du mainteneur : publication (fusion, étiquette) — aucune sans accord explicite.
+1. Rejouer `scripts/validate.sh --release --source HEAD` d'un seul tenant sur un hôte disposant
+   d'au moins 20 Go libres (ou après autorisation de purger le cache de construction Docker),
+   avec les données facultatives et le paquet 1.0.0-rc2 ; cocher E4.
+2. Décision du mainteneur : publication (fusion, étiquette `v1.0.0`, livrables) — aucune sans
+   accord explicite.
 3. Après publication : participe après « l' » (genre de l'antécédent), sur dev / dev2 seulement.
 
 ## Blocages et limites de l'environnement
 
-- GitHub refusé par le mandataire de cet environnement (HTTP 403) : archive amont de
-  LanguageTool non téléchargeable ici (critère P3 non coché).
-- Essais en environnement réel : hôte Debian 13 (confinement), Portainer, Artifactory, audit RGAA
-  humain, Microsoft Word (modifications suivies et mise à jour du sommaire vérifiées avec
-  LibreOffice ou par lecture du fichier seulement).
+- Disque de l'hôte de validation : 252 Go, dont 41 Go de cache de construction Docker partagé ;
+  chaque reconstruction sans cache l'accroît d'environ 5 Go.
+- Essais non réalisés en environnement réel : hôte Debian 13 (confinement Landlock sur noyau
+  6.12), registre d'entreprise (Artifactory, Harbor), audit RGAA humain, Microsoft Word
+  (modifications suivies et sommaire vérifiés avec LibreOffice ou par lecture du fichier).
 
 ## Reprise
 
