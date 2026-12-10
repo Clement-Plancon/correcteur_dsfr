@@ -57,24 +57,29 @@ Apport du moteur propre (complète contre LT + GL + politique) : test +17 VP / +
 - Stack Portainer générée (`deploy/portainer/`), essayée sur un vrai Portainer CE 2.45.5.
 - Modules LanguageTool inutiles au serveur retirés : sources complètes (P3 coché : 414 jointes,
   0 manquante).
-- Validation `--release` sur `1bf1dba` : 35 réussis ; installation vierge en échec par manque de
-  disque (cache de construction de l'hôte partagé, non purgeable) ; le même script exécuté seul
-  sur le paquet produit réussit (mise à jour depuis 1.0.0-rc2, sauvegarde, restauration, retour
-  arrière, désinstallation). E4 non coché d'un seul tenant (`docs/RELEASE_REPORT_1.0.0.md`).
+- Validations `--release` sur `d5475c7` et `1bf1dba` en échec à l'installation vierge (disque
+  plein : cache de construction Docker de 41 Go). Corrigé sans nettoyage global :
+  `scripts/cache-construction.py` retire les seules entrées produites par les Dockerfiles du
+  projet (497 entrées, environ 24 Go) ; `--release` exige 20 Go libres ; sources après
+  l'installation vierge.
+- Documentation de livraison : `docs/INSTALLATION_RAPIDE.md`, `docs/RECETTE.md`,
+  `docs/CONFORMITE.md` (aucune conformité déclarée sans preuve) ; revue de cohérence du code,
+  de l'interface et de la documentation.
+- **Validation `--release` sur `66f8cf0` réussie d'un seul tenant : 37 réussis, 0 échec,
+  0 non exécuté** (E4 coché). Livrables `correcteur-1.0.0.tar` et
+  `correcteur-1.0.0-sources.tar`, empreintes dans `evaluation/results/publication-1.0.0/`.
 
 ## Prochaine tâche exacte
 
-1. Rejouer `scripts/validate.sh --release --source HEAD` d'un seul tenant sur un hôte disposant
-   d'au moins 20 Go libres (ou après autorisation de purger le cache de construction Docker),
-   avec les données facultatives et le paquet 1.0.0-rc2 ; cocher E4.
-2. Décision du mainteneur : publication (fusion, étiquette `v1.0.0`, livrables) — aucune sans
-   accord explicite.
-3. Après publication : participe après « l' » (genre de l'antécédent), sur dev / dev2 seulement.
+1. Décision du mainteneur : publication (fusion, étiquette `v1.0.0`, livrables) selon la
+   procédure de `docs/RELEASE_REPORT_1.0.0.md` (section 7) — aucune sans accord explicite.
+2. Après publication : participe après « l' » (genre de l'antécédent), sur dev / dev2 seulement.
 
 ## Blocages et limites de l'environnement
 
-- Disque de l'hôte de validation : 252 Go, dont 41 Go de cache de construction Docker partagé ;
-  chaque reconstruction sans cache l'accroît d'environ 5 Go.
+- Disque de l'hôte de validation : 252 Go partagés ; chaque reconstruction sans cache accroît le
+  cache de construction d'environ 5 Go (`python3 scripts/cache-construction.py` pour la part
+  de ce projet).
 - Essais non réalisés en environnement réel : hôte Debian 13 (confinement Landlock sur noyau
   6.12), registre d'entreprise (Artifactory, Harbor), audit RGAA humain, Microsoft Word
   (modifications suivies et sommaire vérifiés avec LibreOffice ou par lecture du fichier).

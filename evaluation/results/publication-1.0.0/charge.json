@@ -1,7 +1,7 @@
 {
  "date": "2026-12-10",
  "machine": {
-  "processeur": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "processeur": "Intel(R) Xeon(R) Processor @ 2.10GHz",
   "coeurs": 4,
   "memoire_gio": 15.7,
   "noyau": "6.18.44-fc-v1478"
@@ -17,86 +17,86 @@
  "paliers": [
   {
    "utilisateurs": 5,
-   "duree_s": 34.8,
-   "requetes": 39,
-   "debit_req_s": 1.12,
+   "duree_s": 35.0,
+   "requetes": 38,
+   "debit_req_s": 1.09,
    "statuts": {
-    "200": 39
+    "200": 38
    },
    "taux_erreur": 0.0,
    "latence_s": {
-    "p50": 0.182,
-    "p95": 0.278,
-    "p99": 1.517,
-    "max": 1.517
+    "p50": 0.221,
+    "p95": 0.346,
+    "p99": 1.675,
+    "max": 1.675
    },
    "conteneurs": {
     "web": {
-     "cpu_max_pct": 0.25,
+     "cpu_max_pct": 0.24,
      "mem_max_mib": 7,
      "cpu_moyen_pct": 0.1
     },
     "api": {
-     "cpu_max_pct": 14.74,
+     "cpu_max_pct": 12.56,
      "mem_max_mib": 148,
-     "cpu_moyen_pct": 4.7
+     "cpu_moyen_pct": 5.9
     },
     "grammalecte": {
-     "cpu_max_pct": 63.57,
-     "mem_max_mib": 299,
-     "cpu_moyen_pct": 17.5
+     "cpu_max_pct": 31.96,
+     "mem_max_mib": 331,
+     "cpu_moyen_pct": 14.5
     },
     "languagetool": {
-     "cpu_max_pct": 99.5,
-     "mem_max_mib": 473,
-     "cpu_moyen_pct": 33.7
+     "cpu_max_pct": 92.77,
+     "mem_max_mib": 459,
+     "cpu_moyen_pct": 45.4
     },
     "convertisseur": {
      "cpu_max_pct": 0.03,
-     "mem_max_mib": 14,
+     "mem_max_mib": 15,
      "cpu_moyen_pct": 0.0
     }
    }
   },
   {
    "utilisateurs": 10,
-   "duree_s": 34.8,
+   "duree_s": 35.2,
    "requetes": 77,
-   "debit_req_s": 2.21,
+   "debit_req_s": 2.19,
    "statuts": {
     "200": 77
    },
    "taux_erreur": 0.0,
    "latence_s": {
-    "p50": 0.17,
-    "p95": 0.299,
-    "p99": 0.303,
-    "max": 1.248
+    "p50": 0.212,
+    "p95": 0.366,
+    "p99": 0.404,
+    "max": 1.504
    },
    "conteneurs": {
     "web": {
-     "cpu_max_pct": 0.35,
-     "mem_max_mib": 6,
+     "cpu_max_pct": 0.36,
+     "mem_max_mib": 7,
      "cpu_moyen_pct": 0.2
     },
     "api": {
-     "cpu_max_pct": 13.18,
+     "cpu_max_pct": 15.66,
      "mem_max_mib": 148,
-     "cpu_moyen_pct": 6.6
+     "cpu_moyen_pct": 7.5
     },
     "grammalecte": {
-     "cpu_max_pct": 49.54,
-     "mem_max_mib": 300,
-     "cpu_moyen_pct": 22.9
+     "cpu_max_pct": 83.73,
+     "mem_max_mib": 332,
+     "cpu_moyen_pct": 33.7
     },
     "languagetool": {
-     "cpu_max_pct": 90.64,
-     "mem_max_mib": 489,
-     "cpu_moyen_pct": 46.0
+     "cpu_max_pct": 151.17,
+     "mem_max_mib": 482,
+     "cpu_moyen_pct": 61.4
     },
     "convertisseur": {
-     "cpu_max_pct": 8.32,
-     "mem_max_mib": 14,
+     "cpu_max_pct": 8.99,
+     "mem_max_mib": 15,
      "cpu_moyen_pct": 0.8
     }
    }
@@ -104,43 +104,43 @@
   {
    "utilisateurs": 20,
    "duree_s": 35.1,
-   "requetes": 150,
-   "debit_req_s": 4.27,
+   "requetes": 148,
+   "debit_req_s": 4.22,
    "statuts": {
-    "200": 150
+    "200": 148
    },
    "taux_erreur": 0.0,
    "latence_s": {
-    "p50": 0.184,
-    "p95": 0.356,
-    "p99": 0.464,
-    "max": 1.303
+    "p50": 0.224,
+    "p95": 0.471,
+    "p99": 0.589,
+    "max": 1.926
    },
    "conteneurs": {
     "web": {
-     "cpu_max_pct": 0.52,
-     "mem_max_mib": 6,
-     "cpu_moyen_pct": 0.3
+     "cpu_max_pct": 0.58,
+     "mem_max_mib": 7,
+     "cpu_moyen_pct": 0.4
     },
     "api": {
-     "cpu_max_pct": 19.68,
+     "cpu_max_pct": 23.39,
      "mem_max_mib": 148,
-     "cpu_moyen_pct": 11.4
+     "cpu_moyen_pct": 14.6
     },
     "grammalecte": {
-     "cpu_max_pct": 63.67,
-     "mem_max_mib": 300,
-     "cpu_moyen_pct": 40.1
+     "cpu_max_pct": 112.69,
+     "mem_max_mib": 332,
+     "cpu_moyen_pct": 63.8
     },
     "languagetool": {
-     "cpu_max_pct": 172.1,
-     "mem_max_mib": 509,
-     "cpu_moyen_pct": 82.7
+     "cpu_max_pct": 196.78,
+     "mem_max_mib": 502,
+     "cpu_moyen_pct": 120.2
     },
     "convertisseur": {
-     "cpu_max_pct": 0.03,
-     "mem_max_mib": 14,
-     "cpu_moyen_pct": 0.0
+     "cpu_max_pct": 11.33,
+     "mem_max_mib": 15,
+     "cpu_moyen_pct": 1.0
     }
    }
   }
@@ -151,8 +151,8 @@
   "statuts": {
    "pret": 5
   },
-  "premier_pret_s": 5.5,
-  "dernier_pret_s": 16.9,
+  "premier_pret_s": 8.0,
+  "dernier_pret_s": 20.4,
   "non_termines": 0
  }
 }

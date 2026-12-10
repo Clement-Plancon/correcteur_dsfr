@@ -1,5 +1,5 @@
 {
- "date": "2026-12-10T08:56:40+00:00",
+ "date": "2026-12-10T14:07:32+00:00",
  "base": "OSV (api.osv.dev)",
  "composants_interroges": 374,
  "par_ecosysteme": {
@@ -1775,6 +1775,60 @@
    "resume": ""
   },
   {
+   "id": "DEBIAN-CVE-2026-137663",
+   "ecosysteme": "Debian:13",
+   "paquet": "nginx",
+   "version": "1.26.3-3+deb13u12",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-141128",
+   "ecosysteme": "Debian:13",
+   "paquet": "nginx",
+   "version": "1.26.3-3+deb13u12",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-141132",
+   "ecosysteme": "Debian:13",
+   "paquet": "nginx",
+   "version": "1.26.3-3+deb13u12",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-141133",
+   "ecosysteme": "Debian:13",
+   "paquet": "nginx",
+   "version": "1.26.3-3+deb13u12",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-141135",
+   "ecosysteme": "Debian:13",
+   "paquet": "nginx",
+   "version": "1.26.3-3+deb13u12",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-141138",
+   "ecosysteme": "Debian:13",
+   "paquet": "nginx",
+   "version": "1.26.3-3+deb13u12",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
+   "resume": ""
+  },
+  {
    "id": "DEBIAN-CVE-2017-11695",
    "ecosysteme": "Debian:13",
    "paquet": "nss",
@@ -2069,6 +2123,15 @@
    "version": "5.40.1-6+deb13u1",
    "origine": "image-correcteur_web_1.0.0.cdx.json",
    "severite": "urgence Debian : unimportant",
+   "resume": ""
+  },
+  {
+   "id": "DEBIAN-CVE-2026-148636",
+   "ecosysteme": "Debian:13",
+   "paquet": "perl",
+   "version": "5.40.1-6+deb13u1",
+   "origine": "image-correcteur_web_1.0.0.cdx.json",
+   "severite": "urgence Debian : not yet assigned",
    "resume": ""
   },
   {

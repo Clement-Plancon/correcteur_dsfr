@@ -51,13 +51,10 @@ de fichiers de résultats versionnés.
   supprimé le 2026-12-07) : `scripts/validate.sh --quick` (hook pre-commit) et `--full` (hook
   pre-push, sur les commits poussés) : lint, tests API et interface, construction, pile Docker de
   test indépendante, isolation, Playwright, axe, non-régression linguistique ; voir `AGENTS.md`.
-- [ ] E4 — `scripts/validate.sh --release` réussi d'un seul tenant sur le commit final.
-  Réussi sur `0bac50c` (2026-12-08, 35 contrôles, 0 échec). Sur le commit final `1bf1dba`
-  (2026-12-10) : 35 réussis, installation vierge en échec par manque d'espace disque sur l'hôte
-  de validation partagé, retour arrière non exécuté ; le même script d'installation vierge,
-  exécuté seul sur le paquet produit, réussit (mise à jour depuis 1.0.0-rc2, sauvegarde,
-  restauration, retour arrière). À rejouer sur un hôte disposant d'au moins 20 Go libres
-  (`docs/RELEASE_REPORT_1.0.0.md`).
+- [x] E4 — `scripts/validate.sh --release` réussi d'un seul tenant sur le commit final :
+  `66f8cf0` (2026-12-10), 37 contrôles réussis, 0 échec, 0 non exécuté
+  (`docs/RELEASE_REPORT_1.0.0.md`). Les exécutions sur `d5475c7` et `1bf1dba` avaient échoué
+  à l'installation vierge par manque d'espace disque sur l'hôte de validation.
 
 ## 6. Publication
 - [x] P1 — Version 1.0.0 dans `pyproject.toml`, `package.json`, `publiccode.yml`,

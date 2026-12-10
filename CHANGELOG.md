@@ -16,6 +16,8 @@ La version 1.0.0 n'est pas publiée : elle attend l'autorisation du mainteneur
 - `scripts/cache-construction.py` : inventaire et retrait, entrée par entrée, du cache de
   construction Docker produit par les Dockerfile du projet (jamais celui d'un autre projet) ;
   `validate.sh --release` vérifie d'emblée qu'au moins 20 Go sont libres.
+- Validation de publication réussie d'un seul tenant sur `66f8cf0` (37 contrôles) ; empreintes
+  des livrables dans `evaluation/results/publication-1.0.0/`.
 - Moteur propre figé (2026-12-09) : homophones grammaticaux (ou/où, c'est/s'est, mais/mes,
   accord de « quel »), subjonctif après les locutions et adjectifs qui l'exigent, impératif des
   verbes du premier groupe, locutions figées (G23–G25) ; politique P9 (cascades du moteur propre)

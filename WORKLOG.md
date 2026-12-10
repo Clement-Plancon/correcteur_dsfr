@@ -628,3 +628,27 @@
   restauration (clé de session comprise), retour arrière, désinstallation
   (`evaluation/results/publication-1.0.0/installation-vierge.log`). E4 non coché d'un seul
   tenant ; rapport réécrit (`docs/RELEASE_REPORT_1.0.0.md`).
+
+## 2026-12-10 — Finalisation 1.0.0 : espace disque, documentation de livraison, release
+
+- Espace disque : le cache de construction BuildKit de l'hôte (41 Go) faisait échouer
+  l'installation vierge. `scripts/cache-construction.py` reconnaît les entrées produites par
+  les Dockerfiles du projet (instructions RUN/COPY/ADD de l'historique Git) et leurs
+  descendantes, puis, avec `--appliquer`, les retire une à une des feuilles vers les racines
+  (`docker buildx prune --filter id=…`), sans toucher les entrées partagées ni aucune image,
+  aucun volume ou conteneur : 497 entrées retirées, environ 24 Go libérés (8 → 33 Go libres).
+  Trois tests (`backend/tests/test_cache_construction.py`). `validate.sh --release` refuse de
+  démarrer sous 20 Go libres.
+- Documentation : `docs/INSTALLATION_RAPIDE.md`, `docs/RECETTE.md` (cas T, D, O, P, A, U, E, N,
+  I et procès-verbal), `docs/CONFORMITE.md` (RGAA, ANSSI, RGPD : vérifié, partiel, à faire,
+  déployeur ; aucune conformité déclarée). Revue de cohérence : README, ARCHITECTURE,
+  publiccode, LIMITATIONS, ADMINISTRATION, `.env.example` corrigés.
+- Validation `--full` sur `66f8cf0` : 20 réussis, 0 échec.
+- **Validation `--release` sur `66f8cf0` : 37 réussis, 0 échec, 0 non exécuté (6 129 s)** :
+  491 tests de l'API, 40 parcours de bout en bout et 10 analyses axe, bancs finaux identiques,
+  cinq fonctions facultatives, audit des images 0 corrigeable, installation vierge avec mise
+  à jour depuis 1.0.0-rc2, sauvegarde, restauration et retour arrière (50 tests de bout en
+  bout), 414 sources jointes sur 415 composants. E4 coché ; rapport réécrit avec la procédure
+  de publication (`docs/RELEASE_REPORT_1.0.0.md`).
+- Livrables : `correcteur-1.0.0.tar` (SHA-256 `4d952acb…1170`) et `correcteur-1.0.0-sources.tar`
+  (SHA-256 `ea41efd9…1790`). Publication non effectuée : accord du mainteneur attendu.

@@ -1,106 +1,325 @@
-» Vérification de l'empreinte du paquet, comme sur le serveur après transfert
-» Démarrage d'un démon Docker privé, vide et sans réseau
-✓ Démon isolé prêt : 29.9.3, aucune image, aucune route réseau
-» Installation de correcteur-1.0.0-rc2.tar (projet « correcteur-vierge », sans Internet)
-» Vérification des sommes de contrôle
-✓ Paquet intègre
-» Chargement de correcteur_api_1.0.0-rc2.tar
-» Chargement de correcteur_convertisseur_1.0.0-rc2.tar
-» Chargement de correcteur_grammalecte_2.3.0-1.0.0-rc2.tar
-» Chargement de correcteur_languagetool_6.6-1.0.0-rc2.tar
-» Chargement de correcteur_web_1.0.0-rc2.tar
-! deploy/.env créé depuis l'exemple : à relire.
-✓ Jeton d'administration créé : <essai>/installation/correcteur-1.0.0-rc2/deploy/secrets/admin_token (à conserver dans un coffre-fort)
-✓ Clé de session créée : <essai>/installation/correcteur-1.0.0-rc2/deploy/secrets/session_secret
-» Démarrage
-» Attente de la disponibilité des services (2 min max)
-✓ Tous les conteneurs sont « healthy »
-✓ Interface servie (http://127.0.0.1:8080)
-✓ En-tête CSP présent
-✓ Analyse de bout en bout (accord détecté)
-✓ Aucun moteur en mode dégradé
-✓ Texte analysé absent des journaux de tous les conteneurs
-✓ Réseau « liaison_api » sans sortie (internal: true)
-✓ Réseau « moteurs » sans sortie (internal: true)
-✓ Réseau « conversion » sans sortie (internal: true)
-✓ Réseau « front » sans traduction d'adresse sortante
-✓ Service api rattaché à ses seuls réseaux (conversion liaison_api moteurs)
-✓ Service convertisseur rattaché à ses seuls réseaux (conversion)
-✓ Service grammalecte rattaché à ses seuls réseaux (moteurs)
-✓ Service languagetool rattaché à ses seuls réseaux (moteurs)
-✓ Service web rattaché à ses seuls réseaux (front liaison_api)
-✓ Échec effectif d'une connexion sortante depuis api
-✓ Échec effectif d'une connexion sortante depuis convertisseur
-✓ Échec effectif d'une connexion sortante depuis grammalecte
-✓ Échec effectif d'une connexion sortante depuis languagetool
-✓ Échec effectif d'une connexion sortante depuis web
-! Témoin positif non concluant : l'hôte lui-même ne joint pas Internet (attendu sur un serveur hors ligne) ; les échecs de connexion ci-dessus ne démontrent alors que l'absence de route, l'isolement configuré reste vérifié par les réseaux « internal »
-✓ Le service web ne joint ni les moteurs ni le convertisseur
-✓ Contrôle : le service web joint l'API
-✓ Sous-processus documentaire confiné (secrets et base inaccessibles)
-✓ Service api exécuté sans privilège (uid ≠ 0)
-✓ Service convertisseur exécuté sans privilège (uid ≠ 0)
-✓ Service grammalecte exécuté sans privilège (uid ≠ 0)
-✓ Service languagetool exécuté sans privilège (uid ≠ 0)
-✓ Service web exécuté sans privilège (uid ≠ 0)
-✓ Aucune référence à une ressource distante dans l'interface
-✓ Seul le service web publie un port
-✓ Vérification réussie.
-» Données témoin : dictionnaire et entrée (aucun texte d'utilisateur)
-» Mise à jour 1.0.0-rc2 → paquet courant
-» Sauvegarde préalable
-» Copie cohérente de la base SQLite
-✓ Sauvegarde : <essai>/installation/correcteur-1.0.0-rc2/sauvegardes/correcteur-20261210-093002.tar.gz
-» Attente de la disponibilité des services (2 min max)
-✓ Tous les conteneurs sont « healthy »
-✓ Interface servie (http://127.0.0.1:8080)
-✓ En-tête CSP présent
-✓ En-têtes de sécurité complets : /
-✓ En-têtes de sécurité complets : /assets/index
-✓ En-têtes de sécurité complets : /api/v1/health
-✓ Analyse de bout en bout (accord détecté)
-✓ Aucun moteur en mode dégradé
-✓ Texte analysé absent des journaux de tous les conteneurs
-✓ Réseau « liaison_api » sans sortie (internal: true)
-✓ Réseau « moteurs » sans sortie (internal: true)
-✓ Réseau « conversion » sans sortie (internal: true)
-✓ Réseau « front » sans traduction d'adresse sortante
-✓ Service api rattaché à ses seuls réseaux (conversion liaison_api moteurs)
-✓ Service convertisseur rattaché à ses seuls réseaux (conversion)
-✓ Service grammalecte rattaché à ses seuls réseaux (moteurs)
-✓ Service languagetool rattaché à ses seuls réseaux (moteurs)
-✓ Service web rattaché à ses seuls réseaux (front liaison_api)
-✓ Échec effectif d'une connexion sortante depuis api
-✓ Échec effectif d'une connexion sortante depuis convertisseur
-✓ Échec effectif d'une connexion sortante depuis grammalecte
-✓ Échec effectif d'une connexion sortante depuis languagetool
-✓ Échec effectif d'une connexion sortante depuis web
-! Témoin positif non concluant : l'hôte lui-même ne joint pas Internet (attendu sur un serveur hors ligne) ; les échecs de connexion ci-dessus ne démontrent alors que l'absence de route, l'isolement configuré reste vérifié par les réseaux « internal »
-✓ Le service web ne joint ni les moteurs ni le convertisseur
-✓ Contrôle : le service web joint l'API
-✓ Sous-processus documentaire confiné (secrets et base inaccessibles)
-✓ Service api exécuté sans privilège (uid ≠ 0)
-✓ Service convertisseur exécuté sans privilège (uid ≠ 0)
-✓ Service grammalecte exécuté sans privilège (uid ≠ 0)
-✓ Service languagetool exécuté sans privilège (uid ≠ 0)
-✓ Service web exécuté sans privilège (uid ≠ 0)
-✓ Aucune référence à une ressource distante dans l'interface
-✓ Seul le service web publie un port
-✓ Vérification réussie.
-✓ Mise à jour 1.0.0-rc2 → 1.0.0 terminée. Retour arrière : scripts/retour-arriere.sh (depuis <essai>/installation/correcteur-1.0.0-rc2).
-✓ Mise à jour réussie, données conservées
-» Tests de bout en bout sur l'installation
-  50 passed (1.2m)
-» Parcours de tous les formats sur l'installation
-» Redémarrage complet
-! Témoin positif non concluant : l'hôte lui-même ne joint pas Internet (attendu sur un serveur hors ligne) ; les échecs de connexion ci-dessus ne démontrent alors que l'absence de route, l'isolement configuré reste vérifié par les réseaux « internal »
-✓ Redémarrage : services sains, données conservées
-» Sauvegarde puis restauration
-! Clé de session de la sauvegarde restaurée (comptes de la base) : les sessions ouvertes sont fermées.
-✓ Sauvegarde et restauration : dictionnaire et clé de session retrouvés
-» Retour arrière vers 1.0.0-rc2
-! Témoin positif non concluant : l'hôte lui-même ne joint pas Internet (attendu sur un serveur hors ligne) ; les échecs de connexion ci-dessus ne démontrent alors que l'absence de route, l'isolement configuré reste vérifié par les réseaux « internal »
-✓ Retour arrière : version 1.0.0-rc2 en service, données conservées
-» Désinstallation
-✓ Désinstallation : aucun conteneur, volume ni réseau restant
-✓ Installation vierge réussie à partir de correcteur-1.0.0.tar (démon isolé, sans Internet)
+[1;34m»[0m Vérification de l'empreinte du paquet, comme sur le serveur après transfert
+[1;34m»[0m Démarrage d'un démon Docker privé, vide et sans réseau
+[1;32m✓[0m Démon isolé prêt : 29.9.3, aucune image, aucune route réseau
+[1;34m»[0m Installation de correcteur-1.0.0-rc2.tar (projet « correcteur-vierge », sans Internet)
+[1;34m»[0m Vérification des sommes de contrôle
+[1;32m✓[0m Paquet intègre
+[1;34m»[0m Chargement de correcteur_api_1.0.0-rc2.tar
+[1;34m»[0m Chargement de correcteur_convertisseur_1.0.0-rc2.tar
+[1;34m»[0m Chargement de correcteur_grammalecte_2.3.0-1.0.0-rc2.tar
+[1;34m»[0m Chargement de correcteur_languagetool_6.6-1.0.0-rc2.tar
+[1;34m»[0m Chargement de correcteur_web_1.0.0-rc2.tar
+[1;33m![0m deploy/.env créé depuis l'exemple : à relire.
+[1;32m✓[0m Jeton d'administration créé : /tmp/correcteur-vierge.<temp>/installation/correcteur-1.0.0-rc2/deploy/secrets/admin_token (à conserver dans un coffre-fort)
+[1;32m✓[0m Clé de session créée : /tmp/correcteur-vierge.<temp>/installation/correcteur-1.0.0-rc2/deploy/secrets/session_secret
+[1;34m»[0m Démarrage
+ Volume correcteur-vierge_travail Creating 
+ Volume correcteur-vierge_donnees Creating 
+ Network correcteur-vierge_front Creating 
+ Network correcteur-vierge_liaison_api Creating 
+ Network correcteur-vierge_conversion Creating 
+ Network correcteur-vierge_moteurs Creating 
+ Volume correcteur-vierge_travail Created 
+ Volume correcteur-vierge_donnees Created 
+ Network correcteur-vierge_conversion Created 
+ Container correcteur-vierge-convertisseur-1 Creating 
+ Network correcteur-vierge_liaison_api Created 
+ Network correcteur-vierge_moteurs Created 
+ Container correcteur-vierge-grammalecte-1 Creating 
+ Container correcteur-vierge-languagetool-1 Creating 
+ Network correcteur-vierge_front Created 
+ Container correcteur-vierge-grammalecte-1 Created 
+ Container correcteur-vierge-languagetool-1 Created 
+ Container correcteur-vierge-api-1 Creating 
+ Container correcteur-vierge-convertisseur-1 Created 
+ Container correcteur-vierge-api-1 Created 
+ Container correcteur-vierge-web-1 Creating 
+ Container correcteur-vierge-web-1 Created 
+ Container correcteur-vierge-convertisseur-1 Starting 
+ Container correcteur-vierge-languagetool-1 Starting 
+ Container correcteur-vierge-grammalecte-1 Starting 
+ Container correcteur-vierge-convertisseur-1 Started 
+ Container correcteur-vierge-languagetool-1 Started 
+ Container correcteur-vierge-grammalecte-1 Started 
+ Container correcteur-vierge-api-1 Starting 
+ Container correcteur-vierge-api-1 Started 
+ Container correcteur-vierge-api-1 Waiting 
+ Container correcteur-vierge-api-1 Healthy 
+ Container correcteur-vierge-web-1 Starting 
+ Container correcteur-vierge-web-1 Started 
+[1;34m»[0m Attente de la disponibilité des services (2 min max)
+[1;32m✓[0m Tous les conteneurs sont « healthy »
+[1;32m✓[0m Interface servie (http://127.0.0.1:8080)
+[1;32m✓[0m En-tête CSP présent
+[1;32m✓[0m Analyse de bout en bout (accord détecté)
+[1;32m✓[0m Aucun moteur en mode dégradé
+[1;32m✓[0m Texte analysé absent des journaux de tous les conteneurs
+[1;32m✓[0m Réseau « liaison_api » sans sortie (internal: true)
+[1;32m✓[0m Réseau « moteurs » sans sortie (internal: true)
+[1;32m✓[0m Réseau « conversion » sans sortie (internal: true)
+[1;32m✓[0m Réseau « front » sans traduction d'adresse sortante
+[1;32m✓[0m Service api rattaché à ses seuls réseaux (conversion liaison_api moteurs)
+[1;32m✓[0m Service convertisseur rattaché à ses seuls réseaux (conversion)
+[1;32m✓[0m Service grammalecte rattaché à ses seuls réseaux (moteurs)
+[1;32m✓[0m Service languagetool rattaché à ses seuls réseaux (moteurs)
+[1;32m✓[0m Service web rattaché à ses seuls réseaux (front liaison_api)
+[1;32m✓[0m Échec effectif d'une connexion sortante depuis api
+[1;32m✓[0m Échec effectif d'une connexion sortante depuis convertisseur
+[1;32m✓[0m Échec effectif d'une connexion sortante depuis grammalecte
+[1;32m✓[0m Échec effectif d'une connexion sortante depuis languagetool
+[1;32m✓[0m Échec effectif d'une connexion sortante depuis web
+[1;33m![0m Témoin positif non concluant : l'hôte lui-même ne joint pas Internet (attendu sur un serveur hors ligne) ; les échecs de connexion ci-dessus ne démontrent alors que l'absence de route, l'isolement configuré reste vérifié par les réseaux « internal »
+[1;32m✓[0m Le service web ne joint ni les moteurs ni le convertisseur
+[1;32m✓[0m Contrôle : le service web joint l'API
+[1;32m✓[0m Sous-processus documentaire confiné (secrets et base inaccessibles)
+[1;32m✓[0m Service api exécuté sans privilège (uid ≠ 0)
+[1;32m✓[0m Service convertisseur exécuté sans privilège (uid ≠ 0)
+[1;32m✓[0m Service grammalecte exécuté sans privilège (uid ≠ 0)
+[1;32m✓[0m Service languagetool exécuté sans privilège (uid ≠ 0)
+[1;32m✓[0m Service web exécuté sans privilège (uid ≠ 0)
+[1;32m✓[0m Aucune référence à une ressource distante dans l'interface
+[1;32m✓[0m Seul le service web publie un port
+[1;32m✓[0m Vérification réussie.
+[1;34m»[0m Données témoin : dictionnaire et entrée (aucun texte d'utilisateur)
+[1;34m»[0m Mise à jour 1.0.0-rc2 → paquet courant
+[1;34m»[0m Sauvegarde préalable
+[1;34m»[0m Copie cohérente de la base SQLite
+[1;32m✓[0m Sauvegarde : /tmp/correcteur-vierge.<temp>/installation/correcteur-1.0.0-rc2/sauvegardes/correcteur-20261210-140903.tar.gz
+ Container correcteur-vierge-convertisseur-1 Recreate 
+ Container correcteur-vierge-grammalecte-1 Recreate 
+ Container correcteur-vierge-languagetool-1 Recreate 
+ Container correcteur-vierge-grammalecte-1 Recreated 
+ Container correcteur-vierge-languagetool-1 Recreated 
+ Container correcteur-vierge-api-1 Recreate 
+ Container correcteur-vierge-api-1 Recreated 
+ Container correcteur-vierge-web-1 Recreate 
+ Container correcteur-vierge-web-1 Recreated 
+ Container correcteur-vierge-convertisseur-1 Recreated 
+ Container correcteur-vierge-convertisseur-1 Starting 
+ Container correcteur-vierge-languagetool-1 Starting 
+ Container correcteur-vierge-grammalecte-1 Starting 
+ Container correcteur-vierge-convertisseur-1 Started 
+ Container correcteur-vierge-languagetool-1 Started 
+ Container correcteur-vierge-grammalecte-1 Started 
+ Container correcteur-vierge-api-1 Starting 
+ Container correcteur-vierge-api-1 Started 
+ Container correcteur-vierge-api-1 Waiting 
+ Container correcteur-vierge-api-1 Healthy 
+ Container correcteur-vierge-web-1 Starting 
+ Container correcteur-vierge-web-1 Started 
+[1;34m»[0m Attente de la disponibilité des services (2 min max)
+[1;32m✓[0m Tous les conteneurs sont « healthy »
+[1;32m✓[0m Interface servie (http://127.0.0.1:8080)
+[1;32m✓[0m En-tête CSP présent
+[1;32m✓[0m En-têtes de sécurité complets : /
+[1;32m✓[0m En-têtes de sécurité complets : /assets/index
+[1;32m✓[0m En-têtes de sécurité complets : /api/v1/health
+[1;32m✓[0m Analyse de bout en bout (accord détecté)
+[1;32m✓[0m Aucun moteur en mode dégradé
+[1;32m✓[0m Texte analysé absent des journaux de tous les conteneurs
+[1;32m✓[0m Réseau « liaison_api » sans sortie (internal: true)
+[1;32m✓[0m Réseau « moteurs » sans sortie (internal: true)
+[1;32m✓[0m Réseau « conversion » sans sortie (internal: true)
+[1;32m✓[0m Réseau « front » sans traduction d'adresse sortante
+[1;32m✓[0m Service api rattaché à ses seuls réseaux (conversion liaison_api moteurs)
+[1;32m✓[0m Service convertisseur rattaché à ses seuls réseaux (conversion)
+[1;32m✓[0m Service grammalecte rattaché à ses seuls réseaux (moteurs)
+[1;32m✓[0m Service languagetool rattaché à ses seuls réseaux (moteurs)
+[1;32m✓[0m Service web rattaché à ses seuls réseaux (front liaison_api)
+[1;32m✓[0m Échec effectif d'une connexion sortante depuis api
+[1;32m✓[0m Échec effectif d'une connexion sortante depuis convertisseur
+[1;32m✓[0m Échec effectif d'une connexion sortante depuis grammalecte
+[1;32m✓[0m Échec effectif d'une connexion sortante depuis languagetool
+[1;32m✓[0m Échec effectif d'une connexion sortante depuis web
+[1;33m![0m Témoin positif non concluant : l'hôte lui-même ne joint pas Internet (attendu sur un serveur hors ligne) ; les échecs de connexion ci-dessus ne démontrent alors que l'absence de route, l'isolement configuré reste vérifié par les réseaux « internal »
+[1;32m✓[0m Le service web ne joint ni les moteurs ni le convertisseur
+[1;32m✓[0m Contrôle : le service web joint l'API
+[1;32m✓[0m Sous-processus documentaire confiné (secrets et base inaccessibles)
+[1;32m✓[0m Service api exécuté sans privilège (uid ≠ 0)
+[1;32m✓[0m Service convertisseur exécuté sans privilège (uid ≠ 0)
+[1;32m✓[0m Service grammalecte exécuté sans privilège (uid ≠ 0)
+[1;32m✓[0m Service languagetool exécuté sans privilège (uid ≠ 0)
+[1;32m✓[0m Service web exécuté sans privilège (uid ≠ 0)
+[1;32m✓[0m Aucune référence à une ressource distante dans l'interface
+[1;32m✓[0m Seul le service web publie un port
+[1;32m✓[0m Vérification réussie.
+[1;32m✓[0m Mise à jour 1.0.0-rc2 → 1.0.0 terminée. Retour arrière : scripts/retour-arriere.sh (depuis /tmp/correcteur-vierge.<temp>/installation/correcteur-1.0.0-rc2).
+[1;32m✓[0m Mise à jour réussie, données conservées
+[1;34m»[0m Tests de bout en bout sur l'installation
+
+Running 50 tests using 1 worker
+
+[1/50] tests/e2e/accessibilite.spec.ts:30:1 › axe : espace de travail d'un document avec signalements
+[2/50] tests/e2e/accessibilite.spec.ts:41:1 › parcours clavier : document déposé, signalement choisi, correction, export
+[3/50] tests/e2e/accessibilite.spec.ts:57:1 › parcours clavier : lien d'évitement, saisie, signalement, correction, téléchargement
+[4/50] tests/e2e/accessibilite.spec.ts:91:1 › axe et clavier : administration connectée
+[5/50] tests/e2e/accessibilite.spec.ts:106:5 › thème sombre › axe en thème sombre : /
+[6/50] tests/e2e/accessibilite.spec.ts:106:5 › thème sombre › axe en thème sombre : /documents
+[7/50] tests/e2e/accessibilite.spec.ts:106:5 › thème sombre › axe en thème sombre : /outils
+[8/50] tests/e2e/accessibilite.spec.ts:106:5 › thème sombre › axe en thème sombre : /dictionnaires
+[9/50] tests/e2e/accessibilite.spec.ts:106:5 › thème sombre › axe en thème sombre : /parametres
+[10/50] tests/e2e/accessibilite.spec.ts:106:5 › thème sombre › axe en thème sombre : /aide
+[11/50] tests/e2e/documents.spec.ts:5:1 › document texte : dépôt, analyse, décision et export fidèle
+[12/50] tests/e2e/documents.spec.ts:27:1 › PDF : analyse du texte natif et copie annotée
+[13/50] tests/e2e/documents.spec.ts:68:1 › Word : aperçu de la mise en page rendu par LibreOffice
+[14/50] tests/e2e/documents.spec.ts:86:1 › Excel : grande feuille parcourue par pages, la grille suit la suggestion choisie
+[15/50] tests/e2e/documents.spec.ts:111:1 › Excel : grille par feuille et par cellule, puis mise en page
+[16/50] tests/e2e/interface.spec.ts:12:3 › boutons et liens lisibles : /
+[17/50] tests/e2e/interface.spec.ts:12:3 › boutons et liens lisibles : /documents
+[18/50] tests/e2e/interface.spec.ts:12:3 › boutons et liens lisibles : /outils
+[19/50] tests/e2e/interface.spec.ts:12:3 › boutons et liens lisibles : /dictionnaires
+[20/50] tests/e2e/interface.spec.ts:12:3 › boutons et liens lisibles : /parametres
+[21/50] tests/e2e/interface.spec.ts:12:3 › boutons et liens lisibles : /aide
+[22/50] tests/e2e/interface.spec.ts:12:3 › boutons et liens lisibles : /a-propos
+[23/50] tests/e2e/interface.spec.ts:12:3 › boutons et liens lisibles : /accessibilite
+[24/50] tests/e2e/interface.spec.ts:12:3 › boutons et liens lisibles : /administration
+[25/50] tests/e2e/interface.spec.ts:36:1 › liens internes valides
+[26/50] tests/e2e/interface.spec.ts:70:5 › affichage étroit (320 px) › sans défilement horizontal, espacement augmenté : /
+[27/50] tests/e2e/interface.spec.ts:70:5 › affichage étroit (320 px) › sans défilement horizontal, espacement augmenté : /documents
+[28/50] tests/e2e/interface.spec.ts:70:5 › affichage étroit (320 px) › sans défilement horizontal, espacement augmenté : /outils
+[29/50] tests/e2e/interface.spec.ts:70:5 › affichage étroit (320 px) › sans défilement horizontal, espacement augmenté : /dictionnaires
+[30/50] tests/e2e/interface.spec.ts:70:5 › affichage étroit (320 px) › sans défilement horizontal, espacement augmenté : /parametres
+[31/50] tests/e2e/interface.spec.ts:70:5 › affichage étroit (320 px) › sans défilement horizontal, espacement augmenté : /aide
+[32/50] tests/e2e/interface.spec.ts:70:5 › affichage étroit (320 px) › sans défilement horizontal, espacement augmenté : /a-propos
+[33/50] tests/e2e/interface.spec.ts:70:5 › affichage étroit (320 px) › sans défilement horizontal, espacement augmenté : /accessibilite
+[34/50] tests/e2e/interface.spec.ts:70:5 › affichage étroit (320 px) › sans défilement horizontal, espacement augmenté : /administration
+[35/50] tests/e2e/interface.spec.ts:90:3 › affichage étroit (320 px) › sans défilement horizontal : correction avec signalements et détail ouvert
+[36/50] tests/e2e/interface.spec.ts:100:1 › RGAA 8.3, 8.5, 8.6 : langue déclarée et titre propre à chaque page
+[37/50] tests/e2e/outils.spec.ts:3:1 › conjugaison et synonymes
+[38/50] tests/e2e/outils.spec.ts:14:1 › informations grammaticales et lisibilité
+[39/50] tests/e2e/relecture.spec.ts:8:1 › relecture par modèle de langue : proposition appliquée ou ignorée
+[40/50] tests/e2e/texte.spec.ts:5:3 › Correction de texte › analyse, propositions, application et annulation
+[41/50] tests/e2e/texte.spec.ts:37:3 › Correction de texte › ignorer un mot l'ajoute aux préférences locales
+[42/50] tests/e2e/texte.spec.ts:51:3 › Correction de texte › accessibilité (axe) de la page de correction avec signalements
+[43/50] tests/e2e/texte.spec.ts:61:3 › accessibilité (axe) et absence de ressource distante : /documents
+[44/50] tests/e2e/texte.spec.ts:61:3 › accessibilité (axe) et absence de ressource distante : /outils
+[45/50] tests/e2e/texte.spec.ts:61:3 › accessibilité (axe) et absence de ressource distante : /dictionnaires
+[46/50] tests/e2e/texte.spec.ts:61:3 › accessibilité (axe) et absence de ressource distante : /parametres
+[47/50] tests/e2e/texte.spec.ts:61:3 › accessibilité (axe) et absence de ressource distante : /aide
+[48/50] tests/e2e/texte.spec.ts:61:3 › accessibilité (axe) et absence de ressource distante : /a-propos
+[49/50] tests/e2e/texte.spec.ts:61:3 › accessibilité (axe) et absence de ressource distante : /accessibilite
+[50/50] tests/e2e/texte.spec.ts:61:3 › accessibilité (axe) et absence de ressource distante : /administration
+  50 passed (1.4m)
+[1;34m»[0m Parcours de tous les formats sur l'installation
+txt   OK document txt 0.7 
+md    OK document md 0.7 
+csv   OK document csv 0.7 
+docx  OK document docx 1.8 
+pptx  OK document pptx 1.1 
+xlsx  OK document xlsx 1.0 
+odt   OK document odt 1.6 
+odp   OK document odp 1.1 
+ods   OK document ods 1.0 
+html  OK document html 0.8 
+epub  OK document epub 0.7 
+eml   OK document eml 0.7 
+pdf   OK document pdf 1.5 
+png   OK texte txt 2.6 
+jpeg  OK texte txt 3.1 
+tiff  OK texte txt 2.6 
+webp  OK texte txt 2.6 
+doc   OK document docx 1.7 
+xls   OK document xlsx 1.6 
+ppt   OK document pptx 1.6 
+rtf   OK document docx 2.2 
+[1;34m»[0m Redémarrage complet
+ Container correcteur-vierge-convertisseur-1 Restarting 
+ Container correcteur-vierge-api-1 Restarting 
+ Container correcteur-vierge-grammalecte-1 Restarting 
+ Container correcteur-vierge-web-1 Restarting 
+ Container correcteur-vierge-languagetool-1 Restarting 
+ Container correcteur-vierge-languagetool-1 Started 
+ Container correcteur-vierge-grammalecte-1 Started 
+ Container correcteur-vierge-web-1 Started 
+ Container correcteur-vierge-api-1 Started 
+ Container correcteur-vierge-convertisseur-1 Started 
+[1;33m![0m Témoin positif non concluant : l'hôte lui-même ne joint pas Internet (attendu sur un serveur hors ligne) ; les échecs de connexion ci-dessus ne démontrent alors que l'absence de route, l'isolement configuré reste vérifié par les réseaux « internal »
+[1;32m✓[0m Redémarrage : services sains, données conservées
+[1;34m»[0m Sauvegarde puis restauration
+ Container correcteur-vierge-api-1 Stopping 
+ Container correcteur-vierge-api-1 Stopped 
+ Container correcteur-vierge-api-run-81b83f20a630 Creating 
+ Container correcteur-vierge-api-run-81b83f20a630 Created 
+[1;33m![0m Clé de session de la sauvegarde restaurée (comptes de la base) : les sessions ouvertes sont fermées.
+ Container correcteur-vierge-api-1 Recreate 
+ Container correcteur-vierge-api-1 Recreated 
+ Container correcteur-vierge-api-1 Starting 
+ Container correcteur-vierge-api-1 Started 
+ Container correcteur-vierge-grammalecte-1 Running 
+ Container correcteur-vierge-convertisseur-1 Running 
+ Container correcteur-vierge-web-1 Running 
+ Container correcteur-vierge-api-1 Running 
+ Container correcteur-vierge-languagetool-1 Running 
+ Container correcteur-vierge-api-1 Waiting 
+ Container correcteur-vierge-api-1 Healthy 
+ Container correcteur-vierge-convertisseur-1 Waiting 
+ Container correcteur-vierge-web-1 Waiting 
+ Container correcteur-vierge-api-1 Waiting 
+ Container correcteur-vierge-languagetool-1 Waiting 
+ Container correcteur-vierge-grammalecte-1 Waiting 
+ Container correcteur-vierge-api-1 Healthy 
+ Container correcteur-vierge-languagetool-1 Healthy 
+ Container correcteur-vierge-convertisseur-1 Healthy 
+ Container correcteur-vierge-grammalecte-1 Healthy 
+ Container correcteur-vierge-web-1 Healthy 
+[1;32m✓[0m Sauvegarde et restauration : dictionnaire et clé de session retrouvés
+[1;34m»[0m Retour arrière vers 1.0.0-rc2
+ Container correcteur-vierge-convertisseur-1 Recreate 
+ Container correcteur-vierge-grammalecte-1 Recreate 
+ Container correcteur-vierge-languagetool-1 Recreate 
+ Container correcteur-vierge-grammalecte-1 Recreated 
+ Container correcteur-vierge-languagetool-1 Recreated 
+ Container correcteur-vierge-api-1 Recreate 
+ Container correcteur-vierge-api-1 Recreated 
+ Container correcteur-vierge-web-1 Recreate 
+ Container correcteur-vierge-web-1 Recreated 
+ Container correcteur-vierge-convertisseur-1 Recreated 
+ Container correcteur-vierge-languagetool-1 Starting 
+ Container correcteur-vierge-convertisseur-1 Starting 
+ Container correcteur-vierge-grammalecte-1 Starting 
+ Container correcteur-vierge-languagetool-1 Started 
+ Container correcteur-vierge-grammalecte-1 Started 
+ Container correcteur-vierge-api-1 Starting 
+ Container correcteur-vierge-api-1 Started 
+ Container correcteur-vierge-api-1 Waiting 
+ Container correcteur-vierge-convertisseur-1 Started 
+ Container correcteur-vierge-api-1 Healthy 
+ Container correcteur-vierge-web-1 Starting 
+ Container correcteur-vierge-web-1 Started 
+[1;33m![0m Témoin positif non concluant : l'hôte lui-même ne joint pas Internet (attendu sur un serveur hors ligne) ; les échecs de connexion ci-dessus ne démontrent alors que l'absence de route, l'isolement configuré reste vérifié par les réseaux « internal »
+[1;32m✓[0m Retour arrière : version 1.0.0-rc2 en service, données conservées
+[1;34m»[0m Désinstallation
+ Container correcteur-vierge-convertisseur-1 Stopping 
+ Container correcteur-vierge-web-1 Stopping 
+ Container correcteur-vierge-web-1 Stopped 
+ Container correcteur-vierge-web-1 Removing 
+ Container correcteur-vierge-web-1 Removed 
+ Container correcteur-vierge-api-1 Stopping 
+ Container correcteur-vierge-api-1 Stopped 
+ Container correcteur-vierge-api-1 Removing 
+ Container correcteur-vierge-api-1 Removed 
+ Container correcteur-vierge-grammalecte-1 Stopping 
+ Container correcteur-vierge-languagetool-1 Stopping 
+ Container correcteur-vierge-grammalecte-1 Stopped 
+ Container correcteur-vierge-grammalecte-1 Removing 
+ Container correcteur-vierge-grammalecte-1 Removed 
+ Container correcteur-vierge-languagetool-1 Stopped 
+ Container correcteur-vierge-languagetool-1 Removing 
+ Container correcteur-vierge-languagetool-1 Removed 
+ Container correcteur-vierge-convertisseur-1 Stopped 
+ Container correcteur-vierge-convertisseur-1 Removing 
+ Container correcteur-vierge-convertisseur-1 Removed 
+ Volume correcteur-vierge_travail Removing 
+ Volume correcteur-vierge_donnees Removing 
+ Network correcteur-vierge_moteurs Removing 
+ Network correcteur-vierge_conversion Removing 
+ Network correcteur-vierge_front Removing 
+ Network correcteur-vierge_liaison_api Removing 
+ Volume correcteur-vierge_donnees Removed 
+ Volume correcteur-vierge_travail Removed 
+ Network correcteur-vierge_liaison_api Removed 
+ Network correcteur-vierge_front Removed 
+ Network correcteur-vierge_conversion Removed 
+ Network correcteur-vierge_moteurs Removed 
+[1;32m✓[0m Désinstallation : aucun conteneur, volume ni réseau restant
+[1;32m✓[0m Installation vierge réussie à partir de correcteur-1.0.0.tar (démon isolé, sans Internet)

@@ -37,10 +37,10 @@ Preuves : `docs/AUTONOMOUS_STATE.md` (état courant) et `docs/historique/etat-au
 
 | # | Priorité | Tâche | Critère | Statut |
 |---|---|---|---|---|
-| 27 | P0 | Suppression de GitHub Actions ; `scripts/validate.sh` (quick, full, release), hooks, `setup-dev.sh`, `AGENTS.md` | E3, E4 | ✅ (E4 : release à exécuter) |
+| 27 | P0 | Suppression de GitHub Actions ; `scripts/validate.sh` (quick, full, release), hooks, `setup-dev.sh`, `AGENTS.md` | E3, E4 | ✅ (E4 : release réussie sur 66f8cf0) |
 | 28 | P0 | Essais Docker sûrs sur hôte partagé : pile de test dédiée, installation vierge en démon isolé | R6, E4 | ✅ |
 | 29 | P0 | Réconciliation de la documentation (backlog, limites, critères, état, publiccode) | P2 | ✅ |
-| 30 | P0 | Vulnérabilités des images (bibliothèques Java de LanguageTool, OpenSSL) | S5 | 🔶 (à confirmer en release) |
+| 30 | P0 | Vulnérabilités des images (bibliothèques Java de LanguageTool, OpenSSL) | S5 | ✅ 0 corrigeable dans l'audit de la release du 2026-12-10 ; 1 exception justifiée (OGNL, à revoir avant le 2027-06-30) |
 | 31 | P0 | Qualité : taxonomie des erreurs du `dev`, homophones grammaticaux, accords | Q (objectif) | ✅ taxonomie ; objectif non atteint → arbitrage |
 | 32 | P0 | Qualité : approches générales évaluées (morphologie, dépendances, modèles masqués, classifieur) | Q (objectif) | 🔶 (modèle masqué : ADR 0016, non intégré ; dépendances : ADR 0017, non retenu) |
 | 33 | P1 | Orchestrateur : fiabilité par règle/moteur, niveaux (étayée, à vérifier, style), confiance calibrée | Q | 🔶 (niveaux par accord des moteurs) |
@@ -57,7 +57,7 @@ Preuves : `docs/AUTONOMOUS_STATE.md` (état courant) et `docs/historique/etat-au
 | 44 | P1 | Performances : 4 vCPU / 8 Go, profils standard, conversion, OCR, IA | E2 | 🔶 4 vCPU mesuré, image LT corrigée sans régression, document de 480 000 caractères ; 8 Go borné par les limites, non mesuré |
 | 45 | P1 | Profils de déploiement, Portainer, Artifactory, opérations testées | E1 | 🔶 installation, mise à jour, retour arrière, sauvegarde, restauration essayés en démon isolé (2026-12-08) ; Portainer CE 2.45.5 essayé réellement le 2026-12-10 (stack autonome déployée par l'API de Portainer, 5 services sains, analyse et administration vérifiées : `scripts/essai-portainer.sh`) ; Artifactory non essayé (aucune instance disponible) |
 | 46 | P1 | Licences et publication (LGPL, GPL, corpus, modèles, DSFR, polices), procédure de release locale | P2, P3 | ✅ paquet de sources séparé : 414 sources jointes, 0 manquante (2026-12-10) |
-| 47 | — | Audit final, `validate.sh --release`, `docs/RELEASE_REPORT_1.0.0.md` | E4, Z2 | 🔶 réussie sur 0bac50c ; sur 1bf1dba : 35 réussis, installation vierge réussie seule mais en échec dans `--release` (disque de l'hôte) ; à rejouer d'un seul tenant, publication suspendue à l'accord du mainteneur |
+| 47 | — | Audit final, `validate.sh --release`, `docs/RELEASE_REPORT_1.0.0.md` | E4, Z2 | ✅ réussie d'un seul tenant sur 66f8cf0 (2026-12-10 : 37 réussis, 0 échec, 0 non exécuté) ; livrables et empreintes produits ; publication suspendue à l'accord du mainteneur |
 | 48 | P0 | Moteur propre : lexique, segmentation, étiqueteur, règles G1–G13, P7 (ADR 0018) | M1, M2 | ✅ en service ; couverture à étendre |
 | 49 | P0 | Classifieur de confusions contextuel sans modèle génératif, avec abstention | M2 | ✅ C1 (perceptron, seuils calibrés sur échantillon réservé) |
 | 50 | P1 | Accords complexes : participe passé avec avoir, accords à distance, sujets inversés | M2 | ✅ G9, G14–G19 et G23–G25 (2026-12-09) ; limite documentée : participe après « l' » (genre de l'antécédent) |
