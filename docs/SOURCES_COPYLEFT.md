@@ -47,28 +47,29 @@ retéléchargés.
 | CC BY-SA 4.0 | modèles du moteur propre (étiqueteur, classifieur de confusions), dérivés d'UD French-GSD et de WiCoPaCo | Attribution, indication des modifications, adaptation sous la même licence ; pas de restriction technique. | Modèles distribués sous CC BY-SA 4.0 (`backend/correcteur/data/modeles/LISEZMOI.md`), scripts d'entraînement publiés. |
 | Apache-2.0, MIT, BSD, ISC | majorité des dépendances Python et npm, Tesseract, llama.cpp | Avis de licence et, pour Apache-2.0, fichier NOTICE conservés ; pas d'obligation de source. | `THIRD_PARTY_LICENSES.md`, licences présentes dans les images ; sources jointes malgré tout. |
 
-## État au 2026-12-09 (collecte complète)
+## État au 2026-12-10 (collecte complète, critère P3 atteint)
 
-Collecte complète lancée depuis l'environnement de développement de la boucle autonome (réseau
-filtré par un mandataire), à partir des nomenclatures des images (`dist/sbom`) :
+Collecte produite par l'étape `sources` de `scripts/validate.sh --release` (commit `d5475c7`),
+à partir des nomenclatures du paquet `correcteur-1.0.0` (`MANIFESTE.md` du paquet des sources) :
 
-- **417 sources jointes**, empreintes vérifiées (SHA-256 publiée, SHA-1 du dépôt Maven, ou
-  empreinte calculée et consignée quand l'amont n'en publie aucune) ; 2,3 Go :
-  - dépendances Python (28) et npm (36) ;
-  - paquets source Debian des images (199) ;
-  - archives Java : `-sources.jar` de Maven Central, identification des archives sans
+- **415 composants**, **414 sources jointes**, **0 manquante** ; empreintes vérifiées (SHA-256
+  publiée, SHA-1 du dépôt Maven, ou empreinte calculée et consignée quand l'amont n'en publie
+  aucune) ; archive `correcteur-1.0.0-sources.tar` de 2,36 Go :
+  - paquets source Debian des images (203) ;
+  - archives Java (145) : `-sources.jar` de Maven Central, identification des archives sans
     métadonnées par leur SHA-1 ; les dictionnaires de LanguageTool (`*-pos-dict`, `ga-dicts`,
     morfologik ukrainien et tatar de Crimée, grammardb biélorusse) n'ont pas de `-sources.jar` :
-    ce sont des archives de données sans code compilé, jointes telles quelles (leur forme
-    source) ; une archive vide (`listenablefuture`) est notée « sans objet » ;
-- **3 sources manquantes** : `org.languagetool:languagetool-standalone`, `-commandline` et
-  `-tools` 6.6. Maven Central ne publie pas de `-sources.jar` pour ces modules ; leur source est
-  l'archive de l'étiquette `v6.6` du dépôt LanguageTool sur GitHub, que le script télécharge,
-  mais le mandataire de cet environnement refuse GitHub (HTTP 403, plusieurs essais).
+    ce sont des archives de données sans code compilé, jointes telles quelles (leur forme source) ;
+  - dépendances npm (36) et Python (28) ;
+  - projet (2) : Grammalecte et son service, et l'archive du code source du correcteur ;
+- **1 composant « sans objet »** : `listenablefuture`, archive Maven vide (aucun code).
 
-Le critère P3 de `docs/RELEASE_CRITERIA.md` **n'est donc pas coché** : sur le poste de
-publication (accès à GitHub), relancer `python3 scripts/export-sources.py <sbom> <sortie>`, qui
-reprend sans retélécharger les fichiers vérifiés et joint l'archive amont ; l'étape `sources` de
-`validate.sh --release` l'exige (`--strict`). Si la version finale ajoute des paquets Debian
-(polices de l'image de l'API, commit `79abc3a70f`), la nomenclature régénérée par `--release` les
-fait entrer dans la collecte.
+Les trois modules LanguageTool sans `-sources.jar` sur Maven Central (`languagetool-standalone`,
+`-commandline`, `-tools`), dont la source n'était accessible que sur GitHub (refusé par le
+mandataire de l'environnement de développement), **ne sont plus livrés** : l'image ne garde que
+le serveur HTTP et les bibliothèques de son `Class-Path` (vérifié à la construction ; voir
+`CHANGELOG.md`). Le critère P3 de `docs/RELEASE_CRITERIA.md` est coché.
+
+Reprise : `python3 scripts/export-sources.py <sbom> <sortie> --strict --archive <tar>` reprend
+sans retélécharger les fichiers vérifiés ni réinterroger les métadonnées déjà obtenues
+(`<sortie>/.metadonnees.json`) ; l'archive ne contient que les fichiers du manifeste.

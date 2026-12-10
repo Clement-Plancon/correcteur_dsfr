@@ -61,13 +61,12 @@ de fichiers de résultats versionnés.
   `deploy/.env.example`, images ; `CHANGELOG.md` avec une section 1.0.0.
 - [x] P2 — Documentation cohérente (README fr/en, FORMAT_SUPPORT, LIMITATIONS,
   ADMINISTRATION, AIRGAP, SECURITY) ; limites restantes listées.
-- [ ] P3 — Sources correspondantes des composants copyleft livrés (LanguageTool, bibliothèques
-  Java LGPL/EPL, paquets Debian, ldap3) : paquet de sources séparé retenu (orientation du
-  2026-12-09), produit par `scripts/export-sources.py`, exigé par l'étape `sources` de
-  `validate.sh --release`. Collecte du 2026-12-09 : 417 sources jointes, 3 manquantes (modules
-  `languagetool-standalone`, `-commandline`, `-tools` : archive amont sur GitHub, refusée par le
-  mandataire de l'environnement de développement) ; à compléter sur le poste de publication
-  (`docs/SOURCES_COPYLEFT.md`).
+- [x] P3 — Sources correspondantes des composants copyleft livrés (LanguageTool, bibliothèques
+  Java LGPL/EPL, paquets Debian, ldap3) : paquet de sources séparé (orientation du 2026-12-09),
+  produit par `scripts/export-sources.py`, exigé par l'étape `sources` de `validate.sh --release`.
+  Validation `--release` du 2026-12-10 (commit `d5475c7`) : 415 composants, 414 sources jointes,
+  0 manquante, 1 sans objet (archive vide) ; les modules LanguageTool sans source publiée sur
+  Maven Central ne sont plus livrés (`docs/SOURCES_COPYLEFT.md`).
 
 ## 7. Périmètre rouvert par l'audit du 2026-12-07
 
@@ -187,5 +186,5 @@ version ; elles ne bloquent plus la publication.
   tranchées par le lexique), limites restantes documentées (`docs/FORMAT_SUPPORT.md`).
 
 ### Licences
-- [ ] P3 (voir section 6) — paquet séparé des sources correspondantes des composants tiers,
+- [x] P3 (voir section 6) — paquet séparé des sources correspondantes des composants tiers,
   obligations de chaque licence vérifiées (`docs/SOURCES_COPYLEFT.md`).

@@ -21,7 +21,11 @@ if [ "${IA:-1}" = 1 ] && [ -z "${PLATFORMS:-}" ]; then
   info "Construction de l'image facultative $(optional_images)"
   # Même image de base que les autres services (deploy/.env : miroir interne éventuel).
   base="${BASE_IMAGE:-$( [ -f "$ENV_FILE" ] && sed -n 's/^BASE_IMAGE=//p' "$ENV_FILE" | tail -n 1 | tr -d "\"'" || true )}"
-  docker build --build-arg BASE_IMAGE="${base:-debian:trixie-slim}" -t "$(optional_images)" "$ROOT/services/ia"
+  # --no-cache s'applique aussi à cette image : sans lui, la couche de mises à jour Debian
+  # (apt-get upgrade) resterait celle du cache et livrerait des correctifs de sécurité en retard.
+  sans_cache=""; for a in "$@"; do [ "$a" = --no-cache ] && sans_cache=--no-cache; done
+  docker build ${sans_cache:+"$sans_cache"} --build-arg BASE_IMAGE="${base:-debian:trixie-slim}" \
+    -t "$(optional_images)" "$ROOT/services/ia"
 fi
 ok "Images construites :"; images
 # Nomenclatures logicielles (CycloneDX) des dépendances et des images ; SBOM=0 pour s'en passer.
