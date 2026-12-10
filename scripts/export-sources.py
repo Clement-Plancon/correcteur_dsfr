@@ -49,6 +49,31 @@ SNAPSHOT = "https://snapshot.debian.org"
 MAVEN = "https://repo1.maven.org/maven2"
 
 
+# Métadonnées immuables d'une version publiée (empreinte d'une archive, description d'un paquet
+# source) déjà obtenues lors d'une collecte précédente : réutilisées sans requête, pour qu'une
+# reprise ne soit pas freinée par la limitation de débit des dépôts. Les fichiers eux-mêmes restent
+# vérifiés par leur empreinte à chaque reprise.
+_CACHE: dict[str, str] = {}
+_CACHE_FICHIER: Path | None = None
+
+
+def _meta(url: str) -> bytes:
+    if url in _CACHE:
+        return _CACHE[url].encode("utf-8")
+    data = _get(url)
+    _CACHE[url] = data.decode("utf-8")
+    if _CACHE_FICHIER is not None and len(_CACHE) % 20 == 0:
+        _ecrire_cache()
+    return data
+
+
+def _ecrire_cache() -> None:
+    if _CACHE_FICHIER is not None:
+        tmp = _CACHE_FICHIER.with_suffix(".tmp")
+        tmp.write_text(json.dumps(_CACHE, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(_CACHE_FICHIER)
+
+
 def _get(url: str, essais: int = 6) -> bytes:
     attente = 2.0
     for n in range(essais):
@@ -97,7 +122,7 @@ def _jar_donnees(man, g: str, a: str, v: str, licence: str) -> bool:
     url = f"{MAVEN}/{g.replace('.', '/')}/{a}/{v}/{nom}"
     dest = man.sortie / "maven" / g / nom
     try:
-        sha1 = _get(url + ".sha1").decode().split()[0].strip()
+        sha1 = _meta(url + ".sha1").decode().split()[0].strip()
         h = _telecharger(url, dest, "sha1", sha1)
         with zipfile.ZipFile(io.BytesIO(dest.read_bytes())) as z:
             if any(n.endswith(".class") for n in z.namelist()):
@@ -118,7 +143,7 @@ def _maven_source(man, g: str, a: str, v: str, licence: str, note: str = "") -> 
     dest = man.sortie / "maven" / g / nom
     url = f"{MAVEN}/{g.replace('.', '/')}/{a}/{v}/{nom}"
     try:
-        sha1 = _get(url + ".sha1").decode().split()[0].strip()
+        sha1 = _meta(url + ".sha1").decode().split()[0].strip()
         man.ajouter("maven", f"{g}:{a}", v, licence, "joint", [(dest, _telecharger(url, dest, "sha1", sha1))], note)
         return
     except urllib.error.HTTPError as exc:
@@ -135,7 +160,7 @@ def _maven_source(man, g: str, a: str, v: str, licence: str, note: str = "") -> 
     dest = man.sortie / "amont" / fichier
     try:
         if url_amont.startswith(MAVEN):
-            sha1 = _get(url_amont + ".sha1").decode().split()[0].strip()
+            sha1 = _meta(url_amont + ".sha1").decode().split()[0].strip()
             h = _telecharger(url_amont, dest, "sha1", sha1)
             verif = "SHA-1 du dépôt"
         else:  # archive d'étiquette : aucune empreinte publiée, empreinte calculée et consignée
@@ -225,7 +250,7 @@ def debian(composants, man: Manifeste) -> None:
     for src, ver in sorted(sources):
         rep = man.sortie / "debian" / src
         try:
-            info = json.loads(_get(f"{SNAPSHOT}/mr/package/{urllib.parse.quote(src)}/"
+            info = json.loads(_meta(f"{SNAPSHOT}/mr/package/{urllib.parse.quote(src)}/"
                                    f"{urllib.parse.quote(ver)}/srcfiles?fileinfo=1"))
             fichiers = []
             for h, occurrences in info["fileinfo"].items():
@@ -244,7 +269,7 @@ def debian(composants, man: Manifeste) -> None:
 def _identifier_jar(sha1: str) -> tuple[str, str, str] | None:
     """Coordonnées Maven d'une archive d'après son empreinte SHA-1 (recherche Maven Central)."""
     try:
-        r = json.loads(_get(f"https://search.maven.org/solrsearch/select?q=1:%22{sha1}%22&rows=1&wt=json"))
+        r = json.loads(_meta(f"https://search.maven.org/solrsearch/select?q=1:%22{sha1}%22&rows=1&wt=json"))
         docs = r.get("response", {}).get("docs", [])
     except Exception:  # noqa: BLE001
         return None
@@ -284,7 +309,7 @@ def pypi(composants, man: Manifeste) -> None:
             continue
         nom, ver = c["name"], c.get("version", "")
         try:
-            info = json.loads(_get(f"https://pypi.org/pypi/{urllib.parse.quote(nom)}/{urllib.parse.quote(ver)}/json"))
+            info = json.loads(_meta(f"https://pypi.org/pypi/{urllib.parse.quote(nom)}/{urllib.parse.quote(ver)}/json"))
             sd = next((u for u in info["urls"] if u["packagetype"] == "sdist"), None)
             licence = info["info"].get("license_expression") or (info["info"].get("license") or "")[:40]
             if sd is None:
@@ -304,7 +329,7 @@ def npm(composants, man: Manifeste) -> None:
         nom = f"{c['group']}/{c['name']}" if c.get("group") else c["name"]
         ver = c.get("version", "")
         try:
-            meta = json.loads(_get(f"https://registry.npmjs.org/{nom.replace('/', '%2F')}/{urllib.parse.quote(ver)}"))
+            meta = json.loads(_meta(f"https://registry.npmjs.org/{nom.replace('/', '%2F')}/{urllib.parse.quote(ver)}"))
             dist = meta["dist"]
             dest = man.sortie / "npm" / Path(urllib.parse.urlparse(dist["tarball"]).path).name
             data = _get(dist["tarball"])
@@ -356,13 +381,20 @@ def main(argv: list[str] | None = None) -> int:
         print("Aucune nomenclature dans", a.sbom, file=sys.stderr)
         return 2
     man = Manifeste(a.sortie.resolve())
-    locales(man)
-    pypi(composants, man)
-    npm(composants, man)
-    if not a.sans_maven:
-        maven(composants, man)
-    if not a.sans_debian:
-        debian(composants, man)
+    global _CACHE_FICHIER
+    _CACHE_FICHIER = a.sortie / ".metadonnees.json"
+    if _CACHE_FICHIER.is_file():
+        _CACHE.update(json.loads(_CACHE_FICHIER.read_text(encoding="utf-8")))
+    try:
+        locales(man)
+        pypi(composants, man)
+        npm(composants, man)
+        if not a.sans_maven:
+            maven(composants, man)
+        if not a.sans_debian:
+            debian(composants, man)
+    finally:
+        _ecrire_cache()
     man.ecrire()
     manq = man.manquants()
     print(f"{len(man.entrees) - len(manq)} sources jointes, {len(manq)} manquantes ou à identifier "
@@ -372,8 +404,14 @@ def main(argv: list[str] | None = None) -> int:
     if a.archive:
         sommes = [f"{f['sha256']}  {f['chemin']}" for e in man.entrees for f in e["fichiers"]]
         (a.sortie / "SHA256SUMS").write_text("\n".join(sommes) + "\n", encoding="utf-8")
+        # Seuls les fichiers de cette nomenclature (le répertoire, réutilisable, peut contenir les
+        # sources de composants d'une collecte antérieure).
+        racine = a.archive.name.removesuffix(".tar")
         with tarfile.open(a.archive, "w") as tar:
-            tar.add(a.sortie, arcname=a.archive.name.removesuffix(".tar"))
+            for nom in ("MANIFESTE.md", "MANIFESTE.json", "SHA256SUMS"):
+                tar.add(a.sortie / nom, arcname=f"{racine}/{nom}")
+            for chemin in sorted({f["chemin"] for e in man.entrees for f in e["fichiers"]}):
+                tar.add(a.sortie / chemin, arcname=f"{racine}/{chemin}")
         print("Archive :", a.archive)
     return 0
 

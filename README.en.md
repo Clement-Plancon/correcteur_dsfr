@@ -56,6 +56,9 @@ docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
 
 The UI listens on `http://127.0.0.1:8080`; put your HTTPS reverse proxy in front.
 Air-gapped installation, updates and backups: [docs/AIRGAP.md](docs/AIRGAP.md).
+Portainer: deploy `deploy/portainer/correcteur-stack.yml` as a stack and set
+`ADMIN_TOKEN_PATH` (absolute path of the admin token file on the Docker host; see the
+Portainer section of docs/AIRGAP.md).
 
 ## Licence
 
