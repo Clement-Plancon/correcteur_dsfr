@@ -5,10 +5,17 @@ selon le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié] — 1.0.0 en préparation
 
-La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périmètre
-(voir `docs/RELEASE_CRITERIA.md`, section 7).
+La version 1.0.0 n'est pas publiée : elle attend l'autorisation du mainteneur
+(`docs/RELEASE_REPORT_1.0.0.md`).
 
 ### Ajouté
+- Documentation de déploiement et de recette : installation rapide pour un administrateur
+  (`docs/INSTALLATION_RAPIDE.md`), cahier de recette fonctionnelle (`docs/RECETTE.md`), grille
+  RGAA, sécurité ANSSI et RGPD distinguant contrôles réalisés et restant à faire
+  (`docs/CONFORMITE.md`).
+- `scripts/cache-construction.py` : inventaire et retrait, entrée par entrée, du cache de
+  construction Docker produit par les Dockerfile du projet (jamais celui d'un autre projet) ;
+  `validate.sh --release` vérifie d'emblée qu'au moins 20 Go sont libres.
 - Moteur propre figé (2026-12-09) : homophones grammaticaux (ou/où, c'est/s'est, mais/mes,
   accord de « quel »), subjonctif après les locutions et adjectifs qui l'exigent, impératif des
   verbes du premier groupe, locutions figées (G23–G25) ; politique P9 (cascades du moteur propre)
@@ -198,6 +205,10 @@ La version 1.0.0 n'est pas publiée : l'audit du 2026-12-07 a rouvert le périm�
     `X-Forwarded-For` et `-Proto` fixés sur toutes les routes de l'API ;
   - `limit` négatif refusé sur la liste des entrées d'un dictionnaire.
 - Scripts shell : 16 avertissements ShellCheck corrigés.
+- Documentation : moteur propre décrit dans les README, `publiccode.yml` et l'architecture ;
+  « interface conforme au DSFR » remplacé par « fondée sur le DSFR » (aucune conformité
+  revendiquée sans preuve) ; niveaux de fiabilité et règles de style du moteur propre reflétés
+  dans les limites ; variables des compléments ajoutées à `deploy/.env.example`.
 - Construction : `scripts/build.sh --no-cache` reconstruit aussi l'image facultative `ia` sans
   cache (sa couche de mises à jour Debian restait celle du cache : glibc en retard d'un
   correctif de sécurité).

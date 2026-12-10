@@ -19,12 +19,14 @@ partiellement. Il est mis à jour à chaque lot de travail.
   à ajuster aucune règle.
   Les anciens résultats (corpus synthétique seul, 673 erreurs en test) sont conservés à titre
   historique dans `evaluation/results/historique/`.
-- Aucun score de confiance n'est affiché : les moteurs n'en fournissent pas de
-  calibré, et un chiffre non calibré tromperait l'utilisateur.
+- Aucun score de confiance chiffré n'est affiché : les moteurs n'en fournissent pas de
+  calibré. Chaque signalement porte seulement un niveau de fiabilité (« Étayé » ou « À
+  vérifier »), dont la précision mesurée est publiée (`docs/BENCHMARKS.md`).
 - Données n-grammes de LanguageTool (confusions de mots) : facultatives ; mesurées sur le corpus
   `dev`, elles n'ajoutent qu'une détection sur 878 erreurs (`evaluation/results/dev_ngrams.json`,
   ADR 0006).
-- Le style (répétitions, phrases longues, tournures) reste limité aux règles des deux moteurs.
+- Le style (répétitions, phrases longues, tournures) reste limité aux règles des moteurs
+  (LanguageTool, Grammalecte, règles S1 à S3 du moteur propre).
   La relecture du style par un modèle de langue local a été évaluée et écartée : les trois
   modèles mesurés modifiaient des phrases correctes (ADR 0008).
 - Variantes orthographiques (mesure sur 30 paires, `docs/BENCHMARKS.md`) : l'option

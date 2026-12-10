@@ -43,6 +43,11 @@ Les hooks ne sont **jamais** actifs automatiquement après un clone. Pour vérif
 - La pile de test utilise un projet Compose, des réseaux, des volumes, un port, des secrets, des
   répertoires et des images (`validation.local/<arbre>/…`) qui lui sont propres. Elle ne supprime
   jamais rien d'une autre instance ; aucun `docker system prune` ni suppression globale.
+- `--release` exige 20 Go libres (`VALIDATION_ESPACE_MIN_GO`) et s'arrête d'emblée sinon.
+  Chaque reconstruction sans cache ajoute plusieurs Go au cache de construction de l'hôte :
+  `python3 scripts/cache-construction.py` inventorie les entrées produites par les Dockerfile de
+  ce dépôt (et leurs descendantes) ; `--appliquer` les retire une à une par identifiant, sans
+  toucher aux images de base, aux contextes ni au cache d'un autre projet.
 - L'installation vierge (`scripts/test-installation-vierge.sh`) se fait dans un démon Docker
   privé, vide et sans réseau ; si ses prérequis manquent, l'essai est refusé (code 77).
 

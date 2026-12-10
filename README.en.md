@@ -22,8 +22,11 @@ to an online service.
 
 - Editor with category underlines, keyboard navigation, explanations, single or
   bulk fixes, before/after comparison, statistics.
-- Both engines run in parallel; results are **merged** with provenance and a
-  degraded mode when an engine is unavailable.
+- Three sources run in parallel — LanguageTool, Grammalecte and the project's own
+  deterministic engine (no AI); results are **merged** with provenance and a degraded mode
+  when an engine is unavailable.
+- **No generative AI**: an experimental local language-model review exists (image shipped
+  without a model), disabled by default.
 - Document correction **preserving formatting**: only corrected text nodes
   are rewritten (edge cases are reported, see `docs/FORMAT_SUPPORT.md`); the original file is never modified. Formats: TXT, Markdown,
   CSV, DOCX, PPTX, XLSX, ODT, ODP, ODS, HTML, EPUB, EML e-mails, PDF (annotated copy, or direct correction where reliable), images and scanned PDFs through local OCR; DOC, XLS, PPT and RTF through an optional
@@ -39,6 +42,9 @@ published as measured: [docs/BENCHMARKS.md](docs/BENCHMARKS.md), raw results in
 `evaluation/results/*.json`. The corpus is still small.
 
 ## Quick start
+
+Step-by-step guide (in French) for a first deployment with the offline package, Portainer or
+the sources: [docs/INSTALLATION_RAPIDE.md](docs/INSTALLATION_RAPIDE.md).
 
 Requires Docker Engine 24+ with Compose v2 (Debian 13 recommended).
 

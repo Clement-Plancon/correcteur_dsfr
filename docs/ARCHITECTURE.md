@@ -86,9 +86,13 @@ médiane à environ 50 ms par élément du corpus (`docs/BENCHMARKS.md`).
 ```
 
 * **4 conteneurs** en configuration standard (web, api, languagetool, grammalecte),
-  un 5ᵉ facultatif pour la conversion des anciens formats. Aucune IA locale n'est
-  disponible en 1.0.0 (phase 8, ADR 0008). Pas de base de données serveur, pas de
-  courtier de messages, pas de Kubernetes.
+  un 5ᵉ facultatif pour la conversion des anciens formats. L'API intègre en outre un
+  moteur linguistique propre, déterministe et sans IA (`backend/correcteur/linguistique/` :
+  lexique, étiqueteur, règles, classifieur de confusions, style ; ADR 0018), troisième source
+  de la fusion, actif par défaut. Un service `ia` de relecture par modèle de langue local
+  existe à titre expérimental (complément `deploy/docker-compose.ia.yml`, désactivé par
+  défaut, modèle non fourni ; ADR 0008 et 0018) : aucune fonction principale n'en dépend.
+  Pas de base de données serveur, pas de courtier de messages, pas de Kubernetes.
 * Réseaux cloisonnés : `liaison_api`, `moteurs` et `conversion` sont déclarés
   `internal: true` ; `front`, nécessaire à la publication du port, n'effectue
   aucune traduction d'adresse sortante. Aucun conteneur ne joint Internet, `web`
@@ -101,8 +105,9 @@ médiane à environ 50 ms par élément du corpus (`docs/BENCHMARKS.md`).
 1. Découpage du texte en segments de 20 000 caractères au plus, **uniquement
    entre paragraphes** (ou entre phrases pour un paragraphe très long) : aucun
    contexte grammatical n'est coupé.
-2. Interrogation parallèle des moteurs actifs, avec délai maximal ; un moteur en
-   échec passe le résultat en **mode dégradé** signalé à l'utilisateur.
+2. Interrogation parallèle des moteurs actifs (LanguageTool, Grammalecte, moteur propre),
+   avec délai maximal ; un moteur en échec passe le résultat en **mode dégradé** signalé à
+   l'utilisateur.
 3. Conversion des positions : LanguageTool (Java) renvoie des positions UTF-16,
    converties en points de code ; l'API renvoie les deux.
 4. Normalisation : catégorie unifiée (orthographe, grammaire, conjugaison,

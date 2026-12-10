@@ -148,8 +148,9 @@ consignée dans `docs/AUTONOMOUS_STATE.md`), jamais par simple report.
 ### Clôture
 - [x] Z1 — Audit indépendant complet (2 revues, défauts corrigés, `WORKLOG.md`), paquet de
   distribution final reconstruit et installé à vierge (38 tests de bout en bout, 21 formats),
-  demande de fusion vers `main`. La 1.0.0 reste non publiée tant que l'objectif chiffré de
-  qualité linguistique n'est pas atteint (section P1 ci-dessus).
+  demande de fusion vers `main`. (Historique : la publication était alors suspendue à
+  l'objectif chiffré de qualité linguistique ; depuis l'ADR 0018, section 8, il ne la bloque
+  plus. Dernière installation vierge : 50 tests de bout en bout, `docs/RELEASE_REPORT_1.0.0.md`.)
 
 ## 8. Orientation du 2026-12-09 : produit complet sans IA générative (ADR 0018)
 

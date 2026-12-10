@@ -12,8 +12,9 @@ peuvent pas envoyer leurs textes à un service en ligne.
   aucune clé d'API ; installation possible sur un serveur sans Internet.
 - **Confidentielle** : les textes sont analysés en mémoire ; ils ne sont ni
   journalisés ni enregistrés. Les documents déposés sont supprimés automatiquement.
-- **Interface conforme au DSFR** (thème neutre disponible pour les organismes qui
-  ne relèvent pas de l'État).
+- **Interface fondée sur le DSFR** (composants react-dsfr ; thème neutre disponible pour
+  les organismes qui ne relèvent pas de l'État). Accessibilité : non conforme au RGAA tant
+  qu'aucun audit n'est fait ([docs/ACCESSIBILITE.md](docs/ACCESSIBILITE.md)).
 
 > État : version 1.0.0 en préparation (non publiée). Voir [ROADMAP.md](ROADMAP.md)
 > et les [limites connues](docs/LIMITATIONS.md).
@@ -23,8 +24,12 @@ peuvent pas envoyer leurs textes à un service en ligne.
 - Éditeur de texte avec soulignements par catégorie (orthographe, grammaire,
   conjugaison, typographie, style), navigation au clavier, explications,
   application individuelle ou groupée, comparaison avant/après, statistiques.
-- Deux moteurs analysés en parallèle puis **fusionnés** (doublons, divergences,
-  provenance de chaque signalement). Mode dégradé si un moteur est indisponible.
+- Trois sources analysées en parallèle puis **fusionnées** (doublons, divergences,
+  provenance de chaque signalement) : LanguageTool, Grammalecte et un moteur linguistique
+  propre, déterministe, sans IA. Mode dégradé si un moteur est indisponible.
+- **Sans IA générative** : toutes les fonctions reposent sur des règles et des modèles
+  statistiques légers. Une relecture expérimentale par modèle de langue local existe
+  (image `correcteur/ia` livrée sans modèle dans le paquet), désactivée par défaut.
 - Correction de documents **en préservant leur mise en forme** : seul le texte
   corrigé est réécrit dans le fichier (cas limites signalés, voir
   `docs/FORMAT_SUPPORT.md`), l'original n'est jamais modifié.
@@ -45,6 +50,11 @@ corpus de développement et corpus de test, et publiés sans retouche :
 indiquent une tendance.
 
 ## Installation rapide (serveur connecté)
+
+Guide pas à pas pour un premier déploiement (paquet hors ligne, Portainer ou sources) :
+[docs/INSTALLATION_RAPIDE.md](docs/INSTALLATION_RAPIDE.md). Recette fonctionnelle :
+[docs/RECETTE.md](docs/RECETTE.md). Grille RGAA, sécurité et RGPD (contrôles réalisés et
+restant à faire) : [docs/CONFORMITE.md](docs/CONFORMITE.md).
 
 Prérequis : Docker Engine 24+ avec Compose v2 (Debian 13 recommandé), 2 cœurs et
 8 Go de mémoire avec la configuration d'exemple, qui active le service de conversion
@@ -77,7 +87,7 @@ sauvegarde : [docs/AIRGAP.md](docs/AIRGAP.md). Exploitation :
 
 ```
 navigateur ──► web (nginx, CSP stricte, seul port exposé)
-                 └─► api (FastAPI : orchestrateur, documents, dictionnaires)
+                 └─► api (FastAPI : orchestrateur, moteur propre, documents, dictionnaires)
                        ├─► languagetool (LanguageTool 6.6)
                        ├─► grammalecte (Grammalecte 2.3.0, GPL, isolé)
                        └─► convertisseur (LibreOffice, facultatif : DOC, XLS, PPT, RTF)

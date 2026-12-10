@@ -70,10 +70,9 @@ Formats d'import (UTF-8) :
 Variables avancées du service `api` (à ajouter dans le fichier Compose) :
 `OCR_LANG` (`fra` ; une autre langue, par exemple `fra+eng`, exige de reconstruire
 l'image `api` avec le paquet `tesseract-ocr-eng`, sinon l'OCR est désactivé),
-`OCR_DPI` (300), `OCR_PAGE_TIMEOUT_S` (180, délai par page), `OCR_PRETRAITEMENT`
-(`true` : orientation, redressement et contraste corrigés avant la lecture, environ une
-seconde de plus par page), `OCR_IMAGES` (`true` : images des PDF à texte natif et images
-des documents bureautiques lues aussi ; chaque image compte dans `OCR_MAX_PAGES`). Modèle
+`OCR_DPI` (300), `OCR_PAGE_TIMEOUT_S` (180, délai par page). (`OCR_PRETRAITEMENT` et
+`OCR_IMAGES`, prétraitement des pages et lecture des images incluses, se règlent dans
+`deploy/.env`.) Modèle
 Tesseract « best », plus juste et plus lent : `deploy/docker-compose.ocr-best.yml`, répertoire du modèle dans `TESSDATA_DIR` (ADR 0015) ;
 `CONVERTER_TIMEOUT_S` (240), `CHUNK_CHARS` (20000, découpage des longs textes),
 `LANGUAGETOOL_ENABLED` / `GRAMMALECTE_ENABLED` (`true` ; `false` retire le moteur de l'instance) ;

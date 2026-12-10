@@ -48,8 +48,9 @@ description:
       Correcteur est une application web libre de correction linguistique du
       français destinée aux administrations et organisations qui ne peuvent pas
       transmettre leurs textes à un service en ligne. Elle combine les moteurs
-      LanguageTool et Grammalecte, fusionne leurs résultats et les présente dans
-      une interface conforme au système de design de l'État (DSFR). Elle corrige
+      LanguageTool et Grammalecte à un moteur linguistique propre, déterministe et
+      sans IA, fusionne leurs résultats et les présente dans une interface fondée
+      sur le système de design de l'État (DSFR). Elle corrige
       des documents Word, PowerPoint, Excel, OpenDocument et HTML en ne réécrivant
       que le texte corrigé, ce qui préserve la mise en forme dans la plupart des
       cas (limites détaillées dans docs/FORMAT_SUPPORT.md) ; l'original n'est
@@ -60,7 +61,7 @@ description:
       séparation stricte entre développement et test, et publiées.
     features:
       - Correction orthographique, grammaticale et typographique ; suggestions de style facultatives
-      - Fusion de deux moteurs libres avec provenance des signalements
+      - Fusion de deux moteurs libres et d'un moteur propre, avec provenance des signalements
       - Correction de documents DOCX, PPTX, XLSX, ODT, ODP, ODS, EPUB, EML, HTML, Markdown, CSV et TXT par réécriture ciblée du seul texte corrigé (limites documentées)
       - Formats DOC, XLS, PPT et RTF par conversion locale (LibreOffice, profil facultatif)
       - PDF en copie annotée, en texte, en rapport ou par correction directe lorsque c'est fiable
@@ -69,4 +70,4 @@ description:
       - Authentification facultative OpenID Connect ou LDAP
       - Relecture facultative par modèle de langue local (sans accès externe)
       - Fonctionnement entièrement hors ligne, sans télémétrie
-      - Interface conforme au DSFR
+      - Interface fondée sur le DSFR

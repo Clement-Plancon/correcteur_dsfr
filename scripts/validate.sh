@@ -39,6 +39,20 @@ if [ "$MODE" != quick ] && { [ "$SOURCE" = worktree ] || [ "$SOURCE" = index ]; 
 fi
 cd "$ROOT" || exit 1
 
+# ---------------------------------------------------------------- espace disque (publication)
+# La publication reconstruit toutes les images sans cache, exporte le paquet, l'installe dans un
+# démon isolé avec la version précédente, puis produit l'archive des sources : il lui faut de la
+# place. Mieux vaut s'arrêter d'emblée qu'échouer après une heure.
+if [ "$MODE" = release ]; then
+  ESPACE_MIN_GO="${VALIDATION_ESPACE_MIN_GO:-20}"
+  libre_go="$(df --output=avail -BG "$ROOT" | tail -n 1 | tr -dc 0-9)"
+  if [ "${libre_go:-0}" -lt "$ESPACE_MIN_GO" ]; then
+    echo "Espace libre insuffisant : ${libre_go} Go, ${ESPACE_MIN_GO} Go requis pour --release." >&2
+    echo "Cache de construction de ce projet (et de lui seul) : python3 scripts/cache-construction.py [--appliquer]" >&2
+    exit 2
+  fi
+fi
+
 # ---------------------------------------------------------------- identification de la source
 case "$SOURCE" in
   worktree) TREE="non-commite"; COMMIT="$(git rev-parse HEAD) + modifications non commitées" ;;
