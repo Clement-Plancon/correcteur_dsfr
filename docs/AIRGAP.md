@@ -88,6 +88,10 @@ relatifs. Ce fichier est généré depuis `deploy/docker-compose.yml` par
    `WEB_BIND` et `WEB_PORT` pour l'exposition.
 4. *Deploy the stack*. Le service `web` publie seul un port (`127.0.0.1:8080` par défaut).
 
+Essai réel (2026-12-10, Portainer CE 2.45.5) : `scripts/essai-portainer.sh` déploie ce fichier
+par l'API de Portainer sous un nom de stack dédié, vérifie l'interface, une analyse, le jeton
+d'administration et un dépôt de document, puis supprime tout.
+
 Le fichier inclut le convertisseur LibreOffice. Sans lui, ou avec une fonction facultative
 (authentification, lexique…), générer une variante depuis le paquet ou le dépôt :
 `scripts/portainer-stack.py --sans-conversion --complement auth --sortie stack.yml`. Les
